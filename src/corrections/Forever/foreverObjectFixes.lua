@@ -157,6 +157,11 @@ function ForeverObjectFixes:Load()
         [417353] = { -- Extinguished Campfire
             [objectKeys.name] = "Extinguished Campfire",
         },
+        [420055] = { -- Rowboat
+            [objectKeys.name] = "Rowboat",
+            [objectKeys.zoneID] = zoneIDs.ARATHI_HIGHLANDS,
+            [objectKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{53.7,91.9}}},
+        },
         [421526] = { -- Research Notes
             [objectKeys.questStarts] = {79535},
         },

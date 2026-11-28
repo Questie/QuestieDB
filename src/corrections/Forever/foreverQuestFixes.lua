@@ -888,7 +888,9 @@ function ForeverQuestFixes:Load()
         },
         [79242] = { -- No Honor Among Thieves
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.objectives] = {{{215655,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.preQuestSingle] = {79236},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Rowboat to reach the eastern shore."), 0, {{"object", 420055}}}},
         },
         [79358] = { -- Storm, Earth, and Fire
             [questKeys.preQuestSingle] = {96264},
