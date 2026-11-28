@@ -2548,6 +2548,9 @@ function ForeverQuestFixes:Load()
         [93422] = { -- Blackthorne Blackout
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
+        [93429] = { -- Blood of My Blood
+            [questKeys.objectives] = {nil,nil,nil,nil,{{{759,760,761,762,763,1106},759,nil,Questie.ICON_TYPE_SLAY}}},
+        },
         [93443] = { -- Lost Shipping Crate
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE, -- wowhead
             [questKeys.exclusiveTo] = {94841,94895,94930},
