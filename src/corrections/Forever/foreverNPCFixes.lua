@@ -220,6 +220,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.questStarts_add] = {99212},
             [npcKeys.questEnds_add] = {99212},
         },
+        [8379] = { -- Archmage Xylem
+            [npcKeys.waypoints] = {},
+        },
         [9087] = { -- Bashana Runetotem
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- base data adds a wrong innkeeper bit
         },
@@ -413,6 +416,10 @@ function ForeverNpcFixes:Load()
         [242498] = { -- Reagent Bot
             [npcKeys.spawns] = {},
         },
+        [246016] = { -- Arcanic Enigma
+            [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
+        },
         [246017] = { -- Unstable Sentinel
             [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
@@ -437,9 +444,45 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{25.41,50.41}}},
             [npcKeys.waypoints] = {[zoneIDs.TIRISFAL_GLADES] = {{{25.41,50.41},{25.39,50.43},{25.31,50.49},{25.27,50.50},{25.16,50.51},{25.13,50.51},{25.08,50.52},{24.96,50.55},{24.86,50.61},{24.75,50.67},{24.67,50.64},{24.58,50.53},{24.47,50.40},{24.35,50.26},{24.25,50.13},{24.14,49.96},{24.07,49.93},{23.98,49.92},{23.93,49.91},{23.86,49.90},{23.78,49.89},{23.72,49.87},{23.64,49.85},{23.57,49.82},{23.52,49.80},{23.42,49.79},{23.41,49.78},{23.27,49.77},{23.27,49.77},{23.24,49.77},{23.15,49.76},{23.10,49.76},{23.08,49.76},{22.99,49.74},{22.98,49.74},{22.92,49.74},{22.86,49.74},{22.79,49.73},{22.75,49.73},{22.70,49.72},{22.63,49.70},{22.54,49.67},{22.47,49.65},{22.42,49.64},{22.33,49.62},{22.30,49.60},{22.28,49.59},{22.24,49.52},{22.21,49.47},{22.20,49.45},{22.19,49.42},{22.18,49.40}}}},
         },
+        [246600] = { -- Mana Echo
+            [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
+        },
+        [246664] = { -- Fragmented Sentry
+            [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
+        },
+        [247001] = { -- Saturated Remnant
+            [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
+        },
+        [247003] = { -- Seeking Remnant
+            [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
+        },
         [247126] = { -- Atrexis the Grave Knight
             [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
+        },
+        [247195] = { -- Withermaw
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [247198] = { -- Bonesnout the Unbroken
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [247206] = { -- Impaan the Imprisoner
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [247207] = { -- Blackmaw Behemoth
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}}, -- TODO recheck in a while, wowhead has no zone for this
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [247209] = { -- Elder Shaman Bloodmane
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
         },
         [247223] = { -- Nancy Songflower
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{52.41,43.87}}},
@@ -452,6 +495,34 @@ function ForeverNpcFixes:Load()
         },
         [247229] = { -- Daniel
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{49.48,40.67}}},
+        },
+        [247231] = { -- Unbound Spirit
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [247234] = { -- Varrox Bleakhoof
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [247235] = { -- Legashi Subjugator
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [247237] = { -- Blackmaw Berserker
+            [npcKeys.spawns_add] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [247248] = { -- Legashi Summoner
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [247249] = { -- Felfire Imp
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [247412] = { -- Mopes
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
         },
         [247449] = { -- Sin'dorei Tome of Summoning
             [npcKeys.questEnds_remove] = {3505},
@@ -485,6 +556,18 @@ function ForeverNpcFixes:Load()
         },
         [249713] = { -- Odd Child
             [npcKeys.spawns] = {[zoneIDs.WESTFALL] = {{42.83,72.76}}},
+        },
+        [250023] = { -- Blackmaw Thrall
+            [npcKeys.spawns_add] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [250027] = { -- Blackmaw Headhunter
+            [npcKeys.spawns_add] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [250034] = { -- Tunnelweb Matriarch
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
         },
         [250483] = { -- Witherfang
             [npcKeys.spawns] = {[zoneIDs.RUINS_OF_LORDAERON] = {{-1,-1}}},
@@ -777,8 +860,60 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.RUINS_OF_LORDAERON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.RUINS_OF_LORDAERON,
         },
+        [255247] = { -- Swarming Imp
+            [npcKeys.spawns_add] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [255262] = { -- Alcaz Chaplain
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+        },
+        [255271] = { -- Defias Truthfinder
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+        },
+        [255276] = { -- Defias Mercenary
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+        },
+        [255309] = { -- Defias Bounty Hunter
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+        },
+        [255347] = { -- Legashi Slayer
+            [npcKeys.spawns_add] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [255364] = { -- Renegade Conjurer
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+        },
+        [255373] = { -- Strashaz Enchantress
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+        },
+        [255377] = { -- Alcaz Jailer
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+        },
+        [255391] = { -- Overseer Wrex
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+        },
+        [255394] = { -- Blackmaw Champion
+            [npcKeys.spawns_add] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
         [255534] = { -- "Badwind" Bennic
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{50.62,34.27}}},
+        },
+        [255702] = { -- Blazeroar
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+        },
+        [255707] = { -- Zarla Ober
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
         },
         [255829] = { -- Clugfist
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{64.5,14.69}}},
@@ -795,6 +930,18 @@ function ForeverNpcFixes:Load()
         [255964] = { -- Fallen Necromancer
             [npcKeys.spawns] = {[zoneIDs.RUINS_OF_LORDAERON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.RUINS_OF_LORDAERON,
+        },
+        [255995] = { -- Strashaz Soldier
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+        },
+        [255997] = { -- Tidemistress Ca'zass
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+        },
+        [256236] = { -- The Questioner
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
         },
         [256247] = { -- Belathaan Brightwish
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{59.94,56.93}}},
@@ -851,6 +998,10 @@ function ForeverNpcFixes:Load()
         },
         [257008] = { -- Baelann Swiftcurrent
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{63.27,75.72}}},
+        },
+        [257016] = { -- Katerina the Cleaner
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
         },
         [257021] = { -- Halassa Fernbreeze
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{42.96,43.54}}},
@@ -931,6 +1082,14 @@ function ForeverNpcFixes:Load()
         [258138] = { -- Nayeela Snarlfang
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{64.52,34.89}}},
         },
+        [258152] = { -- Blackmaw Spearfisher
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [258264] = { -- Depraved Owlbeast
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
         [258275] = { -- Neyasteel Mossmender
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{64.01,31.96}}},
         },
@@ -943,14 +1102,34 @@ function ForeverNpcFixes:Load()
         [258289] = { -- Baeo Sharpstrike
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{65.92,33.55}}},
         },
+        [258329] = { -- Bloated Grizzly
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
         [258491] = { -- Kronk
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{65.39,19.74}}},
+        },
+        [258508] = { -- Blackmaw Shaman
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [258516] = { -- Blackmaw Druid
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
         },
         [258595] = { -- Snufflesnout
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{65.39,19.74}}},
         },
         [258626] = { -- Mog'thar
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{65.39,19.74}}},
+        },
+        [258668] = { -- Legashi Ritualist
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [258792] = { -- Risen Sentry
+            [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
         },
         [258878] = { -- Auctioneer Quickcoin
             [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{49.95,29.45}},[zoneIDs.REDRIDGE_MOUNTAINS] = {{9.54,71.96}}},
@@ -963,6 +1142,10 @@ function ForeverNpcFixes:Load()
         [258880] = { -- Uninspected Shipment
             [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{49.95,29.45}},[zoneIDs.REDRIDGE_MOUNTAINS] = {{9.54,71.96}}},
             [npcKeys.npcFlags] = npcFlags.BANKER,
+        },
+        [258924] = { -- Var'Taka
+            [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
         },
         [258930] = { -- Isaac Chan
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{41.79,66.37}}},
@@ -992,6 +1175,26 @@ function ForeverNpcFixes:Load()
         [259431] = { -- Rudolph Gelhardt
             [npcKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{11.51,64.18}}},
         },
+        [259979] = { -- Saltseer Murderer
+            [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [259981] = { -- Saltseer Cultist
+            [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [259987] = { -- Saltseer Manhunter
+            [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [260042] = { -- Captain Dreadrise
+            [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [260202] = { -- Deathless Marrow
+            [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
         [260211] = { -- Scoutmaster Vargas
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{75.51,34.37}}},
         },
@@ -1009,6 +1212,16 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.EXCAVATION_SITE_WETLANDS] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.EXCAVATION_SITE_WETLANDS,
         },
+        [260353] = { -- Saltseer Coroner
+            [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [260386] = { -- Commander Folkar
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+            [npcKeys.questEnds] = {95309,96369},
+            [npcKeys.questStarts] = {95454,95483},
+        },
         [260396] = { -- Whispering Horror
             [npcKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{8.69,60.07}}},
         },
@@ -1021,6 +1234,14 @@ function ForeverNpcFixes:Load()
         },
         [260801] = { -- Thicket Hunter
             [npcKeys.spawns] = {[zoneIDs.EXCAVATION_SITE_WETLANDS] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.EXCAVATION_SITE_WETLANDS,
+        },
+        [260802] = { -- Thicket Matriarch
+            [npcKeys.spawns] = {[zoneIDs.EXCAVATION_SITE_WETLANDS] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.EXCAVATION_SITE_WETLANDS,
+        },
+        [260808] = { -- Highland Horror
+            [npcKeys.spawns_add] = {[zoneIDs.EXCAVATION_SITE_WETLANDS] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.EXCAVATION_SITE_WETLANDS,
         },
         [260973] = { -- Klunk
@@ -1055,8 +1276,24 @@ function ForeverNpcFixes:Load()
         [262119] = { -- Corporal Adamore
             [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{41.8,15.76}}},
         },
+        [262465] = { -- Daewyn Songblade
+            [npcKeys.spawns] = {[zoneIDs.EXCAVATION_SITE_WETLANDS] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.EXCAVATION_SITE_WETLANDS,
+            [npcKeys.questEnds] = {95772},
+            [npcKeys.questStarts] = {95795},
+        },
+        [262681] = { -- Ardin Grassman
+            [npcKeys.spawns] = {[zoneIDs.EXCAVATION_SITE_WETLANDS] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.EXCAVATION_SITE_WETLANDS,
+            [npcKeys.questEnds] = {95647},
+            [npcKeys.questStarts] = {95809},
+        },
         [263141] = { -- Scaldaron
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{31.48,73.2}}},
+        },
+        [263196] = { -- Profane Necromancer
+            [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
         },
         [263315] = { -- Ombassa
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{59.41,53.89}}},
@@ -1103,8 +1340,18 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{57.02,76.46}}},
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.BATTLEMASTER,
         },
+        [263899] = { -- Undying Offering
+            [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
         [264082] = { -- Broodmother Valraxx
             [npcKeys.spawns] = {[zoneIDs.MULGORE] = {{33.74,6.77}}},
+        },
+        [264770] = { -- Mason Connery
+            [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+            [npcKeys.questStarts] = {96335,96337},
+            [npcKeys.questEnds] = {96335},
         },
         [264936] = { -- Earthseer Farsen
             [npcKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{64.87,58.47}}},
@@ -1252,14 +1499,38 @@ function ForeverNpcFixes:Load()
         [268762] = { -- Brazier of Offering
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{51.2,85.9}}},
         },
+        [268834] = { -- Bloodstarved Frenzy
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [268864] = { -- Legashi Plaguebringer
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [268865] = { -- Festering Swarmer
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
         [269068] = { -- Eylah Sunhorn
             [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{38,55.9}}},
         },
         [269075] = { -- Snow Leopard Prowler
             [npcKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{27.37,62.86}}},
         },
+        [269104] = { -- Moontouched Wanderer
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [269111] = { -- Gortek the Apprentice
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
         [269127] = { -- Image of Archmage Modera
             [npcKeys.spawns] = {[zoneIDs.SILVERPINE_FOREST] = {{68.62,45.13}}},
+        },
+        [269151] = { -- Sabella No-Eyes
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
         },
         -- [270094] = { -- Stormheart -- TODO spawns + patrol
             -- [npcKeys.spawns] = {[400] = {{50.4, 46.3}, {51.4, 48.3}, {51.5, 48.4}, {51.5, 48.5}, {54.5, 45.6}, {56.9, 56.2}, {57.9, 56.3}, {59.1, 56.6}, {64.2, 53.4}}},
@@ -1369,6 +1640,14 @@ function ForeverNpcFixes:Load()
         [271732] = { -- Thicket Stalker
             [npcKeys.spawns] = {[zoneIDs.EXCAVATION_SITE_WETLANDS] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.EXCAVATION_SITE_WETLANDS,
+        },
+        [271780] = { -- Defias Mercenary
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+        },
+        [271784] = { -- Alcaz Jailer
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
         },
         [271866] = { -- Night Watch Guard
             [npcKeys.spawns] = {[zoneIDs.DUSKWOOD] = {{20.9,34.4},{23.7,33.4},{21.8,72.6},{30.0,67.4},{47.8,59.4},{66.1,34.0},{68.8,69.7},{45.58,79.16},{17,54.75}}}, -- todo polish the 1 digit spawns
@@ -1533,6 +1812,10 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{43.03,43.13}}},
             [npcKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
         },
+        [277474] = { -- Blackmaw Devotee
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
         [277849] = { -- Portable Repair Bot
             [npcKeys.spawns] = {},
         },
@@ -1543,6 +1826,14 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{43.03,49.62}}},
             [npcKeys.zoneID] = zoneIDs.DUN_MOROGH,
             [npcKeys.friendlyToFaction] = "A",
+        },
+        [280423] = { -- Blackmaw Thrall
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [280426] = { -- Legashi Slayer
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
         },
         -- fake NPC IDs
         [400001] = { -- Barber
