@@ -40,6 +40,12 @@ fixture.write(path, {
     [94873] = {
       [quest.requiredMinRep] = {92, 0},
     },
+    [92743] = {
+      [quest.requiredMinRep] = {93, 3000},
+    },
+    [93125] = {
+      [quest.requiredMinRep] = {92, 3000},
+    },
     [90902] = {
       [quest.name] = "Rediscovering the Light",
       [quest.requiredRaces] = 16,
