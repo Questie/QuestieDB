@@ -322,6 +322,18 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{47.73,45.86},{47.94,52.07},{48.38,53.48},{41.96,62.32},{42.74,61.82},{43.43,61.01},{44.11,60.61},{44.81,59.61},{45.15,58.06},{45.76,56.45},{46.53,54.69},{45.95,52.61},{45.4,51.01}}},
             [objectKeys.zoneID] = zoneIDs.ELWYNN_FOREST,
         },
+        [570888] = { -- Totem of Ursol
+            [objectKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [570890] = { -- Totem of Ursoc
+            [objectKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [571511] = { -- Nordrassil Root Cap
+            [objectKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
         [576179] = { -- Supply Cache
             [objectKeys.name] = "Supply Cache",
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{48.5,55.8},{49.0,53.6},{49.4,57.1},{49.5,54.8},{49.8,57.3},{49.9,56.0}}}, -- WIP
@@ -434,7 +446,6 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.DUROTAR] = {{56.54,53}}},
         },
         [656681] = { -- Dalaran Tome
-            [objectKeys.name] = "Dalaran Tome",
             [objectKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
         },
@@ -569,6 +580,13 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{74.4,72.4}}},
             [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
         },
+        [630604] = { -- Perfumed Note
+            [objectKeys.name] = "Perfumed Note",
+            [objectKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+            [objectKeys.questStarts] = {95263,96369},
+            [objectKeys.questEnds] = {95262,95454},
+        },
         [630887] = { -- Venture Co. Ledger
             [objectKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{42.77,18.54}}},
         },
@@ -576,6 +594,27 @@ function ForeverObjectFixes:Load()
             [objectKeys.name] = "Bloodsail Trunk",
             [objectKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{29.85,71}}},
             [objectKeys.zoneID] = zoneIDs.STRANGLETHORN_VALE,
+        },
+        [642943] = { -- The First Tablet of I'lalai
+            [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [642944] = { -- The Second Tablet of I'lalai
+            [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [642945] = { -- The Third Tablet of I'lalai
+            [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [642946] = { -- The Fourth Tablet of I'lalai
+            [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [653847] = { -- Loose Floorboard
+            [objectKeys.name] = "Loose Floorboard",
+            [objectKeys.spawns] = {[zoneIDs.WESTFALL] = {{43.37,67.83}}}, -- wowhead, adjust
+            [objectKeys.zoneID] = zoneIDs.WESTFALL,
         },
         [694895] = { -- Glowing Crystal Fragment
             [objectKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{9.74,69.43}}},
@@ -596,6 +635,8 @@ function ForeverObjectFixes:Load()
         },
         [708078] = { -- Fragmented Sentry
             [objectKeys.name] = "Fragmented Sentry",
+            [objectKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
         },
         -- For Forever fixes 460001-469999
         [460001] = { -- Elemental Convergence

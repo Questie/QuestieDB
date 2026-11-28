@@ -1165,7 +1165,7 @@ function ForeverQuestFixes:Load()
         },
         [84204] = { -- Saving the Best for Last
             [questKeys.requiredLevel] = 58,
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [84211] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -1334,8 +1334,9 @@ function ForeverQuestFixes:Load()
         [86813] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
-        [86814] = {
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        [86814] = { -- Blackmaw Counter-Offensive
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.nextQuestInChain] = 92065,
         },
         [86925] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -1770,8 +1771,9 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 96559,
         },
         [92065] = { -- Blackmaw Reclamation
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
+            [questKeys.preQuestSingle] = {86814},
         },
         [92066] = { -- The Twin Bears
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -4426,10 +4428,14 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 95267,
         },
         [95262] = { -- The Secret Prison
+            [questKeys.finishedBy] = {nil,{630604}},
             [questKeys.preQuestSingle] = {95198},
+            [questKeys.objectives] = {{{255702},{264770,nil,Questie.ICON_TYPE_TALK}}}, -- TODO sure hope it's this one 264770
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.nextQuestInChain] = 95263,
         },
         [95263] = { -- Somber News
+            [questKeys.startedBy] = {nil,{630604}},
             [questKeys.preQuestSingle] = {95262},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
         },
@@ -4484,6 +4490,9 @@ function ForeverQuestFixes:Load()
         [95309] = { -- No Orc Left Behind
             [questKeys.preQuestSingle] = {95285},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.objectives] = {{{257016}}},
+            [questKeys.finishedBy] = {{{260386}}},
+            [questKeys.nextQuestInChain] = 95454,
         },
         [95312] = { -- Coming to Collect
             [questKeys.requiredLevel] = 36,
@@ -4622,8 +4631,12 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {95432},
         },
         [95454] = { -- The Honor of the Kor'kron
+            [questKeys.startedBy] = {{260386}},
+            [questKeys.finishedBy] = {nil,{630604}},
             [questKeys.preQuestSingle] = {95309},
+            [questKeys.objectives] = {{{255702}},{{630604}}},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.nextQuestInChain] = 96369,
         },
         [95472] = { -- Consolation Prize
             [questKeys.requiredLevel] = 36,
@@ -4631,6 +4644,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {95321},
         },
         [95483] = { -- Thrall Needs to Know
+            [questKeys.startedBy] = {{260386}},
             [questKeys.preQuestSingle] = {96369},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
         },
@@ -4718,6 +4732,12 @@ function ForeverQuestFixes:Load()
         [95646] = { -- Horrors in the Highland
             [questKeys.preQuestSingle] = {275},
         },
+        [95647] = { -- Lost in the Thicket Things
+            [questKeys.finishedBy] = {{262681}},
+            [questKeys.objectives] = {{{262681,nil,Questie.ICON_TYPE_TALK}}},
+            [questKeys.nextQuestInChain] = 95809,
+            [questKeys.breadcrumbs] = {95737},
+        },
         [95663] = { -- Dragonmaw Rumors
             [questKeys.nextQuestInChain] = 95682,
         },
@@ -4727,6 +4747,10 @@ function ForeverQuestFixes:Load()
         [95682] = { -- Open the Maw
             [questKeys.objectives] = {{{275045},{275044}},nil,{{284844}}},
             [questKeys.preQuestSingle] = {95663},
+        },
+        [95737] = { -- Seeking Caitlin
+            [questKeys.breadcrumbForQuestId] = 95647,
+            [questKeys.nextQuestInChain] = 95647,
         },
         [95748] = { -- The Gurubashi Legends of Old
             [questKeys.preQuestSingle] = {629},
@@ -4753,6 +4777,10 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.requiredClasses] = classIDs.PALADIN,
             [questKeys.zoneOrSort] = zoneIDs.ELWYNN_FOREST,
+        },
+        [95772] = { -- Songblade Search
+            [questKeys.finishedBy] = {{262465}},
+            [questKeys.nextQuestInChain] = 95795,
         },
         [95773] = { -- Enemies in the Water
             [questKeys.preQuestSingle] = {95748},
@@ -4796,6 +4824,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [95795] = { -- Fallen in the Fen
+            [questKeys.startedBy] = {{262465}},
             [questKeys.preQuestSingle] = {95772},
         },
         [95798] = { -- The Web of Magic
@@ -4809,6 +4838,10 @@ function ForeverQuestFixes:Load()
         },
         [95805] = { -- Grace of An'she and Mu'sha
             [questKeys.preQuestSingle] = {755},
+        },
+        [95809] = { -- Heartwoven
+            [questKeys.startedBy] = {{262681}},
+            [questKeys.preQuestSingle] = {95647},
         },
         [95810] = { -- Lost Relic Carry
             [questKeys.nextQuestInChain] = 98824,
@@ -5258,21 +5291,30 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
         },
         [96335] = { -- The Man in the Iron Chains
+            [questKeys.startedBy] = {{264770}}, -- TODO sure hope it's this one
+            [questKeys.finishedBy] = {{264770}}, -- TODO sure hope it's this one
             [questKeys.requiredLevel] = 48,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.objectives] = {nil,{{274029}}},
+            [questKeys.nextQuestInChain] = 96337,
         },
         [96337] = { -- More Valuable Than Gold
+            [questKeys.startedBy] = {{264770}}, -- TODO sure hope it's this one
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {96335},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.objectives] = {nil,{{653847}}},
         },
         [96339] = { -- Legacy Reward: Replica Ironforge Air Rifle
             [questKeys.requiredLevel] = 1,
         },
         [96369] = { -- Bad News for Folkar
+            [questKeys.startedBy] = {nil,{630604}},
+            [questKeys.finishedBy] = {{260386}},
             [questKeys.preQuestSingle] = {95454},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.nextQuestInChain] = 95483,
         },
         [96376] = { -- State Secrets
             [questKeys.exclusiveTo] = {96377,96379},
