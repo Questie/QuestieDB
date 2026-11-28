@@ -2469,6 +2469,7 @@ function ForeverQuestFixes:Load()
         },
         [93176] = { -- My Little Friends
             [questKeys.objectives] = {nil,nil,{{213566,nil,Questie.ICON_TYPE_INTERACT},{213568,nil,Questie.ICON_TYPE_INTERACT},{213567,nil,Questie.ICON_TYPE_INTERACT}}},
+            [questKeys.requiredSourceItems] = {213562,213565},
         },
         [93188] = { -- Return to Orgrul
             [questKeys.preQuestGroup] = {93072,93129},

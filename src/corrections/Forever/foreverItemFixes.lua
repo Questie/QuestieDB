@@ -112,6 +112,13 @@ function ForeverItemFixes:Load()
             [itemKeys.name] = "The Lessons of Ta'zo",
             [itemKeys.objectDrops] = {405149},
         },
+        [213562] = { -- Bug Catching Net
+            [itemKeys.class] = itemClasses.QUEST,
+        },
+        [213565] = { -- Entomology Starter Kit
+            [itemKeys.class] = itemClasses.QUEST,
+            [itemKeys.vendors] = {217412},
+        },
         [213566] = { -- Arbor Tarantula Specimen
             [itemKeys.name] = "Arbor Tarantula Specimen",
             [itemKeys.npcDrops] = {217588},
