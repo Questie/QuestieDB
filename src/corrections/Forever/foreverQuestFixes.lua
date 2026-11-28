@@ -2620,6 +2620,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 56,
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
+        [93585] = { -- This Light of Mine
+            [questKeys.triggerEnd] = {"Confront Lorthuna", {[zoneIDs.SWAMP_OF_SORROWS] = {{26,31.5}}}},
+        },
         [93594] = { -- Word of the Woods
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93341},
