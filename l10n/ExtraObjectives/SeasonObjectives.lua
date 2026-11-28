@@ -2,18 +2,6 @@
 local l10n = QuestieLoader:ImportModule("l10n")
 
 local seasonObjectiveLocals = {
-    ["Use the Rowboat to reach the eastern shore."] = { -- 79242
-        ["enUS"] = true,
-        ["deDE"] = "Benutze das Ruderboot, um zur Ostküste zu gelangen.",
-        ["esES"] = "Usa el bote de remos para llegar a la orilla este.",
-        ["esMX"] = "Usa el bote de remos para llegar a la orilla este.",
-        ["frFR"] = "Utilisez la chaloupe pour atteindre la rive est.",
-        ["koKR"] = false,
-        ["ptBR"] = "Use o barco a remo para alcançar a margem leste.",
-        ["ruRU"] = "Используйте лодку с веслами, чтобы добраться до восточного берега.",
-        ["zhCN"] = "使用划艇到达东岸",
-        ["zhTW"] = false,
-    },
     ["Drink the Squall-breakers Potion and talk to Nyse."] = { -- 79366
         ["enUS"] = true,
         ["deDE"] = false,
