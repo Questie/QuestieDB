@@ -569,6 +569,14 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{74.4,72.4}}},
             [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
         },
+        [630887] = { -- Venture Co. Ledger
+            [objectKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{42.77,18.54}}},
+        },
+        [639870] = { -- Bloodsail Trunk
+            [objectKeys.name] = "Bloodsail Trunk",
+            [objectKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{29.85,71}}},
+            [objectKeys.zoneID] = zoneIDs.STRANGLETHORN_VALE,
+        },
         [694895] = { -- Glowing Crystal Fragment
             [objectKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{9.74,69.43}}},
         },

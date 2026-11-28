@@ -701,6 +701,15 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.objectives] = {nil,nil,{{209844}}},
         },
+        [78132] = { -- Dragonslayer's Helm
+            [questKeys.zoneOrSort] = sortKeys.WARRIOR,
+        },
+        [78133] = { -- Dragonslayer's Shield
+            [questKeys.zoneOrSort] = sortKeys.WARRIOR,
+        },
+        [78134] = { -- Dragonslayer's Lance
+            [questKeys.zoneOrSort] = sortKeys.WARRIOR,
+        },
         [78142] = { -- Bewitchments and Glamours
             [questKeys.startedBy] = {{211022,211033},{409562}},
             [questKeys.requiredLevel] = 1,
@@ -1155,6 +1164,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.NONE,
         },
         [84204] = { -- Saving the Best for Last
+            [questKeys.requiredLevel] = 58,
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [84211] = {
@@ -4514,6 +4524,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
             [questKeys.preQuestSingle] = {95295},
             [questKeys.nextQuestInChain] = 95325,
+            [questKeys.objectives] = {nil,{{639870}}},
         },
         [95325] = { -- We've Been Robbed!
             [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
@@ -5610,7 +5621,8 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {96964},
         },
         [96978] = { -- Violent Venison
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredLevel] = 54,
+            [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {96931},
         },
         [96979] = { -- Sacred Refreshment
@@ -5977,7 +5989,8 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{269139,nil,Questie.ICON_TYPE_INTERACT},{269140,nil,Questie.ICON_TYPE_INTERACT},{269138,nil,Questie.ICON_TYPE_INTERACT},{269141,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [97449] = { -- Anthion's Parting Words
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredLevel] = 58,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97453] = { -- Weed Whacked
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE, -- wowhead
@@ -7557,6 +7570,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97046,97171,97446,98166},
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{276789,nil,Questie.ICON_TYPE_INTERACT},{276788,nil,Questie.ICON_TYPE_INTERACT},{276790,nil,Questie.ICON_TYPE_INTERACT}}},
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
         [99411] = { -- Kyle's Gone Missing!
             [questKeys.name] = "Kyle's Gone Missing!",

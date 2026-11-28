@@ -900,6 +900,22 @@ function ForeverNpcFixes:Load()
         [257926] = { -- Farholde Scout
             [npcKeys.spawns_remove] = {[zoneIDs.RIVERGLADES] = {{65.5,80.2},{65.87,79.65}}},
         },
+        [258042] = { -- Twilight Grunt
+            [npcKeys.spawns] = {[zoneIDs.KROLDOK_STRONGHOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.KROLDOK_STRONGHOLD,
+        },
+        [258100] = { -- Twilight Warlock
+            [npcKeys.spawns] = {[zoneIDs.KROLDOK_STRONGHOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.KROLDOK_STRONGHOLD,
+        },
+        [258102] = { -- Twilight Outrider
+            [npcKeys.spawns] = {[zoneIDs.KROLDOK_STRONGHOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.KROLDOK_STRONGHOLD,
+        },
+        [258104] = { -- Twilight Lieutenant
+            [npcKeys.spawns] = {[zoneIDs.KROLDOK_STRONGHOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.KROLDOK_STRONGHOLD,
+        },
         [258113] = { -- Ingrid Dunwald
             [npcKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{47.58,51.95}}},
         },
@@ -951,11 +967,27 @@ function ForeverNpcFixes:Load()
         [258930] = { -- Isaac Chan
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{41.79,66.37}}},
         },
+        [258964] = { -- Nar'gurk
+            [npcKeys.spawns] = {[zoneIDs.KROLDOK_STRONGHOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.KROLDOK_STRONGHOLD,
+        },
+        [258968] = { -- Overlord Mugg
+            [npcKeys.spawns] = {[zoneIDs.KROLDOK_STRONGHOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.KROLDOK_STRONGHOLD,
+        },
+        [258972] = { -- Twilight Commander Zarmok
+            [npcKeys.spawns] = {[zoneIDs.KROLDOK_STRONGHOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.KROLDOK_STRONGHOLD,
+        },
         [259012] = { -- Ealaane Nimbuswalker
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{65.96,74.31}}},
         },
         [259013] = { -- Resaan Nimbuswalker
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{57.05,29.35}}},
+        },
+        [259256] = { -- Tunk
+            [npcKeys.spawns] = {[zoneIDs.KROLDOK_STRONGHOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.KROLDOK_STRONGHOLD,
         },
         [259431] = { -- Rudolph Gelhardt
             [npcKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{11.51,64.18}}},
@@ -979,6 +1011,9 @@ function ForeverNpcFixes:Load()
         },
         [260396] = { -- Whispering Horror
             [npcKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{8.69,60.07}}},
+        },
+        [260429] = { -- Venture Co. Agent
+            [npcKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{43.36,20.43}}},
         },
         [260800] = { -- Thicket Lurker
             [npcKeys.spawns] = {[zoneIDs.EXCAVATION_SITE_WETLANDS] = {{-1,-1}}},
@@ -1019,6 +1054,9 @@ function ForeverNpcFixes:Load()
         },
         [262119] = { -- Corporal Adamore
             [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{41.8,15.76}}},
+        },
+        [263141] = { -- Scaldaron
+            [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{31.48,73.2}}},
         },
         [263315] = { -- Ombassa
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{59.41,53.89}}},
@@ -1170,6 +1208,10 @@ function ForeverNpcFixes:Load()
         },
         [268238] = { -- Nordun Steadysight
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{42.01,66.39}}},
+        },
+        [268423] = { -- Zalfan Moonshadow
+            [npcKeys.spawns] = {[zoneIDs.KROLDOK_STRONGHOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.KROLDOK_STRONGHOLD,
         },
         [268511] = { -- Manifest Clerk Philmor
             [npcKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{30.49,28.75}}},
