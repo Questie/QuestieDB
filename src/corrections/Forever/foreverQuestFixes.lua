@@ -5296,7 +5296,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 48,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
-            [questKeys.objectives] = {nil,{{274029}}},
+            [questKeys.objectives] = {nil,nil,{{274029}}},
             [questKeys.nextQuestInChain] = 96337,
         },
         [96337] = { -- More Valuable Than Gold
