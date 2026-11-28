@@ -4734,7 +4734,7 @@ function ForeverQuestFixes:Load()
         },
         [95647] = { -- Lost in the Thicket Things
             [questKeys.finishedBy] = {{262681}},
-            [questKeys.objectives] = {{{262681,nil,Questie.ICON_TYPE_TALK}},
+            [questKeys.objectives] = {{{262681,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.nextQuestInChain] = 95809,
             [questKeys.breadcrumbs] = {95737},
         },
