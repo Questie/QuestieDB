@@ -141,8 +141,13 @@ local dungeons = {
     [16074] = {"Karazhan Crypts",nil,41,{{41, 39.99, 74.16}}},
     [16236] = {"Scarlet Enclave",nil,139,{{139, 60.14, 75.32}}}, -- SoD/Era point projected; Forever content availability unverified
     [16544] = {"City of Dalaran",nil,36,{{36, 8.46, 59.21}}},
+    [16550] = {"The Drowned City",nil,33,{{33, 21.24, 27.81}}},
+    [16554] = {"Blackmaw Hold",nil,16,{{16, 38.58, 33.22}}},
     [16611] = {"Ruins of Lordaeron",nil,1497,{{1497, 72.41, 11.37}}},
+    [16620] = {"Alcaz Prison",nil,15,{{15, 75.27, 14.09}}},
+    [16667] = {"The Shaper's Terrace",nil,490,{{490, 48, 6.03}}},
     [16732] = {"Excavation Site: Wetlands",nil,11,{{11, 47.79, 56.16}}},
+    [16842] = {"Krol'dok Stronghold",nil,16591,{{16591, 37.45, 37.3}}},
     [16919] = {"The Hall of Thanes",nil,1537,{{1537, 27.63, 47.83}}},
 }
 
