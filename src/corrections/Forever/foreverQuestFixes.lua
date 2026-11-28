@@ -4491,7 +4491,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {95285},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
             [questKeys.objectives] = {{{257016}}},
-            [questKeys.finishedBy] = {{{260386}}},
+            [questKeys.finishedBy] = {{260386}},
             [questKeys.nextQuestInChain] = 95454,
         },
         [95312] = { -- Coming to Collect
