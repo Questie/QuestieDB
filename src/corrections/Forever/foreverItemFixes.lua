@@ -187,6 +187,9 @@ function ForeverItemFixes:Load()
         [271629] = { -- Wood Bundle
             [itemKeys.class] = itemClasses.QUEST,
         },
+        [274151] = { -- Tender Nightsaber Haunch
+            [itemKeys.class] = itemClasses.QUEST,
+        },
         [274286] = { -- Durgen Dirgehammer's Head
             [itemKeys.npcDrops] = {261319},
         },
