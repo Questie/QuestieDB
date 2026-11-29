@@ -1132,17 +1132,21 @@ function ForeverQuestFixes:Load()
         [82657] = { -- Wild Leather Vest
             [questKeys.exclusiveTo] = {2849},
         },
-        [84135] = {
+        [84135] = { -- Beach Bot
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
-        [84137] = {
+        [84137] = { -- Mechanical Romance
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.preQuestSingle] = {84135},
         },
-        [84138] = {
+        [84138] = { -- Frosty Favors
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.preQuestSingle] = {84137},
         },
-        [84146] = {
+        [84146] = { -- Red Bag Blues
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.preQuestSingle] = {84138},
         },
         [84151] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -1179,8 +1183,9 @@ function ForeverQuestFixes:Load()
         [84207] = { -- Saving the Best for Last
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
-        [84211] = {
+        [84211] = { -- Poacher's Den
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.preQuestSingle] = {84146},
         },
         [84212] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
