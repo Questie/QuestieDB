@@ -1159,6 +1159,10 @@ function ForeverQuestFixes:Load()
         [84171] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
+        [84197] = { -- Saving the Best for Last
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [84198] = { -- Saving the Best for Last
             [questKeys.requiredLevel] = 58,
             [questKeys.questLevel] = 60,
@@ -1168,6 +1172,12 @@ function ForeverQuestFixes:Load()
         [84204] = { -- Saving the Best for Last
             [questKeys.requiredLevel] = 58,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+        },
+        [84205] = { -- Saving the Best for Last
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [84207] = { -- Saving the Best for Last
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [84211] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -2118,6 +2128,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {93835},
         },
         [92679] = { -- Blood Tithe
+            [questKeys.triggerEnd]= {},
             [questKeys.objectives] = {{{252800,nil,Questie.ICON_TYPE_INTERACT},{252448,nil,Questie.ICON_TYPE_EVENT}}}, -- 2nd objective is Optional
             [questKeys.nextQuestInChain] = 0,
         },
@@ -2141,6 +2152,7 @@ function ForeverQuestFixes:Load()
         [92693] = { -- Standing Our Ground
             [questKeys.preQuestSingle] = {92685},
             [questKeys.nextQuestInChain] = 92703,
+            [questKeys.triggerEnd]= {},
             [questKeys.objectives] = {{{252800,nil,Questie.ICON_TYPE_TALK},{252863,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
@@ -2469,7 +2481,7 @@ function ForeverQuestFixes:Load()
         },
         [93176] = { -- My Little Friends
             [questKeys.objectives] = {nil,nil,{{213566,nil,Questie.ICON_TYPE_INTERACT},{213568,nil,Questie.ICON_TYPE_INTERACT},{213567,nil,Questie.ICON_TYPE_INTERACT}}},
-            [questKeys.requiredSourceItems] = {213562,213565},
+            [questKeys.requiredSourceItems] = {213562},
         },
         [93188] = { -- Return to Orgrul
             [questKeys.preQuestGroup] = {93072,93129},
@@ -2558,6 +2570,9 @@ function ForeverQuestFixes:Load()
         },
         [93444] = { -- Bait the Beast
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{264867}},nil,{{274162}}},
+            [questKeys.requiredSourceItems] = {274151},
             [questKeys.preQuestGroup] = {92329,92533,93407},
         },
         [93450] = { -- Phantasmal Problems
@@ -2707,6 +2722,7 @@ function ForeverQuestFixes:Load()
         },
         [93739] = { -- Exploring the Horde
             [questKeys.preQuestSingle] = {95350},
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{3230,nil,Questie.ICON_TYPE_TALK},{10540,nil,Questie.ICON_TYPE_TALK},{3057,nil,Questie.ICON_TYPE_TALK},{10181,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.requiredSourceItems] = {285357},
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_HORDE,
@@ -2716,6 +2732,7 @@ function ForeverQuestFixes:Load()
         },
         [93746] = { -- A Firm Response
             [questKeys.preQuestSingle] = {93738},
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{256247,nil,Questie.ICON_TYPE_TALK}}},
         },
         [93747] = { -- Violence Into Verdure
@@ -2809,6 +2826,7 @@ function ForeverQuestFixes:Load()
         [93926] = { -- The Western Watch
             [questKeys.preQuestSingle] = {92528},
             [questKeys.nextQuestInChain] = 93927,
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{252155,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
@@ -2839,6 +2857,7 @@ function ForeverQuestFixes:Load()
         },
         [93963] = { -- Exploring the Alliance
             [questKeys.preQuestSingle] = {94947},
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{275491,nil,Questie.ICON_TYPE_TALK},{7937,nil,Questie.ICON_TYPE_TALK},{2784,nil,Questie.ICON_TYPE_TALK},{7999,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.requiredSourceItems] = {285356},
             [questKeys.reputationReward] = {{factionIDs.ALLIANCE, 100}, {factionIDs.GNOMEREGAN_EXILES, 175}, {factionIDs.STORMWIND, 175}, {factionIDs.DARNASSUS, 175}, {factionIDs.IRONFORGE, 175}, {factionIDs.KIRIN_TOR_FOREVER, 100}},
@@ -3814,6 +3833,7 @@ function ForeverQuestFixes:Load()
         [94568] = { -- The Cult's True Plans
             [questKeys.preQuestSingle] = {92644},
             [questKeys.nextQuestInChain] = 92640,
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{252476,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
@@ -3882,6 +3902,7 @@ function ForeverQuestFixes:Load()
         [94727] = { -- Digging for Answers
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE, -- wowhead
             [questKeys.preQuestGroup] = {94672,94680},
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{260931,nil,Questie.ICON_TYPE_TALK}}},
         },
         [94733] = { -- Our Ogre Friend
@@ -4324,6 +4345,7 @@ function ForeverQuestFixes:Load()
         [95125] = { -- Ott's Masterwork
             [questKeys.preQuestSingle] = {95111},
             [questKeys.nextQuestInChain] = 95126,
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{3539,nil,Questie.ICON_TYPE_EVENT}}},
         },
         [95126] = { -- The Moonsilver Blade
@@ -4669,6 +4691,7 @@ function ForeverQuestFixes:Load()
         },
         [95508] = { -- Unwelcome Guests
             [questKeys.preQuestSingle] = {95621},
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{261367}}},
         },
         [95511] = { -- Your First Feline Friend
@@ -4678,6 +4701,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{261529,nil,Questie.ICON_TYPE_INTERACT},{261578,nil,Questie.ICON_TYPE_INTERACT},{261579,nil,Questie.ICON_TYPE_INTERACT},{265472,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [95534] = { -- Strahnbrad Mystery
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{217305}}},
             [questKeys.extraObjectives] = {{{[zoneIDs.ALTERAC_MOUNTAINS] = {{60.1,45.58}}}, Questie.ICON_TYPE_EVENT, l10n("Ignite the bellows using fire abilities")}},
         },
@@ -4868,6 +4892,9 @@ function ForeverQuestFixes:Load()
             [questKeys.sourceItemId] = 270896,
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
             [questKeys.requiredMinRep] = {factionIDs.AZEROTH_COMMERCE_AUTHORITY, 9000},
+        },
+        [95818] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [95819] = { -- Sign Me Up!
             [questKeys.name] = "Sign Me Up!",
@@ -5355,6 +5382,7 @@ function ForeverQuestFixes:Load()
         },
         [96392] = { -- Farsen's Watch
             [questKeys.breadcrumbs] = {96408},
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{264936,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.nextQuestInChain] = 96390,
         },
@@ -5766,6 +5794,7 @@ function ForeverQuestFixes:Load()
         [97045] = { -- Your First Horse
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97046,97171,97446,98166,99326},
             [questKeys.requiredSpell] = 33388,
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{267678,nil,Questie.ICON_TYPE_INTERACT},{267674,nil,Questie.ICON_TYPE_INTERACT},{267677,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [97046] = { -- Your First Mechanostrider
@@ -5826,6 +5855,7 @@ function ForeverQuestFixes:Load()
         [97171] = { -- Your First Horse
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97046,97446,98166,99326},
             [questKeys.requiredSpell] = 33388,
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{268318,nil,Questie.ICON_TYPE_INTERACT},{268314,nil,Questie.ICON_TYPE_INTERACT},{268316,nil,Questie.ICON_TYPE_INTERACT},{268313,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [97173] = { -- Blackmaw Magic
@@ -5891,6 +5921,7 @@ function ForeverQuestFixes:Load()
         },
         [97222] = { -- Gatehouse Goods
             [questKeys.preQuestSingle] = {97220},
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {nil,{{460004}}},
         },
         [97225] = { -- Forgotten Loa Idols
@@ -5996,6 +6027,7 @@ function ForeverQuestFixes:Load()
         [97292] = { -- Unending Torment
             [questKeys.requiredLevel] = 15,
             [questKeys.preQuestSingle] = {97291},
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {nil,{{460007,nil,Questie.ICON_TYPE_EVENT}}},
         },
         [97326] = { -- Rocks to Rests
@@ -6033,6 +6065,9 @@ function ForeverQuestFixes:Load()
         [97413] = { -- Anthion's Parting Words
             [questKeys.requiredLevel] = 58,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+        },
+        [97414] = { -- Saving the Best for Last
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [97446] = { -- Your First Riding Kodo
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97046,97171,98166,99326},
@@ -6629,6 +6664,7 @@ function ForeverQuestFixes:Load()
         [98166] = { -- Your First Horse
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97046,97171,97446,99326},
             [questKeys.requiredSpell] = 33388,
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{270544,nil,Questie.ICON_TYPE_INTERACT},{270542,nil,Questie.ICON_TYPE_INTERACT},{270543,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [98189] = { -- Return the Statuette
@@ -7620,8 +7656,15 @@ function ForeverQuestFixes:Load()
         [99326] = { -- Your First Horse
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97046,97171,97446,98166},
             [questKeys.requiredSpell] = 33388,
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{276789,nil,Questie.ICON_TYPE_INTERACT},{276788,nil,Questie.ICON_TYPE_INTERACT},{276790,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.requiredRaces] = raceIDs.HUMAN,
+        },
+        [99366] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [99367] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [99411] = { -- Kyle's Gone Missing!
             [questKeys.name] = "Kyle's Gone Missing!",
@@ -7632,6 +7675,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectivesText] = {"Ahab Wheathoof at Bloodhoof Village in Mulgore wants you to feed his prized puppy, Kyle the Frenzied.","","Feed Kyle Tender Strider Meat and return to Ahab Wheathoof."},
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{277154,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.zoneOrSort] = zoneIDs.MULGORE,
             [questKeys.requiredSourceItems] = {287505},
