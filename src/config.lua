@@ -211,6 +211,9 @@ config.ownedCorrections = {
   -- Quest relations inferred from traces (exclusiveTo, preQuest*, nextQuestInChain); slotOffset
   -- places them after foreverQuestTraces.lua and still before authored forever*Fixes.lua.
   { owned = 'Forever', file = 'Forever/traces/foreverQuestRelationTraces.lua', module = 'ForeverQuestRelationTraces', datatype = 'Quest', static = {'Load'}, generated = true, window = 'Forever', slotOffset = 1 },
+  -- Quest values that differ between Alliance and Horde, from the same traces. The only Dynamic trace
+  -- provider: it applies after legacy faction fixes and, being generated, below authored Dynamic fixes.
+  { owned = 'Forever', file = 'Forever/traces/foreverQuestDynamicTraces.lua', module = 'ForeverQuestDynamicTraces', datatype = 'Quest', dynamic = {'LoadDynamic'}, generated = true, window = 'Forever' },
   -- Authored Forever corrections follow legacy, generated base and trace data; Dynamic precedence is unchanged.
   { owned = 'Forever', file = 'Forever/foreverQuestFixes.lua', module = 'ForeverQuestFixes', datatype = 'Quest', static = {'Load'}, dynamic = {'LoadDynamic'}, window = 'Forever' },
   { owned = 'Forever', file = 'Forever/foreverNPCFixes.lua', module = 'ForeverNpcFixes', datatype = 'Npc', static = {'Load'}, dynamic = {'LoadDynamic'}, window = 'Forever' },

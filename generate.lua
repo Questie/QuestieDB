@@ -169,7 +169,7 @@ local function sourceTocHeadings()
     ["src/corrections/Forever/generated/foreverBaseNpc.lua"] = { subcategory = "Forever: generated delta-base",
       note = "Applied after inherited Static Corrections, before traces and authored Forever Static Corrections." },
     ["src/corrections/Forever/traces/foreverQuestTraces.lua"] = { subcategory = "Forever: trace corrections",
-      note = "Machine-generated; applies after the generated delta-base, before authored Forever Static Corrections." },
+      note = "Machine-generated; applies after the generated delta-base, before authored Forever Corrections." },
     ["src/corrections/Forever/foreverQuestFixes.lua"] = { subcategory = "Forever: authored corrections",
       note = "Static follows legacy, generated base and trace data; Dynamic follows legacy Dynamic Corrections." },
     ["src/corrections/manifest.lua"] = { subcategory = "Provider registration and loader teardown" },

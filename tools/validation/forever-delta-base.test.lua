@@ -7,6 +7,8 @@ local emulator = dofile("emulator/metadata.lua")
 local runtime = dofile("generator/runtime.lua")
 local config = dofile("src/config.lua")
 local baked = arg[1] == "Baked"
+-- Trace values that differ between Alliance and Horde; the only Dynamic trace provider.
+local DYNAMIC_TRACES = "Forever/traces/foreverQuestDynamicTraces.lua"
 
 local function load(flavor, gameType)
   client.reset()
@@ -85,21 +87,27 @@ end
 do
   local db, files = load("Forever", "forever")
   witness(db)
-  local generated, traces = 0, 0
+  local generated, traces, dynamicTraces = 0, 0, 0
   for _, entry in ipairs(db.Corrections.Select()) do
     if entry.name:find("^Forever/generated/") then
       generated = generated + 1
       assert(not entry.dynamic, "delta-base must never become Dynamic")
     elseif entry.name:find("^Forever/traces/") then
-      traces = traces + 1
-      assert(not entry.dynamic, "traces must remain Static-only")
+      if entry.dynamic then
+        dynamicTraces = dynamicTraces + 1
+        assert(entry.name == DYNAMIC_TRACES .. ":LoadDynamic", "only faction-dependent traces are Dynamic")
+      else
+        traces = traces + 1
+      end
     end
   end
   assert(generated == (baked and 0 or 4), "only Source registers all four delta-base providers")
-  assert(traces == (baked and 0 or 5), "only Source registers all five trace providers")
+  assert(traces == (baked and 0 or 5), "only Source registers all five Static trace providers")
+  assert(dynamicTraces == 1, "both modes register the faction-dependent trace provider")
   if baked then
     for _, path in ipairs(files) do
-      assert(not path:find("Forever/generated/", 1, true) and not path:find("Forever/traces/", 1, true),
+      assert(not path:find("Forever/generated/", 1, true) and
+        (not path:find("Forever/traces/", 1, true) or path:find(DYNAMIC_TRACES, 1, true)),
         "static-only payload leaked into Baked file list")
     end
   end
@@ -152,6 +160,21 @@ if not baked then
       assert(trace.loadOrder < authored.loadOrder, trace.name .. " must precede " .. authored.name)
     end
   end
+  -- Faction-dependent traces apply above legacy faction fixes and below authored Dynamic fixes.
+  local dynamicOrder = {}
+  for _, entry in ipairs(registry.Select({ dynamic = true })) do dynamicOrder[entry.name] = entry.loadOrder end
+  local dynamicTraceOrder = assert(dynamicOrder[DYNAMIC_TRACES .. ":LoadDynamic"], "faction-dependent traces register")
+  assert(dynamicOrder["Forever/legacy/classicQuestFixes.lua:LoadFactionFixes"] < dynamicTraceOrder,
+    "faction-dependent traces override legacy faction fixes")
+  assert(dynamicTraceOrder < dynamicOrder["Forever/foreverQuestFixes.lua:LoadDynamic"],
+    "authored Dynamic fixes override faction-dependent traces")
+  for _, faction in ipairs({ "Alliance", "Horde" }) do
+    client.install({ expansion = "Forever", faction = faction })
+    assert(type(providers.ForeverQuestDynamicTraces:LoadDynamic()) == "table",
+      "faction-dependent traces return a correction table for " .. faction)
+  end
+  client.reset()
+  client.install({ expansion = "Forever" })
   -- A shared slot would only fall back to registration order, with a load-time collision warning.
   local loadOrderByName = {}
   for _, trace in ipairs(traceEntries) do loadOrderByName[trace.name] = trace.loadOrder end

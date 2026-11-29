@@ -99,8 +99,13 @@ by the QuestieTrace relations extractor (`crates/relations`). Its code lines onl
 data beneath it; accepted relations it does not apply (already present, owned by an authored
 fix or a Dynamic Correction, or contradicted) are kept as commented-out lines that say why,
 for whoever authors corrections. The extractor leaves this module out of its own ground truth,
-so it must stay a separate file. Hand-authored work belongs in the `forever*Fixes.lua`
-files above. Each exposes only `Load()` (Static; no Dynamic entry point).
+so it must stay a separate file. `foreverQuestDynamicTraces.lua` holds the quest values the traces
+show differing between Alliance and Horde (starters, finishers, reputation rewards, e.g. the
+Craftsman's Writs) for Forever-new quests. It is the only Dynamic trace provider: its
+`LoadDynamic()` returns the player's faction's values, which replace the base value instead of
+adding to it. It applies after the legacy faction fixes and before the authored Dynamic
+Corrections, and `foreverQuestTraces.lua` leaves these fields out for such quests.
+Hand-authored work belongs in the `forever*Fixes.lua` files above.
 
 Quest XP is support data, not a correction. The extractor's `xpDB-traces.lua` lives in
 `support/Forever/QuestXP/` and loads after `xpDB-classic.lua`, adding `QuestXP.db[questId]`
