@@ -4610,6 +4610,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 95312,
         },
         [95385] = { -- Torn Mystical Scroll
+            [questKeys.startedBy] = {nil,nil,{217161}},
             [questKeys.requiredLevel] = 35,
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
