@@ -852,6 +852,9 @@ function ForeverNpcFixes:Load()
         [254695] = { -- Repair Bot
             [npcKeys.spawns] = {},
         },
+        [255003] = { -- Gimashi
+            [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{80.87,76.54}}},
+        },
         [255013] = { -- DNT KILL CREDIT
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{56.16,60.59}}},
             [npcKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
