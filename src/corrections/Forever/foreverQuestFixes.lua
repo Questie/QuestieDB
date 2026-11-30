@@ -3649,6 +3649,7 @@ function ForeverQuestFixes:Load()
         [94373] = { -- Call of Earth
             [questKeys.nextQuestInChain] = 94374,
             [questKeys.exclusiveTo] = {1516,1519,92466},
+            [questKeys.breadcrumbs] = {96243},
         },
         [94374] = { -- Call of Earth
             [questKeys.preQuestSingle] = {94373},
@@ -5263,6 +5264,7 @@ function ForeverQuestFixes:Load()
         [96243] = { -- Call of Earth
             [questKeys.requiredLevel] = 4,
             [questKeys.questLevel] = 4,
+            [questKeys.breadcrumbForQuestId] = 94373,
             [questKeys.availableUntilCompleted] = 94373,
         },
         [96246] = { -- Blackmaw Pouches
