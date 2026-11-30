@@ -81,8 +81,6 @@ function ForeverQuestTraces:Load()
         },
         [60860] = {
             [questKeys.name] = "Your Reward has Arrived!",
-            [questKeys.startedBy_add] = {{5111,6735,6740,6741,6746,6929}},
-            [questKeys.finishedBy_add] = {{5111,6735,6740,6741,6746,6929}},
         },
         [60870] = {
             [questKeys.name] = "A Special Delivery",
@@ -216,43 +214,33 @@ function ForeverQuestTraces:Load()
         },
         [78124] = {
             [questKeys.name] = "Nar'thalas Almanac",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [78127] = {
             [questKeys.name] = "The Dalaran Digest",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [78142] = {
             [questKeys.name] = "Bewitchments and Glamours",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [78143] = {
             [questKeys.name] = "Secrets of the Dreamers",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [78145] = {
             [questKeys.name] = "Arcanic Systems Manual",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [78146] = {
             [questKeys.name] = "Goaz Scrolls",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [78147] = {
             [questKeys.name] = "Crimes Against Anatomy",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [78148] = {
             [questKeys.name] = "Runes of the Sorcerer-Kings",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [78149] = {
             [questKeys.name] = "Fury of the Land",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [78150] = {
             [questKeys.name] = "Friend of the Library",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [78261] = {
             [questKeys.name] = "The Horn of Xelthos",
@@ -313,37 +301,29 @@ function ForeverQuestTraces:Load()
         },
         [79091] = {
             [questKeys.name] = "Archmage Antonidas: The Unabridged Autobiography",
-            [questKeys.finishedBy_add] = {{211033}},
         },
         [79092] = {
             [questKeys.name] = "Archmage Theocritus' Research Journal",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79093] = {
             [questKeys.name] = "Rumi of Gnomeregan: The Collected Works",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79094] = {
             [questKeys.name] = "The Lessons of Ta'zo",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79095] = {
             [questKeys.name] = "The Apothecary's Metaphysical Primer",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79096] = {
             [questKeys.name] = "Ataeric: On Arcane Curiosities",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79097] = {
             [questKeys.name] = "Baxtan: On Destructive Magics",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79192] = {
             [questKeys.name] = "Stepping Stones",
             [questKeys.questLevel] = 24,
             [questKeys.objectivesText] = {"You tear the note from the plank and read the scrawled writing."},
-            [questKeys.startedBy_add] = {nil,{417072,424010}},
             [questKeys.finishedBy_add] = {nil,{424005}},
         },
         [79229] = {
@@ -449,11 +429,9 @@ function ForeverQuestTraces:Load()
         },
         [79535] = {
             [questKeys.name] = "Basilisks: Should Petrification be Feared?",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79536] = {
             [questKeys.name] = "Greater Friend of the Library",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79624] = {
             [questKeys.name] = "Anyone Can Cook",
@@ -507,27 +485,21 @@ function ForeverQuestTraces:Load()
         },
         [79947] = {
             [questKeys.name] = "Geomancy: The Stone-Cold Truth",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79948] = {
             [questKeys.name] = "Defensive Magics 101",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79949] = {
             [questKeys.name] = "A Web of Lies: Debunking Myths and Legends",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79950] = {
             [questKeys.name] = "Demons and You",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79951] = {
             [questKeys.name] = "Mummies: A Guide to the Unsavory Undead",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79952] = {
             [questKeys.name] = "RwlRwlRwlRwl!",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [79963] = {
             [questKeys.name] = "By The Light's Grace",
@@ -690,31 +662,24 @@ function ForeverQuestTraces:Load()
         },
         [81947] = {
             [questKeys.name] = "Sanguine Sorcery",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [81949] = {
             [questKeys.name] = "Legends of the Tidesages",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [81952] = {
             [questKeys.name] = "Everyday Etiquette",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [81953] = {
             [questKeys.name] = "Stonewrought Design",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [81954] = {
             [questKeys.name] = "Venomous Journeys",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [81955] = {
             [questKeys.name] = "A Mind of Metal",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [81956] = {
             [questKeys.name] = "Conjurer's Codex",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [82062] = {
             [questKeys.name] = "Ever After",
@@ -726,8 +691,6 @@ function ForeverQuestTraces:Load()
             [questKeys.questLevel] = 45,
             [questKeys.objectives] = {nil,nil,{{221359},{221361},{221360}}},
             [questKeys.objectivesText] = {"Track down and collect the spellbook materials requested by the librarian."},
-            [questKeys.startedBy_add] = {{211022,211033}},
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [82135] = {
             [questKeys.name] = "The Price of Hope",
@@ -738,7 +701,6 @@ function ForeverQuestTraces:Load()
         },
         [82208] = {
             [questKeys.name] = "Greater Friend of the Library",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [83934] = {
             [questKeys.name] = "Show Me the Money!",
@@ -1240,47 +1202,38 @@ function ForeverQuestTraces:Load()
         [84394] = {
             [questKeys.name] = "Greater Friend of the Library",
             [questKeys.startedBy_add] = {{5497}},
-            [questKeys.finishedBy_add] = {{5497,7825}},
         },
         [84395] = {
             [questKeys.name] = "Undead Potatoes",
             [questKeys.startedBy_add] = {{5497}},
-            [questKeys.finishedBy_add] = {{5497,7825}},
         },
         [84396] = {
             [questKeys.name] = "Magma or Lava?",
             [questKeys.startedBy_add] = {{5497}},
-            [questKeys.finishedBy_add] = {{5497,7825}},
         },
         [84397] = {
             [questKeys.name] = "Northern Kalimdor - A Comprehensive Guide",
             [questKeys.startedBy_add] = {{5497}},
-            [questKeys.finishedBy_add] = {{5497,7825}},
         },
         [84398] = {
             [questKeys.name] = "A Study of the Light",
             [questKeys.startedBy_add] = {{5497}},
-            [questKeys.finishedBy_add] = {{5497,7825}},
         },
         [84399] = {
             [questKeys.name] = "Ka-Boom!",
             [questKeys.startedBy_add] = {{5497}},
-            [questKeys.finishedBy_add] = {{5497,7825}},
         },
         [84400] = {
             [questKeys.name] = "The Knight and the Lady",
             [questKeys.startedBy_add] = {{5497}},
-            [questKeys.finishedBy_add] = {{5497,7825}},
         },
         [84401] = {
             [questKeys.name] = "Scourge: Undead Menace or Misunderstood?",
             [questKeys.startedBy_add] = {{5497}},
-            [questKeys.finishedBy_add] = {{5497,7825}},
         },
         [84402] = {
             [questKeys.name] = "Necromancy 101",
             [questKeys.startedBy_add] = {{5497}},
-            [questKeys.finishedBy_add] = {{5497,7825}},
         },
         [84414] = {
             [questKeys.name] = "Send Me On Me Way",
@@ -2396,46 +2349,30 @@ function ForeverQuestTraces:Load()
         },
         [91899] = {
             [questKeys.name] = "A Sealed Crate",
-            [questKeys.startedBy_add] = {{256386,256390}},
-            [questKeys.finishedBy_add] = {{256386,256390}},
         },
         [91900] = {
             [questKeys.name] = "A Sealed Crate",
-            [questKeys.startedBy_add] = {{256386,256390}},
-            [questKeys.finishedBy_add] = {{256386,256390}},
         },
         [91901] = {
             [questKeys.name] = "A Sealed Crate",
-            [questKeys.startedBy_add] = {{256386,256390}},
-            [questKeys.finishedBy_add] = {{256386,256390}},
         },
         [91902] = {
             [questKeys.name] = "A Sealed Crate",
-            [questKeys.startedBy_add] = {{256386,256390}},
-            [questKeys.finishedBy_add] = {{256386,256390}},
         },
         [91903] = {
             [questKeys.name] = "A Sealed Crate",
         },
         [91904] = {
             [questKeys.name] = "A Sealed Crate",
-            [questKeys.startedBy_add] = {{256386,256390}},
-            [questKeys.finishedBy_add] = {{256386,256390}},
         },
         [91905] = {
             [questKeys.name] = "A Sealed Crate",
-            [questKeys.startedBy_add] = {{256386,256390}},
-            [questKeys.finishedBy_add] = {{256386,256390}},
         },
         [91906] = {
             [questKeys.name] = "A Sealed Crate",
-            [questKeys.startedBy_add] = {{256386,256390}},
-            [questKeys.finishedBy_add] = {{256386,256390}},
         },
         [91907] = {
             [questKeys.name] = "A Sealed Crate",
-            [questKeys.startedBy_add] = {{256386,256390}},
-            [questKeys.finishedBy_add] = {{256386,256390}},
         },
         [91920] = {
             [questKeys.name] = "Wild Eyes",
@@ -4107,7 +4044,6 @@ function ForeverQuestTraces:Load()
             [questKeys.name] = "Buying Friendship: Magram",
             [questKeys.questLevel] = 45,
             [questKeys.objectivesText] = {"Bring the Totem Tote to the Magram Quartermaster at Magram Village in the Desolace to significantly increase your reputation with that clan. You must be of at least Neutral standing with the Magram Clan Centaur."},
-            [questKeys.startedBy_add] = {{5396,253139}},
             [questKeys.finishedBy_add] = {{253139}},
             [questKeys.reputationReward] = {{93,3000},{92,-15000}},
         },
@@ -4115,7 +4051,6 @@ function ForeverQuestTraces:Load()
             [questKeys.name] = "Buying Friendship: Gelkis",
             [questKeys.questLevel] = 45,
             [questKeys.objectivesText] = {"Bring the Totem Tote to the Gelkis Quartermaster at Gelkis Village in the Desolace to significantly increase your reputation with that clan. You must be of at least Neutral standing with the Gelkis Clan Centaur."},
-            [questKeys.startedBy_add] = {{5396,253140}},
             [questKeys.finishedBy_add] = {{253140}},
             [questKeys.reputationReward] = {{92,3000},{93,-15000}},
         },
@@ -4727,8 +4662,6 @@ function ForeverQuestTraces:Load()
         },
         [93862] = {
             [questKeys.name] = "Crate Return",
-            [questKeys.startedBy_add] = {{256386,256390}},
-            [questKeys.finishedBy_add] = {{256386,256390}},
         },
         [93925] = {
             [questKeys.name] = "Beads for Brerufa",
@@ -10906,7 +10839,6 @@ function ForeverQuestTraces:Load()
         },
         [97286] = {
             [questKeys.name] = "Research Access",
-            [questKeys.finishedBy_add] = {{211022,211033}},
         },
         [97287] = {
             [questKeys.name] = "Shrewd Negotiations",
@@ -11237,7 +11169,6 @@ function ForeverQuestTraces:Load()
             [questKeys.questLevel] = 42,
             [questKeys.objectives] = {nil,nil,{{278744}}},
             [questKeys.objectivesText] = {"Find someone in the Badlands that would be interested in this discovery."},
-            [questKeys.finishedBy_add] = {{269577,269647}},
         },
         [97883] = {
             [questKeys.name] = "End of the Dark Horde",
