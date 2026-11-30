@@ -2128,7 +2128,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {93835},
         },
         [92679] = { -- Blood Tithe
-            [questKeys.triggerEnd]= {},
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{252800,nil,Questie.ICON_TYPE_INTERACT},{252448,nil,Questie.ICON_TYPE_EVENT}}}, -- 2nd objective is Optional
             [questKeys.nextQuestInChain] = 0,
         },
@@ -2152,7 +2152,7 @@ function ForeverQuestFixes:Load()
         [92693] = { -- Standing Our Ground
             [questKeys.preQuestSingle] = {92685},
             [questKeys.nextQuestInChain] = 92703,
-            [questKeys.triggerEnd]= {},
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{252800,nil,Questie.ICON_TYPE_TALK},{252863,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
