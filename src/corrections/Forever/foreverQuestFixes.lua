@@ -2596,6 +2596,7 @@ function ForeverQuestFixes:Load()
         [93465] = { -- Notes on Draenethyst
             [questKeys.preQuestSingle] = {93464},
             [questKeys.nextQuestInChain] = 93678,
+            [questKeys.requiredSourceItems] = {259357},
         },
         [93510] = { -- Wake Memories
             [questKeys.preQuestSingle] = {96550},
