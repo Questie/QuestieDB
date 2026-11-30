@@ -134,6 +134,9 @@ function ForeverItemFixes:Load()
             [itemKeys.npcDrops] = {217589},
             [itemKeys.class] = itemClasses.QUEST,
         },
+        [213127] = { -- Partial Mystical Notes
+            [itemKeys.startQuest] = 95384,
+        },
         [215817] = { -- Demons and You
             [itemKeys.name] = "Demons and You",
             [itemKeys.objectDrops] = {423898},

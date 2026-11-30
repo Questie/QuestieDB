@@ -4609,6 +4609,9 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {95296},
             [questKeys.nextQuestInChain] = 95312,
         },
+        [95384] = { -- Partial Mystical Notes
+            [questKeys.startedBy] = {nil,nil,{213127}},
+        },
         [95385] = { -- Torn Mystical Scroll
             [questKeys.startedBy] = {nil,nil,{217161}},
             [questKeys.requiredLevel] = 35,
