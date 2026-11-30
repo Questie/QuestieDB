@@ -5355,10 +5355,12 @@ function ForeverQuestFixes:Load()
         [96376] = { -- State Secrets
             [questKeys.exclusiveTo] = {96377,96379},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.preQuestSingle] = {96337},
         },
         [96377] = { -- State Secrets
             [questKeys.exclusiveTo] = {96376,96379},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.preQuestSingle] = {96337},
         },
         [96379] = { -- State Secrets
             [questKeys.requiredLevel] = 48,
@@ -5366,6 +5368,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.exclusiveTo] = {96376,96377},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.preQuestSingle] = {96337},
         },
         [96381] = { -- A Bit of Wet Work
             [questKeys.preQuestSingle] = {95198},
