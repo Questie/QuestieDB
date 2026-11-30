@@ -17,6 +17,7 @@ QuestieCorrections.killCreditObjectiveFirst[94489] = true
 QuestieCorrections.objectObjectiveFirst[95885] = true
 QuestieCorrections.itemObjectiveFirst[97277] = true
 QuestieCorrections.itemObjectiveFirst[97485] = true
+QuestieCorrections.itemObjectiveFirst[97663] = true
 QuestieCorrections.killCreditObjectiveFirst[98386] = true
 
 -- Static Corrections: shared by all characters and folded in during Generation.
@@ -412,6 +413,7 @@ function ForeverQuestFixes:Load()
         },
         [3505] = { -- Betrayed
             [questKeys.finishedBy_remove] = {{247449}},
+            [questKeys.preQuestSingle] = {},
             [questKeys.nextQuestInChain] = 91497,
         },
         [3641] = { -- Show Your Work
@@ -457,6 +459,9 @@ function ForeverQuestFixes:Load()
         [5321] = { -- The Sleeper Has Awakened
             [questKeys.objectives] = {},
             [questKeys.triggerEnd] = {"Escort Kerlonian Evershade on the road south to his bag",{[zoneIDs.DARKSHORE] = {{42,90.5}}}},
+        },
+        [5381] = { -- Hand of Iruxos
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Destroy the Hand of Iruxos Crystal"), 0, {{"object", 176581}}}},
         },
         [5482] = { -- Doom Weed
             [questKeys.nextQuestInChain] = 99142,
@@ -1202,9 +1207,10 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [84377] = { -- End of the Dark Horde
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
-        [84394] = {
+        [84394] = { -- Greater Friend of the Library
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [84395] = { -- Undead Potatoes
@@ -2467,8 +2473,13 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 97029,
         },
         [93162] = { -- Head of the Obliterator
+            [questKeys.startedBy] = {nil,{441909}},
+            [questKeys.finishedBy] = {nil,{441909}},
             [questKeys.requiredLevel] = 40,
+            [questKeys.questLevel] = 40,
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.objectives] = {nil,nil,{{221257},{221256},{221259},{221258}}},
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [93165] = { -- Mercy Falls on Deaf Ears
             [questKeys.preQuestSingle] = {94484,94493},
@@ -2481,7 +2492,7 @@ function ForeverQuestFixes:Load()
         },
         [93176] = { -- My Little Friends
             [questKeys.objectives] = {nil,nil,{{213566,nil,Questie.ICON_TYPE_INTERACT},{213568,nil,Questie.ICON_TYPE_INTERACT},{213567,nil,Questie.ICON_TYPE_INTERACT}}},
-            [questKeys.requiredSourceItems] = {213562},
+            [questKeys.requiredSourceItems] = {213562,213563},
         },
         [93188] = { -- Return to Orgrul
             [questKeys.preQuestGroup] = {93072,93129},
@@ -2562,7 +2573,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [93429] = { -- Blood of My Blood
-            [questKeys.objectives] = {nil,nil,nil,nil,{{{759,760,761,762,763,1106},759,nil,Questie.ICON_TYPE_SLAY}}},
+            [questKeys.objectives] = {nil,nil,nil,nil,{{{759,760,761,762,763,1106},759}}},
         },
         [93443] = { -- Lost Shipping Crate
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE, -- wowhead
@@ -4231,6 +4242,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.KROLDOK_STRONGHOLD,
         },
         [94982] = { -- Eye of Mugg
+            [questKeys.preQuestSingle] = {94890},
             [questKeys.zoneOrSort] = zoneIDs.KROLDOK_STRONGHOLD,
         },
         [94983] = { -- Twilight Mementos
@@ -4939,6 +4951,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE, -- wowhead
         },
         [95936] = { -- Hail the Dragonslayer
+            [questKeys.startedBy] = {nil,nil,{271613}},
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE, -- wowhead
         },
         [95943] = { -- Foreman's Plight
@@ -5355,10 +5368,12 @@ function ForeverQuestFixes:Load()
         [96376] = { -- State Secrets
             [questKeys.exclusiveTo] = {96377,96379},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.preQuestSingle] = {96337},
         },
         [96377] = { -- State Secrets
             [questKeys.exclusiveTo] = {96376,96379},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.preQuestSingle] = {96337},
         },
         [96379] = { -- State Secrets
             [questKeys.requiredLevel] = 48,
@@ -5366,6 +5381,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.exclusiveTo] = {96376,96377},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.preQuestSingle] = {96337},
         },
         [96381] = { -- A Bit of Wet Work
             [questKeys.preQuestSingle] = {95198},
@@ -6111,7 +6127,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE, -- wowhead
         },
         [97663] = { -- Supplies and Studies
-            [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
+            [questKeys.objectives] = {nil,{{668003},{668004}},{{278515}}},
         },
         [97821] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -6915,6 +6931,7 @@ function ForeverQuestFixes:Load()
         },
         [98435] = { -- Thunderhorn's Report
             [questKeys.preQuestSingle] = {760},
+            [questKeys.requiredRaces] = raceIDs.TAUREN,
         },
         [98461] = { -- Unrequited Love
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
@@ -7661,10 +7678,10 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
         [99366] = { -- An Epic Ride
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
         [99367] = { -- An Epic Ride
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
         [99411] = { -- Kyle's Gone Missing!
             [questKeys.name] = "Kyle's Gone Missing!",

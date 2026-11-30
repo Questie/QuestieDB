@@ -205,6 +205,9 @@ function ForeverNpcFixes:Load()
         [5893] = { -- Minor Manifestation of Fire
             [npcKeys.spawns_add] = {[zoneIDs.LOCH_MODAN] = {{31.96,64.42}}},
         },
+        [6868] = { -- Jarkal Mossmeld
+            [npcKeys.waypoints] = {},
+        },
         [7427] = { -- Taim Ragetotem
             [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{58.93,76.81}}},
         },

@@ -115,6 +115,9 @@ function ForeverItemFixes:Load()
         [213562] = { -- Bug Catching Net
             [itemKeys.class] = itemClasses.QUEST,
         },
+        [213563] = { -- Field Guide
+            [itemKeys.class] = itemClasses.QUEST,
+        },
         [213565] = { -- Entomology Starter Kit
             [itemKeys.class] = itemClasses.QUEST,
             [itemKeys.vendors] = {217412},
@@ -153,6 +156,12 @@ function ForeverItemFixes:Load()
         [228140] = { -- Scourge: Undead Menace or Misunderstood?
             [itemKeys.name] = "Scourge: Undead Menace or Misunderstood?",
             [itemKeys.objectDrops] = {463212},
+        },
+        [248003] = { -- Geomancy for Curious Young Wizards
+            [itemKeys.npcDrops] = {248474},
+        },
+        [248004] = { -- Arcane Explainer: Magical Stuff in Simple Words
+            [itemKeys.npcDrops] = {471},
         },
         [252760] = { -- Stolen Shen'dar Supplies
             [itemKeys.npcDrops] = {252068,254596,259385,259398},

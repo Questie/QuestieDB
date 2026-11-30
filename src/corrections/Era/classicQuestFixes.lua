@@ -3428,6 +3428,9 @@ function QuestieQuestFixes:Load()
         [5321] = { -- The Sleeper Has Awakened
             [questKeys.triggerEnd] = {"Escort Kerlonian Evershade to Maestra's Post", {[zoneIDs.ASHENVALE] = {{26.77, 36.91}}}},
         },
+        [5381] = { -- Hand of Iruxos
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Destroy the Hand of Iruxos Crystal"), 0, {{"object", 176581}}}},
+        },
         [5384] = { -- Kirtonos the Herald
             [questKeys.nextQuestInChain] = 5461,
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Summon Kirtonos"), 0, {{"object", 175564}}}},

@@ -264,6 +264,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.zoneID] = zoneIDs.BLASTED_LANDS,
             [objectKeys.questStarts] = {81956},
         },
+        [441909] = { -- Head of the Obliterator
+            [objectKeys.spawns] = {[zoneIDs.SEARING_GORGE] = {{66.06,45.44}}},
+            [objectKeys.questStarts] = {93162},
+            [objectKeys.questEnds] = {93162},
+        },
         [463206] = { -- Book
             [objectKeys.name] = "Book",
             [objectKeys.spawns] = {[zoneIDs.BURNING_STEPPES] = {{26.4,24.45}}},
@@ -502,6 +507,16 @@ function ForeverObjectFixes:Load()
             [objectKeys.name] = "Incense Burner",
             [objectKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{53.02,87.84}}},
             [objectKeys.zoneID] = zoneIDs.THUNDER_BLUFF,
+        },
+        [668003] = { -- Etched Stone
+            [objectKeys.name] = "Etched Stone",
+            [objectKeys.spawns] = {[zoneIDs.BADLANDS] = {{31.72,60.99}}},
+            [objectKeys.zoneID] = zoneIDs.BADLANDS,
+        },
+        [668004] = { -- Etched Stone
+            [objectKeys.name] = "Etched Stone",
+            [objectKeys.spawns] = {[zoneIDs.BADLANDS] = {{28.38,60.69}}},
+            [objectKeys.zoneID] = zoneIDs.BADLANDS,
         },
         [670427] = { -- Warden's Footlocker
             [objectKeys.name] = "Warden's Footlocker",
