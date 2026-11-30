@@ -769,6 +769,9 @@ function ForeverNpcFixes:Load()
         [253092] = { -- Alba Fairmoon
             [npcKeys.spawns] = {[zoneIDs.WESTFALL] = {{52.48,52.97}}},
         },
+        [253096] = { -- Halea
+            [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{35.5,92.2}}}, -- trace placed her in Magram Village
+        },
         [253195] = { -- Al'Aketh Preacher
             [npcKeys.friendlyToFaction] = {}, -- Clear incorrect trace data. These are hostile
         },

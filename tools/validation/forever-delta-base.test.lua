@@ -63,6 +63,10 @@ local function witness(db)
   local hordeMagramRep, hordeGelkisRep = db.Quest.requiredMinRep(94872), db.Quest.requiredMinRep(94873)
   assert(hordeMagramRep and hordeMagramRep[1] == 93 and hordeMagramRep[2] == 0, "Horde Magram turn-in needs Neutral Magram")
   assert(hordeGelkisRep and hordeGelkisRep[1] == 92 and hordeGelkisRep[2] == 0, "Horde Gelkis turn-in needs Neutral Gelkis")
+  -- Clan quests are hidden until the player is Friendly (value 3000) with that clan.
+  local crownRep, goingHomeRep = db.Quest.requiredMinRep(92743), db.Quest.requiredMinRep(93125)
+  assert(crownRep and crownRep[1] == 93 and crownRep[2] == 3000, "Magram clan quest needs Friendly Magram")
+  assert(goingHomeRep and goingHomeRep[1] == 92 and goingHomeRep[2] == 3000, "Gelkis clan quest needs Friendly Gelkis")
   for _, id in ipairs({ 92534, 94901, 3911 }) do
     assert(not db.Quest.Exists(id) and not db.Quest.GetAllIds(true)[id], "held quest leaked: " .. id)
   end
