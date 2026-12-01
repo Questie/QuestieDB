@@ -70,6 +70,9 @@ function ForeverItemFixes:Load()
         [9299] = { -- Thermaplugg's Safe Combination
             [itemKeys.npcDrops] = {7800},
         },
+        [13545] = { -- Shellfish
+            [itemKeys.npcDrops] = {},
+        },
         [14395] = { -- Spells of Shadow
             [itemKeys.npcDrops_remove] = {238461},
         },
@@ -113,6 +116,9 @@ function ForeverItemFixes:Load()
             [itemKeys.objectDrops] = {405149},
         },
         [213562] = { -- Bug Catching Net
+            [itemKeys.class] = itemClasses.QUEST,
+        },
+        [213563] = { -- Field Guide
             [itemKeys.class] = itemClasses.QUEST,
         },
         [213565] = { -- Entomology Starter Kit
@@ -160,6 +166,12 @@ function ForeverItemFixes:Load()
             [itemKeys.name] = "Scourge: Undead Menace or Misunderstood?",
             [itemKeys.objectDrops] = {463212},
         },
+        [248003] = { -- Geomancy for Curious Young Wizards
+            [itemKeys.npcDrops] = {248474},
+        },
+        [248004] = { -- Arcane Explainer: Magical Stuff in Simple Words
+            [itemKeys.npcDrops] = {471},
+        },
         [252760] = { -- Stolen Shen'dar Supplies
             [itemKeys.npcDrops] = {252068,254596,259385,259398},
         },
@@ -174,6 +186,12 @@ function ForeverItemFixes:Load()
         },
         [257945] = { -- Pilfered Windstone
             [itemKeys.npcDrops] = {251918,255534},
+        },
+        [259461] = { -- Partially Digested Collar
+            [itemKeys.startQuest] = 93568,
+        },
+        [259893] = { -- Corpsefeeder's Carapace
+            [itemKeys.startQuest] = 93574,
         },
         [260347] = { -- Tattered Journal
             [itemKeys.startQuest] = 93644,

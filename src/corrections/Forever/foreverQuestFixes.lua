@@ -17,6 +17,7 @@ QuestieCorrections.killCreditObjectiveFirst[94489] = true
 QuestieCorrections.objectObjectiveFirst[95885] = true
 QuestieCorrections.itemObjectiveFirst[97277] = true
 QuestieCorrections.itemObjectiveFirst[97485] = true
+QuestieCorrections.itemObjectiveFirst[97663] = true
 QuestieCorrections.killCreditObjectiveFirst[98386] = true
 
 -- Static Corrections: shared by all characters and folded in during Generation.
@@ -412,6 +413,7 @@ function ForeverQuestFixes:Load()
         },
         [3505] = { -- Betrayed
             [questKeys.finishedBy_remove] = {{247449}},
+            [questKeys.preQuestSingle] = {},
             [questKeys.nextQuestInChain] = 91497,
         },
         [3641] = { -- Show Your Work
@@ -458,6 +460,12 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {},
             [questKeys.triggerEnd] = {"Escort Kerlonian Evershade on the road south to his bag",{[zoneIDs.DARKSHORE] = {{42,90.5}}}},
         },
+        [5381] = { -- Hand of Iruxos
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Destroy the Hand of Iruxos Crystal"), 0, {{"object", 176581}}}},
+        },
+        [5386] = { -- Catch of the Day
+            [questKeys.requiredSourceItems] = {13545},
+        },
         [5482] = { -- Doom Weed
             [questKeys.nextQuestInChain] = 99142,
         },
@@ -469,6 +477,9 @@ function ForeverQuestFixes:Load()
         },
         [5544] = { -- Carrion Grubbage
             [questKeys.nextQuestInChain] = 0,
+        },
+        [5581] = { -- Portals of the Legion
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the portal"), 0, {{"object", 177243},{"object", 177365},{"object", 177366},{"object", 177367},{"object", 177368},{"object", 177369},{"object", 177397},{"object", 177398},{"object", 177399},{"object", 177400}}}},
         },
         [5635] = { -- Desperate Prayer
             [questKeys.requiredRaces] = raceIDs.DWARF,
@@ -888,6 +899,7 @@ function ForeverQuestFixes:Load()
         },
         [79242] = { -- No Honor Among Thieves
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.objectives] = {{{215655,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.preQuestSingle] = {79236},
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Rowboat to reach the eastern shore."), 0, {{"object", 420055}}}},
         },
@@ -1117,25 +1129,25 @@ function ForeverQuestFixes:Load()
         [82657] = { -- Wild Leather Vest
             [questKeys.exclusiveTo] = {2849},
         },
-        [84135] = {
+        [84135] = { -- Beach Bot
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.nextQuestInChain] = 84137,
         },
-        [84137] = {
+        [84137] = { -- Mechanical Romance
             [questKeys.startedBy_remove] = {nil,{456685}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {84135},
             [questKeys.nextQuestInChain] = 84138,
         },
-        [84138] = {
+        [84138] = { -- Frosty Favors
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {84137},
             [questKeys.nextQuestInChain] = 84146,
         },
-        [84146] = {
+        [84146] = { -- Red Bag Blues
             [questKeys.finishedBy_remove] = {nil,{457056}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -1143,8 +1155,8 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 84211,
         },
         [84197] = { -- Saving the Best for Last
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.name] = "Saving the Best for Last",
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [84198] = { -- Saving the Best for Last
             [questKeys.requiredLevel] = 58,
@@ -1162,13 +1174,13 @@ function ForeverQuestFixes:Load()
         [84207] = { -- Saving the Best for Last
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
-        [84211] = {
+        [84211] = { -- Poacher's Den
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {84146},
             [questKeys.nextQuestInChain] = 84212,
         },
-        [84212] = {
+        [84212] = { -- Bookin' it Back
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {84211},
@@ -2109,6 +2121,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [92743] = { -- A Conqueror's Crown
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
             [questKeys.preQuestSingle] = {1369},
             [questKeys.nextQuestInChain] = 92841,
         },
@@ -2152,30 +2165,37 @@ function ForeverQuestFixes:Load()
         },
         [92754] = { -- A New Need for Shadow Protection
             [questKeys.preQuestSingle] = {1369},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92755] = { -- Mysterious Mysticism
             [questKeys.preQuestSingle] = {1370},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [92811] = { -- Economic Warfare
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {93226,94872},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.reputationReward] = {{factionIDs.MAGRAM_CLAN_CENTAUR,750},{factionIDs.GELKIS_CLAN_CENTAUR,-3750}},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 0},
         },
         [92812] = { -- Economic Warfare
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {93227,94873},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.reputationReward] = {{factionIDs.GELKIS_CLAN_CENTAUR,750},{factionIDs.MAGRAM_CLAN_CENTAUR,-3750}},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 0},
         },
         [92814] = { -- I Need a Tailor
             [questKeys.preQuestSingle] = {1370},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [92817] = { -- Leather Technique
             [questKeys.preQuestSingle] = {1370},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [92818] = { -- Big, No, MASSIVE Iron Axes
             [questKeys.preQuestSingle] = {1369},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92819] = { -- Destruction in Deadmines
             [questKeys.preQuestSingle] = {92753},
@@ -2197,6 +2217,7 @@ function ForeverQuestFixes:Load()
         [92841] = { -- Valley of Bones
             [questKeys.preQuestSingle] = {92743},
             [questKeys.nextQuestInChain] = 92844,
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92842] = { -- A Cousin Abroad
             [questKeys.requiredLevel] = 55,
@@ -2205,13 +2226,16 @@ function ForeverQuestFixes:Load()
         },
         [92844] = { -- Mountain of Bones
             [questKeys.preQuestSingle] = {92841},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92846] = { -- Outcast Necromancers
             [questKeys.preQuestSingle] = {92841},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92847] = { -- Corrupting Tears
             [questKeys.preQuestGroup] = {92844,92846},
             [questKeys.nextQuestInChain] = 92873,
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92849] = { -- The Missing Scholar
             [questKeys.preQuestSingle] = {92727},
@@ -2241,6 +2265,7 @@ function ForeverQuestFixes:Load()
         [92873] = { -- Proof of Concept
             [questKeys.preQuestSingle] = {92847},
             [questKeys.nextQuestInChain] = 92894,
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92880] = { -- Return to Valanaar
             [questKeys.preQuestGroup] = {92642,92645},
@@ -2253,9 +2278,11 @@ function ForeverQuestFixes:Load()
         },
         [92893] = { -- No Mercy for the Weak
             [questKeys.preQuestSingle] = {92873},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92894] = { -- Bone Raising
             [questKeys.preQuestSingle] = {92873},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92909] = { -- Harvesting the Harvesters
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
@@ -2274,6 +2301,7 @@ function ForeverQuestFixes:Load()
         [92914] = { -- Strange Pylons
             [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
             [questKeys.nextQuestInChain] = 96010,
+            [questKeys.objectives] = {nil,{{577959},{577960}}},
         },
         [92947] = { -- Making Our Move
             [questKeys.preQuestSingle] = {93065},
@@ -2298,9 +2326,11 @@ function ForeverQuestFixes:Load()
         [93034] = { -- Valley of Bones
             [questKeys.preQuestSingle] = {1373},
             [questKeys.nextQuestInChain] = 93035,
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93035] = { -- Ravaging Ravagers
             [questKeys.preQuestSingle] = {93034},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93036] = { -- Infiltrating the Cult
             [questKeys.preQuestSingle] = {92517},
@@ -2308,24 +2338,30 @@ function ForeverQuestFixes:Load()
         },
         [93037] = { -- Outing Outcasts
             [questKeys.preQuestSingle] = {93034},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93041] = { -- Facing the Truth
             [questKeys.preQuestGroup] = {93035,93037},
             [questKeys.nextQuestInChain] = 93044,
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93044] = { -- A Cleansing Cry
             [questKeys.preQuestSingle] = {93041},
             [questKeys.nextQuestInChain] = 93045,
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93045] = { -- Test Your Theory
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE, -- wowhead
             [questKeys.preQuestSingle] = {93044},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93058] = { -- Saving Our Own
             [questKeys.preQuestSingle] = {93045},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93062] = { -- Bone Burying
             [questKeys.preQuestSingle] = {93045},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93065] = { -- Prepare for Battle
             [questKeys.preQuestSingle] = {92640},
@@ -2335,9 +2371,11 @@ function ForeverQuestFixes:Load()
         [93066] = { -- Bristleback Retreat
             [questKeys.preQuestGroup] = {92893,92894},
             [questKeys.nextQuestInChain] = 93072,
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [93072] = { -- Long-Term Solutions
             [questKeys.preQuestSingle] = {93066},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [93089] = { -- What Comes Next
             [questKeys.preQuestSingle] = {94369},
@@ -2350,6 +2388,11 @@ function ForeverQuestFixes:Load()
         [93122] = { -- Checking Things Out
             [questKeys.preQuestGroup] = {93058,93062},
             [questKeys.nextQuestInChain] = 93128,
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
+        },
+        [93125] = { -- Going Home
+            [questKeys.availableStartingWith] = 93122,
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93127] = { -- Summit Sentries
             [questKeys.requiredLevel] = 54,
@@ -2358,9 +2401,11 @@ function ForeverQuestFixes:Load()
         },
         [93128] = { -- Khan Jehn
             [questKeys.preQuestSingle] = {93122},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93129] = { -- Threat of Starvation
             [questKeys.preQuestSingle] = {93066},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [93159] = { -- The Strange Hermit
             [questKeys.objectives] = {{{251684,nil,Questie.ICON_TYPE_TALK}}},
@@ -2377,8 +2422,13 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 97029,
         },
         [93162] = { -- Head of the Obliterator
+            [questKeys.startedBy] = {nil,{441909}},
+            [questKeys.finishedBy] = {nil,{441909}},
             [questKeys.requiredLevel] = 40,
+            [questKeys.questLevel] = 40,
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.objectives] = {nil,nil,{{221257},{221256},{221259},{221258}}},
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [93165] = { -- Mercy Falls on Deaf Ears
             [questKeys.preQuestSingle] = {94484,94493},
@@ -2391,14 +2441,16 @@ function ForeverQuestFixes:Load()
         },
         [93176] = { -- My Little Friends
             [questKeys.objectives] = {nil,nil,{{213566,nil,Questie.ICON_TYPE_INTERACT},{213568,nil,Questie.ICON_TYPE_INTERACT},{213567,nil,Questie.ICON_TYPE_INTERACT}}},
-            [questKeys.requiredSourceItems] = {213562},
+            [questKeys.requiredSourceItems] = {213562,213563},
         },
         [93188] = { -- Return to Orgrul
             [questKeys.preQuestGroup] = {93072,93129},
             [questKeys.nextQuestInChain] = 93196,
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [93196] = { -- Khan Jehn
             [questKeys.preQuestSingle] = {93188},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [93197] = { -- Mending Communications
             [questKeys.requiredLevel] = 56,
@@ -2415,12 +2467,16 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 0},
             [questKeys.preQuestSingle] = {93224,93225},
             [questKeys.exclusiveTo] = {93227,94872,94873},
+            [questKeys.objectives] = {nil,nil,nil,{factionIDs.MAGRAM_CLAN_CENTAUR,0}},
+            [questKeys.nextQuestInChain] = 92811,
         },
         [93227] = { -- Buying Friendship: Gelkis
             [questKeys.startedBy] = {{5396,253140}},
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 0},
             [questKeys.preQuestSingle] = {93224,93225},
             [questKeys.exclusiveTo] = {93226,94872,94873},
+            [questKeys.objectives] = {nil,nil,nil,{factionIDs.GELKIS_CLAN_CENTAUR,0}},
+            [questKeys.nextQuestInChain] = 92812,
         },
         [93269] = { -- Top of the Post
             [questKeys.requiredLevel] = 56,
@@ -2467,7 +2523,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 93547,
         },
         [93429] = { -- Blood of My Blood
-            [questKeys.objectives] = {nil,nil,nil,nil,{{{759,760,761,762,763,1106},759,nil,Questie.ICON_TYPE_SLAY}}},
+            [questKeys.objectives] = {nil,nil,nil,nil,{{{759,760,761,762,763,1106},759}}},
         },
         [93443] = { -- Lost Shipping Crate
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE, -- wowhead
@@ -2521,6 +2577,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {92102},
         },
         [93568] = { -- Partially Digested Collar
+            [questKeys.startedBy] = {nil,nil,{259461}},
             [questKeys.requiredLevel] = 35,
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
@@ -2530,6 +2587,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {93685},
         },
         [93574] = { -- Corpsefeeder's Carapace
+            [questKeys.startedBy] = {nil,nil,{259893}},
             [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
         },
         [93584] = { -- Cult Closure
@@ -2555,6 +2613,11 @@ function ForeverQuestFixes:Load()
         },
         [93606] = { -- Not on Squealing Terms
             [questKeys.preQuestSingle] = {93604},
+            [questKeys.nextQuestInChain] = 93609,
+        },
+        [93609] = { -- Forlorn Necklace
+            [questKeys.startedBy] = {nil,nil,{260247}},
+            [questKeys.preQuestSingle] = {93606},
         },
         [93617] = { -- Prey and Predator
             [questKeys.requiredLevel] = 54,
@@ -2722,6 +2785,7 @@ function ForeverQuestFixes:Load()
         },
         [93949] = { -- Bugged
             [questKeys.preQuestSingle] = {93948},
+            [questKeys.objectives] = {{{251727}}},
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [93951] = { -- A Little Beauty
@@ -3928,11 +3992,15 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 0},
             [questKeys.preQuestSingle] = {93224,93225},
             [questKeys.exclusiveTo] = {93226,93227,94873},
+            [questKeys.objectives] = {nil,nil,nil,{factionIDs.MAGRAM_CLAN_CENTAUR,0}},
+            [questKeys.nextQuestInChain] = 92811,
         },
         [94873] = { -- Buying Friendship: Gelkis
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 0},
             [questKeys.preQuestSingle] = {93224,93225},
             [questKeys.exclusiveTo] = {93226,93227,94872},
+            [questKeys.objectives] = {nil,nil,nil,{factionIDs.GELKIS_CLAN_CENTAUR,0}},
+            [questKeys.nextQuestInChain] = 92812,
         },
         [94877] = { -- Saving Sunnyglade
             [questKeys.nextQuestInChain] = 95329,
@@ -4107,6 +4175,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.KROLDOK_STRONGHOLD,
         },
         [94982] = { -- Eye of Mugg
+            [questKeys.preQuestSingle] = {94890},
             [questKeys.zoneOrSort] = zoneIDs.KROLDOK_STRONGHOLD,
         },
         [94983] = { -- Twilight Mementos
@@ -4800,6 +4869,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE, -- wowhead
         },
         [95936] = { -- Hail the Dragonslayer
+            [questKeys.startedBy] = {nil,nil,{271613}},
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE, -- wowhead
         },
         [95943] = { -- Foreman's Plight
@@ -5113,6 +5183,11 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {92612},
             [questKeys.nextQuestInChain] = 95006,
         },
+        [96222] = { -- Khan Hratha
+            [questKeys.objectives] = {nil, nil, {{6077}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the War Horn Mouthpiece to summon Khan Hratha"), 0, {{"object", 138497}}}},
+            [questKeys.requiredSourceItems] = {6074},
+        },
         [96243] = { -- Call of Earth
             [questKeys.requiredLevel] = 4,
             [questKeys.questLevel] = 4,
@@ -5200,10 +5275,12 @@ function ForeverQuestFixes:Load()
         [96376] = { -- State Secrets
             [questKeys.exclusiveTo] = {96377,96379},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.preQuestSingle] = {96337},
         },
         [96377] = { -- State Secrets
             [questKeys.exclusiveTo] = {96376,96379},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.preQuestSingle] = {96337},
         },
         [96379] = { -- State Secrets
             [questKeys.requiredLevel] = 48,
@@ -5211,6 +5288,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.exclusiveTo] = {96376,96377},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.preQuestSingle] = {96337},
         },
         [96381] = { -- A Bit of Wet Work
             [questKeys.preQuestSingle] = {95198},
@@ -5922,7 +6000,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE, -- wowhead
         },
         [97663] = { -- Supplies and Studies
-            [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
+            [questKeys.objectives] = {nil,{{668003},{668004}},{{278515}}},
         },
         [97894] = { -- Business in Auberdine
             [questKeys.breadcrumbForQuestId] = 982,
@@ -7460,10 +7538,14 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
         [99366] = { -- An Epic Ride
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
+            [questKeys.requiredSpell] = 33391,
+            [questKeys.objectives] = {{{276888,nil,Questie.ICON_TYPE_INTERACT},{276890,nil,Questie.ICON_TYPE_INTERACT},{276889,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [99367] = { -- An Epic Ride
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
+            [questKeys.requiredSpell] = 33391,
+            [questKeys.objectives] = {{{276891,nil,Questie.ICON_TYPE_INTERACT},{276893,nil,Questie.ICON_TYPE_INTERACT},{276892,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [99411] = { -- Kyle's Gone Missing!
             [questKeys.name] = "Kyle's Gone Missing!",

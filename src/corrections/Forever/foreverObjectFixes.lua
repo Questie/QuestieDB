@@ -264,6 +264,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.zoneID] = zoneIDs.BLASTED_LANDS,
             [objectKeys.questStarts] = {81956},
         },
+        [441909] = { -- Head of the Obliterator
+            [objectKeys.spawns] = {[zoneIDs.SEARING_GORGE] = {{66.06,45.44}}},
+            [objectKeys.questStarts] = {93162},
+            [objectKeys.questEnds] = {93162},
+        },
         [456685] = { -- Access Hatch
             [objectKeys.questStarts] = {},
         },
@@ -349,6 +354,12 @@ function ForeverObjectFixes:Load()
             [objectKeys.name] = "Supply Cache",
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{48.5,55.8},{49.0,53.6},{49.4,57.1},{49.5,54.8},{49.8,57.3},{49.9,56.0}}}, -- WIP
             [objectKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
+        },
+        [577959] = { -- Shen'dralar Pylon
+            [objectKeys.spawns] = {[zoneIDs.SHEN_DRALAS] = {{43.68,34.74}}},
+        },
+        [577960] = { -- Shen'dralar Pylon
+            [objectKeys.spawns] = {[zoneIDs.SHEN_DRALAS] = {{73.62,23.07}}},
         },
         [578937] = { -- Ripe Stormapple
             [objectKeys.name] = "Ripe Stormapple",
@@ -508,6 +519,16 @@ function ForeverObjectFixes:Load()
             [objectKeys.name] = "Incense Burner",
             [objectKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{53.02,87.84}}},
             [objectKeys.zoneID] = zoneIDs.THUNDER_BLUFF,
+        },
+        [668003] = { -- Etched Stone
+            [objectKeys.name] = "Etched Stone",
+            [objectKeys.spawns] = {[zoneIDs.BADLANDS] = {{31.72,60.99}}},
+            [objectKeys.zoneID] = zoneIDs.BADLANDS,
+        },
+        [668004] = { -- Etched Stone
+            [objectKeys.name] = "Etched Stone",
+            [objectKeys.spawns] = {[zoneIDs.BADLANDS] = {{28.38,60.69}}},
+            [objectKeys.zoneID] = zoneIDs.BADLANDS,
         },
         [670427] = { -- Warden's Footlocker
             [objectKeys.name] = "Warden's Footlocker",
