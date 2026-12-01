@@ -1046,6 +1046,9 @@ function QuestieItemFixes:Load()
         [13422] = { -- Stonescale Eel
             [itemKeys.objectDrops] = {},
         },
+        [13545] = { -- Shellfish
+            [itemKeys.npcDrops] = {},
+        },
         [13546] = { -- Bloodbelly Fish
             [itemKeys.relatedQuests] = {5386},
             [itemKeys.npcDrops] = {11317},

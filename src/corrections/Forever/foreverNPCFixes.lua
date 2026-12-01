@@ -196,6 +196,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.questStarts_add] = {84395,84396,84397,84398,84399,84400,84401,84402},
             [npcKeys.questEnds_add] = {84395,84396,84397,84398,84399,84400,84401,84402},
         },
+        [5600] = { -- Khan Dez'hepah
+            [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{72.94,46.68}}},
+        },
         [5640] = { -- Keldran
             [npcKeys.waypoints] = {},
         },
@@ -204,6 +207,9 @@ function ForeverNpcFixes:Load()
         },
         [5893] = { -- Minor Manifestation of Fire
             [npcKeys.spawns_add] = {[zoneIDs.LOCH_MODAN] = {{31.96,64.42}}},
+        },
+        [6868] = { -- Jarkal Mossmeld
+            [npcKeys.waypoints] = {},
         },
         [7427] = { -- Taim Ragetotem
             [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{58.93,76.81}}},
@@ -366,6 +372,12 @@ function ForeverNpcFixes:Load()
             [npcKeys.name] = "Caverndeep Ambusher",
             [npcKeys.spawns] = {[zoneIDs.GNOMEREGAN] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.GNOMEREGAN,
+        },
+        [217588] = { -- Arbor Tarantula
+            [npcKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{44.32,22.19},{43.71,18.6},{45.15,19.54},{45.51,22.24},{45.64,23.3},{45.42,19.63}}},
+        },
+        [217589] = { -- Hay Weevil
+            [npcKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{59.55,57.18},{61.17,55.34},{62.4,55.75},{57.17,39.61},{54.01,38.34},{30.91,26.23},{32.06,31.22},{30.55,28.42}}},
         },
         [218032] = { -- Witherbark Goliath
             [npcKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{69.6,81.57}}},

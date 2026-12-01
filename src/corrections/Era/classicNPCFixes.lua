@@ -1280,6 +1280,9 @@ function QuestieNPCFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{48.23,87.39}}},
             [npcKeys.zoneID] = zoneIDs.ELWYNN_FOREST,
         },
+        [6868] = { -- Jarkal Mossmeld
+            [npcKeys.waypoints] = {},
+        },
         [6911] = { -- Minion of Sethir
             [npcKeys.spawns] = {[zoneIDs.TELDRASSIL] = {{37.46,23.71}}},
             [npcKeys.zoneID] = zoneIDs.TELDRASSIL,
