@@ -70,6 +70,9 @@ function ForeverItemFixes:Load()
         [9299] = { -- Thermaplugg's Safe Combination
             [itemKeys.npcDrops] = {7800},
         },
+        [13545] = { -- Shellfish
+            [itemKeys.npcDrops] = {},
+        },
         [14395] = { -- Spells of Shadow
             [itemKeys.npcDrops_remove] = {238461},
         },
@@ -177,6 +180,12 @@ function ForeverItemFixes:Load()
         },
         [257945] = { -- Pilfered Windstone
             [itemKeys.npcDrops] = {251918,255534},
+        },
+        [259461] = { -- Partially Digested Collar
+            [itemKeys.startQuest] = 93568,
+        },
+        [259893] = { -- Corpsefeeder's Carapace
+            [itemKeys.startQuest] = 93574,
         },
         [260347] = { -- Tattered Journal
             [itemKeys.startQuest] = 93644,

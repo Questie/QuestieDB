@@ -463,6 +463,9 @@ function ForeverQuestFixes:Load()
         [5381] = { -- Hand of Iruxos
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Destroy the Hand of Iruxos Crystal"), 0, {{"object", 176581}}}},
         },
+        [5386] = { -- Catch of the Day
+            [questKeys.requiredSourceItems] = {13545},
+        },
         [5482] = { -- Doom Weed
             [questKeys.nextQuestInChain] = 99142,
         },
@@ -474,6 +477,9 @@ function ForeverQuestFixes:Load()
         },
         [5544] = { -- Carrion Grubbage
             [questKeys.nextQuestInChain] = 0,
+        },
+        [5581] = { -- Portals of the Legion
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the portal"), 0, {{"object", 177243},{"object", 177365},{"object", 177366},{"object", 177367},{"object", 177368},{"object", 177369},{"object", 177397},{"object", 177398},{"object", 177399},{"object", 177400}}}},
         },
         [5635] = { -- Desperate Prayer
             [questKeys.requiredRaces] = raceIDs.DWARF,
@@ -2204,6 +2210,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [92743] = { -- A Conqueror's Crown
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
             [questKeys.preQuestSingle] = {1369},
             [questKeys.nextQuestInChain] = 92841,
         },
@@ -2247,6 +2254,7 @@ function ForeverQuestFixes:Load()
         },
         [92754] = { -- A New Need for Shadow Protection
             [questKeys.preQuestSingle] = {1369},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92755] = { -- Mysterious Mysticism
             [questKeys.preQuestSingle] = {1370},
@@ -2256,12 +2264,14 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {93226,94872},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.reputationReward] = {{factionIDs.MAGRAM_CLAN_CENTAUR,750},{factionIDs.GELKIS_CLAN_CENTAUR,-3750}},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 0},
         },
         [92812] = { -- Economic Warfare
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {93227,94873},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.reputationReward] = {{factionIDs.GELKIS_CLAN_CENTAUR,750},{factionIDs.MAGRAM_CLAN_CENTAUR,-3750}},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 0},
         },
         [92814] = { -- I Need a Tailor
             [questKeys.preQuestSingle] = {1370},
@@ -2271,6 +2281,7 @@ function ForeverQuestFixes:Load()
         },
         [92818] = { -- Big, No, MASSIVE Iron Axes
             [questKeys.preQuestSingle] = {1369},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92819] = { -- Destruction in Deadmines
             [questKeys.preQuestSingle] = {92753},
@@ -2369,6 +2380,7 @@ function ForeverQuestFixes:Load()
         [92914] = { -- Strange Pylons
             [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
             [questKeys.nextQuestInChain] = 96010,
+            [questKeys.objectives] = {nil,{{577959},{577960}}},
         },
         [92947] = { -- Making Our Move
             [questKeys.preQuestSingle] = {93065},
@@ -2516,11 +2528,15 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 0},
             [questKeys.preQuestSingle] = {93224,93225},
             [questKeys.exclusiveTo] = {93227,94872,94873},
+            [questKeys.objectives] = {nil,nil,nil,{factionIDs.MAGRAM_CLAN_CENTAUR,0}},
+            [questKeys.nextQuestInChain] = 92811,
         },
         [93227] = { -- Buying Friendship: Gelkis
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 0},
             [questKeys.preQuestSingle] = {93224,93225},
             [questKeys.exclusiveTo] = {93226,94872,94873},
+            [questKeys.objectives] = {nil,nil,nil,{factionIDs.GELKIS_CLAN_CENTAUR,0}},
+            [questKeys.nextQuestInChain] = 92812,
         },
         [93269] = { -- Top of the Post
             [questKeys.requiredLevel] = 56,
@@ -2635,6 +2651,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {92102},
         },
         [93568] = { -- Partially Digested Collar
+            [questKeys.startedBy] = {nil,nil,{259461}},
             [questKeys.requiredLevel] = 35,
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
@@ -2644,6 +2661,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {93685},
         },
         [93574] = { -- Corpsefeeder's Carapace
+            [questKeys.startedBy] = {nil,nil,{259893}},
             [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
         },
         [93584] = { -- Cult Closure
@@ -2672,9 +2690,12 @@ function ForeverQuestFixes:Load()
         [93606] = { -- Not on Squealing Terms
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93604},
+            [questKeys.nextQuestInChain] = 93609,
         },
         [93609] = { -- Forlorn Necklace
+            [questKeys.startedBy] = {nil,nil,{260247}},
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.preQuestSingle] = {93606},
         },
         [93615] = { -- Kits and Cats
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -4063,11 +4084,15 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 0},
             [questKeys.preQuestSingle] = {93224,93225},
             [questKeys.exclusiveTo] = {93226,93227,94873},
+            [questKeys.objectives] = {nil,nil,nil,{factionIDs.MAGRAM_CLAN_CENTAUR,0}},
+            [questKeys.nextQuestInChain] = 92811,
         },
         [94873] = { -- Buying Friendship: Gelkis
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 0},
             [questKeys.preQuestSingle] = {93224,93225},
             [questKeys.exclusiveTo] = {93226,93227,94872},
+            [questKeys.objectives] = {nil,nil,nil,{factionIDs.GELKIS_CLAN_CENTAUR,0}},
+            [questKeys.nextQuestInChain] = 92812,
         },
         [94877] = { -- Saving Sunnyglade
             [questKeys.nextQuestInChain] = 95329,
@@ -5272,6 +5297,11 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {92612},
             [questKeys.nextQuestInChain] = 95006,
+        },
+        [96222] = { -- Khan Hratha
+            [questKeys.objectives] = {nil, nil, {{6077}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the War Horn Mouthpiece to summon Khan Hratha"), 0, {{"object", 138497}}}},
+            [questKeys.requiredSourceItems] = {6074},
         },
         [96243] = { -- Call of Earth
             [questKeys.requiredLevel] = 4,
@@ -7679,9 +7709,13 @@ function ForeverQuestFixes:Load()
         },
         [99366] = { -- An Epic Ride
             [questKeys.requiredRaces] = raceIDs.HUMAN,
+            [questKeys.requiredSpell] = 33391,
+            [questKeys.objectives] = {{{276888,nil,Questie.ICON_TYPE_INTERACT},{276890,nil,Questie.ICON_TYPE_INTERACT},{276889,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [99367] = { -- An Epic Ride
             [questKeys.requiredRaces] = raceIDs.HUMAN,
+            [questKeys.requiredSpell] = 33391,
+            [questKeys.objectives] = {{{276891,nil,Questie.ICON_TYPE_INTERACT},{276893,nil,Questie.ICON_TYPE_INTERACT},{276892,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [99411] = { -- Kyle's Gone Missing!
             [questKeys.name] = "Kyle's Gone Missing!",

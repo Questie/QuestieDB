@@ -3437,6 +3437,7 @@ function QuestieQuestFixes:Load()
         },
         [5386] = { -- Catch of the Day
             [questKeys.childQuests] = {},
+            [questKeys.requiredSourceItems] = {13545},
         },
         [5401] = { -- Argent Dawn Commission
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -3512,6 +3513,9 @@ function QuestieQuestFixes:Load()
         [5561] = { -- Kodo Roundup
             [questKeys.objectives] = {nil, nil, nil, nil, {{{4700, 4701, 4702}, 4700, nil, Questie.ICON_TYPE_INTERACT}}},
             [questKeys.extraObjectives] = {{{[zoneIDs.DESOLACE] = {{60.58, 62}}}, Questie.ICON_TYPE_EVENT, l10n("Lure the Kodos to Smeed Scrabblescrew.")}},
+        },
+        [5581] = { -- Portals of the Legion
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the portal"), 0, {{"object", 177243},{"object", 177365},{"object", 177366},{"object", 177367},{"object", 177368},{"object", 177369},{"object", 177397},{"object", 177398},{"object", 177399},{"object", 177400}}}},
         },
         [5601] = { -- Sister Pamela
             [questKeys.breadcrumbForQuestId] = 5149,

@@ -196,6 +196,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.questStarts_add] = {84395,84396,84397,84398,84399,84400,84401,84402},
             [npcKeys.questEnds_add] = {84395,84396,84397,84398,84399,84400,84401,84402},
         },
+        [5600] = { -- Khan Dez'hepah
+            [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{72.94,46.68}}},
+        },
         [5640] = { -- Keldran
             [npcKeys.waypoints] = {},
         },
@@ -854,6 +857,9 @@ function ForeverNpcFixes:Load()
         },
         [254695] = { -- Repair Bot
             [npcKeys.spawns] = {},
+        },
+        [255003] = { -- Gimashi
+            [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{80.93,76.62}}},
         },
         [255013] = { -- DNT KILL CREDIT
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{56.16,60.59}}},

@@ -349,6 +349,12 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{48.5,55.8},{49.0,53.6},{49.4,57.1},{49.5,54.8},{49.8,57.3},{49.9,56.0}}}, -- WIP
             [objectKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
         },
+        [577959] = { -- Shen'dralar Pylon
+            [objectKeys.spawns] = {[zoneIDs.SHEN_DRALAS] = {{43.68,34.74}}},
+        },
+        [577960] = { -- Shen'dralar Pylon
+            [objectKeys.spawns] = {[zoneIDs.SHEN_DRALAS] = {{73.62,23.07}}},
+        },
         [578937] = { -- Ripe Stormapple
             [objectKeys.name] = "Ripe Stormapple",
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{46.2,78.4},{46.3,79.2},{46.4,80.2},{46.5,78.4},{46.5,78.5},{46.6,80.3},{46.6,80.7},{47.4,83.1},{47.6,83.6},{48.0,83.0},{48.7,83.6},{48.8,83.2},{48.8,84.5}}}, -- WIP
