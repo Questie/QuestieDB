@@ -52,9 +52,13 @@ class ForeverDistributionTest(LuaFixture):
             providers = [name for name in packaged.namelist()
                          if name.startswith("QuestieDB/src/corrections/Forever/") and name.endswith(".lua")]
             # Static-only providers are folded into Generation and omitted from Baked lists.
-            self.assertEqual(8, len(providers))
+            self.assertEqual(9, len(providers))
             self.assertTrue(any("QuestieDB/support/Forever/" in name for name in packaged.namelist()))
             for name in providers:
+                if name.endswith("foreverQuestDynamicTraces.lua"):
+                    # Dynamic-only provider: it has no Static body to strip.
+                    self.assertNotIn(b"Static body stripped at package time", packaged.read(name))
+                    continue
                 self.assertIn(b"Static body stripped at package time", packaged.read(name))
         # Exercise the real checksum/preflight/install path using only local release assets.
         addons = self.temp / "Interface" / "AddOns"
