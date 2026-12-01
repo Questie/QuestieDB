@@ -2299,7 +2299,6 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {nil,nil,{{255007},{4363},{4405}}},
         },
         [92914] = { -- Strange Pylons
-            [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
             [questKeys.nextQuestInChain] = 96010,
             [questKeys.objectives] = {nil,{{577959},{577960}}},
         },
