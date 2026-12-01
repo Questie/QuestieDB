@@ -373,6 +373,12 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.GNOMEREGAN] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.GNOMEREGAN,
         },
+        [217588] = { -- Arbor Tarantula
+            [npcKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{44.32,22.19},{43.71,18.6},{45.15,19.54},{45.51,22.24},{45.64,23.3},{45.42,19.63}}},
+        },
+        [217589] = { -- Hay Weevil
+            [npcKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{59.55,57.18},{61.17,55.34},{62.4,55.75},{57.17,39.61},{54.01,38.34},{30.91,26.23},{32.06,31.22},{30.55,28.42}}},
+        },
         [218032] = { -- Witherbark Goliath
             [npcKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{69.6,81.57}}},
         },

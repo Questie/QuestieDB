@@ -2258,6 +2258,7 @@ function ForeverQuestFixes:Load()
         },
         [92755] = { -- Mysterious Mysticism
             [questKeys.preQuestSingle] = {1370},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [92811] = { -- Economic Warfare
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -2275,9 +2276,11 @@ function ForeverQuestFixes:Load()
         },
         [92814] = { -- I Need a Tailor
             [questKeys.preQuestSingle] = {1370},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [92817] = { -- Leather Technique
             [questKeys.preQuestSingle] = {1370},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [92818] = { -- Big, No, MASSIVE Iron Axes
             [questKeys.preQuestSingle] = {1369},
@@ -2303,6 +2306,7 @@ function ForeverQuestFixes:Load()
         [92841] = { -- Valley of Bones
             [questKeys.preQuestSingle] = {92743},
             [questKeys.nextQuestInChain] = 92844,
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92842] = { -- A Cousin Abroad
             [questKeys.requiredLevel] = 55,
@@ -2311,13 +2315,16 @@ function ForeverQuestFixes:Load()
         },
         [92844] = { -- Mountain of Bones
             [questKeys.preQuestSingle] = {92841},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92846] = { -- Outcast Necromancers
             [questKeys.preQuestSingle] = {92841},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92847] = { -- Corrupting Tears
             [questKeys.preQuestGroup] = {92844,92846},
             [questKeys.nextQuestInChain] = 92873,
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92849] = { -- The Missing Scholar
             [questKeys.preQuestSingle] = {92727},
@@ -2347,6 +2354,7 @@ function ForeverQuestFixes:Load()
         [92873] = { -- Proof of Concept
             [questKeys.preQuestSingle] = {92847},
             [questKeys.nextQuestInChain] = 92894,
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92880] = { -- Return to Valanaar
             [questKeys.preQuestGroup] = {92642,92645},
@@ -2359,9 +2367,11 @@ function ForeverQuestFixes:Load()
         },
         [92893] = { -- No Mercy for the Weak
             [questKeys.preQuestSingle] = {92873},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92894] = { -- Bone Raising
             [questKeys.preQuestSingle] = {92873},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [92909] = { -- Harvesting the Harvesters
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
@@ -2406,9 +2416,11 @@ function ForeverQuestFixes:Load()
         [93034] = { -- Valley of Bones
             [questKeys.preQuestSingle] = {1373},
             [questKeys.nextQuestInChain] = 93035,
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93035] = { -- Ravaging Ravagers
             [questKeys.preQuestSingle] = {93034},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93036] = { -- Infiltrating the Cult
             [questKeys.preQuestSingle] = {92517},
@@ -2416,24 +2428,30 @@ function ForeverQuestFixes:Load()
         },
         [93037] = { -- Outing Outcasts
             [questKeys.preQuestSingle] = {93034},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93041] = { -- Facing the Truth
             [questKeys.preQuestGroup] = {93035,93037},
             [questKeys.nextQuestInChain] = 93044,
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93044] = { -- A Cleansing Cry
             [questKeys.preQuestSingle] = {93041},
             [questKeys.nextQuestInChain] = 93045,
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93045] = { -- Test Your Theory
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE, -- wowhead
             [questKeys.preQuestSingle] = {93044},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93058] = { -- Saving Our Own
             [questKeys.preQuestSingle] = {93045},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93062] = { -- Bone Burying
             [questKeys.preQuestSingle] = {93045},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93065] = { -- Prepare for Battle
             [questKeys.preQuestSingle] = {92640},
@@ -2443,9 +2461,11 @@ function ForeverQuestFixes:Load()
         [93066] = { -- Bristleback Retreat
             [questKeys.preQuestGroup] = {92893,92894},
             [questKeys.nextQuestInChain] = 93072,
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [93072] = { -- Long-Term Solutions
             [questKeys.preQuestSingle] = {93066},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [93089] = { -- What Comes Next
             [questKeys.preQuestSingle] = {94369},
@@ -2458,6 +2478,11 @@ function ForeverQuestFixes:Load()
         [93122] = { -- Checking Things Out
             [questKeys.preQuestGroup] = {93058,93062},
             [questKeys.nextQuestInChain] = 93128,
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
+        },
+        [93125] = { -- Going Home
+            [questKeys.availableStartingWith] = 93122,
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93127] = { -- Summit Sentries
             [questKeys.requiredLevel] = 54,
@@ -2466,9 +2491,11 @@ function ForeverQuestFixes:Load()
         },
         [93128] = { -- Khan Jehn
             [questKeys.preQuestSingle] = {93122},
+            [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
         },
         [93129] = { -- Threat of Starvation
             [questKeys.preQuestSingle] = {93066},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [93159] = { -- The Strange Hermit
             [questKeys.objectives] = {{{251684,nil,Questie.ICON_TYPE_TALK}}},
@@ -2509,9 +2536,11 @@ function ForeverQuestFixes:Load()
         [93188] = { -- Return to Orgrul
             [questKeys.preQuestGroup] = {93072,93129},
             [questKeys.nextQuestInChain] = 93196,
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [93196] = { -- Khan Jehn
             [questKeys.preQuestSingle] = {93188},
+            [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
         },
         [93197] = { -- Mending Communications
             [questKeys.requiredLevel] = 56,
