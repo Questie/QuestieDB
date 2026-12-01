@@ -1133,16 +1133,29 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {2849},
         },
         [84135] = {
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.nextQuestInChain] = 84137,
         },
         [84137] = {
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.startedBy_remove] = {nil,{456685}},
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.preQuestSingle] = {84135},
+            [questKeys.nextQuestInChain] = 84138,
         },
         [84138] = {
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.preQuestSingle] = {84137},
+            [questKeys.nextQuestInChain] = 84146,
         },
         [84146] = {
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.finishedBy_remove] = {nil,{457056}},
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.preQuestSingle] = {84138},
+            [questKeys.nextQuestInChain] = 84211,
         },
         [84151] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -1180,10 +1193,21 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [84211] = {
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.preQuestSingle] = {84146},
+            [questKeys.nextQuestInChain] = 84212,
         },
         [84212] = {
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.preQuestSingle] = {84211},
+            [questKeys.nextQuestInChain] = 84213,
+        },
+        [84213] = { -- Rift Away
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.preQuestSingle] = {84212},
         },
         [84318] = { -- Oi!
             [questKeys.requiredRaces] = raceIDs.NONE,

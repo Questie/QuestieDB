@@ -264,6 +264,12 @@ function ForeverObjectFixes:Load()
             [objectKeys.zoneID] = zoneIDs.BLASTED_LANDS,
             [objectKeys.questStarts] = {81956},
         },
+        [456685] = { -- Access Hatch
+            [objectKeys.questStarts] = {},
+        },
+        [457056] = { -- Red Bag
+            [objectKeys.questEnds] = {},
+        },
         [463206] = { -- Book
             [objectKeys.name] = "Book",
             [objectKeys.spawns] = {[zoneIDs.BURNING_STEPPES] = {{26.4,24.45}}},

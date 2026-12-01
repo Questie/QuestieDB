@@ -408,6 +408,10 @@ function ForeverNpcFixes:Load()
         [227853] = { -- Pix Xizzix
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- traces record no flags
         },
+        [228956] = { -- Sebastian Jurgens
+            [npcKeys.spawns] = {[zoneIDs.TANARIS] = {{59.2,99.6}}},
+            [npcKeys.zoneID] = zoneIDs.TANARIS,
+        },
         [235325] = { -- Fathom Dweller
             [npcKeys.name] = "Fathom Dweller",
             [npcKeys.spawns] = {[zoneIDs.BLACKFATHOM_DEEPS] = {{-1,-1}}},
