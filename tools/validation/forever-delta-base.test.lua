@@ -31,9 +31,9 @@ local function witness(db)
   assert(db.Object.zoneID(424005) == 406, "Pocket Litter own-page zone")
   assert(db.Object.zoneID(375548) == 331, "Unlit Torch zone-row fallback")
   -- Literal restrictions distinguish explicit masks, faction inference and reviewed zeroes.
-  assert(db.Quest.requiredRaces(90902) == 16 and db.Quest.requiredClasses(90902) == 2,
-    "explicit Undead Paladin restriction")
-  assert(db.Quest.requiredRaces(94007) == 12884901888, "both Skyborne races, not all races")
+  assert(db.Quest.requiredRaces(1471) == 16 and db.Quest.requiredClasses(1471) == 256,
+    "explicit Undead Warlock restriction")
+  assert(db.Quest.requiredRaces(94003) == 12884901888, "both Skyborne races, not all races")
   assert(db.Quest.requiredRaces(86585) == 4294967373, "Alliance fallback includes Alliance Skyborne")
   assert(db.Quest.requiredRaces(94004) == 0, "reviewed all-race writ assumption")
   local writStarters = db.Quest.startedBy(94004)
@@ -45,9 +45,9 @@ local function witness(db)
   assert(bannerRep and #bannerRep == 5 and bannerRep[1][1] == 47 and bannerRep[1][2] == 100
     and bannerRep[2][1] == 54 and bannerRep[5][1] == 469 and bannerRep[5][2] == 25,
     "new quest supplies its explicit reputation reward")
-  local writRep = db.Quest.reputationReward(94004)
-  assert(writRep and #writRep == 2 and writRep[1][1] == 2586 and writRep[1][2] == 75
-    and writRep[2][1] == 2587 and writRep[2][2] == 75, "both reported writ rewards survive")
+  local crownRep = db.Quest.reputationReward(92743)
+  assert(crownRep and #crownRep == 2 and crownRep[1][1] == 93 and crownRep[1][2] == 1000
+    and crownRep[2][1] == 92 and crownRep[2][2] == -5000, "both reported rewards survive")
   local pvpRep = db.Quest.reputationReward(8368)
   assert(pvpRep and #pvpRep == 1 and pvpRep[1][1] == 889 and pvpRep[1][2] == 100,
     "changed reward replaces the old amount without leaving a duplicate")

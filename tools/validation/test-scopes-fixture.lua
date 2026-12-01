@@ -40,19 +40,22 @@ fixture.write(path, {
     [94873] = {
       [quest.requiredMinRep] = {92, 0},
     },
-    [90902] = {
-      [quest.name] = "Rediscovering the Light",
+    [1471] = {
+      [quest.name] = "The Binding",
       [quest.requiredRaces] = 16,
-      [quest.requiredClasses] = 2,
+      [quest.requiredClasses] = 256,
     },
     [94004] = {
       [quest.name] = "Craftsman's Writ: Elixir of Ogre's Strength",
       [quest.requiredRaces] = 0,
       [quest.startedBy] = {nil, nil, {264011}},
-      [quest.reputationReward] = {{2586, 75}, {2587, 75}},
     },
-    [94007] = {
-      [quest.name] = "Taming the Beast",
+    [92743] = {
+      [quest.name] = "A Conqueror's Crown",
+      [quest.reputationReward] = {{93, 1000}, {92, -5000}},
+    },
+    [94003] = {
+      [quest.name] = "The Skybreaker Bulwark",
       [quest.requiredRaces] = 12884901888,
     },
     [97286] = {
@@ -123,6 +126,12 @@ for _, file in ipairs({
   "src/corrections/registry.lua",
   "src/l10n/overlay.lua",
   "src/api.lua",
+  "src/corrections/compat.lua",
+  "src/corrections/register.lua",
+  "src/corrections/_begin.lua",
+  "src/corrections/Forever/traces/foreverQuestDynamicTraces.lua",
+  "src/corrections/manifest.lua",
+  "src/corrections/_end.lua",
 }) do files[#files + 1] = file end
 content = table.concat(files, "\n") .. "\n" .. content
 local out = assert(io.open(path, "wb"))
