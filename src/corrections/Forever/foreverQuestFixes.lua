@@ -6524,6 +6524,7 @@ function ForeverQuestFixes:Load()
         },
         [98252] = { -- A Void Path
             [questKeys.triggerEnd] = {"Eye of Kilrogg guided to the road", {[zoneIDs.ASHENVALE] = {{44.37,56.48}}}},
+            [questKeys.objectives] = {},
             [questKeys.preQuestSingle] = {98251},
         },
         [98282] = { -- Alchemical Hazards
