@@ -1046,6 +1046,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {1203},
         },
         [81764] = { -- The Mysterious Merchant
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{221575,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [81885] = {
@@ -2866,7 +2867,6 @@ function ForeverQuestFixes:Load()
         },
         [93949] = { -- Bugged
             [questKeys.preQuestSingle] = {93948},
-            [questKeys.objectives] = {{{251727}}},
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [93951] = { -- A Little Beauty
@@ -5432,6 +5432,7 @@ function ForeverQuestFixes:Load()
         },
         [96435] = { -- A Fitting End
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {nil,{{652449}}},
             [questKeys.preQuestSingle] = {95378},
             [questKeys.nextQuestInChain] = 96255,
@@ -6654,20 +6655,12 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {935},
             [questKeys.nextQuestInChain] = 98065,
         },
-        [98059] = { -- Hillsbrad's Hoard
-            [questKeys.triggerEnd] = {"Sealed Company Request delivered to Hillsbrad council",{[267]={{29.76,41.65}}}},
-            [questKeys.objectives] = {},
-        },
         [98065] = { -- Crown of the Earth
             [questKeys.preQuestSingle] = {98046},
         },
         [98067] = { -- Eyes of the Sentinels
             [questKeys.objectives] = {{{270418,nil,Questie.ICON_TYPE_EVENT},{270419,nil,Questie.ICON_TYPE_EVENT},{270420,nil,Questie.ICON_TYPE_EVENT},{270421,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
-        },
-        [98071] = { -- Brewer's Trade
-            [questKeys.triggerEnd] = {"Fallrook Varietal delivered to Dun Garok",{[267]={{71.76,79.92}}}},
-            [questKeys.objectives] = {},
         },
         [98072] = { -- Crocs of the Sky
             [questKeys.preQuestSingle] = {471},
@@ -6764,7 +6757,6 @@ function ForeverQuestFixes:Load()
         },
         [98252] = { -- A Void Path
             [questKeys.triggerEnd] = {"Eye of Kilrogg guided to the road", {[zoneIDs.ASHENVALE] = {{44.37,56.48}}}},
-            [questKeys.objectives] = {},
             [questKeys.preQuestSingle] = {98251},
         },
         [98282] = { -- Alchemical Hazards
