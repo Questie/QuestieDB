@@ -888,7 +888,6 @@ function ForeverQuestFixes:Load()
         },
         [79242] = { -- No Honor Among Thieves
             [questKeys.requiredRaces] = raceIDs.NONE,
-            [questKeys.objectives] = {{{215655,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.preQuestSingle] = {79236},
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Rowboat to reach the eastern shore."), 0, {{"object", 420055}}}},
         },
@@ -1045,6 +1044,9 @@ function ForeverQuestFixes:Load()
         },
         [81570] = { -- Jarl Needs a Blade
             [questKeys.exclusiveTo] = {1203},
+        },
+        [81764] = { -- The Mysterious Merchant
+            [questKeys.objectives] = {{{221575,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [81885] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -1489,7 +1491,6 @@ function ForeverQuestFixes:Load()
         },
         [91208] = { -- Coming to Terms
             [questKeys.preQuestSingle] = {90902},
-            [questKeys.objectives] = {{{246143}}},
         },
         [91209] = { -- Continue Your Training
             [questKeys.preQuestSingle] = {},
@@ -2747,7 +2748,6 @@ function ForeverQuestFixes:Load()
         },
         [93739] = { -- Exploring the Horde
             [questKeys.preQuestSingle] = {95350},
-            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{3230,nil,Questie.ICON_TYPE_TALK},{10540,nil,Questie.ICON_TYPE_TALK},{3057,nil,Questie.ICON_TYPE_TALK},{10181,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.requiredSourceItems] = {285357},
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_HORDE,
@@ -2757,7 +2757,6 @@ function ForeverQuestFixes:Load()
         },
         [93746] = { -- A Firm Response
             [questKeys.preQuestSingle] = {93738},
-            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{256247,nil,Questie.ICON_TYPE_TALK}}},
         },
         [93747] = { -- Violence Into Verdure
@@ -2882,7 +2881,6 @@ function ForeverQuestFixes:Load()
         },
         [93963] = { -- Exploring the Alliance
             [questKeys.preQuestSingle] = {94947},
-            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{275491,nil,Questie.ICON_TYPE_TALK},{7937,nil,Questie.ICON_TYPE_TALK},{2784,nil,Questie.ICON_TYPE_TALK},{7999,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.requiredSourceItems] = {285356},
             [questKeys.reputationReward] = {{factionIDs.ALLIANCE, 100}, {factionIDs.GNOMEREGAN_EXILES, 175}, {factionIDs.STORMWIND, 175}, {factionIDs.DARNASSUS, 175}, {factionIDs.IRONFORGE, 175}, {factionIDs.KIRIN_TOR_FOREVER, 100}},
@@ -3786,6 +3784,7 @@ function ForeverQuestFixes:Load()
         },
         [94489] = { -- The Wounds of Betrayal
             [questKeys.preQuestGroup] = {94485,94486,94487},
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{258130,nil,Questie.ICON_TYPE_TALK}},nil,nil,nil,{{{258134,258137,258138,258275,258277,258288,258289},258134,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
@@ -4423,6 +4422,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {95204},
         },
         [95194] = { -- Our Man in Theramore
+            [questKeys.objectives] = {{{260146,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.nextQuestInChain] = 95196,
         },
         [95195] = { -- Bloodied Insignia
@@ -5345,6 +5345,7 @@ function ForeverQuestFixes:Load()
         },
         [96322] = { -- A Revenge Now Bitter
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.objectives] = {{{263757,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.preQuestSingle] = {96255},
         },
         [96332] = { -- A Little Payback
@@ -5411,7 +5412,6 @@ function ForeverQuestFixes:Load()
         },
         [96392] = { -- Farsen's Watch
             [questKeys.breadcrumbs] = {96408},
-            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{264936,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.nextQuestInChain] = 96390,
         },
@@ -5432,6 +5432,7 @@ function ForeverQuestFixes:Load()
         },
         [96435] = { -- A Fitting End
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.objectives] = {nil,{{652449}}},
             [questKeys.preQuestSingle] = {95378},
             [questKeys.nextQuestInChain] = 96255,
         },
@@ -5823,7 +5824,6 @@ function ForeverQuestFixes:Load()
         [97045] = { -- Your First Horse
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97046,97171,97446,98166,99326},
             [questKeys.requiredSpell] = 33388,
-            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{267678,nil,Questie.ICON_TYPE_INTERACT},{267674,nil,Questie.ICON_TYPE_INTERACT},{267677,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [97046] = { -- Your First Mechanostrider
@@ -5884,7 +5884,6 @@ function ForeverQuestFixes:Load()
         [97171] = { -- Your First Horse
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97046,97446,98166,99326},
             [questKeys.requiredSpell] = 33388,
-            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{268318,nil,Questie.ICON_TYPE_INTERACT},{268314,nil,Questie.ICON_TYPE_INTERACT},{268316,nil,Questie.ICON_TYPE_INTERACT},{268313,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [97173] = { -- Blackmaw Magic
@@ -6655,12 +6654,20 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {935},
             [questKeys.nextQuestInChain] = 98065,
         },
+        [98059] = { -- Hillsbrad's Hoard
+            [questKeys.triggerEnd] = {"Sealed Company Request delivered to Hillsbrad council",{[267]={{29.76,41.65}}}},
+            [questKeys.objectives] = {},
+        },
         [98065] = { -- Crown of the Earth
             [questKeys.preQuestSingle] = {98046},
         },
         [98067] = { -- Eyes of the Sentinels
             [questKeys.objectives] = {{{270418,nil,Questie.ICON_TYPE_EVENT},{270419,nil,Questie.ICON_TYPE_EVENT},{270420,nil,Questie.ICON_TYPE_EVENT},{270421,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+        },
+        [98071] = { -- Brewer's Trade
+            [questKeys.triggerEnd] = {"Fallrook Varietal delivered to Dun Garok",{[267]={{71.76,79.92}}}},
+            [questKeys.objectives] = {},
         },
         [98072] = { -- Crocs of the Sky
             [questKeys.preQuestSingle] = {471},
@@ -6693,7 +6700,6 @@ function ForeverQuestFixes:Load()
         [98166] = { -- Your First Horse
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97046,97171,97446,99326},
             [questKeys.requiredSpell] = 33388,
-            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{270544,nil,Questie.ICON_TYPE_INTERACT},{270542,nil,Questie.ICON_TYPE_INTERACT},{270543,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [98189] = { -- Return the Statuette
@@ -6758,6 +6764,7 @@ function ForeverQuestFixes:Load()
         },
         [98252] = { -- A Void Path
             [questKeys.triggerEnd] = {"Eye of Kilrogg guided to the road", {[zoneIDs.ASHENVALE] = {{44.37,56.48}}}},
+            [questKeys.objectives] = {},
             [questKeys.preQuestSingle] = {98251},
         },
         [98282] = { -- Alchemical Hazards
@@ -7685,7 +7692,6 @@ function ForeverQuestFixes:Load()
         [99326] = { -- Your First Horse
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97046,97171,97446,98166},
             [questKeys.requiredSpell] = 33388,
-            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{276789,nil,Questie.ICON_TYPE_INTERACT},{276788,nil,Questie.ICON_TYPE_INTERACT},{276790,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
@@ -7704,7 +7710,6 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectivesText] = {"Ahab Wheathoof at Bloodhoof Village in Mulgore wants you to feed his prized puppy, Kyle the Frenzied.","","Feed Kyle Tender Strider Meat and return to Ahab Wheathoof."},
-            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{277154,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.zoneOrSort] = zoneIDs.MULGORE,
             [questKeys.requiredSourceItems] = {287505},
