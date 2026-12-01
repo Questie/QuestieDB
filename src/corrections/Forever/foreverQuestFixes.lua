@@ -6615,6 +6615,9 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {456},
             [questKeys.objectives] = {nil,nil,nil,nil,nil,{{1259799},{20580}}},
         },
+        [97821] = { -- Mirage Mirror
+            [questKeys.startedBy] = {nil,nil,{278744}},
+        },
         [97986] = { -- Argent Arbiter
             [questKeys.requiredLevel] = 53,
             [questKeys.requiredRaces] = raceIDs.NONE,
