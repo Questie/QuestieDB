@@ -232,6 +232,9 @@ function ForeverItemFixes:Load()
         [277197] = { -- Cycles of Morality
             [itemKeys.objectDrops] = {660732},
         },
+        [278744] = { -- Mirage Mirror
+            [itemKeys.startQuest] = 97821,
+        },
         [281030] = { -- Treaty of Understanding
             [itemKeys.objectDrops] = {673474},
         },
