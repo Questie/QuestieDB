@@ -1143,6 +1143,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 84211,
         },
         [84197] = { -- Saving the Best for Last
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.name] = "Saving the Best for Last",
         },
         [84198] = { -- Saving the Best for Last
@@ -1154,6 +1155,12 @@ function ForeverQuestFixes:Load()
         [84204] = { -- Saving the Best for Last
             [questKeys.requiredLevel] = 58,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+        },
+        [84205] = { -- Saving the Best for Last
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [84207] = { -- Saving the Best for Last
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [84211] = {
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -2410,6 +2417,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {93227,94872,94873},
         },
         [93227] = { -- Buying Friendship: Gelkis
+            [questKeys.startedBy] = {{5396,253140}},
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 0},
             [questKeys.preQuestSingle] = {93224,93225},
             [questKeys.exclusiveTo] = {93226,94872,94873},
@@ -4746,6 +4754,9 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
             [questKeys.requiredMinRep] = {factionIDs.AZEROTH_COMMERCE_AUTHORITY, 9000},
         },
+        [95818] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [95819] = { -- Sign Me Up!
             [questKeys.name] = "Sign Me Up!",
             [questKeys.startedBy] = {nil,nil,{270887}},
@@ -5261,6 +5272,9 @@ function ForeverQuestFixes:Load()
         [96561] = { -- Last Wishes
             [questKeys.requiredLevel] = 56,
             [questKeys.requiredRaces] = raceIDs.NONE,
+        },
+        [96601] = { -- CLUCK! CLUCK!
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [96602] = { -- More Unstable Magic
             [questKeys.preQuestSingle] = {96603},
@@ -5868,6 +5882,9 @@ function ForeverQuestFixes:Load()
         [97413] = { -- Anthion's Parting Words
             [questKeys.requiredLevel] = 58,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+        },
+        [97414] = { -- Saving the Best for Last
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [97446] = { -- Your First Riding Kodo
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97046,97171,98166,99326},
@@ -6734,6 +6751,9 @@ function ForeverQuestFixes:Load()
         [98601] = { -- A Difficult Path
             [questKeys.preQuestSingle] = {364},
         },
+        [98685] = { -- Libram of Binding
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [98731] = { -- Blessings of the Great Cat Spirit
             [questKeys.preQuestSingle] = {98396},
             [questKeys.exclusiveTo] = {98738,98739},
@@ -7130,6 +7150,9 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {98913,98914}, -- mirroring the behavior for the other Care Package quests
             [questKeys.requiredMinRep] = {factionIDs.THERAMORE_EXPEDITIONARY_FORCE, 3000}, -- big assumption here. update when confirmed/disproved
         },
+        [98918] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [98919] = { -- Conquering the Island
             [questKeys.requiredLevel] = 50,
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -7436,6 +7459,12 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{276789,nil,Questie.ICON_TYPE_INTERACT},{276788,nil,Questie.ICON_TYPE_INTERACT},{276790,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
+        [99366] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [99367] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [99411] = { -- Kyle's Gone Missing!
             [questKeys.name] = "Kyle's Gone Missing!",
             [questKeys.startedBy] = {{277182}},
@@ -7456,6 +7485,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.preQuestSingle] = {6402},
             [questKeys.exclusiveTo] = {6403},
+        },
+        [100282] = { -- Again Into the Great Ossuary
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
     }
 end
