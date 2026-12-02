@@ -1525,6 +1525,7 @@ function ForeverQuestFixes:Load()
         },
         [90854] = { -- Leather for Inclement Weather
             [questKeys.preQuestSingle] = {92449,95026},
+            [questKeys.requiredSkill] = {profKeys.LEATHERWORKING, 225},
         },
         [90865] = { -- Eyes of the Watchers
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -1769,6 +1770,7 @@ function ForeverQuestFixes:Load()
             [questKeys.startedBy] = {{256386,256390}},
             [questKeys.finishedBy] = {{256386,256390}},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [91904] = { -- A Sealed Crate
@@ -1885,16 +1887,19 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
         },
         [92094] = { -- Rocket Gnomes
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [92100] = { -- Anywhere But Here
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [92101] = { -- Lifted by Legacy
             [questKeys.preQuestSingle] = {96550},
+            [questKeys.requiredRaces] = raceIDs.NIGHT_ELF + raceIDs.ORC + raceIDs.TAUREN + raceIDs.TROLL + raceIDs.SKYBORNE_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [92102] = { -- Praise
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.NIGHT_ELF + raceIDs.ORC + raceIDs.TAUREN + raceIDs.TROLL + raceIDs.SKYBORNE_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [92109] = { -- My First Alchemy Set
             [questKeys.requiredSkill] = {profKeys.ALCHEMY, 1},
@@ -1929,6 +1934,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93773},
             [questKeys.nextQuestInChain] = 92500,
+        },
+        [92189] = { -- Back to the Grind
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [92317] = { -- Stolen Life
             [questKeys.requiredLevel] = 54,
@@ -2062,6 +2070,7 @@ function ForeverQuestFixes:Load()
         [92474] = { -- Falling With Style
             [questKeys.objectives] = {nil,nil,nil,nil,nil,{{1259416}}},
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE + raceIDs.SKYBORNE_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [92479] = { -- A Scribbled Letter
             [questKeys.requiredClasses] = classIDs.HUNTER,
@@ -2166,10 +2175,12 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {92461},
             [questKeys.objectives] = {nil,{{460002}}},
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [92598] = { -- The Gift of Skysight
             [questKeys.objectives] = {nil,{{460001}}},
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [92609] = { -- Feathers in Flight
             [questKeys.exclusiveTo] = {95027},
@@ -2744,6 +2755,8 @@ function ForeverQuestFixes:Load()
         },
         [93510] = { -- Wake Memories
             [questKeys.preQuestSingle] = {96550},
+            [questKeys.requiredRaces] = raceIDs.HUMAN + raceIDs.DWARF + raceIDs.GNOME + raceIDs.UNDEAD + raceIDs.SKYBORNE_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [93521] = { -- Challenger of the Gods
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -2758,7 +2771,8 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {93407},
         },
         [93551] = { -- Praise
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredRaces] = raceIDs.HUMAN + raceIDs.DWARF + raceIDs.GNOME + raceIDs.UNDEAD + raceIDs.SKYBORNE_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [93552] = { -- Harvesting Windstones
             [questKeys.preQuestSingle] = {92461},
@@ -2778,6 +2792,7 @@ function ForeverQuestFixes:Load()
         [93572] = { -- To Serve The Draenei
             [questKeys.requiredLevel] = 45,
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {93685},
             [questKeys.zoneOrSort] = zoneIDs.BLASTED_LANDS,
         },
@@ -2847,6 +2862,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {93678},
             [questKeys.nextQuestInChain] = 93684,
             [questKeys.zoneOrSort] = zoneIDs.SWAMP_OF_SORROWS,
+            [questKeys.triggerEnd] = {"Watch Onku's vision with Magtoor", {[zoneIDs.SWAMP_OF_SORROWS] = {{24.69,31.48}}}},
         },
         [93684] = { -- The Found One
             [questKeys.requiredLevel] = 45,
@@ -2859,12 +2875,16 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 45,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {93684},
+            [questKeys.nextQuestInChain] = 93686,
             [questKeys.zoneOrSort] = zoneIDs.BLASTED_LANDS,
         },
         [93686] = { -- Kum'isha's Endeavors
             [questKeys.requiredLevel] = 45,
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.preQuestSingle] = {93685},
             [questKeys.zoneOrSort] = zoneIDs.BLASTED_LANDS,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [93735] = { -- The Broken Construct
             [questKeys.preQuestSingle] = {92700},
@@ -2887,6 +2907,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{3230,nil,Questie.ICON_TYPE_TALK},{10540,nil,Questie.ICON_TYPE_TALK},{3057,nil,Questie.ICON_TYPE_TALK},{10181,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.requiredSourceItems] = {285357},
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [93740] = { -- Blood for Blood
             [questKeys.preQuestSingle] = {93746},
@@ -3026,6 +3047,8 @@ function ForeverQuestFixes:Load()
         },
         [93963] = { -- Exploring the Alliance
             [questKeys.preQuestSingle] = {94947},
+            [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {{{275491,nil,Questie.ICON_TYPE_TALK},{7937,nil,Questie.ICON_TYPE_TALK},{2784,nil,Questie.ICON_TYPE_TALK},{7999,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.requiredSourceItems] = {285356},
             [questKeys.reputationReward] = {{factionIDs.ALLIANCE, 100}, {factionIDs.GNOMEREGAN_EXILES, 175}, {factionIDs.STORMWIND, 175}, {factionIDs.DARNASSUS, 175}, {factionIDs.IRONFORGE, 175}, {factionIDs.KIRIN_TOR_FOREVER, 100}},
@@ -3703,6 +3726,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.questFlags] = questFlags.DAILY,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [94340] = { -- Craftsman's Writ: Truesilver Transformer
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -4331,6 +4355,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [94947] = { -- Welcome to Azeroth
+            [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.nextQuestInChain] = 93963,
             [questKeys.objectives] = {nil,{{631299}}},
         },
@@ -4610,6 +4636,7 @@ function ForeverQuestFixes:Load()
         },
         [95217] = { -- The Quarry's Smith
             [questKeys.requiredSkill] = {profKeys.BLACKSMITHING, 1},
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [95218] = { -- More of the Same
             [questKeys.preQuestSingle] = {90750},
@@ -4775,6 +4802,8 @@ function ForeverQuestFixes:Load()
         },
         [95350] = { -- Welcome to Azeroth
             [questKeys.nextQuestInChain] = 93739,
+            [questKeys.requiredRaces] = raceIDs.SKYBORNE_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [95378] = { -- The Hydra's Head
             [questKeys.requiredLevel] = 54,
@@ -4889,6 +4918,8 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{261367}}},
         },
         [95511] = { -- Your First Feline Friend
+            [questKeys.requiredRaces] = raceIDs.NIGHT_ELF,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {97074},
             [questKeys.exclusiveTo] = {96982,96989,96994,96996,96997,97017,97045,97046,97171,97446,98166,99326},
             [questKeys.requiredSpell] = 33388,
@@ -4994,7 +5025,8 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [95769] = { -- Threading a Solution
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredSkill] = {profKeys.TAILORING, 225},
         },
         [95770] = { -- Locating the Lost City
             [questKeys.preQuestSingle] = {95748},
@@ -5260,6 +5292,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230171, -- Sharpening Wheel
             [questKeys.objectives] = {{{1241,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {97900,97916,97928,97939,97952,97964},
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96045] = { -- Camping 101: Alchemy
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -5309,6 +5342,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1263425, -- Faction Banner
             [questKeys.objectives] = {{{1703,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96102,97925,97937,97950,97961,97972,97973},
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96058] = { -- Camping 101: Engineering
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -5385,6 +5419,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96604,96605,96606,96607,96608},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96102] = { -- Camping 101: Tailoring
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -5392,6 +5427,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229504, -- Faction Banner
             [questKeys.objectives] = {{{2855,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96057,97925,97937,97950,97961,97972,97973},
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96103] = { -- A Feast for Buzzards
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE, -- wowhead
@@ -5658,6 +5694,7 @@ function ForeverQuestFixes:Load()
         [96601] = { -- CLUCK! CLUCK!
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [96602] = { -- More Unstable Magic
@@ -5672,6 +5709,7 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96659},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96606,96607,96608},
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96606] = { -- The Great Outdoors
             [questKeys.breadcrumbs] = {96630},
@@ -5730,11 +5768,13 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbForQuestId] = 96101,
             [questKeys.nextQuestInChain] = 96101,
             [questKeys.exclusiveTo] = {96627,96628,96630,96652,96656,96659},
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96646] = { -- Camping 101: Cooking
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.objectives] = {{{251905,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.exclusiveTo] = {96626,96629,96634,96655,96658,96661},
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96652] = { -- The Adventurer
             [questKeys.preQuestSingle] = {794},
@@ -5763,6 +5803,7 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbForQuestId] = 96605,
             [questKeys.nextQuestInChain] = 96605,
             [questKeys.exclusiveTo] = {96627,96628,96630,96638,96652,96656},
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96661] = { -- Camping 101: Cooking
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -5951,6 +5992,8 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 96991,
         },
         [96982] = { -- Your First Riding Kodo
+            [questKeys.requiredRaces] = raceIDs.TAUREN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {95511,96989,96994,96996,96997,97017,97045,97046,97171,97446,98166,99326},
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{267226,nil,Questie.ICON_TYPE_INTERACT},{267227,nil,Questie.ICON_TYPE_INTERACT},{267216,nil,Questie.ICON_TYPE_INTERACT}}},
@@ -5972,6 +6015,8 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {95511,96982,96994,96996,96997,97017,97045,97046,97171,97446,98166,99326},
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{267291,nil,Questie.ICON_TYPE_INTERACT},{267297,nil,Questie.ICON_TYPE_INTERACT},{267298,nil,Questie.ICON_TYPE_INTERACT}}},
+            [questKeys.requiredRaces] = raceIDs.TROLL,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96991] = { -- Trail Assist
             [questKeys.requiredLevel] = 56,
@@ -5985,15 +6030,20 @@ function ForeverQuestFixes:Load()
         [96994] = { -- Your First Riding Wolf
             [questKeys.exclusiveTo] = {95511,96982,96989,96996,96997,97017,97045,97046,97171,97446,98166,99326},
             [questKeys.requiredRaces] = raceIDs.ORC,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{267299,nil,Questie.ICON_TYPE_INTERACT},{267300,nil,Questie.ICON_TYPE_INTERACT},{267301,nil,Questie.ICON_TYPE_INTERACT},{267302,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [96996] = { -- Your First Riding Galestrider
+            [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE + raceIDs.SKYBORNE_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96997,97017,97045,97046,97171,97446,98166,99326},
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{267304,nil,Questie.ICON_TYPE_INTERACT},{267305,nil,Questie.ICON_TYPE_INTERACT},{267306,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [96997] = { -- A Steed in Death as They Were in Life
+            [questKeys.requiredRaces] = raceIDs.UNDEAD,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,97017,97045,97046,97171,97446,98166,99326},
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{267357,nil,Questie.ICON_TYPE_INTERACT},{267364,nil,Questie.ICON_TYPE_INTERACT},{267358,nil,Questie.ICON_TYPE_INTERACT},{267354,nil,Questie.ICON_TYPE_INTERACT}}},
@@ -6017,10 +6067,13 @@ function ForeverQuestFixes:Load()
         [97017] = { -- Your First Riding Ram
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97045,97046,97171,97446,98166,99326},
             [questKeys.requiredRaces] = raceIDs.DWARF,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{267474,nil,Questie.ICON_TYPE_INTERACT},{267473,nil,Questie.ICON_TYPE_INTERACT},{267475,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [97018] = { -- Learning to Ride
+            [questKeys.requiredRaces] = raceIDs.DWARF,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {97074,97170,97188,97194,97200,97203,97204,97205},
             [questKeys.objectives] = {{{4772,nil,Questie.ICON_TYPE_TALK}}},
         },
@@ -6035,6 +6088,8 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.ZEPHRAS_ISLE,
         },
         [97045] = { -- Your First Horse
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97046,97171,97446,98166,99326},
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{267678,nil,Questie.ICON_TYPE_INTERACT},{267674,nil,Questie.ICON_TYPE_INTERACT},{267677,nil,Questie.ICON_TYPE_INTERACT}}},
@@ -6042,6 +6097,7 @@ function ForeverQuestFixes:Load()
         [97046] = { -- Your First Mechanostrider
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97171,97446,98166,99326},
             [questKeys.requiredRaces] = raceIDs.GNOME,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{267688,nil,Questie.ICON_TYPE_INTERACT},{267684,nil,Questie.ICON_TYPE_INTERACT},{267687,nil,Questie.ICON_TYPE_INTERACT},{267683,nil,Questie.ICON_TYPE_INTERACT}}},
         },
@@ -6078,6 +6134,8 @@ function ForeverQuestFixes:Load()
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [97074] = { -- Learning to Ride
+            [questKeys.requiredRaces] = raceIDs.NIGHT_ELF,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {97018,97170,97188,97194,97200,97203,97204,97205},
             [questKeys.objectives] = {{{4753,nil,Questie.ICON_TYPE_TALK}}},
         },
@@ -6092,10 +6150,14 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = sortKeys.SHAMAN,
         },
         [97170] = { -- Learning to Ride
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {97018,97074,97188,97194,97200,97203,97204,97205},
             [questKeys.objectives] = {{{4732,nil,Questie.ICON_TYPE_TALK}}},
         },
         [97171] = { -- Your First Horse
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97046,97446,98166,99326},
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{268318,nil,Questie.ICON_TYPE_INTERACT},{268314,nil,Questie.ICON_TYPE_INTERACT},{268316,nil,Questie.ICON_TYPE_INTERACT},{268313,nil,Questie.ICON_TYPE_INTERACT}}},
@@ -6131,6 +6193,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [97188] = { -- Learning to Ride
+            [questKeys.requiredRaces] = raceIDs.GNOME,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {97018,97074,97170,97194,97200,97203,97204,97205},
             [questKeys.objectives] = {{{7954,nil,Questie.ICON_TYPE_TALK}}},
         },
@@ -6138,23 +6202,31 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
         },
         [97194] = { -- Learning to Ride
+            [questKeys.requiredRaces] = raceIDs.ORC,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {97018,97074,97170,97188,97200,97203,97204,97205},
             [questKeys.objectives] = {{{4752,nil,Questie.ICON_TYPE_TALK}}},
         },
         [97200] = { -- Learning to Ride
+            [questKeys.requiredRaces] = raceIDs.TROLL,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {97018,97074,97170,97188,97194,97203,97204,97205},
             [questKeys.objectives] = {{{7953,nil,Questie.ICON_TYPE_TALK}}},
         },
         [97203] = { -- Learning to Ride
             [questKeys.requiredRaces] = raceIDs.UNDEAD,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {97018,97074,97170,97188,97194,97200,97204,97205},
             [questKeys.objectives] = {{{4773,nil,Questie.ICON_TYPE_TALK}}},
         },
         [97204] = { -- Learning to Ride
+            [questKeys.requiredRaces] = raceIDs.TAUREN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {97018,97074,97170,97188,97194,97200,97203,97205},
             [questKeys.objectives] = {{{3690,nil,Questie.ICON_TYPE_TALK}}},
         },
         [97205] = { -- Learning to Ride
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {97018,97074,97170,97188,97194,97200,97203,97204},
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE + raceIDs.SKYBORNE_HORDE,
             [questKeys.objectives] = {{{265756,nil,Questie.ICON_TYPE_TALK}}},
@@ -6218,6 +6290,7 @@ function ForeverQuestFixes:Load()
         [97270] = { -- Brawl at the Maul
             [questKeys.requiredLevel] = 55,
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.zoneOrSort] = 3217, -- The Maul
         },
         [97271] = { -- Maul or Nothing!
@@ -6319,6 +6392,8 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
         },
         [97446] = { -- Your First Riding Kodo
+            [questKeys.requiredRaces] = raceIDs.TAUREN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97046,97171,98166,99326},
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{269139,nil,Questie.ICON_TYPE_INTERACT},{269140,nil,Questie.ICON_TYPE_INTERACT},{269138,nil,Questie.ICON_TYPE_INTERACT},{269141,nil,Questie.ICON_TYPE_INTERACT}}},
@@ -6383,6 +6458,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96045,97915,97927,97938,97951,97963},
         },
         [97900] = { -- Camping 101: Blacksmithing
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.BLACKSMITHING, 1},
             [questKeys.requiredSpell] = -1230171, -- Sharpening Wheel
@@ -6533,6 +6609,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {97914},
         },
         [97927] = { -- Camping 101: Alchemy
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.ALCHEMY, 1},
             [questKeys.requiredSpell] = -1230564, -- Mana Well
@@ -6540,6 +6617,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96045,97899,97915,97938,97951,97963},
         },
         [97928] = { -- Camping 101: Blacksmithing
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.BLACKSMITHING, 1},
             [questKeys.requiredSpell] = -1230171, -- Sharpening Wheel
@@ -6547,6 +6625,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96044,97900,97916,97939,97952,97964},
         },
         [97929] = { -- Camping 101: Enchanting
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.ENCHANTING, 1},
             [questKeys.requiredSpell] = -1230643, -- Enchanted Lute
@@ -6554,6 +6633,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96059,97901,97917,97940,97953,98284,98286},
         },
         [97930] = { -- Camping 101: Engineering
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.startedBy] = {{265810}},
             [questKeys.finishedBy] = {{10993}},
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6584,6 +6664,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96055,97905,97921,97944,97957,97968},
         },
         [97934] = { -- Camping 101: Leatherworking
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.LEATHERWORKING, 1},
             [questKeys.requiredSpell] = -1229432, -- Camp Tent
@@ -6591,6 +6672,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96031,97906,97922,97946,97958,97969},
         },
         [97935] = { -- Camping 101: Mining
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.MINING, 1},
             [questKeys.requiredSpell] = -1230161, -- Lodestone
@@ -6620,6 +6702,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96045,97899,97915,97927,97951,97963},
         },
         [97939] = { -- Camping 101: Blacksmithing
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.BLACKSMITHING, 1},
             [questKeys.requiredSpell] = -1230171, -- Sharpening Wheel
@@ -6662,6 +6745,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96055,97905,97921,97933,97957,97968},
         },
         [97946] = { -- Camping 101: Leatherworking
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.LEATHERWORKING, 1},
             [questKeys.requiredSpell] = -1229432, -- Camp Tent
@@ -6683,6 +6767,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96056,97908,97924,97936,97960,97971},
         },
         [97950] = { -- Camping 101: Tailoring
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.TAILORING, 1},
             [questKeys.requiredSpell] = -1263425, -- Faction Banner
@@ -6690,6 +6775,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96057,96102,97925,97937,97961,97972,97973},
         },
         [97951] = { -- Camping 101: Alchemy
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.ALCHEMY, 1},
             [questKeys.requiredSpell] = -1230564, -- Mana Well
@@ -6697,6 +6783,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96045,97899,97915,97927,97938,97963},
         },
         [97952] = { -- Camping 101: Blacksmithing
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.BLACKSMITHING, 1},
             [questKeys.requiredSpell] = -1230171, -- Sharpening Wheel
@@ -6704,6 +6791,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96044,97900,97916,97928,97939,97964},
         },
         [97953] = { -- Camping 101: Enchanting
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.ENCHANTING, 1},
             [questKeys.requiredSpell] = -1230643, -- Enchanted Lute
@@ -6711,6 +6799,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96059,97901,97917,97929,97940,98284,98286},
         },
         [97954] = { -- Camping 101: Engineering
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.ENGINEERING, 1},
             [questKeys.requiredSpell] = -1230656, -- Reagent Bot
@@ -6760,6 +6849,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96056,97908,97924,97936,97949,97971},
         },
         [97961] = { -- Camping 101: Tailoring
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.TAILORING, 1},
             [questKeys.requiredSpell] = -1229504, -- Faction Banner
@@ -6767,6 +6857,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96057,96102,97925,97937,97950,97972,97973},
         },
         [97963] = { -- Camping 101: Alchemy
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.ALCHEMY, 1},
             [questKeys.requiredSpell] = -1230564, -- Mana Well
@@ -6774,6 +6865,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96045,97899,97915,97927,97938,97951},
         },
         [97964] = { -- Camping 101: Blacksmithing
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.BLACKSMITHING, 1},
             [questKeys.requiredSpell] = -1230171, -- Sharpening Wheel
@@ -6805,6 +6897,7 @@ function ForeverQuestFixes:Load()
             [questKeys.finishedBy] = {{257021}},
         },
         [97969] = { -- Camping 101: Leatherworking
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.LEATHERWORKING, 1},
             [questKeys.requiredSpell] = -1229432, -- Camp Tent
@@ -6812,6 +6905,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96031,97906,97922,97934,97946,97958},
         },
         [97970] = { -- Camping 101: Mining
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.MINING, 1},
             [questKeys.requiredSpell] = -1230161, -- Lodestone
@@ -6819,6 +6913,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96046,97907,97923,97935,97948,97959},
         },
         [97971] = { -- Camping 101: Skinning
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.SKINNING, 1},
             [questKeys.requiredSpell] = -1229517, -- Camp Chair
@@ -6826,6 +6921,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96056,97908,97924,97936,97949,97960},
         },
         [97972] = { -- Camping 101: Tailoring
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.TAILORING, 1},
             [questKeys.requiredSpell] = -1229504, -- Faction Banner
@@ -6833,6 +6929,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96057,96102,97925,97937,97950,97961,97973},
         },
         [97973] = { -- Camping 101: Tailoring
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.TAILORING, 1},
             [questKeys.requiredSpell] = -1263425, -- Faction Banner
@@ -6843,6 +6940,8 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {458},
         },
         [97979] = { -- The Goddess Provides
+            [questKeys.requiredRaces] = raceIDs.NIGHT_ELF,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {456},
             [questKeys.objectives] = {nil,nil,nil,nil,nil,{{1259799},{20580}}},
         },
@@ -6863,9 +6962,11 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {950},
         },
         [98021] = { -- Journey to Sentinel Hill
+            [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE,
             [questKeys.preQuestSingle] = {94947},
         },
         [98024] = { -- Journey to the Crossroads
+            [questKeys.requiredRaces] = raceIDs.SKYBORNE_HORDE,
             [questKeys.preQuestSingle] = {95350},
         },
         [98025] = { -- WANTED: Jai'vhanel
@@ -6916,6 +7017,8 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {98155},
         },
         [98166] = { -- Your First Horse
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97046,97171,97446,99326},
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{270544,nil,Questie.ICON_TYPE_INTERACT},{270542,nil,Questie.ICON_TYPE_INTERACT},{270543,nil,Questie.ICON_TYPE_INTERACT}}},
@@ -6993,6 +7096,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {275},
         },
         [98284] = { -- Camping 101: Enchanting
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.ENCHANTING, 1},
             [questKeys.requiredSpell] = -1230643, -- Enchanted Lute
@@ -7001,6 +7105,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [98285] = { -- Camping 101: Engineering
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.ENGINEERING, 1},
             [questKeys.requiredSpell] = -1230656, -- Reagent Bot
@@ -7009,6 +7114,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [98286] = { -- Camping 101: Enchanting
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.requiredSkill] = {profKeys.ENCHANTING, 1},
             [questKeys.requiredSpell] = -1230643, -- Enchanted Lute
@@ -7169,6 +7275,8 @@ function ForeverQuestFixes:Load()
             [questKeys.triggerEnd] = {"Escort Perith Stormhoof out of Palemane Rock", {[zoneIDs.MULGORE] = {{37.19,64.62}}}},
         },
         [98435] = { -- Thunderhorn's Report
+            [questKeys.requiredRaces] = raceIDs.TAUREN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {760},
         },
         [98461] = { -- Unrequited Love
@@ -7549,6 +7657,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 30,
             [questKeys.questLevel] = 39,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {nil,nil,nil,{factionIDs.DARKSPEAR_RAIDERS,3000}}, -- big assumption here. update when confirmed/disproved
             [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
             [questKeys.reputationReward] = {{factionIDs.THE_DEFILERS, 10}},
@@ -7561,6 +7670,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 40,
             [questKeys.questLevel] = 49,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {nil,nil,nil,{factionIDs.DARKSPEAR_RAIDERS,3000}}, -- big assumption here. update when confirmed/disproved
             [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
             [questKeys.reputationReward] = {{factionIDs.THE_DEFILERS, 10}},
@@ -7573,6 +7683,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 50,
             [questKeys.questLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {nil,nil,nil,{factionIDs.DARKSPEAR_RAIDERS,3000}}, -- big assumption here. update when confirmed/disproved
             [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
             [questKeys.reputationReward] = {{factionIDs.THE_DEFILERS, 10}},
@@ -7584,6 +7695,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 30,
             [questKeys.questLevel] = 39,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {nil,nil,nil,{factionIDs.THERAMORE_EXPEDITIONARY_FORCE,3000}}, -- big assumption here. update when confirmed/disproved
             [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
             [questKeys.reputationReward] = {{factionIDs.THE_LEAGUE_OF_ARATHOR, 10}},
@@ -7596,6 +7708,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 40,
             [questKeys.questLevel] = 49,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {nil,nil,nil,{factionIDs.THERAMORE_EXPEDITIONARY_FORCE,3000}}, -- big assumption here. update when confirmed/disproved
             [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
             [questKeys.reputationReward] = {{factionIDs.THE_LEAGUE_OF_ARATHOR, 10}},
@@ -7608,6 +7721,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 50,
             [questKeys.questLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {nil,nil,nil,{factionIDs.THERAMORE_EXPEDITIONARY_FORCE,3000}}, -- big assumption here. update when confirmed/disproved
             [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
             [questKeys.reputationReward] = {{factionIDs.THE_LEAGUE_OF_ARATHOR, 10}},
@@ -7618,12 +7732,14 @@ function ForeverQuestFixes:Load()
             [questKeys.name] = "Conquering the Isles",
             [questKeys.requiredLevel] = 50,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectivesText] = {"Win in Darkspear Islands while holding at least three bases at the same time, then return to Brelinda McFarry at Northwatch Hold."},
             [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
         },
         [98919] = { -- Conquering the Island
             [questKeys.requiredLevel] = 50,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
         },
         [99046] = { -- The Lost Runner
@@ -7832,80 +7948,117 @@ function ForeverQuestFixes:Load()
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [99201] = { -- Swift as the Wind
+            [questKeys.requiredRaces] = raceIDs.TROLL,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {{{7953,nil,Questie.ICON_TYPE_TALK}}},
         },
         [99202] = { -- Swift as the Wind
+            [questKeys.requiredRaces] = raceIDs.TAUREN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {{{3690,nil,Questie.ICON_TYPE_TALK}}},
         },
         [99203] = { -- Swift as the Wind
+            [questKeys.requiredRaces] = raceIDs.SKYBORNE_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE + raceIDs.SKYBORNE_HORDE,
             [questKeys.objectives] = {{{265756,nil,Questie.ICON_TYPE_TALK}}},
         },
         [99204] = { -- Swift as the Wind
+            [questKeys.requiredRaces] = raceIDs.ORC,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {{{4752,nil,Questie.ICON_TYPE_TALK}}},
         },
         [99205] = { -- Swift as the Wind
+            [questKeys.requiredRaces] = raceIDs.NIGHT_ELF,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {{{4753,nil,Questie.ICON_TYPE_TALK}}},
         },
         [99206] = { -- Swift as the Wind
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {{{4732,nil,Questie.ICON_TYPE_TALK}}},
         },
         [99207] = { -- Swift as the Wind
+            [questKeys.requiredRaces] = raceIDs.GNOME,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {{{7954,nil,Questie.ICON_TYPE_TALK}}},
         },
         [99208] = { -- Swift as the Wind
+            [questKeys.requiredRaces] = raceIDs.UNDEAD,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {{{4773,nil,Questie.ICON_TYPE_TALK}}},
         },
         [99209] = { -- Swift as the Wind
+            [questKeys.requiredRaces] = raceIDs.DWARF,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectives] = {{{4772,nil,Questie.ICON_TYPE_TALK}}},
         },
         [99210] = { -- An Epic Ride
             [questKeys.requiredRaces] = raceIDs.DWARF,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSpell] = 33391,
             [questKeys.objectives] = {{{276737,nil,Questie.ICON_TYPE_INTERACT},{276779,nil,Questie.ICON_TYPE_INTERACT},{276783,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [99211] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.UNDEAD,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSpell] = 33391,
             [questKeys.objectives] = {{{276793,nil,Questie.ICON_TYPE_INTERACT},{276797,nil,Questie.ICON_TYPE_INTERACT},{276796,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [99212] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.GNOME,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.startedBy] = {{7955}},
             [questKeys.finishedBy] = {{7955}},
             [questKeys.requiredSpell] = 33391,
             [questKeys.objectives] = {{{276734,nil,Questie.ICON_TYPE_INTERACT},{276735,nil,Questie.ICON_TYPE_INTERACT},{276736,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [99213] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSpell] = 33391,
             [questKeys.objectives] = {{{276785,nil,Questie.ICON_TYPE_INTERACT},{276786,nil,Questie.ICON_TYPE_INTERACT},{276787,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [99214] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.NIGHT_ELF,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSpell] = 33391,
             [questKeys.objectives] = {{{276730,nil,Questie.ICON_TYPE_INTERACT},{276731,nil,Questie.ICON_TYPE_INTERACT},{276732,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [99215] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.ORC,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSpell] = 33391,
             [questKeys.objectives] = {{{276833,nil,Questie.ICON_TYPE_INTERACT},{276805,nil,Questie.ICON_TYPE_INTERACT},{276832,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [99216] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE + raceIDs.SKYBORNE_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSpell] = 33391,
             [questKeys.objectives] = {{{265762,nil,Questie.ICON_TYPE_INTERACT},{265761,nil,Questie.ICON_TYPE_INTERACT},{265760,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [99217] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.TAUREN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSpell] = 33391,
             [questKeys.objectives] = {{{276877,nil,Questie.ICON_TYPE_INTERACT},{276876,nil,Questie.ICON_TYPE_INTERACT},{276879,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [99218] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.TROLL,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSpell] = 33391,
             [questKeys.objectives] = {{{276803,nil,Questie.ICON_TYPE_INTERACT},{276800,nil,Questie.ICON_TYPE_INTERACT},{276801,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [99233] = { -- Brawl at the Maul
             [questKeys.requiredLevel] = 55,
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.zoneOrSort] = 3217, -- The Maul
         },
         [99234] = { -- Brawl at the Maul
             [questKeys.requiredLevel] = 55,
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.zoneOrSort] = 3217, -- The Maul
         },
         [99257] = { -- A Heart of Crystal
@@ -7931,10 +8084,12 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{276789,nil,Questie.ICON_TYPE_INTERACT},{276788,nil,Questie.ICON_TYPE_INTERACT},{276790,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.requiredRaces] = raceIDs.HUMAN,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [99366] = { -- An Epic Ride
             [questKeys.requiredLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.HUMAN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSpell] = 33391,
             [questKeys.objectives] = {{{276888,nil,Questie.ICON_TYPE_INTERACT},{276890,nil,Questie.ICON_TYPE_INTERACT},{276889,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.zoneOrSort] = zoneIDs.ELWYNN_FOREST,
@@ -7942,6 +8097,7 @@ function ForeverQuestFixes:Load()
         [99367] = { -- An Epic Ride
             [questKeys.requiredLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.HUMAN,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSpell] = 33391,
             [questKeys.objectives] = {{{276891,nil,Questie.ICON_TYPE_INTERACT},{276893,nil,Questie.ICON_TYPE_INTERACT},{276892,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.zoneOrSort] = zoneIDs.ELWYNN_FOREST,

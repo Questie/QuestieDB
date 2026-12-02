@@ -198,6 +198,9 @@ function ForeverNpcFixes:Load()
         [4787] = { -- Argent Guard Thaelrid
             [npcKeys.npcFlags] = npcFlags.REPAIR + npcFlags.QUEST_GIVER,
         },
+        [4841] = { -- Deadmire
+            -- [npcKeys.waypoints] = {}, -- TODO
+        },
         [4949] = { -- Thrall
             [npcKeys.questEnds_add] = {93739},
         },
@@ -796,6 +799,9 @@ function ForeverNpcFixes:Load()
         },
         [253092] = { -- Alba Fairmoon
             [npcKeys.spawns] = {[zoneIDs.WESTFALL] = {{52.48,52.97}}},
+        },
+        [253096] = { -- Halea
+            [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{35.46,92.23}}},
         },
         [253195] = { -- Al'Aketh Preacher
             [npcKeys.friendlyToFaction] = {}, -- Clear incorrect trace data. These are hostile
