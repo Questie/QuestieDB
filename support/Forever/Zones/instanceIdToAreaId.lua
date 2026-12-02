@@ -131,10 +131,15 @@ ZoneDB.instanceIdToAreaId = {
     [2902] = 16295, -- The Scarab Dais
     [2921] = 16394, -- Naxxramas
     [2959] = 16544, -- City of Dalaran
+    [2970] = 16550, -- The Drowned City
+    [2974] = 16554, -- Blackmaw Hold
+    [2994] = 16620, -- Alcaz Prison
     [2997] = 16606, -- Darkspear Islands
     [2998] = 16732, -- Excavation Site: Wetlands
     [2999] = 16611, -- Ruins of Lordaeron
+    [3001] = 16667, -- The Shaper's Terrace
     [3005] = 16653, -- Battle for Gilneas
+    [3039] = 16842, -- Krol'dok Stronghold
     [3065] = 16919, -- The Hall of Thanes
     [3109] = 17191, -- Manor Mistmantle
 }
