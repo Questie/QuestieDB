@@ -8473,9 +8473,13 @@ function ForeverQuestFixes:LoadDynamic()
         [92867] = { -- Ground to Keep
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.requiredClasses] = classIDs.ROGUE,
+            [questKeys.parentQuest] = 96786,
         },
         [93862] = { -- Crate Return
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
+        },
+        [96786] = { -- The Syndicate Sting
+            [questKeys.childQuests] = {92867},
         },
         [97286] = { -- Research Access
             [questKeys.startedBy] = {{211022}},
