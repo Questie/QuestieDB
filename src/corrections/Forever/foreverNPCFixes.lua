@@ -948,6 +948,15 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
         },
+        [255703] = { -- Naria
+            [npcKeys.npcFlags] = npcFlags.VENDOR,
+        },
+        [255704] = { -- Arondel
+            [npcKeys.npcFlags] = npcFlags.VENDOR,
+        },
+        [255705] = { -- Kerelle
+            [npcKeys.npcFlags] = npcFlags.VENDOR,
+        },
         [255707] = { -- Zarla Ober
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,

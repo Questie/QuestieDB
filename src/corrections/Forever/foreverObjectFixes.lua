@@ -424,6 +424,16 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{51.4,67.5},{51.5,67.6},{51.9,65.6},{51.9,67.1},{52.8,64.8},{52.9,66.1}}}, -- WIP
             [objectKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
         },
+        [617854] = { -- Forge
+            [objectKeys.name] = "Forge",
+            [objectKeys.spawns] = {[zoneIDs.SHEN_DRALAS] = {{41.89,78.95}}},
+            [objectKeys.zoneID] = zoneIDs.SHEN_DRALAS,
+        },
+        [617856] = { -- Blacksmith's Anvil
+            [objectKeys.name] = "Blacksmith's Anvil",
+            [objectKeys.spawns] = {[zoneIDs.SHEN_DRALAS] = {{42,78.93}}},
+            [objectKeys.zoneID] = zoneIDs.SHEN_DRALAS,
+        },
         [617674] = { -- Arvensus Shadowsong
             [objectKeys.name] = "Arvensus Shadowsong",
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{40.98,64.09}}},

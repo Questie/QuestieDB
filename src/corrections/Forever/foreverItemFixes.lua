@@ -13,6 +13,17 @@ function ForeverItemFixes:Load()
         [159] = { -- Refreshing Spring Water
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255704},
+        },
+        [414] = { -- Dalaran Sharp
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255703},
+        },
+        [422] = { -- Dwarven Mild
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255703},
         },
         [750] = { -- Tough Wolf Meat
             [itemKeys.npcDrops_remove] = {238425,238426,238427,247809},
@@ -26,19 +37,164 @@ function ForeverItemFixes:Load()
         [915] = { -- Red Silk Bandana
             [itemKeys.npcDrops_remove] = {234979},
         },
+        [1179] = { -- Ice Cold Milk
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255704},
+        },
+        [1205] = { -- Melon Juice
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255704},
+        },
+        [1645] = { -- Moonberry Juice
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255704},
+        },
+        [1707] = { -- Stormwind Brie
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255703},
+        },
+        [1708] = { -- Sweet Nectar
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255704},
+        },
+        [2070] = { -- Darnassian Bleu
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255703},
+        },
         [2320] = { -- Coarse Thread
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [2321] = { -- Fine Thread
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [2325] = { -- Black Dye
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [2604] = { -- Red Dye
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [2678] = { -- Mild Spices
+            [itemKeys.vendors_add] = {255701},
+        },
+        [2692] = { -- Hot Spices
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [2880] = { -- Weak Flux
+            [itemKeys.vendors_add] = {255701},
+        },
+        [2901] = { -- Mining Pick
+            [itemKeys.vendors_add] = {255701},
+        },
+        [2928] = { -- Dust of Decay
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
         },
         [3371] = { -- Empty Vial
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [3372] = { -- Leaded Vial
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [3466] = { -- Strong Flux
+            [itemKeys.vendors_add] = {255701},
+        },
+        [3713] = { -- Soothing Spices
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
         },
         [3825] = { -- Elixir of Lesser Fortitude
             [itemKeys.name] = "Elixir of Lesser Fortitude",
         },
         [3830] = { -- Recipe: Elixir of Lesser Fortitude
             [itemKeys.name] = "Recipe: Elixir of Lesser Fortitude",
+        },
+        [3857] = { -- Coal
+            [itemKeys.vendors_add] = {255701},
+        },
+        [3927] = { -- Fine Aged Cheddar
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255703},
+        },
+        [4289] = { -- Salt
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [4291] = { -- Silken Thread
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [4340] = { -- Gray Dye
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [4341] = { -- Yellow Dye
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [4342] = { -- Purple Dye
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [4399] = { -- Wooden Stock
+            [itemKeys.vendors_add] = {255701},
+        },
+        [4400] = { -- Heavy Stock
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [4536] = { -- Shiny Red Apple
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255703},
+        },
+        [4537] = { -- Tel'Abim Banana
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255703},
+        },
+        [4538] = { -- Snapvine Watermelon
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255703},
+        },
+        [4539] = { -- Goldenbark Apple
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255703},
+        },
+        [4602] = { -- Moon Harvest Pumpkin
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255703},
         },
         [4871] = { -- Searing Collar
             [itemKeys.npcDrops_remove] = {232994},
@@ -58,14 +214,56 @@ function ForeverItemFixes:Load()
         [5805] = { -- Heart of Zeal
             [itemKeys.npcDrops_remove] = {245507},
         },
+        [6217] = { -- Copper Rod
+            [itemKeys.vendors_add] = {255701},
+        },
+        [6256] = { -- Fishing Pole
+            [itemKeys.vendors_add] = {255701},
+        },
         [6529] = { -- Shiny Bauble
-            [itemKeys.npcDrops] = {}, -- only show vendors
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
         },
         [6530] = { -- Nightcrawlers
-            [itemKeys.npcDrops] = {}, -- only show vendors
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [6532] = { -- Bright Baubles
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
         },
         [6889] = { -- Small Egg
             [itemKeys.npcDrops_add] = {251261,251284,251291},
+        },
+        [7005] = { -- Skinning Knife
+            [itemKeys.vendors_add] = {255701},
+        },
+        [8343] = { -- Heavy Silken Thread
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [8766] = { -- Morning Glory Dew
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255704},
+        },
+        [8925] = { -- Crystal Vial
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255701},
+        },
+        [8932] = { -- Alterac Swiss
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255703},
+        },
+        [8953] = { -- Deep Fried Plantains
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.vendors_add] = {255703},
         },
         [9299] = { -- Thermaplugg's Safe Combination
             [itemKeys.npcDrops] = {7800},
@@ -198,6 +396,18 @@ function ForeverItemFixes:Load()
         },
         [260347] = { -- Tattered Journal
             [itemKeys.startQuest] = 93644,
+        },
+        [260629] = { -- Spectral Spirits
+            [itemKeys.vendors_add] = {255705},
+        },
+        [260631] = { -- Arcane Wine
+            [itemKeys.vendors_add] = {255705},
+        },
+        [260632] = { -- Slushberry Brandy
+            [itemKeys.vendors_add] = {255705},
+        },
+        [260633] = { -- Sip of Lemonale
+            [itemKeys.vendors_add] = {255705},
         },
         [260883] = { -- Enchanted Gyrozephyr
             [itemKeys.objectDrops_remove] = {618329},
