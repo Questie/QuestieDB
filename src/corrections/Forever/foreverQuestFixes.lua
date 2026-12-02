@@ -6362,7 +6362,8 @@ function ForeverQuestFixes:Load()
         [97663] = { -- Supplies and Studies
             [questKeys.objectives] = {nil,{{668003},{668004}},{{278515}}},
         },
-        [97821] = {
+        [97821] = { -- Mirage Mirror
+            [questKeys.startedBy] = {nil,nil,{278744}},
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [97883] = {
@@ -6843,9 +6844,6 @@ function ForeverQuestFixes:Load()
         [97979] = { -- The Goddess Provides
             [questKeys.preQuestSingle] = {456},
             [questKeys.objectives] = {nil,nil,nil,nil,nil,{{1259799},{20580}}},
-        },
-        [97821] = { -- Mirage Mirror
-            [questKeys.startedBy] = {nil,nil,{278744}},
         },
         [97986] = { -- Argent Arbiter
             [questKeys.requiredLevel] = 53,
