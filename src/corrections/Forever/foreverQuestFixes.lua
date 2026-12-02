@@ -1046,6 +1046,15 @@ function ForeverQuestFixes:Load()
         [80411] = { -- The Talisman of Kazdor
             [questKeys.preQuestSingle] = {80526},
         },
+        [80453] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [80454] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [80455] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [80526] = { -- Fool Me Twice
             [questKeys.nextQuestInChain] = 80411,
         },
@@ -1055,6 +1064,9 @@ function ForeverQuestFixes:Load()
         [81764] = { -- The Mysterious Merchant
             [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{221575,nil,Questie.ICON_TYPE_INTERACT}}},
+        },
+        [81885] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [81900] = { -- The Burning Beast
             [questKeys.nextQuestInChain] = 81917,
@@ -1122,6 +1134,12 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.objectives] = {nil,nil,{{220353}}},
         },
+        [82062] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [82135] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [82208] = { -- Greater Friend of the Library
             [questKeys.startedBy] = {{211022,211033}},
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -1161,6 +1179,21 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {84138},
             [questKeys.nextQuestInChain] = 84211,
+        },
+        [84151] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [84153] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [84163] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [84166] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [84171] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [84197] = { -- Saving the Best for Last
             [questKeys.name] = "Saving the Best for Last",
@@ -1223,6 +1256,12 @@ function ForeverQuestFixes:Load()
         },
         [84332] = { -- A Thane's Gratitude
             [questKeys.requiredRaces] = raceIDs.NONE,
+        },
+        [84377] = { -- End of the Dark Horde
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [84394] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [84395] = { -- Undead Potatoes
             [questKeys.name] = "Undead Potatoes",
@@ -1327,6 +1366,9 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {86746},
             [questKeys.zoneOrSort] = zoneIDs.AZSHARA,
         },
+        [86752] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [86758] = { -- Twisting the Knife
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
@@ -1334,19 +1376,52 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.requiredSkill] = {profKeys.MINING, 1},
         },
+        [86777] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [86791] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [86792] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [86796] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [86797] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [86798] = { -- Timbermaw Reinforcements
             [questKeys.requiredLevel] = 47,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = 1769, -- Blackmaw Hold (outside), used to be "Timbermaw Hold" in Era
+        },
+        [86799] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [86804] = { -- An Unlikely Source
             [questKeys.requiredLevel] = 47,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.AZSHARA,
         },
+        [86812] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [86813] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [86814] = { -- Blackmaw Counter-Offensive
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.nextQuestInChain] = 92065,
+        },
+        [86925] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [86926] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [86927] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [87288] = { -- Soft Saber Pelts
             [questKeys.reputationReward] = {{factionIDs.DARNASSUS, 100},{factionIDs.GNOMEREGAN_EXILES, 25},{factionIDs.ALLIANCE, 25},{factionIDs.IRONFORGE, 25},{factionIDs.STORMWIND, 25}},
@@ -1433,6 +1508,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [90647] = { -- The Staff of the Mountain
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestGroup] = {92317,92335,92500},
         },
         [90750] = { -- More Work?
@@ -1449,6 +1525,9 @@ function ForeverQuestFixes:Load()
         },
         [90854] = { -- Leather for Inclement Weather
             [questKeys.preQuestSingle] = {92449,95026},
+        },
+        [90865] = { -- Eyes of the Watchers
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [90902] = { -- Rediscovering the Light
             [questKeys.preQuestSingle] = {364},
@@ -1500,6 +1579,9 @@ function ForeverQuestFixes:Load()
         [91548] = { -- Vek'zol
             [questKeys.preQuestSingle] = {91547},
         },
+        [91564] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [91569] = { -- Blue Gold
             [questKeys.nextQuestInChain] = 91685,
         },
@@ -1525,9 +1607,11 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [91697] = { -- Meet the Elders
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93831},
         },
         [91698] = { -- Barkskin Breakout
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.nextQuestInChain] = 91696,
         },
         [91723] = { -- Delicate Instruments
@@ -1581,6 +1665,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+        },
+        [91755] = { -- Leaves to Ligatures
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [91758] = { -- Follow That Kobold!
             [questKeys.preQuestSingle] = {91752},
@@ -1642,6 +1729,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 55,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.zoneOrSort] = zoneIDs.BLASTED_LANDS,
+        },
+        [91883] = { -- Spear of the Skylord
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [91899] = { -- A Sealed Crate
             [questKeys.questLevel] = 60,
@@ -1722,6 +1812,9 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {91920},
             [questKeys.nextQuestInChain] = 425,
         },
+        [91923] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [91952] = { -- The Source of the Corruption
             [questKeys.requiredLevel] = 55,
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -1734,6 +1827,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [92009] = { -- Crate Expectations
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {92008},
             [questKeys.nextQuestInChain] = 92011,
         },
@@ -1751,7 +1845,11 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 92014,
         },
         [92016] = { -- Rootwork
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {92017},
+        },
+        [92017] = { -- Cleansing Winds
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [92020] = { -- Hol'anyee's Big Book of Big Lizards
             [questKeys.requiredLevel] = 55,
@@ -1768,6 +1866,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {86814},
         },
         [92066] = { -- The Twin Bears
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
         },
         [92067] = { -- Feeding Time!
@@ -1785,8 +1884,17 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
         },
+        [92094] = { -- Rocket Gnomes
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [92100] = { -- Anywhere But Here
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [92101] = { -- Lifted by Legacy
             [questKeys.preQuestSingle] = {96550},
+        },
+        [92102] = { -- Praise
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [92109] = { -- My First Alchemy Set
             [questKeys.requiredSkill] = {profKeys.ALCHEMY, 1},
@@ -1814,9 +1922,11 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [92169] = { -- Paying Back the Pact
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {90647},
         },
         [92171] = { -- Taking to New Heights
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93773},
             [questKeys.nextQuestInChain] = 92500,
         },
@@ -1827,10 +1937,12 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [92328] = { -- Siegecraft
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {92011},
             [questKeys.nextQuestInChain] = 92329,
         },
         [92329] = { -- Drum Up Trouble
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {92328},
         },
         [92335] = { -- Ashes of the Legion Ascent
@@ -2011,6 +2123,9 @@ function ForeverQuestFixes:Load()
         },
         [92532] = { -- The Warrior's Path
             [questKeys.preQuestSingle] = {92461},
+        },
+        [92533] = { -- Twisted Tools
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [92550] = { -- Havoc in the Highlands
             [questKeys.preQuestSingle] = {92528},
@@ -2349,6 +2464,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {nil,nil,{{255007},{4363},{4405}}},
         },
         [92914] = { -- Strange Pylons
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.nextQuestInChain] = 96010,
             [questKeys.objectives] = {nil,{{577959},{577960}}},
         },
@@ -2359,6 +2475,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [92959] = { -- The Dying Ancients
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {91770},
         },
         [92960] = { -- Siphoned Ephemeral Essence
@@ -2556,6 +2673,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {93394},
         },
         [93362] = { -- What They've Done to My Peonies
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93341},
         },
         [93383] = { -- Contents Under Pressure
@@ -2566,11 +2684,13 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {93016},
         },
         [93404] = { -- Rot and Regret
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93594},
             [questKeys.nextQuestInChain] = 93601,
             [questKeys.objectives] = {{{254674,nil,Questie.ICON_TYPE_INTERACT}},nil,{{258296}}},
         },
         [93406] = { -- Unfrozen Deliveries
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93197},
         },
         [93407] = { -- A Thorn in the Paw
@@ -2578,6 +2698,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.nextQuestInChain] = 93547,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+        },
+        [93422] = { -- Blackthorne Blackout
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [93429] = { -- Blood of My Blood
             [questKeys.objectives] = {nil,nil,nil,nil,{{{759,760,761,762,763,1106},759}}},
@@ -2587,6 +2710,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {94841,94895,94930},
         },
         [93444] = { -- Bait the Beast
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{264867}},nil,{{274162}}},
             [questKeys.requiredSourceItems] = {274151},
@@ -2620,12 +2744,20 @@ function ForeverQuestFixes:Load()
         [93510] = { -- Wake Memories
             [questKeys.preQuestSingle] = {96550},
         },
+        [93521] = { -- Challenger of the Gods
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [93546] = { -- Spectral Iron Ore
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93450},
             [questKeys.nextQuestInChain] = 96060,
         },
         [93547] = { -- A Thorny Solution
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93407},
+        },
+        [93551] = { -- Praise
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [93552] = { -- Harvesting Windstones
             [questKeys.preQuestSingle] = {92461},
@@ -2661,6 +2793,7 @@ function ForeverQuestFixes:Load()
             [questKeys.triggerEnd] = {"Confront Lorthuna", {[zoneIDs.SWAMP_OF_SORROWS] = {{26,31.5}}}},
         },
         [93594] = { -- Word of the Woods
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93341},
             [questKeys.nextQuestInChain] = 93404,
         },
@@ -2672,16 +2805,24 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.SHEN_DRALAS,
         },
         [93604] = { -- Agamaggan's Blood
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93601},
             [questKeys.nextQuestInChain] = 93606,
         },
         [93606] = { -- Not on Squealing Terms
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93604},
             [questKeys.nextQuestInChain] = 93609,
         },
         [93609] = { -- Forlorn Necklace
             [questKeys.startedBy] = {nil,nil,{260247}},
             [questKeys.preQuestSingle] = {93606},
+        },
+        [93609] = { -- Forlorn Necklace
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [93615] = { -- Kits and Cats
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [93617] = { -- Prey and Predator
             [questKeys.requiredLevel] = 54,
@@ -2758,6 +2899,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {95568},
         },
         [93759] = { -- The Bounty of Nature
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestGroup] = {94479,95568,95569},
         },
         [93773] = { -- The Pact
@@ -2781,6 +2923,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [93825] = { -- Barkbound Blessings
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {91697},
         },
         [93826] = { -- Deal Dread to Deadwood
@@ -2815,6 +2958,9 @@ function ForeverQuestFixes:Load()
         [93833] = { -- Wicked Wisdom
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
+        [93834] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [93835] = { -- Confront Lorthuna
             [questKeys.preQuestSingle] = {93958},
             [questKeys.nextQuestInChain] = 94369,
@@ -2833,6 +2979,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{252476,nil,Questie.ICON_TYPE_TALK}}},
         },
         [93848] = { -- Work Well Done
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {92833},
         },
         [93862] = { -- Crate Return
@@ -2869,6 +3016,9 @@ function ForeverQuestFixes:Load()
         [93951] = { -- A Little Beauty
             [questKeys.preQuestSingle] = {92514,93461},
             [questKeys.requiredRaces] = raceIDs.NONE,
+        },
+        [93952] = { -- Balance Through Strength
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [93958] = { -- The Inner Sanctum
             [questKeys.preQuestSingle] = {92947},
@@ -4508,6 +4658,9 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {95261},
             [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Use the Big Ball o' Bait"),0,{{"object",630533}}}},
         },
+        [95273] = { -- Water of Hyjal
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [95278] = { -- It Is Time, Brother...
             [questKeys.preQuestSingle] = {94768},
             [questKeys.nextQuestInChain] = 94968,
@@ -4564,7 +4717,11 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [95316] = { -- The Experimental Method
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestGroup] = {95380,96262},
+        },
+        [95317] = { -- Notation, Notation, Notation
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [95318] = { -- Taste of Ash
             [questKeys.requiredLevel] = 54,
@@ -4574,6 +4731,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [95319] = { -- Crystalline Collection
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {95318},
         },
         [95320] = { -- A Curious Question
@@ -4624,9 +4782,11 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [95379] = { -- A Revenge So Sweet
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {95319},
         },
         [95380] = { -- A Prolific Source
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {95317},
         },
         [95383] = { -- Shipping and Handling
@@ -4758,6 +4918,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
+        [95599] = { -- The Old Key
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [95601] = { -- The Purple Ones
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE, -- wowhead
             [questKeys.preQuestSingle] = {95417},
@@ -4772,6 +4935,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 95613,
         },
         [95611] = { -- Rites of Respect
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93759},
         },
         [95613] = { -- Keeping the Light On
@@ -4819,11 +4983,17 @@ function ForeverQuestFixes:Load()
         [95748] = { -- The Gurubashi Legends of Old
             [questKeys.preQuestSingle] = {629},
         },
+        [95753] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [95766] = { -- Fine Feathered Friend
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {91770},
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+        },
+        [95769] = { -- Threading a Solution
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [95770] = { -- Locating the Lost City
             [questKeys.preQuestSingle] = {95748},
@@ -5036,6 +5206,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96003] = { -- Drawing Down the Malevolent
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {92960},
             [questKeys.nextQuestInChain] = 96025,
         },
@@ -5154,6 +5325,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {97901,97917,97929,97940,97953,98284,98286},
         },
         [96060] = { -- Tempered Expectations
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93546},
         },
         [96063] = { -- Gaseous Gold
@@ -5164,6 +5336,12 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {96063},
             [questKeys.objectives] = {{{263369}}},
+        },
+        [96075] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [96076] = { -- In Demand - Ancient Elven Curiosities
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [96077] = { -- Belle's Ring
             [questKeys.preQuestSingle] = {94832},
@@ -5302,10 +5480,15 @@ function ForeverQuestFixes:Load()
             [questKeys.availableUntilCompleted] = 94373,
         },
         [96246] = { -- Blackmaw Pouches
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {97327},
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
         },
+        [96252] = { -- Tarnished Treasures
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [96255] = { -- Amalgamated Marrow
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {96435},
             [questKeys.nextQuestInChain] = 96322,
         },
@@ -5316,6 +5499,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {96259},
         },
         [96262] = { -- Prickly Pinecones
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {95317},
         },
         [96264] = { -- Elemental Aid
@@ -5339,6 +5523,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [96303] = { -- Memory Mist
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93584},
         },
         [96321] = { -- The Dying God
@@ -5348,6 +5533,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [96322] = { -- A Revenge Now Bitter
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.objectives] = {{{263757,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.preQuestSingle] = {96255},
         },
@@ -5370,6 +5556,7 @@ function ForeverQuestFixes:Load()
         },
         [96337] = { -- More Valuable Than Gold
             [questKeys.startedBy] = {{264770}}, -- TODO sure hope it's this one
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {96335},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
             [questKeys.objectives] = {nil,{{653847}}},
@@ -5436,6 +5623,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 96392,
         },
         [96435] = { -- A Fitting End
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {nil,{{652449}}},
             [questKeys.preQuestSingle] = {95378},
@@ -5448,6 +5636,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {96494},
         },
         [96550] = { -- Battle Recall
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {92100},
         },
         [96558] = { -- Soldier's Solace
@@ -5578,6 +5767,9 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.objectives] = {{{3067,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.exclusiveTo] = {96626,96629,96634,96646,96655,96658},
+        },
+        [96666] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [96676] = { -- Unsealing Blackthorne Pact
             [questKeys.preQuestSingle] = {96529},
@@ -5711,6 +5903,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [96931] = { -- Heading Up the Mountain
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {96930},
         },
         [96939] = { -- The Balance of Life and Death
@@ -5762,6 +5955,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{267226,nil,Questie.ICON_TYPE_INTERACT},{267227,nil,Questie.ICON_TYPE_INTERACT},{267216,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [96983] = { -- Yashiro's Windwalk
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {96959},
         },
         [96984] = { -- Heart of Disruption
@@ -5816,6 +6010,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [97010] = { -- Blind Vengeance
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {97009},
         },
         [97017] = { -- Your First Riding Ram
@@ -5907,11 +6102,32 @@ function ForeverQuestFixes:Load()
         [97173] = { -- Blackmaw Magic
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
         },
+        [97176] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [97178] = { -- Ott of Tarren Mill
             [questKeys.requiredLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.requiredClasses] = classIDs.PALADIN,
             [questKeys.zoneOrSort] = sortKeys.PALADIN,
+        },
+        [97180] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [97182] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [97183] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [97184] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [97185] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [97186] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [97188] = { -- Learning to Ride
             [questKeys.exclusiveTo] = {97018,97074,97170,97194,97200,97203,97204,97205},
@@ -6062,6 +6278,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {97249},
         },
         [97327] = { -- Blackmaw Pouches
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
         },
         [97329] = { -- Where's the Key?
@@ -6117,6 +6334,9 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {nil,{{665373}},{{278078}}},
             [questKeys.requiredSourceItems] = {278079,278080,278081,278083},
         },
+        [97490] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [97530] = { -- Dunemaul Dues
             [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
         },
@@ -6130,6 +6350,9 @@ function ForeverQuestFixes:Load()
         [97539] = { -- Silky Sutures
             [questKeys.nextQuestInChain] = 92519, -- TODO probably also needs First Aid
         },
+        [97540] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [97583] = { -- WRIGGLE.
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
@@ -6138,6 +6361,12 @@ function ForeverQuestFixes:Load()
         },
         [97663] = { -- Supplies and Studies
             [questKeys.objectives] = {nil,{{668003},{668004}},{{278515}}},
+        },
+        [97821] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [97883] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [97894] = { -- Business in Auberdine
             [questKeys.breadcrumbForQuestId] = 982,
@@ -6706,6 +6935,9 @@ function ForeverQuestFixes:Load()
         [98197] = { -- Spoils of War
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
+        [98205] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [98208] = { -- Bloom of the Heavens
             [questKeys.requiredLevel] = 22,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
@@ -6714,6 +6946,9 @@ function ForeverQuestFixes:Load()
         [98209] = { -- Bloom of the Heavens
             [questKeys.preQuestSingle] = {98208},
             [questKeys.zoneOrSort] = zoneIDs.WETLANDS,
+        },
+        [98215] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [98216] = { -- Understanding Our Present
             [questKeys.preQuestSingle] = {299},
@@ -6726,6 +6961,9 @@ function ForeverQuestFixes:Load()
         },
         [98230] = { -- This Land Was Their Land
             [questKeys.preQuestGroup] = {474,98223},
+        },
+        [98231] = {
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [98233] = { -- Sword in the Slime
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE, -- wowhead
@@ -6941,6 +7179,7 @@ function ForeverQuestFixes:Load()
         },
         [98462] = { -- Shroud of the Winter Wilds
             [questKeys.name] = "Shroud of the Winter Wilds",
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {92859},
         },
         [98476] = { -- More Unstable Magic
@@ -7708,6 +7947,12 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{276891,nil,Questie.ICON_TYPE_INTERACT},{276893,nil,Questie.ICON_TYPE_INTERACT},{276892,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.zoneOrSort] = zoneIDs.ELWYNN_FOREST,
         },
+        [99366] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
+        [99367] = { -- An Epic Ride
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
+        },
         [99411] = { -- Kyle's Gone Missing!
             [questKeys.name] = "Kyle's Gone Missing!",
             [questKeys.startedBy] = {{277182}},
@@ -7729,6 +7974,9 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {6402},
             [questKeys.exclusiveTo] = {6403},
             [questKeys.zoneOrSort] = zoneIDs.STORMWIND_CITY,
+        },
+        [99670] = { -- Return to Jereman
+            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
         [100282] = { -- Again Into the Great Ossuary
             [questKeys.requiredLevel] = 60,
