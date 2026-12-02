@@ -3094,6 +3094,7 @@ function ForeverQuestFixes:Load()
         },
         [94007] = { -- Taming the Beast
             [questKeys.requiredClasses] = classIDs.HUNTER,
+            [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE + raceIDs.SKYBORNE_HORDE,
         },
         [94013] = { -- Taming the Beast
             [questKeys.requiredClasses] = classIDs.HUNTER,
