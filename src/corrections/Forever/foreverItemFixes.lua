@@ -397,6 +397,9 @@ function ForeverItemFixes:Load()
         [260347] = { -- Tattered Journal
             [itemKeys.startQuest] = 93644,
         },
+        [260452] = { -- Courier's Shipment
+            [itemKeys.npcDrops] = {255831},
+        },
         [260629] = { -- Spectral Spirits
             [itemKeys.vendors_add] = {255705},
         },

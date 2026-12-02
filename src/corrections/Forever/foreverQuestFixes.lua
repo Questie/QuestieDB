@@ -2455,6 +2455,9 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {92840},
             [questKeys.nextQuestInChain] = 93320,
         },
+        [92867] = { -- Ground to Keep
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+        },
         [92871] = { -- In Service of Zephras
             [questKeys.preQuestSingle] = {93746},
             [questKeys.nextQuestInChain] = 93320,
@@ -8466,6 +8469,10 @@ function ForeverQuestFixes:LoadDynamic()
         },
         [91907] = { -- A Sealed Crate
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
+        },
+        [92867] = { -- Ground to Keep
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.ROGUE,
         },
         [93862] = { -- Crate Return
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
