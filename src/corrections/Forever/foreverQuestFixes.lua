@@ -513,6 +513,12 @@ function ForeverQuestFixes:Load()
         [5725] = { -- The Power to Destroy...
             [questKeys.startedBy_remove] = {nil,{658924}},
         },
+        [6031] = { -- Runecloth
+            [questKeys.zoneOrSort] = BLACKMAW_HOLD_AZSHARA,
+        },
+        [6032] = { -- Sacred Cloth
+            [questKeys.zoneOrSort] = BLACKMAW_HOLD_AZSHARA,
+        },
         [6063] = { -- Taming the Beast
             [questKeys.exclusiveTo] = {94013},
         },
@@ -629,6 +635,21 @@ function ForeverQuestFixes:Load()
         },
         [8414] = { -- Dispelling Evil
             [questKeys.preQuestSingle] = {},
+        },
+        [8461] = { -- Deadwood of the North
+            [questKeys.zoneOrSort] = BLACKMAW_HOLD_AZSHARA,
+        },
+        [8464] = { -- Winterfall Activity
+            [questKeys.zoneOrSort] = BLACKMAW_HOLD_AZSHARA,
+        },
+        [8481] = { -- The Root of All Evil
+            [questKeys.zoneOrSort] = BLACKMAW_HOLD_AZSHARA,
+        },
+        [8484] = { -- The Brokering of Peace
+            [questKeys.zoneOrSort] = BLACKMAW_HOLD_AZSHARA,
+        },
+        [8485] = { -- The Brokering of Peace
+            [questKeys.zoneOrSort] = BLACKMAW_HOLD_AZSHARA,
         },
         [8551] = { -- The Captain's Chest
             [questKeys.exclusiveTo] = {614},
@@ -1394,7 +1415,7 @@ function ForeverQuestFixes:Load()
         [86798] = { -- Timbermaw Reinforcements
             [questKeys.requiredLevel] = 47,
             [questKeys.requiredRaces] = raceIDs.NONE,
-            [questKeys.zoneOrSort] = 1769, -- Blackmaw Hold (outside), used to be "Timbermaw Hold" in Era
+            [questKeys.zoneOrSort] = BLACKMAW_HOLD_AZSHARA,
         },
         [86799] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -5362,6 +5383,7 @@ function ForeverQuestFixes:Load()
         [96060] = { -- Tempered Expectations
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93546},
+            [questKeys.objectives] = {nil,nil,nil,nil,{{{255174,255207,263681},255174}}},
         },
         [96063] = { -- Gaseous Gold
             [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
