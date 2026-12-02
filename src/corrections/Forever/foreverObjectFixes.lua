@@ -621,6 +621,9 @@ function ForeverObjectFixes:Load()
         [693674] = { -- Abandoned Dagger
             [objectKeys.spawns] = {[zoneIDs.DUROTAR] = {{58.85,44.35}}},
         },
+        [629065] = { -- Enchanted Silver Ingot
+            [objectKeys.spawns] = {[zoneIDs.SHADOWFANG_KEEP]={{-1,-1}}},
+        },
         [629425] = { -- Cannon Ammunition
             [objectKeys.name] = "Cannon Ammunition",
             [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{88.27,25.77}}},
