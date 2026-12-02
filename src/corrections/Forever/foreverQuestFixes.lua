@@ -7946,12 +7946,6 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{276891,nil,Questie.ICON_TYPE_INTERACT},{276893,nil,Questie.ICON_TYPE_INTERACT},{276892,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.zoneOrSort] = zoneIDs.ELWYNN_FOREST,
         },
-        [99366] = { -- An Epic Ride
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
-        },
-        [99367] = { -- An Epic Ride
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
-        },
         [99411] = { -- Kyle's Gone Missing!
             [questKeys.name] = "Kyle's Gone Missing!",
             [questKeys.startedBy] = {{277182}},
