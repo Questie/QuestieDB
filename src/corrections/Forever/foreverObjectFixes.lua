@@ -157,6 +157,9 @@ function ForeverObjectFixes:Load()
         [417353] = { -- Extinguished Campfire
             [objectKeys.name] = "Extinguished Campfire",
         },
+        [418855] = { -- Illari's Loot Cache
+            [objectKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{94.07,69.44}}},
+        },
         [420054] = { -- Rowboat
             [objectKeys.name] = "Rowboat",
             [objectKeys.zoneID] = zoneIDs.ARATHI_HIGHLANDS,

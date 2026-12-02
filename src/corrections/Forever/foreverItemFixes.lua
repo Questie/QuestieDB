@@ -181,6 +181,9 @@ function ForeverItemFixes:Load()
         [254547] = { -- Molsen Farm Water Sample
             [itemKeys.objectDrops] = {460006},
         },
+        [254840] = { -- Imbued Tears
+            [itemKeys.vendors] = {5398},
+        },
         [254871] = { -- Bloody Note
             [itemKeys.objectDrops] = {617704},
         },
