@@ -197,7 +197,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.questEnds_add] = {84395,84396,84397,84398,84399,84400,84401,84402},
         },
         [5600] = { -- Khan Dez'hepah
-            [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{72.94,46.68}}},
+            [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{74.71,48.84},{73.34,41.63},{72.94,46.68}}},
         },
         [5640] = { -- Keldran
             [npcKeys.waypoints] = {},

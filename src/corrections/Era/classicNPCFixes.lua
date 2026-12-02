@@ -1104,7 +1104,7 @@ function QuestieNPCFixes:Load()
             [npcKeys.waypoints] = {},
         },
         [5600] = { -- Khan Dez'hepah
-            [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{73.2,41.8},{73.4,43},{74,43.6},{74.4,44.8},{73.6,46.6},{73,47.8},{74.6,48.8}}},
+            [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{74.71,48.84},{73.34,41.63},{72.94,46.68}}},
         },
         [5640] = { -- Keldran
             [npcKeys.waypoints] = {},
