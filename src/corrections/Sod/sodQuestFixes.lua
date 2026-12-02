@@ -766,7 +766,7 @@ function SeasonOfDiscovery:LoadQuests()
         [79242] = { -- No Honor Among Thieves
             [questKeys.preQuestSingle] = {79236},
             [questKeys.zoneOrSort] = zoneIDs.DESOLACE,
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Rowboat to reach the eastern shore."), 0, {{"object", 420055}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Rowboat to reach the eastern shore."), 0, {{"object", 420054}}}},
         },
         [79298] = { -- Tempting Fate
             [questKeys.preQuestSingle] = {78914},

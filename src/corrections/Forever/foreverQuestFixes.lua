@@ -13,8 +13,10 @@ local QuestieCorrections = QuestieLoader:ImportModule("QuestieCorrections")
 local l10n = QuestieLoader:ImportModule("l10n")
 
 QuestieCorrections.itemObjectiveFirst[92682] = true
+QuestieCorrections.itemObjectiveFirst[93404] = true
 QuestieCorrections.killCreditObjectiveFirst[94489] = true
 QuestieCorrections.objectObjectiveFirst[95885] = true
+QuestieCorrections.itemObjectiveFirst[96018] = true
 QuestieCorrections.itemObjectiveFirst[97277] = true
 QuestieCorrections.itemObjectiveFirst[97485] = true
 QuestieCorrections.itemObjectiveFirst[97663] = true
@@ -901,7 +903,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.objectives] = {{{215655,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.preQuestSingle] = {79236},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Rowboat to reach the eastern shore."), 0, {{"object", 420055}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Rowboat to reach the eastern shore."), 0, {{"object", 420054}}}},
+            [questKeys.requiredSourceItems] = {212347},
         },
         [79358] = { -- Storm, Earth, and Fire
             [questKeys.preQuestSingle] = {96264},
@@ -2499,7 +2502,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
             [questKeys.preQuestSingle] = {93394},
         },
-        [93362] = {
+        [93362] = { -- What They've Done to My Peonies
             [questKeys.preQuestSingle] = {93341},
         },
         [93383] = { -- Contents Under Pressure
@@ -2509,9 +2512,10 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
             [questKeys.preQuestSingle] = {93016},
         },
-        [93404] = {
+        [93404] = { -- Rot and Regret
             [questKeys.preQuestSingle] = {93594},
             [questKeys.nextQuestInChain] = 93601,
+            [questKeys.objectives] = {{{254674,nil,Questie.ICON_TYPE_INTERACT}},nil,{{258296}}},
         },
         [93406] = { -- Unfrozen Deliveries
             [questKeys.preQuestSingle] = {93197},
@@ -2538,6 +2542,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
             [questKeys.preQuestSingle] = {93394},
             [questKeys.nextQuestInChain] = 93546,
+            [questKeys.requiredSourceItems] = {258734},
         },
         [93459] = { -- More Al'Aketh Ears
             [questKeys.preQuestSingle] = {93165},
@@ -2556,6 +2561,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {93464},
             [questKeys.nextQuestInChain] = 93678,
             [questKeys.requiredSourceItems] = {259357},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Burning Keystone"), 0, {{"object", 613843}}}},
         },
         [93510] = { -- Wake Memories
             [questKeys.preQuestSingle] = {96550},
@@ -4957,6 +4963,9 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {96010},
             [questKeys.nextQuestInChain] = 93016,
             [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
+            [questKeys.objectives] = {nil,{{577959},{577960}},{{255662}}},
+            [questKeys.requiredSourceItems] = {255667},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Gather Coalesced Mana Crystals by standing near it"), 0, {{"monster", 264149}}}},
         },
         [96025] = { -- As the Crow Flies
             [questKeys.requiredLevel] = 54,
@@ -7522,6 +7531,7 @@ function ForeverQuestFixes:Load()
         [99258] = { -- Mana Mania
             [questKeys.requiredRaces] = raceIDs.NONE, -- wowhead
             [questKeys.preQuestSingle] = {99257},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Throw the Depleted Crystal Heart into it"), 0, {{"monster", 264149}}}},
         },
         [99260] = { -- Fillion's Mission
             [questKeys.preQuestSingle] = {92850},
