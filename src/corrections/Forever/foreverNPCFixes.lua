@@ -944,6 +944,9 @@ function ForeverNpcFixes:Load()
         [255534] = { -- "Badwind" Bennic
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{50.62,34.27}}},
         },
+        [255701] = { -- Maralus
+            [npcKeys.npcFlags] = npcFlags.VENDOR,
+        },
         [255702] = { -- Blazeroar
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
@@ -963,6 +966,9 @@ function ForeverNpcFixes:Load()
         },
         [255829] = { -- Clugfist
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{64.5,14.69}}},
+        },
+        [255831] = { -- Mangled Corpse
+            [npcKeys.spawns] = {[zoneIDs.SWAMP_OF_SORROWS] = {{29.97,54.26}}},
         },
         [255892] = { -- Bonegnaw
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{65.39,19.74}}},
