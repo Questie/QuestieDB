@@ -157,7 +157,7 @@ function ForeverObjectFixes:Load()
         [417353] = { -- Extinguished Campfire
             [objectKeys.name] = "Extinguished Campfire",
         },
-        [420055] = { -- Rowboat
+        [420054] = { -- Rowboat
             [objectKeys.name] = "Rowboat",
             [objectKeys.zoneID] = zoneIDs.ARATHI_HIGHLANDS,
             [objectKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{53.7,91.9}}},
@@ -204,6 +204,9 @@ function ForeverObjectFixes:Load()
         [423901] = { -- Book
             [objectKeys.spawns] = {[zoneIDs.SWAMP_OF_SORROWS] = {{61.5,22.5}}},
             [objectKeys.questStarts] = {79953},
+        },
+        [423569] = { -- Dropped Pouch
+            [objectKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{93.83,71.43}}},
         },
         [424005] = { -- Pocket Litter
             [objectKeys.spawns] = {[zoneIDs.STONETALON_MOUNTAINS] = {{40.75,52.57}}},
@@ -384,10 +387,19 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{65.55,50.33}}},
             [objectKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
         },
+        [612179] = { -- Earth Song Splash
+            [objectKeys.spawns] = {[zoneIDs.MARAUDON] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.MARAUDON,
+        },
         [613286] = { -- Raw Windstone
             [objectKeys.name] = "Raw Windstone",
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{35.8,30.77},{39.31,27.71},{38.28,29.99},{38.55,34.39},{40.38,30.47},{42.87,28.75},{45.33,29.14},{44.27,27.28},{41.51,26.94},{43.82,25.43},{44.23,24.95},{43.48,23.85},{42.82,22.27},{41.92,23.71},{44.17,22.29},{44.98,19.78},{46.59,17.83},{48.28,19.05},{46.94,20.9},{47.19,23.55},{46.61,24.6},{49.92,24.2},{48.29,25.67},{47.4,26.43},{46.76,27.94},{48.13,29.3},{46.62,31.21}}},
             [objectKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
+        },
+        [613843] = { -- Wall of Fire
+            [objectKeys.name] = "Wall of Fire",
+            [objectKeys.spawns] = {[zoneIDs.DESOLACE] = {{80.49,76.61},{80.61,76.96}}},
+            [objectKeys.zoneID] = zoneIDs.DESOLACE,
         },
         [614679] = { -- Crest of Lordaeron
             [objectKeys.name] = "Crest of Lordaeron",
@@ -487,6 +499,10 @@ function ForeverObjectFixes:Load()
             [objectKeys.name] = "The Coldbringer's Eye",
             [objectKeys.spawns] = {[zoneIDs.RAZORFEN_DOWNS] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.RAZORFEN_DOWNS,
+        },
+        [660652] = { -- Shard of Pure Light
+            [objectKeys.spawns] = {[zoneIDs.MARAUDON] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.MARAUDON,
         },
         [660729] = { -- The Forsaken Ally
             [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{76.48,30.4}}},

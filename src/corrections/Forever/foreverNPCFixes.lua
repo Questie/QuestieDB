@@ -379,6 +379,9 @@ function ForeverNpcFixes:Load()
         [217589] = { -- Hay Weevil
             [npcKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{59.55,57.18},{61.17,55.34},{62.4,55.75},{57.17,39.61},{54.01,38.34},{30.91,26.23},{32.06,31.22},{30.55,28.42}}},
         },
+        [217590] = { -- Flesh Picker
+            [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{52.7,56.59},{52.93,59.56},{49.85,59.11},{49.87,56.03},{54.05,62.35},{51.87,57.31},{51.56,60.08},{53.52,62.1},{52.52,58.3},{50.99,58.18},{48.95,58.12}}},
+        },
         [218032] = { -- Witherbark Goliath
             [npcKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{69.6,81.57}}},
         },
@@ -1689,6 +1692,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.UNDERCITY] = {{70.03,47.31}}},
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.BARBER,
         },
+        [272633] = { -- Nuara Tremorhoof
+            [npcKeys.spawns] = {[zoneIDs.MULGORE] = {{33.46,22.64}}},
+        },
         [273264] = { -- Talisara Valewind
             [npcKeys.minLevel] = 12,
             [npcKeys.maxLevel] = 12,
@@ -1771,6 +1777,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.questEnds_add] = {99191,99192,99193,99194,99195},
         },
         [276171] = { -- Oura Stormspinner
+            [npcKeys.spawns] = {[zoneIDs.MULGORE] = {{34.19,22.45}}},
             [npcKeys.questStarts_add] = {99196,99197,99198,99199,99200},
             [npcKeys.questEnds_add] = {99196,99197,99198,99199,99200},
         },

@@ -391,12 +391,9 @@ function SeasonOfDiscovery:LoadObjects()
             },
             [objectKeys.questStarts] = {90256},
         },
-        [420055] = { -- Rowboat
+        [420054] = { -- Rowboat
             [objectKeys.zoneID] = zoneIDs.ARATHI_HIGHLANDS,
-            [objectKeys.spawns] = {
-                [zoneIDs.ARATHI_HIGHLANDS] = {{53.7,91.9}},
-                [zoneIDs.WETLANDS] = {{58.31,6.94}},
-            },
+            [objectKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{53.7,91.9}}},
         },
         [421568] = { -- Weathered Cache
             [objectKeys.questStarts] = {90231},
