@@ -939,6 +939,16 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {79364},
             [questKeys.nextQuestInChain] = 79366,
         },
+        [79362] = { -- Grant's Shield
+            [questKeys.startedBy] = {nil,nil,{281147}},
+            [questKeys.finishedBy] = {{268}},
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+        },
+        [79363] = { -- Silvia's Sword
+            [questKeys.startedBy] = {nil,nil,{281145}},
+            [questKeys.finishedBy] = {{268}},
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+        },
         [79364] = { -- Eyes on the Sky
             [questKeys.preQuestSingle] = {79360},
             [questKeys.exclusiveTo] = {98338},
@@ -1094,6 +1104,10 @@ function ForeverQuestFixes:Load()
         },
         [81917] = { -- Chains That Bind
             [questKeys.preQuestSingle] = {81900},
+        },
+        [81924] = { -- Wisdom of the Guardians
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.DRUID,
         },
         [81947] = { -- Sanguine Sorcery
             [questKeys.startedBy] = {{211022,211033},{441247}},
@@ -1400,6 +1414,9 @@ function ForeverQuestFixes:Load()
         [86777] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
+        [86784] = { -- Sticks and Bones
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+        },
         [86791] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
         },
@@ -1547,6 +1564,7 @@ function ForeverQuestFixes:Load()
         [90854] = { -- Leather for Inclement Weather
             [questKeys.preQuestSingle] = {92449,95026},
             [questKeys.requiredSkill] = {profKeys.LEATHERWORKING, 225},
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [90865] = { -- Eyes of the Watchers
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -1909,6 +1927,7 @@ function ForeverQuestFixes:Load()
         },
         [92094] = { -- Rocket Gnomes
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [92100] = { -- Anywhere But Here
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -1958,6 +1977,7 @@ function ForeverQuestFixes:Load()
         },
         [92189] = { -- Back to the Grind
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [92317] = { -- Stolen Life
             [questKeys.requiredLevel] = 54,
@@ -2162,6 +2182,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [92551] = { -- Stolen Supplies
+            [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {92528},
         },
         [92553] = { -- Restocking the Larders
@@ -2234,6 +2255,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {93320},
         },
         [92646] = { -- Confront Lorthuna
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.preQuestSingle] = {93958},
             [questKeys.nextQuestInChain] = 93836,
             [questKeys.objectives] = {},
@@ -2281,6 +2303,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {92701},
         },
         [92700] = { -- The Grand Skyseer
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.preQuestSingle] = {92579},
         },
         [92701] = { -- To Valanaar
@@ -2413,6 +2436,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {92743},
             [questKeys.nextQuestInChain] = 92844,
             [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [92842] = { -- A Cousin Abroad
             [questKeys.requiredLevel] = 55,
@@ -2427,6 +2451,7 @@ function ForeverQuestFixes:Load()
         [92846] = { -- Outcast Necromancers
             [questKeys.preQuestSingle] = {92841},
             [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [92847] = { -- Corrupting Tears
             [questKeys.preQuestGroup] = {92844,92846},
@@ -2534,6 +2559,7 @@ function ForeverQuestFixes:Load()
         [93035] = { -- Ravaging Ravagers
             [questKeys.preQuestSingle] = {93034},
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [93036] = { -- Infiltrating the Cult
             [questKeys.preQuestSingle] = {92517},
@@ -2542,6 +2568,7 @@ function ForeverQuestFixes:Load()
         [93037] = { -- Outing Outcasts
             [questKeys.preQuestSingle] = {93034},
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [93041] = { -- Facing the Truth
             [questKeys.preQuestGroup] = {93035,93037},
@@ -2552,6 +2579,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {93041},
             [questKeys.nextQuestInChain] = 93045,
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [93045] = { -- Test Your Theory
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE, -- wowhead
@@ -2565,6 +2593,7 @@ function ForeverQuestFixes:Load()
         [93062] = { -- Bone Burying
             [questKeys.preQuestSingle] = {93045},
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [93065] = { -- Prepare for Battle
             [questKeys.preQuestSingle] = {92640},
@@ -2592,10 +2621,12 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestGroup] = {93058,93062},
             [questKeys.nextQuestInChain] = 93128,
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [93125] = { -- Going Home
             [questKeys.availableStartingWith] = 93122,
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [93127] = { -- Summit Sentries
             [questKeys.requiredLevel] = 54,
@@ -4180,9 +4211,12 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {94773,94774,94775,94776,94778,94779},
         },
         [94778] = { -- Divine Grace
+            [questKeys.startedBy] = {{11406}},
+            [questKeys.finishedBy] = {{376}},
             [questKeys.exclusiveTo] = {94773,94774,94775,94776,94777,94779},
         },
         [94779] = { -- Divine Grace
+            -- [questKeys.startedBy] = {{11406}}, -- TODO who the F starts this
             [questKeys.exclusiveTo] = {94773,94774,94775,94776,94777,94778},
         },
         [94782] = { -- The Western Post
@@ -4224,9 +4258,13 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {94817,94821,94822,94823,94825,94826},
         },
         [94825] = { -- Confounding Flash
+            -- [questKeys.startedBy] = {{11406}}, -- TODO who the F starts this
+            -- [questKeys.finishedBy] = {{11406}}, -- TODO who the F ends this
             [questKeys.exclusiveTo] = {94817,94821,94822,94823,94824,94826},
         },
         [94826] = { -- Confounding Flash
+            -- [questKeys.startedBy] = {{11406}}, -- TODO who the F starts this
+            -- [questKeys.finishedBy] = {{11406}}, -- TODO who the F ends this
             [questKeys.exclusiveTo] = {94817,94821,94822,94823,94824,94825},
         },
         [94829] = { -- What We Lost
@@ -4418,6 +4456,9 @@ function ForeverQuestFixes:Load()
         },
         [94969] = { -- Krol'dok No More!
             [questKeys.zoneOrSort] = zoneIDs.KROLDOK_STRONGHOLD,
+        },
+        [94971] = { -- A Paladin's Steed
+            [questKeys.requiredRaces] = raceIDs.UNDEAD,
         },
         [94972] = { -- Tome of Twilight
             [questKeys.preQuestSingle] = {95278},
@@ -5148,11 +5189,31 @@ function ForeverQuestFixes:Load()
             [questKeys.sourceItemId] = 270896,
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
             [questKeys.requiredMinRep] = {factionIDs.AZEROTH_COMMERCE_AUTHORITY, 9000},
+            [questKeys.nextQuestInChain] = 95817,
+        },
+        [95817] = { -- Rotgath Stonebeard
+            [questKeys.startedBy] = {{256391}},
+            [questKeys.finishedBy] = {{10276}},
+            [questKeys.requiredLevel] = 1,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.objectivesText] = {"Meet Rotgath Stonebeard near the Great Forge in Ironforge."},
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.preQuestSingle] = {95816},
+            [questKeys.nextQuestInChain] = 95818,
         },
         [95818] = { -- A Quick Craft
             [questKeys.name] = "A Quick Craft",
+            [questKeys.startedBy] = {{10276}},
+            [questKeys.finishedBy] = {{10276}},
             [questKeys.requiredLevel] = 1,
+            [questKeys.questLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.objectivesText] = {"Bring the requested materials to Rotgath Stonebeard near the Great Forge in Ironforge."}, -- TODO check if turn in only
+            [questKeys.objectives] = {nil,nil,{{3860},{4234},{3821}}},
+            [questKeys.preQuestSingle] = {95817},
             [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
         },
         [95819] = { -- Sign Me Up!
@@ -5168,6 +5229,33 @@ function ForeverQuestFixes:Load()
             [questKeys.sourceItemId] = 270896,
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
             [questKeys.requiredMinRep] = {factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS, 9000},
+            [questKeys.nextQuestInChain] = 95820,
+        },
+        [95820] = { -- Karolek
+            [questKeys.name] = "Karolek",
+            [questKeys.startedBy] = {{256388}},
+            [questKeys.finishedBy] = {{3365}},
+            [questKeys.requiredLevel] = 1,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.objectivesText] = {"Meet Karolek at the Kodohide Leatherworkers shop in Orgrimmar."},
+            [questKeys.preQuestSingle] = {95819},
+            [questKeys.nextQuestInChain] = 95821,
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+        },
+        [95821] = { -- A Quick Craft
+            [questKeys.name] = "A Quick Craft",
+            [questKeys.startedBy] = {{3365}},
+            [questKeys.finishedBy] = {{3365}},
+            [questKeys.requiredLevel] = 1,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.objectivesText] = {"Bring the requested materials to Karolek in the Kodohide Leatherworkers shop in Orgrimmar."}, -- TODO check if turn in only
+            [questKeys.objectives] = {nil,nil,{{4234},{3860},{3821}}},
+            [questKeys.preQuestSingle] = {95820},
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
         },
         [95882] = { -- WANTED: Scoutmaster Vargas
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE, -- wowhead
@@ -5175,13 +5263,16 @@ function ForeverQuestFixes:Load()
         [95883] = { -- The Tortured Soul
             [questKeys.preQuestSingle] = {95884},
             [questKeys.nextQuestInChain] = 95885,
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [95884] = { -- The Offering Stone
             [questKeys.nextQuestInChain] = 95883,
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [95885] = { -- The Offering of Blood
             [questKeys.preQuestSingle] = {95883},
             [questKeys.objectives] = {{{212753}},{{645153}}},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [95912] = { -- WANTED: Blademaster Kaijo
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE, -- wowhead
@@ -5259,6 +5350,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {96101,96604,96605,96606,96607,96608},
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [95999] = { -- WANTED: Incinerator Gar'im
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
@@ -5318,6 +5410,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{1241,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {97900,97916,97928,97939,97952,97964},
             [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96045] = { -- Camping 101: Alchemy
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -5325,6 +5418,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230564, -- Mana Well
             [questKeys.objectives] = {{{1246,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {97899,97915,97927,97938,97951,97963},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96046] = { -- Camping 101: Mining
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -5332,6 +5427,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230161, -- Lodestone
             [questKeys.objectives] = {{{5392,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {97907,97923,97935,97948,97959,97970},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96047] = { -- Camping 101: First Aid
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -5339,6 +5436,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230117, -- First Aid Kit
             [questKeys.objectives] = {{{2326,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {97903,97919,97931,97942,97955,97965},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96050] = { -- Camping 101: Fishing
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -5346,6 +5445,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229745, -- Fish Bowl
             [questKeys.objectives] = {{{1700,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {97904,97920,97932,97943,97956,97967},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96055] = { -- Camping 101: Herbalism
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -5353,6 +5454,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229705, -- Incense Candle
             [questKeys.objectives] = {{{5137,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {97905,97921,97933,97944,97957,97968},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96056] = { -- Camping 101: Skinning
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -5360,6 +5463,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229517, -- Camp Chair
             [questKeys.objectives] = {{{6291,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {97908,97924,97936,97949,97960,97971},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96057] = { -- Camping 101: Tailoring
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -5368,6 +5473,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{1703,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96102,97925,97937,97950,97961,97972,97973},
             [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96058] = { -- Camping 101: Engineering
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -5376,6 +5482,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{1702,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {97902,97918,97930,97941,97954,98285,98287},
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96059] = { -- Camping 101: Enchanting
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -5383,6 +5490,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230643, -- Enchanted Lute
             [questKeys.objectives] = {{{11065,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {97901,97917,97929,97940,97953,98284,98286},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96060] = { -- Tempered Expectations
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -5454,6 +5563,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{2855,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96057,97925,97937,97950,97961,97972,97973},
             [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [96103] = { -- A Feast for Buzzards
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE, -- wowhead
@@ -5511,6 +5621,9 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 79360,
             [questKeys.requiredClasses] = classIDs.SHAMAN,
         },
+        [96137] = { -- Ira's Dagger 
+            [questKeys.startedBy] = {nil,nil,{281143}},
+        },
         [96139] = { -- The Valor Family
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
@@ -5541,6 +5654,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 4,
             [questKeys.questLevel] = 4,
             [questKeys.availableUntilCompleted] = 94373,
+            [questKeys.requiredRaces] = raceIDs.DWARF,
         },
         [96246] = { -- Blackmaw Pouches
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -5681,6 +5795,9 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{261306}}},
             [questKeys.zoneOrSort] = zoneIDs.THE_HALL_OF_THANES,
         },
+        [96403] = { -- Important Heirlooms
+            [questKeys.requiredRaces] = raceIDs.NONE,
+        },
         [96408] = { -- A Visitor to Dun Morogh
             [questKeys.breadcrumbForQuestId] = 96392,
             [questKeys.nextQuestInChain] = 96392,
@@ -5730,28 +5847,37 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96652},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96605,96606,96607,96608},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [96605] = { -- The Great Outdoors
             [questKeys.breadcrumbs] = {96659},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96606,96607,96608},
             [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [96606] = { -- The Great Outdoors
             [questKeys.breadcrumbs] = {96630},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96605,96607,96608},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96607] = { -- The Great Outdoors
             [questKeys.breadcrumbs] = {96656},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96605,96606,96608},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [96608] = { -- The Great Outdoors
             [questKeys.startedBy] = {{265813}},
             [questKeys.breadcrumbs] = {96628},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96605,96606,96607},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96622] = { -- A Rest Without Pain
             [questKeys.preQuestSingle] = {96616},
@@ -5760,34 +5886,46 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.objectives] = {{{1430,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.exclusiveTo] = {96629,96634,96646,96655,96658,96661},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96627] = { -- The Adventurer
             [questKeys.preQuestSingle] = {21},
             [questKeys.breadcrumbForQuestId] = 95998,
             [questKeys.nextQuestInChain] = 95998,
             [questKeys.exclusiveTo] = {96628,96630,96638,96652,96656,96659},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96628] = { -- The Adventurer
             [questKeys.preQuestSingle] = {282},
             [questKeys.breadcrumbForQuestId] = 96608,
             [questKeys.nextQuestInChain] = 96608,
             [questKeys.exclusiveTo] = {96627,96630,96638,96652,96656,96659},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96629] = { -- Camping 101: Cooking
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.objectives] = {{{1699,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.exclusiveTo] = {96626,96634,96646,96655,96658,96661},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96630] = { -- The Adventurer
             [questKeys.preQuestSingle] = {921},
             [questKeys.breadcrumbForQuestId] = 96606,
             [questKeys.nextQuestInChain] = 96606,
             [questKeys.exclusiveTo] = {96627,96628,96638,96652,96656,96659},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96634] = { -- Camping 101: Cooking
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.objectives] = {{{6286,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.exclusiveTo] = {96626,96629,96646,96655,96658,96661},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96638] = { -- The Adventurer
             [questKeys.preQuestSingle] = {92470},
@@ -5795,34 +5933,44 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 96101,
             [questKeys.exclusiveTo] = {96627,96628,96630,96652,96656,96659},
             [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [96646] = { -- Camping 101: Cooking
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.objectives] = {{{251905,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.exclusiveTo] = {96626,96629,96634,96655,96658,96661},
             [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [96652] = { -- The Adventurer
             [questKeys.preQuestSingle] = {794},
             [questKeys.breadcrumbForQuestId] = 96604,
             [questKeys.nextQuestInChain] = 96604,
             [questKeys.exclusiveTo] = {96627,96628,96630,96638,96656,96659},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [96655] = { -- Camping 101: Cooking
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.objectives] = {{{3191,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.exclusiveTo] = {96626,96629,96634,96646,96658,96661},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [96656] = { -- The Adventurer
             [questKeys.preQuestSingle] = {382},
             [questKeys.breadcrumbForQuestId] = 96607,
             [questKeys.nextQuestInChain] = 96607,
             [questKeys.exclusiveTo] = {96627,96628,96630,96638,96652,96659},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [96658] = { -- Camping 101: Cooking
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.objectives] = {{{265944,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.exclusiveTo] = {96626,96629,96634,96646,96655,96661},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96659] = { -- The Adventurer
             [questKeys.preQuestSingle] = {757},
@@ -5830,11 +5978,14 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 96605,
             [questKeys.exclusiveTo] = {96627,96628,96630,96638,96652,96656},
             [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [96661] = { -- Camping 101: Cooking
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
             [questKeys.objectives] = {{{3067,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.exclusiveTo] = {96626,96629,96634,96646,96655,96658},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [96666] = {
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -6482,6 +6633,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230564, -- Mana Well
             [questKeys.objectives] = {{{11046,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96045,97915,97927,97938,97951,97963},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97900] = { -- Camping 101: Blacksmithing
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6490,6 +6643,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230171, -- Sharpening Wheel
             [questKeys.objectives] = {{{3174,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96044,97916,97928,97939,97952,97964},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97901] = { -- Camping 101: Enchanting
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6497,6 +6651,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230643, -- Enchanted Lute
             [questKeys.objectives] = {{{11066,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96059,97917,97929,97940,97953,98284,98286},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97902] = { -- Camping 101: Engineering
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6504,6 +6660,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230656, -- Reagent Bot
             [questKeys.objectives] = {{{11025,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96058,97918,97930,97941,97954,98285,98287},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97903] = { -- Camping 101: First Aid
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6511,6 +6669,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230117, -- First Aid Kit
             [questKeys.objectives] = {{{5943,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96047,97919,97931,97942,97955,97965},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97904] = { -- Camping 101: Fishing
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6518,6 +6678,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229745, -- Fish Bowl
             [questKeys.objectives] = {{{5941,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96050,97920,97932,97943,97956,97967},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97905] = { -- Camping 101: Herbalism
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6525,6 +6687,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229705, -- Incense Candle
             [questKeys.objectives] = {{{3404,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96055,97921,97933,97944,97957,97968},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97906] = { -- Camping 101: Leatherworking
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6532,6 +6696,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229432, -- Camp Tent
             [questKeys.objectives] = {{{3365,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96031,97922,97934,97946,97958,97969},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97907] = { -- Camping 101: Mining
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6539,6 +6705,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230161, -- Lodestone
             [questKeys.objectives] = {{{3175,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96046,97923,97935,97948,97959,97970},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97908] = { -- Camping 101: Skinning
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6546,6 +6714,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229517, -- Camp Chair
             [questKeys.objectives] = {{{7088,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96056,97924,97936,97949,97960,97971},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97914] = { -- Expanding Horizons
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
@@ -6557,6 +6727,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230564, -- Mana Well
             [questKeys.objectives] = {{{1215,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96045,97899,97927,97938,97951,97963},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97916] = { -- Camping 101: Blacksmithing
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6573,6 +6745,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230643, -- Enchanted Lute
             [questKeys.objectives] = {{{11068,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96059,97901,97929,97940,97953,98284,98286},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97918] = { -- Camping 101: Engineering
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6580,6 +6754,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230656, -- Reagent Bot
             [questKeys.objectives] = {{{11026,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96058,97902,97930,97941,97954,98285,98287},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97919] = { -- Camping 101: First Aid
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6587,6 +6763,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230117, -- First Aid Kit
             [questKeys.objectives] = {{{2329,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96047,97903,97931,97942,97955,97965},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97920] = { -- Camping 101: Fishing
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6594,6 +6772,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229745, -- Fish Bowl
             [questKeys.objectives] = {{{1651,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96050,97904,97932,97943,97956,97967},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97921] = { -- Camping 101: Herbalism
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6601,6 +6781,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229705, -- Incense Candle
             [questKeys.objectives] = {{{1218,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96055,97905,97933,97944,97957,97968},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97922] = { -- Camping 101: Leatherworking
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6608,6 +6790,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229432, -- Camp Tent
             [questKeys.objectives] = {{{1632,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96031,97906,97934,97946,97958,97969},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97923] = { -- Camping 101: Mining
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6615,6 +6799,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230161, -- Lodestone
             [questKeys.objectives] = {{{5513,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96046,97907,97935,97948,97959,97970},
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [97924] = { -- Camping 101: Skinning
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6622,6 +6808,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229517, -- Camp Chair
             [questKeys.objectives] = {{{6306,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96056,97908,97936,97949,97960,97971},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97925] = { -- Camping 101: Tailoring
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6630,6 +6818,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{1103,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96057,96102,97937,97950,97961,97972,97973},
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [97926] = { -- Making Do
             [questKeys.preQuestSingle] = {97914},
@@ -6641,6 +6830,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230564, -- Mana Well
             [questKeys.objectives] = {{{11047,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96045,97899,97915,97938,97951,97963},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97928] = { -- Camping 101: Blacksmithing
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6649,6 +6839,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230171, -- Sharpening Wheel
             [questKeys.objectives] = {{{10278,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96044,97900,97916,97939,97952,97964},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97929] = { -- Camping 101: Enchanting
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6657,6 +6848,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230643, -- Enchanted Lute
             [questKeys.objectives] = {{{11071,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96059,97901,97917,97940,97953,98284,98286},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97930] = { -- Camping 101: Engineering
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6667,6 +6859,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230656, -- Reagent Bot
             [questKeys.objectives] = {{{10993,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96058,97902,97918,97941,97954,98285,98287},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97931] = { -- Camping 101: First Aid
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6674,6 +6867,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230117, -- First Aid Kit
             [questKeys.objectives] = {{{5939,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96047,97903,97919,97942,97955,97965},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97932] = { -- Camping 101: Fishing
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6681,6 +6876,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229745, -- Fish Bowl
             [questKeys.objectives] = {{{5938,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96050,97904,97920,97943,97956,97967},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97933] = { -- Camping 101: Herbalism
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6688,6 +6885,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229705, -- Incense Candle
             [questKeys.objectives] = {{{3013,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96055,97905,97921,97944,97957,97968},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97934] = { -- Camping 101: Leatherworking
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6696,6 +6895,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229432, -- Camp Tent
             [questKeys.objectives] = {{{3069,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96031,97906,97922,97946,97958,97969},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97935] = { -- Camping 101: Mining
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6704,6 +6904,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230161, -- Lodestone
             [questKeys.objectives] = {{{3001,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96046,97907,97923,97948,97959,97970},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97936] = { -- Camping 101: Skinning
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6711,6 +6912,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229517, -- Camp Chair
             [questKeys.objectives] = {{{6290,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96056,97908,97924,97949,97960,97971},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97937] = { -- Camping 101: Tailoring
             [questKeys.finishedBy] = {{11051}},
@@ -6719,6 +6922,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229504, -- Faction Banner
             [questKeys.objectives] = {{{11051,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96057,96102,97925,97950,97961,97972,97973},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97938] = { -- Camping 101: Alchemy
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6726,6 +6931,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230564, -- Mana Well
             [questKeys.objectives] = {{{3603,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96045,97899,97915,97927,97951,97963},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97939] = { -- Camping 101: Blacksmithing
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6734,6 +6941,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230171, -- Sharpening Wheel
             [questKeys.objectives] = {{{6300,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96044,97900,97916,97928,97952,97964},
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97940] = { -- Camping 101: Enchanting
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6741,6 +6949,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230643, -- Enchanted Lute
             [questKeys.objectives] = {{{3606,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96059,97901,97917,97929,97953,98284,98286},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97941] = { -- Camping 101: Engineering
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6748,6 +6958,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230656, -- Reagent Bot
             [questKeys.objectives] = {{{11037,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96058,97902,97918,97930,97954,98285,98287},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97942] = { -- Camping 101: First Aid
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6755,6 +6967,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230117, -- First Aid Kit
             [questKeys.objectives] = {{{6094,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96047,97903,97919,97931,97955,97965},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97943] = { -- Camping 101: Fishing
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6762,6 +6976,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229745, -- Fish Bowl
             [questKeys.objectives] = {{{4156,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96050,97904,97920,97932,97956,97967},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97944] = { -- Camping 101: Herbalism
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6769,6 +6985,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229705, -- Incense Candle
             [questKeys.objectives] = {{{3604,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96055,97905,97921,97933,97957,97968},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97946] = { -- Camping 101: Leatherworking
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6777,6 +6995,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229432, -- Camp Tent
             [questKeys.objectives] = {{{3605,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96031,97906,97922,97934,97958,97969},
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97948] = { -- Camping 101: Mining
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6784,6 +7003,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230161, -- Lodestone
             [questKeys.objectives] = {{{6297,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96046,97907,97923,97935,97959,97970},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97949] = { -- Camping 101: Skinning
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6791,6 +7012,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229517, -- Camp Chair
             [questKeys.objectives] = {{{6287,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96056,97908,97924,97936,97960,97971},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97950] = { -- Camping 101: Tailoring
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6799,6 +7022,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1263425, -- Faction Banner
             [questKeys.objectives] = {{{11050,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96057,96102,97925,97937,97961,97972,97973},
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97951] = { -- Camping 101: Alchemy
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6807,6 +7031,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230564, -- Mana Well
             [questKeys.objectives] = {{{2132,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96045,97899,97915,97927,97938,97963},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97952] = { -- Camping 101: Blacksmithing
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6815,6 +7040,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230171, -- Sharpening Wheel
             [questKeys.objectives] = {{{4605,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96044,97900,97916,97928,97939,97964},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97953] = { -- Camping 101: Enchanting
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6823,6 +7049,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230643, -- Enchanted Lute
             [questKeys.objectives] = {{{5695,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96059,97901,97917,97929,97940,98284,98286},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97954] = { -- Camping 101: Engineering
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6831,6 +7058,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230656, -- Reagent Bot
             [questKeys.objectives] = {{{4586,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96058,97902,97918,97930,97941,98285,98287},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97955] = { -- Camping 101: First Aid
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6838,6 +7066,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230117, -- First Aid Kit
             [questKeys.objectives] = {{{5759,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96047,97903,97919,97931,97942,97965},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97956] = { -- Camping 101: Fishing
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6845,6 +7075,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229745, -- Fish Bowl
             [questKeys.objectives] = {{{5690,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96050,97904,97920,97932,97943,97967},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97957] = { -- Camping 101: Herbalism
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6852,6 +7084,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229705, -- Incense Candle
             [questKeys.objectives] = {{{2114,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96055,97905,97921,97933,97944,97968},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97958] = { -- Camping 101: Leatherworking
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6859,6 +7093,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229432, -- Camp Tent
             [questKeys.objectives] = {{{3549,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96031,97906,97922,97934,97946,97969},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97959] = { -- Camping 101: Mining
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6866,6 +7102,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230161, -- Lodestone
             [questKeys.objectives] = {{{4598,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96046,97907,97923,97935,97948,97970},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97960] = { -- Camping 101: Skinning
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6873,6 +7111,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229517, -- Camp Chair
             [questKeys.objectives] = {{{6289,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96056,97908,97924,97936,97949,97971},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97961] = { -- Camping 101: Tailoring
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6881,6 +7121,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229504, -- Faction Banner
             [questKeys.objectives] = {{{3523,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96057,96102,97925,97937,97950,97972,97973},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97963] = { -- Camping 101: Alchemy
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6889,6 +7130,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230564, -- Mana Well
             [questKeys.objectives] = {{{257019,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96045,97899,97915,97927,97938,97951},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [97964] = { -- Camping 101: Blacksmithing
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6897,6 +7139,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230171, -- Sharpening Wheel
             [questKeys.objectives] = {{{251913,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96044,97900,97916,97928,97939,97952},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [97965] = { -- Camping 101: First Aid
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6905,6 +7148,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{257018,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96047,97903,97919,97931,97942,97955},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [97967] = { -- Camping 101: Fishing
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6912,6 +7156,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229745, -- Fish Bowl
             [questKeys.objectives] = {{{251992,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96050,97904,97920,97932,97943,97956},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [97968] = { -- Camping 101: Herbalism
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -6920,6 +7166,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{254345,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96055,97905,97921,97933,97944,97957},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.finishedBy] = {{257021}},
         },
         [97969] = { -- Camping 101: Leatherworking
@@ -6929,6 +7176,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229432, -- Camp Tent
             [questKeys.objectives] = {{{251993,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96031,97906,97922,97934,97946,97958},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [97970] = { -- Camping 101: Mining
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6937,6 +7185,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230161, -- Lodestone
             [questKeys.objectives] = {{{257022,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96046,97907,97923,97935,97948,97959},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [97971] = { -- Camping 101: Skinning
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6945,6 +7194,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229517, -- Camp Chair
             [questKeys.objectives] = {{{257024,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96056,97908,97924,97936,97949,97960},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [97972] = { -- Camping 101: Tailoring
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6953,6 +7203,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1229504, -- Faction Banner
             [questKeys.objectives] = {{{251991,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96057,96102,97925,97937,97950,97961,97973},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [97973] = { -- Camping 101: Tailoring
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -6961,6 +7212,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1263425, -- Faction Banner
             [questKeys.objectives] = {{{251991,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96057,96102,97925,97937,97950,97961,97972},
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97977] = { -- Nature's Call
             [questKeys.preQuestSingle] = {458},
@@ -7137,7 +7389,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230656, -- Reagent Bot
             [questKeys.objectives] = {{{251684,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96058,97902,97918,97930,97941,97954,98287},
-            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [98286] = { -- Camping 101: Enchanting
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -7146,6 +7398,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = -1230643, -- Enchanted Lute
             [questKeys.objectives] = {{{257020,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {96059,97901,97917,97929,97940,97953,98284},
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [98287] = { -- Camping 101: Engineering -- ??
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},

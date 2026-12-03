@@ -90,6 +90,12 @@ function ForeverNpcFixes:Load()
         [2359] = { -- Elemental Slave
             [npcKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{22.35,56.06},{22.28,58.52},{24.62,54.86},{23.31,54.14},{20.16,52.33},{21.07,55.6},{21.09,54.26},{25.4,53.09},{24.62,51.75},{23.6,50.15},{25.98,58.03},{24.67,58.69},{25.17,62.64},{26.1,60.22}}},
         },
+        [2367] = { -- Donald Rabonne
+            [npcKeys.spawns] = {[zoneIDs.HILLSBRAD_FOOTHILLS] = {{50.42,64.21}}},
+        },
+        [2383] = { -- Lindea Rabonne
+            [npcKeys.spawns] = {[zoneIDs.HILLSBRAD_FOOTHILLS] = {{50.01,62.71}}},
+        },
         [2404] = { -- Blacksmith Verringtan
             [npcKeys.npcFlags] = npcFlags.NONE,
         },
@@ -149,6 +155,9 @@ function ForeverNpcFixes:Load()
         },
         [3534] = { -- Wallace the Blind
             [npcKeys.spawns] = {[zoneIDs.SILVERPINE_FOREST] = {{43.88,84.59}}},
+        },
+        [3540] = { -- Hal McAllister
+            [npcKeys.spawns] = {[zoneIDs.HILLSBRAD_FOOTHILLS] = {{50.79,62.67}}},
         },
         [3605] = { -- Nadyia Maneweaver
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.TRAINER + npcFlags.VENDOR, -- Era flags, sells Forever items
