@@ -28,6 +28,9 @@ function ForeverNpcFixes:Load()
         [352] = { -- Dungar Longdrink
             [npcKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{71.29,72.23}}},
         },
+        [376] = { -- High Priestess Laurena
+            [npcKeys.questEnds_add] = {94778},
+        },
         [384] = { -- Katie Hunter <Horse Breeder>
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- base data adds a wrong innkeeper bit
         },
@@ -143,6 +146,10 @@ function ForeverNpcFixes:Load()
         [3362] = { -- Ogunaro Wolfrunner <Kennel Master>
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- base data adds a wrong innkeeper bit
         },
+        [3365] = { -- Karolek
+            [npcKeys.questStarts_add] = {95821},
+            [npcKeys.questEnds_add] = {95820,95821},
+        },
         [3399] = { -- Zamja
             [npcKeys.questEnds_remove] = {97246},
         },
@@ -232,6 +239,10 @@ function ForeverNpcFixes:Load()
         [5893] = { -- Minor Manifestation of Fire
             [npcKeys.spawns_add] = {[zoneIDs.LOCH_MODAN] = {{31.96,64.42}}},
         },
+        [6176] = { -- Bath'rah the Windwatcher
+            [npcKeys.questStarts_remove] = {79362,79363,96137},
+            [npcKeys.questEnds_remove] = {79362,79363},
+        },
         [6868] = { -- Jarkal Mossmeld
             [npcKeys.waypoints] = {},
         },
@@ -256,6 +267,10 @@ function ForeverNpcFixes:Load()
         [9087] = { -- Bashana Runetotem
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- base data adds a wrong innkeeper bit
         },
+        [10276] = { -- Rotgath Stonebeard
+            [npcKeys.questStarts_add] = {95818},
+            [npcKeys.questEnds_add] = {95817,95818},
+        },
         [10360] = { -- Kergul Bloodaxe
             [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{56.67,76.49}}},
         },
@@ -270,6 +285,9 @@ function ForeverNpcFixes:Load()
         },
         [11051] = { -- Vhan
             [npcKeys.questEnds_add] = {97937},
+        },
+        [11406] = { -- High Priest Rohan
+            [npcKeys.questStarts_add] = {94778},
         },
         [13155] = { -- Deathstalker Agent
             [npcKeys.spawns] = {[zoneIDs.WETLANDS] = {{51.48,59.3}}},
@@ -1015,6 +1033,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.questEnds_add] = {91899,91900,91901,91902,91903,91904,91905,91906,91907},
         },
         [256388] = { -- Jornah
+            [npcKeys.questStarts_add] = {95820},
             [npcKeys.questEnds_add] = {95819},
         },
         [256390] = { -- Marcy Baker
@@ -1022,6 +1041,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.questEnds_add] = {91899,91900,91901,91902,91903,91904,91905,91906,91907},
         },
         [256391] = { -- Elaine Compton
+            [npcKeys.questStarts_add] = {95817},
             [npcKeys.questEnds_add] = {95816},
         },
         [256507] = { -- Belann Windwood

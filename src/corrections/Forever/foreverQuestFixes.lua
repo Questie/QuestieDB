@@ -7456,6 +7456,8 @@ function ForeverQuestFixes:Load()
         [98340] = { -- The Great Cat Spirit
             [questKeys.exclusiveTo] = {98393},
             [questKeys.nextQuestInChain] = 98341,
+            [questKeys.requiredRaces] = raceIDs.TAUREN + raceIDs.SKYBORNE_HORDE,
+            [questKeys.requiredClasses] = classIDs.DRUID,
         },
         [98341] = { -- The Great Windborne Cat Spirit
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE + raceIDs.SKYBORNE_HORDE,
@@ -7467,10 +7469,14 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {98405},
             [questKeys.exclusiveTo] = {98396,98404},
             [questKeys.nextQuestInChain] = 98739,
+            [questKeys.requiredRaces] = raceIDs.TAUREN,
+            [questKeys.requiredClasses] = classIDs.DRUID,
         },
         [98362] = { -- To Thunder Bluff
             [questKeys.preQuestSingle] = {98731,98738,98739},
             [questKeys.exclusiveTo] = {98397},
+            [questKeys.requiredRaces] = raceIDs.TAUREN + raceIDs.SKYBORNE_HORDE,
+            [questKeys.requiredClasses] = classIDs.DRUID,
         },
         [98372] = { -- An Unfortunate End
             [questKeys.startedBy_add] = {{271866}},
@@ -7490,6 +7496,7 @@ function ForeverQuestFixes:Load()
         [98389] = { -- A Light in the Darkness
             [questKeys.preQuestSingle] = {376},
             [questKeys.objectives] = {nil,nil,nil,nil,{{{271961,271968},271968,nil,Questie.ICON_TYPE_EVENT}}},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [98391] = { -- The Sisterhood of Elune
             [questKeys.breadcrumbForQuestId] = 2519,
@@ -7505,20 +7512,28 @@ function ForeverQuestFixes:Load()
         [98393] = { -- The Great Cat Spirit
             [questKeys.exclusiveTo] = {98340},
             [questKeys.nextQuestInChain] = 98394,
+            [questKeys.requiredRaces] = raceIDs.NIGHT_ELF + raceIDs.SKYBORNE_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.DRUID,
         },
         [98394] = { -- The Great Cat Spirit
             [questKeys.preQuestSingle] = {98340,98393},
             [questKeys.exclusiveTo] = {98341,98405},
             [questKeys.nextQuestInChain] = 98396,
+            [questKeys.requiredRaces] = raceIDs.NIGHT_ELF,
+            [questKeys.requiredClasses] = classIDs.DRUID,
         },
         [98396] = { -- The Great Cat Spirit
             [questKeys.preQuestSingle] = {98394},
             [questKeys.exclusiveTo] = {98342,98404},
             [questKeys.nextQuestInChain] = 98731,
+            [questKeys.requiredRaces] = raceIDs.NIGHT_ELF,
+            [questKeys.requiredClasses] = classIDs.DRUID,
         },
         [98397] = { -- To Darnassus
             [questKeys.preQuestSingle] = {98731,98738,98739},
             [questKeys.exclusiveTo] = {98362},
+            [questKeys.requiredRaces] = raceIDs.NIGHT_ELF + raceIDs.SKYBORNE_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.DRUID,
         },
         [98398] = { -- The Oracle Tree
             [questKeys.preQuestSingle] = {98392},
@@ -7538,6 +7553,8 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {98340,98393},
             [questKeys.exclusiveTo] = {98341,98394},
             [questKeys.nextQuestInChain] = 98342,
+            [questKeys.requiredRaces] = raceIDs.TAUREN,
+            [questKeys.requiredClasses] = classIDs.DRUID,
         },
         [98407] = { -- Show of Force
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
@@ -7617,16 +7634,21 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {98396},
             [questKeys.exclusiveTo] = {98738,98739},
             [questKeys.nextQuestInChain] = 98397,
+            [questKeys.requiredRaces] = raceIDs.NIGHT_ELF,
+            [questKeys.requiredClasses] = classIDs.DRUID,
         },
         [98738] = { -- Blessings of the Great Windborne Cat Spirit
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE + raceIDs.SKYBORNE_HORDE,
             [questKeys.preQuestSingle] = {98404},
             [questKeys.exclusiveTo] = {98731,98739},
+            [questKeys.requiredClasses] = classIDs.DRUID,
         },
         [98739] = { -- Blessings of the Great Cat Spirit
             [questKeys.preQuestSingle] = {98342},
             [questKeys.exclusiveTo] = {98731,98738},
             [questKeys.nextQuestInChain] = 98362,
+            [questKeys.requiredRaces] = raceIDs.TAUREN,
+            [questKeys.requiredClasses] = classIDs.DRUID,
         },
         [98815] = { -- Highland Hides
             [questKeys.preQuestSingle] = {484},
@@ -8049,6 +8071,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {99047},
             [questKeys.objectives] = {nil,nil,{{286017},{3371},{159}}},
             [questKeys.nextQuestInChain] = 99073,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [99051] = { -- Threat from Below
             [questKeys.preQuestSingle] = {99049},
