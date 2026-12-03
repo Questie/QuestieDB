@@ -6018,6 +6018,7 @@ function ForeverQuestFixes:Load()
         },
         [96782] = { -- Covert Extraction
             [questKeys.preQuestSingle] = {96781},
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [96783] = { -- A Way In
             [questKeys.preQuestSingle] = {6681},
@@ -6081,6 +6082,7 @@ function ForeverQuestFixes:Load()
         [96896] = { -- A Righteous Cause
             [questKeys.preQuestSingle] = {96899},
             [questKeys.nextQuestInChain] = 98545,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [96897] = { -- The Cult of the Damned
             [questKeys.preQuestSingle] = {96895},
@@ -7216,6 +7218,7 @@ function ForeverQuestFixes:Load()
         },
         [97977] = { -- Nature's Call
             [questKeys.preQuestSingle] = {458},
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97979] = { -- The Goddess Provides
             [questKeys.requiredRaces] = raceIDs.NIGHT_ELF,
@@ -7242,10 +7245,12 @@ function ForeverQuestFixes:Load()
         [98021] = { -- Journey to Sentinel Hill
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE,
             [questKeys.preQuestSingle] = {94947},
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [98024] = { -- Journey to the Crossroads
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_HORDE,
             [questKeys.preQuestSingle] = {95350},
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [98025] = { -- WANTED: Jai'vhanel
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
@@ -7259,6 +7264,7 @@ function ForeverQuestFixes:Load()
         },
         [98065] = { -- Crown of the Earth
             [questKeys.preQuestSingle] = {98046},
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [98067] = { -- Eyes of the Sentinels
             [questKeys.objectives] = {{{270418,nil,Questie.ICON_TYPE_EVENT},{270419,nil,Questie.ICON_TYPE_EVENT},{270420,nil,Questie.ICON_TYPE_EVENT},{270421,nil,Questie.ICON_TYPE_EVENT}}},
@@ -7584,6 +7590,7 @@ function ForeverQuestFixes:Load()
         },
         [98545] = { -- Leonid's Letter
             [questKeys.preQuestSingle] = {96896},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [98574] = { -- Hallowed Memorandum
             [questKeys.preQuestSingle] = {179},
@@ -7603,6 +7610,7 @@ function ForeverQuestFixes:Load()
         [98685] = { -- Libram of Binding
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.DIRE_MAUL,
         },
         [98731] = { -- Blessings of the Great Cat Spirit
@@ -8055,6 +8063,7 @@ function ForeverQuestFixes:Load()
         },
         [99073] = { -- Easing Suffering
             [questKeys.preQuestSingle] = {99050},
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [99079] = { -- Longwalker Malah
             [questKeys.nextQuestInChain] = 99081,
@@ -8073,6 +8082,7 @@ function ForeverQuestFixes:Load()
         [99101] = { -- Our Ancient Enemy
             [questKeys.preQuestSingle] = {99081},
             [questKeys.nextQuestInChain] = 99080,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [99108] = { -- Sparring Match
             [questKeys.objectives] = {{{10721}}},
@@ -8111,6 +8121,7 @@ function ForeverQuestFixes:Load()
         },
         [99144] = { -- Seeking Refuge
             [questKeys.triggerEnd] = {"Escort Bareth Dawnstone out of Crusader's Outpost", {[zoneIDs.TIRISFAL_GLADES] = {{39,48.75}}}},
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [99152] = { -- As Above, So Below
             [questKeys.preQuestSingle] = {96896},
@@ -8121,6 +8132,7 @@ function ForeverQuestFixes:Load()
         [99156] = { -- Rear Guard Patrol
             [questKeys.preQuestSingle] = {356},
             [questKeys.nextQuestInChain] = 92422,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [99158] = { -- Dawn in the Mountains
             [questKeys.breadcrumbForQuestId] = 99159,
