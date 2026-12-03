@@ -6190,30 +6190,43 @@ function QuestieQuestFixes:Load()
             [questKeys.nextQuestInChain] = 8962,
         },
         [8962] = { -- Components of Importance
-            [questKeys.nextQuestInChain] = 8966,
+            -- Bodley assigns this by class, not at random (Forever traces of the same quest IDs; Wowhead class masks where present).
+            [questKeys.requiredClasses] = classIDs.WARRIOR + classIDs.MAGE,
+            [questKeys.nextQuestInChain] = 8966, -- The Left Piece of Lord Valthalak's Amulet
         },
         [8963] = { -- Components of Importance
-            [questKeys.nextQuestInChain] = 8966,
+            -- Bodley assigns this by class, not at random (Forever traces of the same quest IDs; Wowhead class masks where present).
+            -- Warlock is from Wowhead's class mask and a Wowhead comment; no Warlock is in the traces yet.
+            [questKeys.requiredClasses] = classIDs.DRUID + classIDs.WARLOCK,
+            [questKeys.nextQuestInChain] = 8967, -- The Left Piece of Lord Valthalak's Amulet
         },
         [8964] = { -- Components of Importance
-            [questKeys.nextQuestInChain] = 8966,
+            -- Bodley assigns this by class, not at random (Forever traces of the same quest IDs; Wowhead class masks where present).
+            [questKeys.requiredClasses] = classIDs.HUNTER + classIDs.ROGUE,
+            [questKeys.nextQuestInChain] = 8968, -- The Left Piece of Lord Valthalak's Amulet
         },
         [8965] = { -- Components of Importance
-            [questKeys.nextQuestInChain] = 8966,
+            -- Bodley assigns this by class, not at random (Forever traces of the same quest IDs; Wowhead class masks where present).
+            [questKeys.requiredClasses] = classIDs.PALADIN + classIDs.PRIEST + classIDs.SHAMAN,
+            [questKeys.nextQuestInChain] = 8969, -- The Left Piece of Lord Valthalak's Amulet
         },
         [8966] = { -- The Left Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.WARRIOR + classIDs.MAGE,
             [questKeys.exclusiveTo] = {8967, 8968, 8969},
             [questKeys.preQuestSingle] = {8962, 8963, 8964, 8965},
         },
         [8967] = { -- The Left Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.DRUID + classIDs.WARLOCK,
             [questKeys.exclusiveTo] = {8966, 8968, 8969},
             [questKeys.preQuestSingle] = {8962, 8963, 8964, 8965},
         },
         [8968] = { -- The Left Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.HUNTER + classIDs.ROGUE,
             [questKeys.exclusiveTo] = {8966, 8967, 8969},
             [questKeys.preQuestSingle] = {8962, 8963, 8964, 8965},
         },
         [8969] = { -- The Left Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.PALADIN + classIDs.PRIEST + classIDs.SHAMAN,
             [questKeys.exclusiveTo] = {8966, 8967, 8968},
             [questKeys.preQuestSingle] = {8962, 8963, 8964, 8965},
         },
@@ -6228,38 +6241,51 @@ function QuestieQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [8985] = { -- More Components of Importance
+            -- Bodley assigns this by class, not at random (Forever traces of the same quest IDs; Wowhead class masks where present).
+            [questKeys.requiredClasses] = classIDs.WARRIOR + classIDs.ROGUE,
             [questKeys.preQuestSingle] = {8970},
             [questKeys.exclusiveTo] = {8986, 8987, 8988},
-            [questKeys.nextQuestInChain] = 8989,
+            [questKeys.nextQuestInChain] = 8990, -- The Right Piece of Lord Valthalak's Amulet
         },
         [8986] = { -- More Components of Importance
+            -- Bodley assigns this by class, not at random (Forever traces of the same quest IDs; Wowhead class masks where present).
+            [questKeys.requiredClasses] = classIDs.DRUID + classIDs.PALADIN + classIDs.SHAMAN,
             [questKeys.preQuestSingle] = {8970},
             [questKeys.exclusiveTo] = {8985, 8987, 8988},
-            [questKeys.nextQuestInChain] = 8989,
+            [questKeys.nextQuestInChain] = 8989, -- The Right Piece of Lord Valthalak's Amulet
         },
         [8987] = { -- More Components of Importance
+            -- Bodley assigns this by class, not at random (Forever traces of the same quest IDs; Wowhead class masks where present).
+            [questKeys.requiredClasses] = classIDs.MAGE + classIDs.PRIEST,
             [questKeys.preQuestSingle] = {8970},
-            [questKeys.exclusiveTo] = {8986, 8988, 8989},
-            [questKeys.nextQuestInChain] = 8989,
+            [questKeys.exclusiveTo] = {8985, 8986, 8988}, -- the other "More Components of Importance"
+            [questKeys.nextQuestInChain] = 8991, -- The Right Piece of Lord Valthalak's Amulet
         },
         [8988] = { -- More Components of Importance
+            -- Bodley assigns this by class, not at random (Forever traces of the same quest IDs; Wowhead class masks where present).
+            -- Warlock is inferred: no Warlock is in the traces yet, and it is the only class no other group takes.
+            [questKeys.requiredClasses] = classIDs.HUNTER + classIDs.WARLOCK,
             [questKeys.preQuestSingle] = {8970},
-            [questKeys.exclusiveTo] = {8986, 8987, 8989},
-            [questKeys.nextQuestInChain] = 8989,
+            [questKeys.exclusiveTo] = {8985, 8986, 8987}, -- the other "More Components of Importance"
+            [questKeys.nextQuestInChain] = 8992, -- The Right Piece of Lord Valthalak's Amulet
         },
         [8989] = { -- The Right Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.DRUID + classIDs.PALADIN + classIDs.SHAMAN,
             [questKeys.preQuestSingle] = {8985, 8986, 8987, 8988},
             [questKeys.exclusiveTo] = {8990, 8991, 8992},
         },
         [8990] = { -- The Right Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.WARRIOR + classIDs.ROGUE,
             [questKeys.preQuestSingle] = {8985, 8986, 8987, 8988},
             [questKeys.exclusiveTo] = {8989, 8991, 8992},
         },
         [8991] = { -- The Right Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.MAGE + classIDs.PRIEST,
             [questKeys.preQuestSingle] = {8985, 8986, 8987, 8988},
             [questKeys.exclusiveTo] = {8989, 8990, 8992},
         },
         [8992] = { -- The Right Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.HUNTER + classIDs.WARLOCK,
             [questKeys.preQuestSingle] = {8985, 8986, 8987, 8988},
             [questKeys.exclusiveTo] = {8989, 8990, 8991},
         },
