@@ -414,6 +414,9 @@ function CataNpcFixes.Load()
             [npcKeys.spawns] = {},
             [npcKeys.zoneID] = 0,
         },
+        [2447] = { -- Narillasanz
+            [npcKeys.waypoints] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{{73.66,65.44},{73.24,65.89},{72.78,66.38},{72.18,66.87},{71.63,67.65}}}, [zoneIDs.HILLSBRAD_FOOTHILLS] = {{{71.11,8.37},{70.7,9.05},{70.08,9.88},{69.55,10.52},{69.04,10.92},{68.52,10.92},{67.96,10.17},{67.75,9.81},{67.48,9.37},{67.25,9.05},{67.14,8.86},{66.87,8.39},{66.51,7.86},{66.39,6.94},{66.26,6.04},{66.07,4.73},{65.93,4.28},{65.58,3.7}}}}, -- Cata's own raw value, restated to cancel the Era route: Alterac Mountains has no map since Cata
+        },
         [2487] = { -- Fleet Master Seahorn
             [npcKeys.spawns] = {
                 [zoneIDs.THE_CAPE_OF_STRANGLETHORN] = {
@@ -485,6 +488,9 @@ function CataNpcFixes.Load()
         },
         [2783] = { -- Marez Cowl
             [npcKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{23.11,64.82}}},
+        },
+        [2932] = { -- Magregan Deepshadow
+            [npcKeys.waypoints] = {}, -- the Era route is in pre-Cata Badlands coordinates
         },
         [2964] = { -- Windfury Sorceress
             [npcKeys.spawns] = {
