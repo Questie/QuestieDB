@@ -478,6 +478,9 @@ function QuestieQuestFixes:Load()
         [609] = { -- Voodoo Dues
             [questKeys.nextQuestInChain] = 613,
         },
+        [611] = { -- The Curse of the Tides
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Destroy the Altar"), 0, {{"object", 2576}}}},
+        },
         [617] = { -- Akiris by the Bundle
             [questKeys.nextQuestInChain] = 623,
         },

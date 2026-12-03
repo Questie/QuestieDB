@@ -1083,6 +1083,18 @@ local classicObjectiveLocales = {
         ["zhCN"] = "解开锁链",
         ["zhTW"] = false,
     },
+    ["Destroy the Altar"] = {
+        ["enUS"] = true,
+        ["deDE"] = "Zerstöre den Altar",
+        ["esES"] = false,
+        ["esMX"] = false,
+        ["frFR"] = false,
+        ["koKR"] = false,
+        ["ptBR"] = false,
+        ["ruRU"] = false,
+        ["zhCN"] = false,
+        ["zhTW"] = false,
+    },
 }
 
 for k, v in pairs(classicObjectiveLocales) do
