@@ -2,7 +2,7 @@
 --
 -- Area-to-UiMap resolution over the support data QuestieDB owns.
 --
--- Four of the fifteen invariant checks ask "does this spawn's area ID resolve to a map?", and
+-- Four of the invariant checks ask "does this spawn's area ID resolve to a map?", and
 -- in Questie that question is answered by `ZoneDB:GetUiMapIdByAreaId` — a module that stays
 -- with the consumer. Re-deriving the lookup here is what lets validation run with **no consumer
 -- checkout required**, which is the whole point of moving the job.

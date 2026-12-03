@@ -33,6 +33,7 @@ local emulator = dofile("emulator/metadata.lua")
 local client = dofile("emulator/client.lua")
 local config = dofile("src/config.lua")
 local validatorDiagnosticsTests -- Initialized after scope selection, before runtime suites.
+local validatorChecksTests -- Initialized with validatorDiagnosticsTests.
 
 local LUA_BIN = os.getenv("LUA") or "lua5.1"
 
@@ -2005,6 +2006,10 @@ end)
 
 suite("validator-diagnostics", "shared", function()
   validatorDiagnosticsTests(check, equal)
+end)
+
+suite("validator-checks", "shared", function()
+  validatorChecksTests(check, equal)
 end)
 
 --------------------------------------------------------------------------------------------
@@ -4210,6 +4215,9 @@ end
 -- Selected fixtures still load before runtime suites install their private LibStub shims.
 if not requested or requested["validator-diagnostics"] then
   validatorDiagnosticsTests = dofile("validators/diagnostics.test.lua")
+end
+if not requested or requested["validator-checks"] then
+  validatorChecksTests = dofile("validators/checks.test.lua")
 end
 
 local totalFailed, totalChecks = 0, 0

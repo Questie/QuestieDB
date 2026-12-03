@@ -1,6 +1,7 @@
 -- validators/checks.lua
 --
--- Cross-entity invariant checks, moved wholesale from Questie's `cli/validators.lua`.
+-- Cross-entity invariant checks, moved wholesale from Questie's `cli/validators.lua`, plus
+-- QuestieDB's own checkChainStepVersions at the end.
 --
 -- The checks retain Questie's structure; spawn-area validation also accepts dungeon entrances.
 -- The original opened with
@@ -24,7 +25,7 @@ end
 ensureOutputDir(Validators.outputDir)
 
 --- Questie's drivers run one check per process and call `os.exit(1)` the moment one fails, so a
---- failing run reports the first problem and stops. Here every flavor's fifteen checks run in
+--- failing run reports the first problem and stops. Here all of a flavor's checks run in
 --- one process and the whole picture is wanted, so the exits became a flag the driver reads and
 --- clears between checks. `validators/run.lua` still exits non-zero overall.
 Validators.failed = false
@@ -1064,6 +1065,269 @@ function Validators.checkQuestTriggerEndSpawnAreaIds(quests, questKeys, canResol
         return invalidQuests
     else
         print("\27[32mNo quests found with unhandled triggerEnd spawnlist areaIds\27[0m")
+        return nil
+    end
+end
+
+--------------------------------------------------------------------------------------------
+-- Chain step versions
+--------------------------------------------------------------------------------------------
+--
+-- Questie follows a quest chain for the player (Questie/Questie#8621): the next quest is
+-- nextQuestInChain. If that one is for another class or race but the quest itself is for the
+-- player, the first quest in its exclusiveTo, in list order, that is for the player's class and
+-- race stands in for it. So one nextQuestInChain plus exclusiveTo siblings can describe a step
+-- split into class/race versions, as in Tier 0.5: 8961 "Three Kings of Flame" leads to 8962
+-- (Warrior, Mage), whose exclusiveTo lists the versions 8963-8965 for the other classes.
+
+---@class PlayableTrait
+---@field flag integer Single class bit or race flag, as quest masks use it.
+---@field name string Display name, such as "Night Elf".
+
+---@class PlayableCharacters
+---@field classes PlayableTrait[] In flag order.
+---@field races PlayableTrait[] In flag order.
+
+---Whether a mask contains a single-bit flag. Uses arithmetic, as QuestiePlayer.HasRequiredRace
+---does: Forever's Skyborne race flags lie above 32 bits, beyond 32-bit bit operations.
+---@param mask integer
+---@param flag integer
+---@return boolean
+local function hasFlag(mask, flag)
+    return mask % (2 * flag) >= flag
+end
+
+---@param value integer
+---@return boolean
+local function isSingleFlag(value)
+    local flag = 1
+    while flag < value do flag = flag * 2 end
+    return flag == value
+end
+
+---"NIGHT_ELF" -> "Night Elf"
+---@param enumName string
+---@return string
+local function displayName(enumName)
+    return (enumName:lower():gsub("_", " "):gsub("(%a)(%w*)", function(first, rest)
+        return first:upper() .. rest
+    end))
+end
+
+---@param traits PlayableTrait[]
+---@return PlayableTrait[] traits
+local function sortByFlag(traits)
+    table.sort(traits, function(a, b) return a.flag < b.flag end)
+    return traits
+end
+
+---The classes and races a character of this flavor can have, from QuestieDB's own enums.
+---Races are the raceMaskById flags in the flavor's Alliance or Horde mask, so neutral Pandaren
+---are left out. Classes are the single bits of the flavor's ALL_CLASSES, so Classic leaves out
+---Death Knight and Monk. Which class/race pairs the game allows is not modelled: impossible
+---pairs, such as a Classic Tauren Mage, are checked too.
+---@param enum table src/corrections/enum/constants.lua
+---@param flavor table An entry of config.flavors.
+---@return PlayableCharacters
+function Validators.PlayableCharacters(enum, flavor)
+    local constants = enum.byExpansion[flavor.expansion]
+    local raceKeys = constants.raceKeys
+    -- Forever has no classKeys of its own; like src/api.lua, use its rules flavor's.
+    local classKeys = constants.classKeys or enum.byExpansion[flavor.rules].classKeys
+
+    local raceNames = {}
+    for name, flag in pairs(raceKeys) do raceNames[flag] = name end
+    local races = {}
+    for raceId, flag in pairs(enum.raceMaskById) do
+        if hasFlag(raceKeys.ALL_ALLIANCE, flag) or hasFlag(raceKeys.ALL_HORDE, flag) then
+            local name = assert(raceNames[flag], ("%s raceKeys has no name for race %d (mask %.0f)")
+                :format(flavor.name, raceId, flag))
+            races[#races + 1] = { flag = flag, name = displayName(name) }
+        end
+    end
+
+    local classes = {}
+    for name, flag in pairs(classKeys) do
+        if flag > 0 and isSingleFlag(flag) and hasFlag(classKeys.ALL_CLASSES, flag) then
+            classes[#classes + 1] = { flag = flag, name = displayName(name) }
+        end
+    end
+
+    return { classes = sortByFlag(classes), races = sortByFlag(races) }
+end
+
+---Describes the characters a finding affects, such as "Warrior, Rogue (all races); Warlock (Human, Gnome)".
+---Classes with the same affected races share one entry.
+---@param racesByClass table<PlayableTrait, PlayableTrait[]> Affected races, in flag order, per affected class.
+---@param characters PlayableCharacters
+---@return string
+local function describeCharacters(racesByClass, characters)
+    local entries, entryByRaces = {}, {}
+    for _, class in ipairs(characters.classes) do
+        local races = racesByClass[class]
+        if races then
+            local raceText = "all races"
+            if #races < #characters.races then
+                local names = {}
+                for index, race in ipairs(races) do names[index] = race.name end
+                raceText = table.concat(names, ", ")
+            end
+            local entry = entryByRaces[raceText]
+            if not entry then
+                entry = { races = raceText, classes = {} }
+                entryByRaces[raceText] = entry
+                entries[#entries + 1] = entry
+            end
+            entry.classes[#entry.classes + 1] = class.name
+        end
+    end
+
+    local parts = {}
+    for index, entry in ipairs(entries) do
+        local classText = #entry.classes == #characters.classes and "all classes" or table.concat(entry.classes, ", ")
+        parts[index] = classText .. " (" .. entry.races .. ")"
+    end
+    return table.concat(parts, "; ")
+end
+
+---Flags chain steps whose exclusiveTo versions Questie's chain rule would misread.
+---For each quest P whose nextQuestInChain N exists, and each playable character P is for but N
+---is not, the rule walks N.exclusiveTo to the first quest S for that character. Questie's
+---hidden quests are consumer policy and unknown here, so every listed quest counts.
+---Each finding is one problem under P, naming the characters it affects:
+--- - "not a version of the step": S can also be offered to characters N is for;
+--- - "from another chain step": S is P itself, or S's preQuestSingle names neither P nor any of N's;
+--- - "ambiguous versions": several listed quests fit the character, so list order decides;
+--- - "missing exclusiveTo quest": the walk passes an ID missing from this flavor's quests.
+---A character gets at most one of the first three, the first that applies, so one wrong
+---exclusiveTo entry is one finding.
+---@param quests table<QuestId, Quest>
+---@param questKeys DatabaseQuestKeys
+---@param characters PlayableCharacters
+---@return table<QuestId, string[]>?
+function Validators.checkChainStepVersions(quests, questKeys, characters)
+    print("\n\27[36mSearching for chain steps whose exclusiveTo versions Questie would misread...\27[0m")
+
+    -- nil and 0 masks mean everyone, as in Questie.
+    local function isFor(quest, class, race)
+        local classes = quest[questKeys.requiredClasses] or 0
+        local races = quest[questKeys.requiredRaces] or 0
+        return (classes == 0 or hasFlag(classes, class.flag)) and (races == 0 or hasFlag(races, race.flag))
+    end
+
+    local function audiencesOverlap(questA, questB)
+        for _, class in ipairs(characters.classes) do
+            for _, race in ipairs(characters.races) do
+                if isFor(questA, class, race) and isFor(questB, class, race) then return true end
+            end
+        end
+        return false
+    end
+
+    -- A version of N's step follows P, as N does. A sibling without preQuestSingle tells nothing.
+    local function followsSameStep(sibling, questId, nextQuest)
+        local siblingPreQuests = sibling[questKeys.preQuestSingle]
+        if not siblingPreQuests or #siblingPreQuests == 0 then return true end
+        local acceptedPreQuests = { [questId] = true }
+        for _, preQuestId in ipairs(nextQuest[questKeys.preQuestSingle] or {}) do
+            acceptedPreQuests[preQuestId] = true
+        end
+        for _, preQuestId in ipairs(siblingPreQuests) do
+            if acceptedPreQuests[preQuestId] then return true end
+        end
+        return false
+    end
+
+    -- Problems per quest, in discovery order, each with the characters it affects.
+    local problemsByQuest = {}
+    local function addProblem(questId, problem, class, race)
+        local problems = problemsByQuest[questId]
+        if not problems then
+            problems = { order = {}, byText = {} }
+            problemsByQuest[questId] = problems
+        end
+        local racesByClass = problems.byText[problem]
+        if not racesByClass then
+            racesByClass = {}
+            problems.byText[problem] = racesByClass
+            problems.order[#problems.order + 1] = problem
+        end
+        racesByClass[class] = racesByClass[class] or {}
+        table.insert(racesByClass[class], race)
+    end
+
+    for questId, questData in pairs(quests) do
+        local nextQuestId = questData[questKeys.nextQuestInChain]
+        local nextQuest = nextQuestId and quests[nextQuestId]
+        if nextQuest then
+            local siblingIds = nextQuest[questKeys.exclusiveTo] or {}
+            for _, class in ipairs(characters.classes) do
+                for _, race in ipairs(characters.races) do
+                    if isFor(questData, class, race) and not isFor(nextQuest, class, race) then
+                        -- Walk N.exclusiveTo as Questie does. It passes every ID before the first fit.
+                        -- A repeated ID is the same quest again, not another version.
+                        local candidateIds, walkedIds = {}, {}
+                        for _, siblingId in ipairs(siblingIds) do
+                            if not walkedIds[siblingId] then
+                                walkedIds[siblingId] = true
+                                local sibling = quests[siblingId]
+                                if not sibling then
+                                    if #candidateIds == 0 then
+                                        addProblem(questId, "missing exclusiveTo quest: next quest " .. nextQuestId ..
+                                            " lists quest " .. siblingId, class, race)
+                                    end
+                                elseif isFor(sibling, class, race) then
+                                    candidateIds[#candidateIds + 1] = siblingId
+                                end
+                            end
+                        end
+
+                        -- Judge the quest Questie takes, the first fit. P itself, listed as N's
+                        -- counterpart, is the step before N, not a version of it.
+                        local takenId = candidateIds[1]
+                        local taken = takenId and quests[takenId]
+                        if taken then
+                            local leadsTo = "next quest " .. nextQuestId .. " leads to quest " .. takenId
+                            if audiencesOverlap(taken, nextQuest) then
+                                addProblem(questId, "not a version of the step: " .. leadsTo, class, race)
+                            elseif takenId == questId or not followsSameStep(taken, questId, nextQuest) then
+                                addProblem(questId, "from another chain step: " .. leadsTo, class, race)
+                            elseif #candidateIds > 1 then
+                                addProblem(questId, "ambiguous versions: next quest " .. nextQuestId ..
+                                    " fits quests " .. table.concat(candidateIds, ", "), class, race)
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    local invalidQuests = {}
+    local count = 0
+    for questId, problems in pairs(problemsByQuest) do
+        local reasons = {}
+        for index, problem in ipairs(problems.order) do
+            reasons[index] = problem .. " for " .. describeCharacters(problems.byText[problem], characters)
+        end
+        invalidQuests[questId] = reasons
+        count = count + 1
+    end
+
+    if count > 0 then
+        print("\27[31mFound " .. count .. " quests whose next chain step Questie would misread:\27[0m")
+        for questId, reasons in pairsByKeys(invalidQuests) do
+            print("\27[31m- Quest " .. questId .. ":")
+            for _, reason in ipairs(reasons) do
+                print("  - " .. reason)
+            end
+            print("\27[0m")
+        end
+
+        Validators.failed = true
+        return invalidQuests
+    else
+        print("\27[32mNo quests found whose next chain step Questie would misread\27[0m")
         return nil
     end
 end

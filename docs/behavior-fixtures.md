@@ -109,6 +109,15 @@ the console and saved report, a missing starter identifies the missing row inste
 raising a nil-index error, and a failed correction-file write names its destination.
 Temporary reports are removed after the tests. Owned data and baselines are not changed.
 
+`lua5.1 test.lua validator-checks` also runs without generated artifacts.
+[`checks.test.lua`](../validators/checks.test.lua) runs the `chainStepVersions` check over small
+quest sets taken from real data. The Tier 0.5 class versions, Forever's Druid race versions, The
+Pledge of Secrecy and a Cata race version without prerequisites produce no findings. Labelled
+synthetic cases cover each finding kind. One of them rearranges real Skyborne masks so that only
+the race bits above 32 show the overlap; it fails if race masks are compared in 32 bits.
+Expected findings and message fragments are literals. Each case was checked to fail when the
+condition it covers is removed from the check.
+
 The Forever dataset suite keeps its reviewed expected-data tables near the top, with comments
 naming the IDs. Its failures identify the support table, actual and expected values, the
 reviewed rule, and input path. These reporting changes do not relax the validation rules.

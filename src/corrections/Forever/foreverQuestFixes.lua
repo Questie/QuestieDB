@@ -661,6 +661,164 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {615,8553},
             [questKeys.exclusiveTo] = {618},
         },
+        -- Tier 0.5 (Dungeon Set 2) shared chain. Forever keeps the Era IDs here, but the new Deliana
+        -- (230319) and Mokvar (230317) give and receive them, and they link to the Forever class hand-ins.
+        [8922] = { -- A Supernatural Device
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.preQuestSingle] = {84147,84148,84149,84150,84151,84152,84153,84154,97447}, -- any Alliance "An Earnest Proposition"
+        },
+        [8923] = { -- A Supernatural Device
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.preQuestSingle] = {84155,84156,84157,84158,84159,84160,84161,84162,97411}, -- any Horde "An Earnest Proposition"
+        },
+        [8929] = { -- In Search of Anthion
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.preQuestSingle] = {84163,84164,84165,84166,84167,84168,84169,84170,97448}, -- any Alliance "Just Compensation"
+        },
+        [8930] = { -- In Search of Anthion
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.preQuestSingle] = {84171,84172,84173,84174,84175,84176,84177,84178,97412}, -- any Horde "Just Compensation"
+        },
+        [8951] = { -- Anthion's Parting Words
+            -- Forever's Anthion gives 84179-84194, 97413 and 97449 instead; traces never show this Era ID offered.
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [8952] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [8953] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [8954] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [8955] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [8956] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [8957] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [8958] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [8959] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [8960] = { -- Bodley's Unfortunate Fate
+            -- Forever offers this to both factions (traces: from Mokvar and Deliana); Horde's Era 9032 is never offered.
+            [questKeys.startedBy] = {{230317,230319}}, -- Mokvar, Deliana
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.preQuestSingle] = {84179,84180,84181,84182,84183,84184,84185,84186,84187,84188,84189,84190,84191,84192,84193,84194,97413,97449}, -- any "Anthion's Parting Words"
+        },
+        [8961] = { -- Three Kings of Flame
+            -- Forever replaces the Cinder of Cynders (Silithus) with the Ash of Asharell from Executor Asharell in Burning Steppes.
+            [questKeys.objectivesText] = {"Gather the Incendicite of Incendius, the Ember of Emberseer and the Ash of Asharell, along with a Hallowed Brazier, and return them to Bodley inside Blackrock Mountain."},
+            [questKeys.objectives] = {nil,nil,{{21987},{21988},{279415},{22014}}}, -- Incendicite of Incendius, Ember of Emberseer, Ash of Asharell, Hallowed Brazier
+            [questKeys.preQuestSingle] = {8960}, -- Bodley's Unfortunate Fate
+        },
+        [8962] = { -- Components of Importance
+            -- Bodley assigns this by class, not at random: traces show only these classes taking it.
+            [questKeys.requiredClasses] = classIDs.WARRIOR + classIDs.MAGE,
+            [questKeys.nextQuestInChain] = 8966, -- The Left Piece of Lord Valthalak's Amulet
+        },
+        [8963] = { -- Components of Importance
+            -- Bodley assigns this by class, not at random. Warlock is not in the traces yet: Wowhead's class mask and a Wowhead comment put Warlocks here.
+            [questKeys.requiredClasses] = classIDs.DRUID + classIDs.WARLOCK,
+            [questKeys.nextQuestInChain] = 8967, -- The Left Piece of Lord Valthalak's Amulet
+        },
+        [8964] = { -- Components of Importance
+            -- Bodley assigns this by class, not at random: traces show only these classes taking it.
+            [questKeys.requiredClasses] = classIDs.HUNTER + classIDs.ROGUE,
+            [questKeys.nextQuestInChain] = 8968, -- The Left Piece of Lord Valthalak's Amulet
+        },
+        [8965] = { -- Components of Importance
+            -- Bodley assigns this by class, not at random: traces show only these classes taking it.
+            [questKeys.requiredClasses] = classIDs.PALADIN + classIDs.PRIEST + classIDs.SHAMAN,
+            [questKeys.nextQuestInChain] = 8969, -- The Left Piece of Lord Valthalak's Amulet
+        },
+        [8966] = { -- The Left Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.WARRIOR + classIDs.MAGE,
+        },
+        [8967] = { -- The Left Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.DRUID + classIDs.WARLOCK,
+        },
+        [8968] = { -- The Left Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.HUNTER + classIDs.ROGUE,
+        },
+        [8969] = { -- The Left Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.PALADIN + classIDs.PRIEST + classIDs.SHAMAN,
+        },
+        [8977] = { -- Return to Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+        },
+        [8978] = { -- Return to Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+        },
+        [8985] = { -- More Components of Importance
+            -- Bodley assigns this by class, not at random: traces show only these classes taking it.
+            [questKeys.requiredClasses] = classIDs.WARRIOR + classIDs.ROGUE,
+            [questKeys.nextQuestInChain] = 8990, -- The Right Piece of Lord Valthalak's Amulet
+        },
+        [8986] = { -- More Components of Importance
+            -- Bodley assigns this by class, not at random: traces show only these classes taking it.
+            [questKeys.requiredClasses] = classIDs.DRUID + classIDs.PALADIN + classIDs.SHAMAN,
+            [questKeys.nextQuestInChain] = 8989, -- The Right Piece of Lord Valthalak's Amulet
+        },
+        [8987] = { -- More Components of Importance
+            -- Bodley assigns this by class, not at random: traces show only these classes taking it.
+            [questKeys.requiredClasses] = classIDs.MAGE + classIDs.PRIEST,
+            [questKeys.exclusiveTo] = {8985,8986,8988}, -- the other "More Components of Importance"
+            [questKeys.nextQuestInChain] = 8991, -- The Right Piece of Lord Valthalak's Amulet
+        },
+        [8988] = { -- More Components of Importance
+            -- Bodley assigns this by class, not at random. Warlock is not in the traces yet: it is the only class no other group takes.
+            [questKeys.requiredClasses] = classIDs.HUNTER + classIDs.WARLOCK,
+            [questKeys.exclusiveTo] = {8985,8986,8987}, -- the other "More Components of Importance"
+            [questKeys.nextQuestInChain] = 8992, -- The Right Piece of Lord Valthalak's Amulet
+        },
+        [8989] = { -- The Right Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.DRUID + classIDs.PALADIN + classIDs.SHAMAN,
+        },
+        [8990] = { -- The Right Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.WARRIOR + classIDs.ROGUE,
+        },
+        [8991] = { -- The Right Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.MAGE + classIDs.PRIEST,
+        },
+        [8992] = { -- The Right Piece of Lord Valthalak's Amulet
+            [questKeys.requiredClasses] = classIDs.HUNTER + classIDs.WARLOCK,
+        },
+        [8997] = { -- Back to the Beginning
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+        },
+        [8998] = { -- Back to the Beginning
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+        },
+        [9016] = { -- Anthion's Parting Words
+            -- Forever's Anthion gives 84179-84194, 97413 and 97449 instead; traces never show this Era ID offered.
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [9017] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [9018] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [9019] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [9020] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [9021] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [9022] = { -- Anthion's Parting Words
+            [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
         [60860] = { -- Your Reward has Arrived!
             [questKeys.name] = "Your Reward has Arrived!",
             [questKeys.requiredLevel] = 1,
@@ -1215,47 +1373,894 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {84138},
             [questKeys.nextQuestInChain] = 84211,
         },
-        [84151] = {
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
-        },
-        [84153] = {
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
-        },
-        [84163] = {
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
-        },
-        [84166] = {
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
-        },
-        [84171] = {
-            [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
-        },
-        [84197] = { -- Saving the Best for Last
-            [questKeys.name] = "Saving the Best for Last",
-            [questKeys.requiredLevel] = 58,
-            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
-            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
-        },
-        [84198] = { -- Saving the Best for Last
+        -- Tier 0.5 (Dungeon Set 2) class hand-ins. Forever replaces Era 8905-9022 with 84147-84210,
+        -- plus 97411-97414 (Horde Paladin) and 97447-97450 (Alliance Shaman), given by the new Deliana
+        -- (230319) and Mokvar (230317). Items are the Era D1 pieces, as the traces show in game.
+        [84147] = { -- An Earnest Proposition (Alliance Druid)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
             [questKeys.requiredLevel] = 58,
             [questKeys.questLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
-            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.DRUID,
+            [questKeys.objectivesText] = {"Acquire 15 Winterspring Blood Samples and 20 gold and bring them along with a set of Wildheart Bracers to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{21928},{16714}}}, -- Winterspring Blood Sample, Wildheart Bracers
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8922, -- A Supernatural Device
+        },
+        [84148] = { -- An Earnest Proposition (Alliance Hunter)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.HUNTER,
+            [questKeys.objectivesText] = {"Acquire 15 Winterspring Blood Samples and 20 gold and bring them along with a set of Beaststalker's Bindings to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{21928},{16681}}}, -- Winterspring Blood Sample, Beaststalker's Bindings
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8922, -- A Supernatural Device
+        },
+        [84149] = { -- An Earnest Proposition (Alliance Mage)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.MAGE,
+            [questKeys.objectivesText] = {"Acquire 15 Winterspring Blood Samples and 20 gold and bring them along with a set of Magister's Bindings to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{21928},{16683}}}, -- Winterspring Blood Sample, Magister's Bindings
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8922, -- A Supernatural Device
+        },
+        [84150] = { -- An Earnest Proposition (Alliance Paladin)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.PALADIN,
+            [questKeys.objectivesText] = {"Acquire 15 Winterspring Blood Samples and 20 gold and bring them along with a set of Lightforge Bracers to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{21928},{16722}}}, -- Winterspring Blood Sample, Lightforge Bracers
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8922, -- A Supernatural Device
+        },
+        [84151] = { -- An Earnest Proposition (Alliance Priest)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.PRIEST,
+            [questKeys.objectivesText] = {"Acquire 15 Winterspring Blood Samples and 20 gold and bring them along with 1 set of Devout Bracers to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{21928},{16697}}}, -- Winterspring Blood Sample, Devout Bracers
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8922, -- A Supernatural Device
+        },
+        [84152] = { -- An Earnest Proposition (Alliance Rogue)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.ROGUE,
+            [questKeys.objectivesText] = {"Acquire 15 Winterspring Blood Samples and 20 gold and bring them along with a set of Shadowcraft Bracers to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{21928},{16710}}}, -- Winterspring Blood Sample, Shadowcraft Bracers
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8922, -- A Supernatural Device
+        },
+        [84153] = { -- An Earnest Proposition (Alliance Warlock)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.WARLOCK,
+            [questKeys.objectivesText] = {"Acquire 15 Winterspring Blood Samples and 20 gold and bring them along with a set of Dreadmist Bracers to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{21928},{16703}}}, -- Winterspring Blood Sample, Dreadmist Bracers
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8922, -- A Supernatural Device
+        },
+        [84154] = { -- An Earnest Proposition (Alliance Warrior)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.WARRIOR,
+            [questKeys.objectivesText] = {"Acquire 15 Winterspring Blood Samples and 20 gold and bring them along with a set of Bracers of Valor to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{21928},{16735}}}, -- Winterspring Blood Sample, Bracers of Valor
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8922, -- A Supernatural Device
+        },
+        [84155] = { -- An Earnest Proposition (Horde Druid)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.DRUID,
+            [questKeys.objectivesText] = {"Acquire 15 Silithus Venom Samples and 20 gold and bring them along with a set of Wildheart Bracers to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{22381},{16714}}}, -- Silithus Venom Sample, Wildheart Bracers
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8923, -- A Supernatural Device
+        },
+        [84156] = { -- An Earnest Proposition (Horde Hunter)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.HUNTER,
+            [questKeys.objectivesText] = {"Acquire 15 Silithus Venom Samples and 20 gold and bring them along with a set of Beaststalker's Bindings to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{22381},{16681}}}, -- Silithus Venom Sample, Beaststalker's Bindings
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8923, -- A Supernatural Device
+        },
+        [84157] = { -- An Earnest Proposition (Horde Mage)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.MAGE,
+            [questKeys.objectivesText] = {"Acquire 15 Silithus Venom Samples and 20 gold and bring them along with a set of Magister's Bindings to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{22381},{16683}}}, -- Silithus Venom Sample, Magister's Bindings
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8923, -- A Supernatural Device
+        },
+        [84158] = { -- An Earnest Proposition (Horde Priest)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.PRIEST,
+            [questKeys.objectivesText] = {"Acquire 15 Silithus Venom Samples and 20 gold and bring them along with a set of Devout Bracers to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{22381},{16697}}}, -- Silithus Venom Sample, Devout Bracers
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8923, -- A Supernatural Device
+        },
+        [84159] = { -- An Earnest Proposition (Horde Rogue)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.ROGUE,
+            [questKeys.objectivesText] = {"Acquire 15 Silithus Venom Samples and 20 gold and bring them along with a set of Shadowcraft Bracers to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{22381},{16710}}}, -- Silithus Venom Sample, Shadowcraft Bracers
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8923, -- A Supernatural Device
+        },
+        [84160] = { -- An Earnest Proposition (Horde Shaman)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.SHAMAN,
+            [questKeys.objectivesText] = {"Acquire 15 Silithus Venom Samples and 20 gold and bring them along with a set of Bindings of the Elements to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{22381},{16671}}}, -- Silithus Venom Sample, Bindings of Elements
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8923, -- A Supernatural Device
+        },
+        [84161] = { -- An Earnest Proposition (Horde Warlock)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.WARLOCK,
+            [questKeys.objectivesText] = {"Acquire 15 Silithus Venom Samples and 20 gold and bring them along with a set of Dreadmist Bracers to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{22381},{16703}}}, -- Silithus Venom Sample, Dreadmist Bracers
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8923, -- A Supernatural Device
+        },
+        [84162] = { -- An Earnest Proposition (Horde Warrior)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.WARRIOR,
+            [questKeys.objectivesText] = {"Acquire 15 Silithus Venom Samples and 20 gold and bring them along with a set of Bracers of Valor to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{22381},{16735}}}, -- Silithus Venom Sample, Bracers of Valor
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8923, -- A Supernatural Device
+        },
+        [84163] = { -- Just Compensation (Alliance Druid)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.DRUID,
+            [questKeys.objectivesText] = {"Bring a Wildheart Belt and a set of Wildheart Gloves Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{16716},{16717}}}, -- Wildheart Belt, Wildheart Gloves
+            [questKeys.preQuestSingle] = {8977}, -- Return to Deliana
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8929, -- In Search of Anthion
+        },
+        [84164] = { -- Just Compensation (Alliance Hunter)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.HUNTER,
+            [questKeys.objectivesText] = {"Bring a Beaststalker's Belt and a set of Beaststalker's Gloves to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{16680},{16676}}}, -- Beaststalker's Belt, Beaststalker's Gloves
+            [questKeys.preQuestSingle] = {8977}, -- Return to Deliana
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8929, -- In Search of Anthion
+        },
+        [84165] = { -- Just Compensation (Alliance Mage)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.MAGE,
+            [questKeys.objectivesText] = {"Bring a Magister's Belt and a set of Magister's Gloves to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{16685},{16684}}}, -- Magister's Belt, Magister's Gloves
+            [questKeys.preQuestSingle] = {8977}, -- Return to Deliana
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8929, -- In Search of Anthion
+        },
+        [84166] = { -- Just Compensation (Alliance Paladin)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.PALADIN,
+            [questKeys.objectivesText] = {"Bring a Lightforge Belt and a set of Lightforge Gauntlets to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{16723},{16724}}}, -- Lightforge Belt, Lightforge Gauntlets
+            [questKeys.preQuestSingle] = {8977}, -- Return to Deliana
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8929, -- In Search of Anthion
+        },
+        [84167] = { -- Just Compensation (Alliance Priest)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.PRIEST,
+            [questKeys.objectivesText] = {"Bring a Devout Belt and a set of Devout Gloves to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{16696},{16692}}}, -- Devout Belt, Devout Gloves
+            [questKeys.preQuestSingle] = {8977}, -- Return to Deliana
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8929, -- In Search of Anthion
+        },
+        [84168] = { -- Just Compensation (Alliance Rogue)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.ROGUE,
+            [questKeys.objectivesText] = {"Bring a Shadowcraft Belt and a set of Shadowcraft Gloves to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{16713},{16712}}}, -- Shadowcraft Belt, Shadowcraft Gloves
+            [questKeys.preQuestSingle] = {8977}, -- Return to Deliana
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8929, -- In Search of Anthion
+        },
+        [84169] = { -- Just Compensation (Alliance Warlock)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.WARLOCK,
+            [questKeys.objectivesText] = {"Bring a Dreadmist Belt and a set of Dreadmist Wraps to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{16702},{16705}}}, -- Dreadmist Belt, Dreadmist Wraps
+            [questKeys.preQuestSingle] = {8977}, -- Return to Deliana
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8929, -- In Search of Anthion
+        },
+        [84170] = { -- Just Compensation (Alliance Warrior)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.WARRIOR,
+            [questKeys.objectivesText] = {"Bring a Belt of Valor and a set of Gauntlets of Valor to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{16736},{16737}}}, -- Belt of Valor, Gauntlets of Valor
+            [questKeys.preQuestSingle] = {8977}, -- Return to Deliana
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8929, -- In Search of Anthion
+        },
+        [84171] = { -- Just Compensation (Horde Druid)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.DRUID,
+            [questKeys.objectivesText] = {"Bring a Wildheart Belt and a set of Wildheart Gloves to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{16716},{16717}}}, -- Wildheart Belt, Wildheart Gloves
+            [questKeys.preQuestSingle] = {8978}, -- Return to Mokvar
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8930, -- In Search of Anthion
+        },
+        [84172] = { -- Just Compensation (Horde Hunter)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.HUNTER,
+            [questKeys.objectivesText] = {"Bring a Beaststalker's Belt and a set of Beaststalker's Gloves to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{16680},{16676}}}, -- Beaststalker's Belt, Beaststalker's Gloves
+            [questKeys.preQuestSingle] = {8978}, -- Return to Mokvar
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8930, -- In Search of Anthion
+        },
+        [84173] = { -- Just Compensation (Horde Mage)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.MAGE,
+            [questKeys.objectivesText] = {"Bring a Magister's Belt and a set of Magister's Gloves to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{16685},{16684}}}, -- Magister's Belt, Magister's Gloves
+            [questKeys.preQuestSingle] = {8978}, -- Return to Mokvar
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8930, -- In Search of Anthion
+        },
+        [84174] = { -- Just Compensation (Horde Priest)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.PRIEST,
+            [questKeys.objectivesText] = {"Bring a Devout Belt and a set of Devout Gloves to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{16696},{16692}}}, -- Devout Belt, Devout Gloves
+            [questKeys.preQuestSingle] = {8978}, -- Return to Mokvar
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8930, -- In Search of Anthion
+        },
+        [84175] = { -- Just Compensation (Horde Rogue)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.ROGUE,
+            [questKeys.objectivesText] = {"Bring a Shadowcraft Belt and a set of Shadowcraft Gloves to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{16713},{16712}}}, -- Shadowcraft Belt, Shadowcraft Gloves
+            [questKeys.preQuestSingle] = {8978}, -- Return to Mokvar
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8930, -- In Search of Anthion
+        },
+        [84176] = { -- Just Compensation (Horde Shaman)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.SHAMAN,
+            [questKeys.objectivesText] = {"Bring a Cord of the Elements and a set of Gauntlets of the Elements to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{16673},{16672}}}, -- Cord of Elements, Gauntlets of Elements
+            [questKeys.preQuestSingle] = {8978}, -- Return to Mokvar
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8930, -- In Search of Anthion
+        },
+        [84177] = { -- Just Compensation (Horde Warlock)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.WARLOCK,
+            [questKeys.objectivesText] = {"Bring a Dreadmist Belt and a set of Dreadmist Wraps to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{16702},{16705}}}, -- Dreadmist Belt, Dreadmist Wraps
+            [questKeys.preQuestSingle] = {8978}, -- Return to Mokvar
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8930, -- In Search of Anthion
+        },
+        [84178] = { -- Just Compensation (Horde Warrior)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.WARRIOR,
+            [questKeys.objectivesText] = {"Bring a Belt of Valor and a set of Gauntlets of Valor to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{16736},{16737}}}, -- Belt of Valor, Gauntlets of Valor
+            [questKeys.preQuestSingle] = {8978}, -- Return to Mokvar
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8930, -- In Search of Anthion
+        },
+        [84179] = { -- Anthion's Parting Words (Alliance Druid)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.DRUID,
+            [questKeys.objectivesText] = {"Return to Deliana in Ironforge with a set of Wildheart Boots, a Wildheart Kilt and Wildheart Spaulders."},
+            [questKeys.objectives] = {nil,nil,{{16715},{16719},{16718}}}, -- Wildheart Boots, Wildheart Kilt, Wildheart Spaulders
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84180] = { -- Anthion's Parting Words (Alliance Hunter)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.HUNTER,
+            [questKeys.objectivesText] = {"Return to Deliana in Ironforge with a set of Beaststalker's Boots, Beaststalker's Pants and Beaststalker's Mantle."},
+            [questKeys.objectives] = {nil,nil,{{16675},{16678},{16679}}}, -- Beaststalker's Boots, Beaststalker's Pants, Beaststalker's Mantle
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84181] = { -- Anthion's Parting Words (Alliance Mage)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.MAGE,
+            [questKeys.objectivesText] = {"Return to Deliana in Ironforge with a set of Magister's Boots, Magister's Leggings and Magister's Mantle."},
+            [questKeys.objectives] = {nil,nil,{{16682},{16687},{16689}}}, -- Magister's Boots, Magister's Leggings, Magister's Mantle
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84182] = { -- Anthion's Parting Words (Alliance Paladin)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.PALADIN,
+            [questKeys.objectivesText] = {"Return to Deliana in Ironforge with a set of Lightforge Boots, Lightforge Legplates and Lightforge Spaulders."},
+            [questKeys.objectives] = {nil,nil,{{16725},{16728},{16729}}}, -- Lightforge Boots, Lightforge Legplates, Lightforge Spaulders
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84183] = { -- Anthion's Parting Words (Alliance Priest)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.PRIEST,
+            [questKeys.objectivesText] = {"Return to Deliana in Ironforge with a set of Devout Sandals, Devout Skirt and Devout Mantle."},
+            [questKeys.objectives] = {nil,nil,{{16691},{16694},{16695}}}, -- Devout Sandals, Devout Skirt, Devout Mantle
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84184] = { -- Anthion's Parting Words (Alliance Rogue)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.ROGUE,
+            [questKeys.objectivesText] = {"Return to Deliana in Ironforge with a set of Shadowcraft Boots, Shadowcraft Pants and Shadowcraft Spaulders."},
+            [questKeys.objectives] = {nil,nil,{{16711},{16709},{16708}}}, -- Shadowcraft Boots, Shadowcraft Pants, Shadowcraft Spaulders
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84185] = { -- Anthion's Parting Words (Alliance Warlock)
+            -- Not in traces yet: no Alliance Warlock had reached this step. Same pattern as the other classes, items from Era 8958.
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.WARLOCK,
+            [questKeys.objectivesText] = {"Return to Deliana in Ironforge with a set of Dreadmist Sandals, Dreadmist Leggings and Dreadmist Mantle."},
+            [questKeys.objectives] = {nil,nil,{{16704},{16699},{16701}}}, -- Dreadmist Sandals, Dreadmist Leggings, Dreadmist Mantle
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84186] = { -- Anthion's Parting Words (Alliance Warrior)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.WARRIOR,
+            [questKeys.objectivesText] = {"Return to Deliana in Ironforge with a set of Boots of Valor, Legplates of Valor and Spaulders of Valor."},
+            [questKeys.objectives] = {nil,nil,{{16734},{16732},{16733}}}, -- Boots of Valor, Legplates of Valor, Spaulders of Valor
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84187] = { -- Anthion's Parting Words (Horde Druid)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.DRUID,
+            [questKeys.objectivesText] = {"Return to Mokvar in Orgimmar with a set of Wildheart Boots, a Wildheart Kilt and Wildheart Spaulders."},
+            [questKeys.objectives] = {nil,nil,{{16715},{16719},{16718}}}, -- Wildheart Boots, Wildheart Kilt, Wildheart Spaulders
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84188] = { -- Anthion's Parting Words (Horde Hunter)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.HUNTER,
+            [questKeys.objectivesText] = {"Return to Mokvar in Orgimmar with a set of Beaststalker's Boots, Beaststalker's Pants and Beaststalker's Mantle."},
+            [questKeys.objectives] = {nil,nil,{{16675},{16678},{16679}}}, -- Beaststalker's Boots, Beaststalker's Pants, Beaststalker's Mantle
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84189] = { -- Anthion's Parting Words (Horde Mage)
+            -- Provides the Banner of Provocation like Era 9018 and Wowhead; the other classes get the Top Piece of Lord Valthalak's Amulet.
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.MAGE,
+            [questKeys.objectivesText] = {"Return to Mokvar in Orgimmar with a set of Magister's Boots, Magister's Leggings and Magister's Mantle."},
+            [questKeys.objectives] = {nil,nil,{{16682},{16687},{16689}}}, -- Magister's Boots, Magister's Leggings, Magister's Mantle
+            [questKeys.sourceItemId] = 21986, -- Banner of Provocation
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84190] = { -- Anthion's Parting Words (Horde Priest)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.PRIEST,
+            [questKeys.objectivesText] = {"Return to Mokvar in Orgimmar with a set of Devout Sandals, Devout Skirt and Devout Mantle."},
+            [questKeys.objectives] = {nil,nil,{{16691},{16694},{16695}}}, -- Devout Sandals, Devout Skirt, Devout Mantle
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84191] = { -- Anthion's Parting Words (Horde Rogue)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.ROGUE,
+            [questKeys.objectivesText] = {"Return to Mokvar in Orgimmar with a set of  Shadowcraft Boots, Shadowcraft Pants and Shadowcraft Spaulders."},
+            [questKeys.objectives] = {nil,nil,{{16711},{16709},{16708}}}, -- Shadowcraft Boots, Shadowcraft Pants, Shadowcraft Spaulders
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84192] = { -- Anthion's Parting Words (Horde Shaman)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.SHAMAN,
+            [questKeys.objectivesText] = {"Return to Mokvar in Orgimmar with a set of Boots of Elements, Kilt of Elements and Pauldrons of Elements."},
+            [questKeys.objectives] = {nil,nil,{{16670},{16668},{16669}}}, -- Boots of Elements, Kilt of Elements, Pauldrons of Elements
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84193] = { -- Anthion's Parting Words (Horde Warlock)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.WARLOCK,
+            [questKeys.objectivesText] = {"Return to Mokvar in Orgimmar with a set of Dreadmist Sandals, Dreadmist Leggings and Dreadmist Mantle."},
+            [questKeys.objectives] = {nil,nil,{{16704},{16699},{16701}}}, -- Dreadmist Sandals, Dreadmist Leggings, Dreadmist Mantle
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84194] = { -- Anthion's Parting Words (Horde Warrior)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.WARRIOR,
+            [questKeys.objectivesText] = {"Return to Mokvar in Orgimmar with a set of Boots of Valor, Legplates of Valor and Spaulders of Valor."},
+            [questKeys.objectives] = {nil,nil,{{16734},{16732},{16733}}}, -- Boots of Valor, Legplates of Valor, Spaulders of Valor
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [84195] = { -- Saving the Best for Last (Alliance Druid)
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.DRUID,
+            [questKeys.objectivesText] = {"Give Deliana your Wildheart Cowl and Wildheart Vest."},
+            [questKeys.objectives] = {nil,nil,{{16720},{16706}}}, -- Wildheart Cowl, Wildheart Vest
+            [questKeys.preQuestSingle] = {8997}, -- Back to the Beginning
             [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
         },
-        [84204] = { -- Saving the Best for Last
+        [84196] = { -- Saving the Best for Last (Alliance Hunter)
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
             [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.HUNTER,
+            [questKeys.objectivesText] = {"Give Deliana your Beaststalker's Cap and Beaststalker's Tunic."},
+            [questKeys.objectives] = {nil,nil,{{16677},{16674}}}, -- Beaststalker's Cap, Beaststalker's Tunic
+            [questKeys.preQuestSingle] = {8997}, -- Back to the Beginning
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+        },
+        [84197] = { -- Saving the Best for Last (Alliance Mage)
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.MAGE,
+            [questKeys.objectivesText] = {"Give Deliana your Magister's Crown and Magister's Robes."},
+            [questKeys.objectives] = {nil,nil,{{16686},{16688}}}, -- Magister's Crown, Magister's Robes
+            [questKeys.preQuestSingle] = {8997}, -- Back to the Beginning
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+        },
+        [84198] = { -- Saving the Best for Last (Alliance Paladin)
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.PALADIN,
+            [questKeys.objectivesText] = {"Give Deliana your Lightforge Helm and Lightforge Breastplate."},
+            [questKeys.objectives] = {nil,nil,{{16727},{16726}}}, -- Lightforge Helm, Lightforge Breastplate
+            [questKeys.preQuestSingle] = {8997}, -- Back to the Beginning
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+        },
+        [84199] = { -- Saving the Best for Last (Alliance Priest)
+            -- Not in traces yet: no Alliance Priest had reached this step. Same pattern as the other classes, items from Era 9003.
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.PRIEST,
+            [questKeys.objectivesText] = {"Give Deliana your Devout Crown and Devout Robe."},
+            [questKeys.objectives] = {nil,nil,{{16693},{16690}}}, -- Devout Crown, Devout Robe
+            [questKeys.preQuestSingle] = {8997}, -- Back to the Beginning
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+        },
+        [84200] = { -- Saving the Best for Last (Alliance Rogue)
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.ROGUE,
+            [questKeys.objectivesText] = {"Give Deliana your Shadowcraft Cap and Shadowcraft Tunic."},
+            [questKeys.objectives] = {nil,nil,{{16707},{16721}}}, -- Shadowcraft Cap, Shadowcraft Tunic
+            [questKeys.preQuestSingle] = {8997}, -- Back to the Beginning
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+        },
+        [84201] = { -- Saving the Best for Last (Alliance Warlock)
+            -- Not in traces yet: no Alliance Warlock had reached this step. Same pattern as the other classes, items from Era 9005.
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.WARLOCK,
+            [questKeys.objectivesText] = {"Give Deliana your Dreadmist Mask and Dreadmist Robe."},
+            [questKeys.objectives] = {nil,nil,{{16698},{16700}}}, -- Dreadmist Mask, Dreadmist Robe
+            [questKeys.preQuestSingle] = {8997}, -- Back to the Beginning
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+        },
+        [84202] = { -- Saving the Best for Last (Alliance Warrior)
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.WARRIOR,
+            [questKeys.objectivesText] = {"Give Deliana your Helm of Valor and Breastplate of Valor."},
+            [questKeys.objectives] = {nil,nil,{{16731},{16730}}}, -- Helm of Valor, Breastplate of Valor
+            [questKeys.preQuestSingle] = {8997}, -- Back to the Beginning
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+        },
+        [84203] = { -- Saving the Best for Last (Horde Druid)
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.DRUID,
+            [questKeys.objectivesText] = {"Give Mokvar your Wildheart Cowl and Wildheart Vest."},
+            [questKeys.objectives] = {nil,nil,{{16720},{16706}}}, -- Wildheart Cowl, Wildheart Vest
+            [questKeys.preQuestSingle] = {8998}, -- Back to the Beginning
             [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
         },
-        [84205] = { -- Saving the Best for Last
+        [84204] = { -- Saving the Best for Last (Horde Hunter)
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
             [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.HUNTER,
+            [questKeys.objectivesText] = {"Give Mokvar your Beaststalker's Cap and Beaststalker's Tunic."},
+            [questKeys.objectives] = {nil,nil,{{16677},{16674}}}, -- Beaststalker's Cap, Beaststalker's Tunic
+            [questKeys.preQuestSingle] = {8998}, -- Back to the Beginning
             [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
         },
-        [84207] = { -- Saving the Best for Last
+        [84205] = { -- Saving the Best for Last (Horde Mage)
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
             [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.MAGE,
+            [questKeys.objectivesText] = {"Give Mokvar your Magister's Crown and Magister's Robes."},
+            [questKeys.objectives] = {nil,nil,{{16686},{16688}}}, -- Magister's Crown, Magister's Robes
+            [questKeys.preQuestSingle] = {8998}, -- Back to the Beginning
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+        },
+        [84206] = { -- Saving the Best for Last (Horde Priest)
+            -- Not in traces yet: no Horde Priest had reached this step. Same pattern as the other classes, items from Era 9009.
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.PRIEST,
+            [questKeys.objectivesText] = {"Give Mokvar your Devout Crown and Devout Robe."},
+            [questKeys.objectives] = {nil,nil,{{16693},{16690}}}, -- Devout Crown, Devout Robe
+            [questKeys.preQuestSingle] = {8998}, -- Back to the Beginning
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+        },
+        [84207] = { -- Saving the Best for Last (Horde Rogue)
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.ROGUE,
+            [questKeys.objectivesText] = {"Give Mokvar your Shadowcraft Cap and Shadowcraft Tunic."},
+            [questKeys.objectives] = {nil,nil,{{16707},{16721}}}, -- Shadowcraft Cap, Shadowcraft Tunic
+            [questKeys.preQuestSingle] = {8998}, -- Back to the Beginning
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+        },
+        [84208] = { -- Saving the Best for Last (Horde Shaman)
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.SHAMAN,
+            [questKeys.objectivesText] = {"Give Mokvar your Coif of Elements and Vest of Elements."},
+            [questKeys.objectives] = {nil,nil,{{16667},{16666}}}, -- Coif of Elements, Vest of Elements
+            [questKeys.preQuestSingle] = {8998}, -- Back to the Beginning
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+        },
+        [84209] = { -- Saving the Best for Last (Horde Warlock)
+            -- Not in traces yet: no Horde Warlock had reached this step. Same pattern as the other classes, items from Era 9012.
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.WARLOCK,
+            [questKeys.objectivesText] = {"Give Mokvar your Dreadmist Mask and Dreadmist Robe."},
+            [questKeys.objectives] = {nil,nil,{{16698},{16700}}}, -- Dreadmist Mask, Dreadmist Robe
+            [questKeys.preQuestSingle] = {8998}, -- Back to the Beginning
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+        },
+        [84210] = { -- Saving the Best for Last (Horde Warrior)
+            -- Not in traces yet: no Horde Warrior had reached this step. Same pattern as the other classes, items from Era 9013.
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.WARRIOR,
+            [questKeys.objectivesText] = {"Give Mokvar your Helm of Valor and Breastplate of Valor."},
+            [questKeys.objectives] = {nil,nil,{{16731},{16730}}}, -- Helm of Valor, Breastplate of Valor
+            [questKeys.preQuestSingle] = {8998}, -- Back to the Beginning
             [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
         },
         [84211] = { -- Poacher's Den
@@ -6557,17 +7562,59 @@ function ForeverQuestFixes:Load()
         [97404] = { -- Too Bad to Bear
             [questKeys.preQuestSingle] = {97264},
         },
-        [97412] = { -- Just Compensation
-            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
-        },
-        [97413] = { -- Anthion's Parting Words
+        [97411] = { -- An Earnest Proposition (Horde Paladin)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
             [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.PALADIN,
+            [questKeys.objectivesText] = {"Acquire 15 Silithus Venom Samples and 20 gold and bring them along with a set of Lightforge Bracers to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{22381},{16722}}}, -- Silithus Venom Sample, Lightforge Bracers
             [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8923, -- A Supernatural Device
         },
-        [97414] = { -- Saving the Best for Last
+        [97412] = { -- Just Compensation (Horde Paladin)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
             [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.PALADIN,
+            [questKeys.objectivesText] = {"Bring a Lightforge Belt and a set of Lightforge Gauntlets to Mokvar in Orgrimmar."},
+            [questKeys.objectives] = {nil,nil,{{16723},{16724}}}, -- Lightforge Belt, Lightforge Gauntlets
+            [questKeys.preQuestSingle] = {8978}, -- Return to Mokvar
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8930, -- In Search of Anthion
+        },
+        [97413] = { -- Anthion's Parting Words (Horde Paladin)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.PALADIN,
+            [questKeys.objectivesText] = {"Return to Mokvar in Orgrimmar with a set of Lightforge Boots, Lightforge Legplates and Lightforge Spaulders."},
+            [questKeys.objectives] = {nil,nil,{{16725},{16728},{16729}}}, -- Lightforge Boots, Lightforge Legplates, Lightforge Spaulders
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [97414] = { -- Saving the Best for Last (Horde Paladin)
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230317}}, -- Mokvar
+            [questKeys.finishedBy] = {{230317}}, -- Mokvar
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.PALADIN,
+            [questKeys.objectivesText] = {"Give Mokvar your Lightforge Helm and Lightforge Breastplate."},
+            [questKeys.objectives] = {nil,nil,{{16727},{16726}}}, -- Lightforge Helm, Lightforge Breastplate
+            [questKeys.preQuestSingle] = {8998}, -- Back to the Beginning
             [questKeys.zoneOrSort] = zoneIDs.ORGRIMMAR,
         },
         [97446] = { -- Your First Riding Kodo
@@ -6577,9 +7624,60 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSpell] = 33388,
             [questKeys.objectives] = {{{269139,nil,Questie.ICON_TYPE_INTERACT},{269140,nil,Questie.ICON_TYPE_INTERACT},{269138,nil,Questie.ICON_TYPE_INTERACT},{269141,nil,Questie.ICON_TYPE_INTERACT}}},
         },
-        [97449] = { -- Anthion's Parting Words
+        [97447] = { -- An Earnest Proposition (Alliance Shaman)
+            [questKeys.name] = "An Earnest Proposition",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
             [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.SHAMAN,
+            [questKeys.objectivesText] = {"Acquire 15 Winterspring Blood Samples and 20 gold and bring them along with a set of Bindings of the Elements to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{21928},{16671}}}, -- Winterspring Blood Sample, Bindings of Elements
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8922, -- A Supernatural Device
+        },
+        [97448] = { -- Just Compensation (Alliance Shaman)
+            [questKeys.name] = "Just Compensation",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.SHAMAN,
+            [questKeys.objectivesText] = {"Bring a Cord of the Elements and a set of Gauntlets of the Elements to Deliana in Ironforge."},
+            [questKeys.objectives] = {nil,nil,{{16673},{16672}}}, -- Cord of Elements, Gauntlets of Elements
+            [questKeys.preQuestSingle] = {8977}, -- Return to Deliana
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8929, -- In Search of Anthion
+        },
+        [97449] = { -- Anthion's Parting Words (Alliance Shaman)
+            [questKeys.name] = "Anthion's Parting Words",
+            [questKeys.startedBy] = {{16016}}, -- Anthion Harmon
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.SHAMAN,
+            [questKeys.objectivesText] = {"Return to Deliana in Ironforge with a set of Boots of Elements, Kilt of Elements and Pauldrons of Elements."},
+            [questKeys.objectives] = {nil,nil,{{16670},{16668},{16669}}}, -- Boots of Elements, Kilt of Elements, Pauldrons of Elements
+            [questKeys.sourceItemId] = 22047, -- Top Piece of Lord Valthalak's Amulet
+            [questKeys.preQuestSingle] = {9015}, -- The Challenge
+            [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
+            [questKeys.nextQuestInChain] = 8960, -- Bodley's Unfortunate Fate
+        },
+        [97450] = { -- Saving the Best for Last (Alliance Shaman)
+            -- Not in traces yet: no Alliance Shaman had reached this step. Same pattern as the other classes, items from Era 9011.
+            [questKeys.name] = "Saving the Best for Last",
+            [questKeys.startedBy] = {{230319}}, -- Deliana
+            [questKeys.finishedBy] = {{230319}}, -- Deliana
+            [questKeys.requiredLevel] = 58,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.SHAMAN,
+            [questKeys.objectivesText] = {"Give Deliana your Coif of Elements and Vest of Elements."},
+            [questKeys.objectives] = {nil,nil,{{16667},{16666}}}, -- Coif of Elements, Vest of Elements
+            [questKeys.preQuestSingle] = {8997}, -- Back to the Beginning
             [questKeys.zoneOrSort] = zoneIDs.IRONFORGE,
         },
         [97453] = { -- Weed Whacked
@@ -8474,6 +9572,45 @@ function ForeverQuestFixes:LoadDynamic()
         [2945] = { -- Grime-Encrusted Ring
             [questKeys.nextQuestInChain] = 2949,
         },
+        [8978] = { -- Return to Mokvar
+            [questKeys.nextQuestInChain] = ({
+                ["DRUID"] = 84171,
+                ["HUNTER"] = 84172,
+                ["MAGE"] = 84173,
+                ["PALADIN"] = 97412,
+                ["PRIEST"] = 84174,
+                ["ROGUE"] = 84175,
+                ["SHAMAN"] = 84176,
+                ["WARLOCK"] = 84177,
+                ["WARRIOR"] = 84178,
+            })[playerClass],
+        },
+        [8998] = { -- Back to the Beginning
+            [questKeys.nextQuestInChain] = ({
+                ["DRUID"] = 84203,
+                ["HUNTER"] = 84204,
+                ["MAGE"] = 84205,
+                ["PALADIN"] = 97414,
+                ["PRIEST"] = 84206,
+                ["ROGUE"] = 84207,
+                ["SHAMAN"] = 84208,
+                ["WARLOCK"] = 84209,
+                ["WARRIOR"] = 84210,
+            })[playerClass],
+        },
+        [9015] = { -- The Challenge
+            [questKeys.nextQuestInChain] = ({
+                ["DRUID"] = 84187,
+                ["HUNTER"] = 84188,
+                ["MAGE"] = 84189,
+                ["PALADIN"] = 97413,
+                ["PRIEST"] = 84190,
+                ["ROGUE"] = 84191,
+                ["SHAMAN"] = 84192,
+                ["WARLOCK"] = 84193,
+                ["WARRIOR"] = 84194,
+            })[playerClass],
+        },
         [78124] = { -- Nar'thalas Almanac
             [questKeys.startedBy] = {{211022},{409496}},
             [questKeys.finishedBy] = {{211022}},
@@ -8787,6 +9924,45 @@ function ForeverQuestFixes:LoadDynamic()
         },
         [2945] = { -- Grime-Encrusted Ring
             [questKeys.nextQuestInChain] = 2947,
+        },
+        [8977] = { -- Return to Deliana
+            [questKeys.nextQuestInChain] = ({
+                ["DRUID"] = 84163,
+                ["HUNTER"] = 84164,
+                ["MAGE"] = 84165,
+                ["PALADIN"] = 84166,
+                ["PRIEST"] = 84167,
+                ["ROGUE"] = 84168,
+                ["SHAMAN"] = 97448,
+                ["WARLOCK"] = 84169,
+                ["WARRIOR"] = 84170,
+            })[playerClass],
+        },
+        [8997] = { -- Back to the Beginning
+            [questKeys.nextQuestInChain] = ({
+                ["DRUID"] = 84195,
+                ["HUNTER"] = 84196,
+                ["MAGE"] = 84197,
+                ["PALADIN"] = 84198,
+                ["PRIEST"] = 84199,
+                ["ROGUE"] = 84200,
+                ["SHAMAN"] = 97450,
+                ["WARLOCK"] = 84201,
+                ["WARRIOR"] = 84202,
+            })[playerClass],
+        },
+        [9015] = { -- The Challenge
+            [questKeys.nextQuestInChain] = ({
+                ["DRUID"] = 84179,
+                ["HUNTER"] = 84180,
+                ["MAGE"] = 84181,
+                ["PALADIN"] = 84182,
+                ["PRIEST"] = 84183,
+                ["ROGUE"] = 84184,
+                ["SHAMAN"] = 97449,
+                ["WARLOCK"] = 84185,
+                ["WARRIOR"] = 84186,
+            })[playerClass],
         },
         [78124] = { -- Nar'thalas Almanac
             [questKeys.startedBy] = {{211033},{409496}},
