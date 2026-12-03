@@ -3123,12 +3123,14 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {1516,1519},
         },
         [92467] = { -- Call of Earth
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.requiredClasses] = classIDs.SHAMAN,
             [questKeys.preQuestSingle] = {1516,1519,92466},
             [questKeys.nextQuestInChain] = 92468,
             [questKeys.exclusiveTo] = {1517,1520,94374},
         },
         [92468] = { -- Call of Earth
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.requiredClasses] = classIDs.SHAMAN,
             [questKeys.preQuestSingle] = {92467},
             [questKeys.exclusiveTo] = {1518,1521,94375},
