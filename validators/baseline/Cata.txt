@@ -1,3 +1,4 @@
+chainStepVersions|Quest:1507|not a version of the step: next quest 1508 leads to quest 1472 for Warlock (Human, Dwarf, Night Elf, Gnome, Draenei, Worgen)
 npcQuestEnds|Npc:11401|quest 5665 is missing in questEnds
 npcQuestEnds|Npc:11401|quest 5666 is missing in questEnds
 npcQuestEnds|Npc:11401|quest 5667 is missing in questEnds

@@ -287,7 +287,7 @@ end
 ---@field name string
 ---@field run fun(db: table): any
 
---- Every invariant, in the order Questie's `validate-*.lua` drivers run them.
+--- Every invariant, in the order Questie's `validate-*.lua` drivers run them, then QuestieDB's own.
 ---@type ValidatorCheck[]
 local CHECKS = {
   { name = "npcQuestStarts", run = function(db) return Validators.checkNpcQuestStarts(db.npc, db.npcKeys, db.quest, db.questKeys) end },
@@ -305,6 +305,10 @@ local CHECKS = {
   { name = "objectSpawnAreaIds", run = function(db) return Validators.checkObjectSpawnAreaIds(db.object, db.objectKeys, db.canResolveSpawnArea) end },
   { name = "questExtraObjectiveSpawnAreaIds", run = function(db) return Validators.checkQuestExtraObjectiveSpawnAreaIds(db.quest, db.questKeys, db.canResolveSpawnArea) end },
   { name = "questTriggerEndSpawnAreaIds", run = function(db) return Validators.checkQuestTriggerEndSpawnAreaIds(db.quest, db.questKeys, db.canResolveSpawnArea) end },
+  -- QuestieDB's own: guards the chain data Questie's per-player next quest relies on.
+  { name = "chainStepVersions", run = function(db)
+    return Validators.checkChainStepVersions(db.quest, db.questKeys, Validators.PlayableCharacters(db.enum, db.flavor))
+  end },
 }
 
 --------------------------------------------------------------------------------------------
@@ -333,6 +337,7 @@ local function validateFlavor(flavor)
     item = loaded.Item.entities, itemKeys = loaded.Item.meta.keys,
     object = loaded.Object.entities, objectKeys = loaded.Object.meta.keys,
     raceKeys = expansionConstants.raceKeys,
+    enum = constants, flavor = flavor,
     canResolveSpawnArea = canResolveSpawnArea,
   }
 

@@ -73,3 +73,15 @@ The historical owner-aware fingerprint refresh recorded these counts (not the cu
 
 Any new owner/reason pair fails validation. Update these files only after classifying the new
 rows as consumer policy, a data defect, or a validator defect.
+
+## Chain step versions
+
+`chainStepVersions` flags chain data that Questie's per-player next quest (Questie/Questie#8621)
+would misread. When it was added, Vanilla, TBC, Wrath, Mists and Forever had no findings. Cata had
+one, which is accepted as consumer policy:
+
+- Quest 1507 "Devourer of Souls" leads to 1508 "Blind Cazul", and 1508's exclusiveTo lists 1472
+  "Devourer of Souls". This is the old Warlock chain. Cata's raw data gives these quests no
+  starters. Inherited Corrections make only 1508 Horde, so 1507 and 1472 stay open to all races,
+  and Alliance Warlocks would be led to 1472. Questie hides all three quests from Cata on
+  (`Expansions.Current >= Expansions.Cata -- Removed with cata`), so players are not affected.

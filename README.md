@@ -175,7 +175,7 @@ The saved report includes the same explanations for all findings, including acce
 lua5.1 validators/run.lua Forever
 # Full report: .out/validators/Forever/report.txt
 lua5.1 validators/run.lua Forever --raw  # compare with the uncorrected entity data
-lua5.1 test.lua validator-diagnostics forever-data  # output fixtures; no generated TOCs needed
+lua5.1 test.lua validator-diagnostics validator-checks forever-data  # output fixtures; no generated TOCs needed
 ```
 
 Normal validation checks data after Static Corrections and Derived Passes. The value reported

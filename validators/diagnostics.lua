@@ -1,5 +1,6 @@
 -- Contributor-facing explanations, not validation decisions.
--- Read by domain: rule wording, labels/values, spawn findings, entity relationships, report assembly.
+-- Read by domain: rule wording, labels/values, spawn findings, entity relationships, chain step versions,
+-- report assembly.
 -- Stable baseline keys remain owned by validators/run.lua.
 local serialize = dofile("generator/serialize.lua")
 local config = dofile("src/config.lua")
@@ -243,6 +244,115 @@ local function entityDetails(context, checkName, entityType, id, rule, reason)
 end
 
 --------------------------------------------------------------------------------------------
+-- Chain step versions: what Questie does with the quest it follows to, and how to repair it
+--------------------------------------------------------------------------------------------
+
+-- Reason shape from Validators.checkChainStepVersions:
+-- "<kind>: next quest <N> <leads to|fits|lists> quest(s) <IDs> for <characters>".
+local function chainStepDetails(context, id, reason)
+  local kind, nextText, listedText, characters =
+    reason:match("^([^:]+): next quest (%d+) [%a ]- quests? ([%d, ]+) for (.+)$")
+  local lines, paths = {}, {[context.loaded.Quest.path] = true}
+  if not kind then
+    lines[#lines + 1] = "  Problem: " .. reason
+    lines[#lines + 1] = "  Check: The reason has an unknown shape; read Validators.checkChainStepVersions."
+    return lines, paths
+  end
+
+  local nextId = tonumber(nextText)
+  local listedIds = {}
+  for listedId in listedText:gmatch("%d+") do listedIds[#listedIds + 1] = tonumber(listedId) end
+  -- The Problem line names each quest by ID and name; the other lines refer to it by ID.
+  local questRef, nextRef, takenRef = "quest " .. id, "quest " .. nextId, "quest " .. listedIds[1]
+  local questLabel = entityLabel(context, "Quest", id)
+  local nextLabel = entityLabel(context, "Quest", nextId)
+  local takenLabel = entityLabel(context, "Quest", listedIds[1])
+  local followed = "  Problem: For " .. characters .. ", Questie follows " .. questLabel .. " to " .. takenLabel ..
+    " instead of its next quest, " .. nextLabel .. ". The next quest is not for them, and " .. takenRef ..
+    " is the first quest in its exclusiveTo that is."
+  local effect = "  Effect: Those characters see " .. takenRef .. " as the next quest after " .. questRef ..
+    " in the map tooltip and the Journey chain. Questie also treats " .. takenRef .. " being completed or in " ..
+    "the quest log as \"later quest done\" for " .. questRef .. ", which can hide " .. questRef .. "."
+  -- The check ignores Questie's hidden quests, so it cannot judge the quest Questie takes instead.
+  local hiddenNote = "If Questie hides " .. takenRef .. " in this flavor, players are not sent to it: Questie " ..
+    "takes the next fitting quest in that exclusiveTo instead, if any, which this check does not judge."
+  -- exclusiveTo also decides which quests Questie offers, so an entry can be right for that and wrong here.
+  local removalNote = "Remove " .. takenRef .. " from the exclusiveTo of " .. nextRef .. " only if it does not " ..
+    "exclude " .. nextRef .. " in game: Questie also uses exclusiveTo to decide which quests to offer."
+
+  if kind == "not a version of the step" then
+    lines[#lines + 1] = followed
+    lines[#lines + 1] = "  Why: Quest " .. listedIds[1] .. " is not a class/race version of the step of " ..
+      nextRef .. ". Their class/race audiences overlap (a 0 or missing mask means everyone), so some " ..
+      "characters can be offered both. It is some other quest that excludes " .. nextRef .. "."
+    lines[#lines + 1] = effect
+    lines[#lines + 1] = "  Fix: If " .. questRef .. " should not be for those characters, narrow its " ..
+      "requiredClasses or requiredRaces. Otherwise give the step of " .. nextRef .. " a version for them, " ..
+      "whose audience does not overlap that of " .. nextRef .. ", and list it before " .. takenRef ..
+      " in the exclusiveTo of " .. nextRef .. ". " .. removalNote .. " " .. hiddenNote
+  elseif kind == "from another chain step" then
+    lines[#lines + 1] = followed
+    if listedIds[1] == id then
+      lines[#lines + 1] = "  Why: Quest " .. id .. " is itself listed in the exclusiveTo of " .. nextRef ..
+        ", so Questie takes it as its own next quest. The quest that leads to a step is not a version of it."
+    else
+      lines[#lines + 1] = "  Why: Quest " .. listedIds[1] .. " belongs to another step of the chain: its " ..
+        "preQuestSingle names neither " .. questRef .. " nor any quest in the preQuestSingle of " .. nextRef ..
+        ". A mistyped exclusiveTo ID usually causes this, such as a later step's quest listed in place of a " ..
+        "version of this step."
+    end
+    lines[#lines + 1] = effect
+    lines[#lines + 1] = "  Fix: Correct the mistyped ID in the exclusiveTo of " .. nextRef .. " to the version " ..
+      "of that step for those characters. If the nextQuestInChain of " .. questRef .. " or the preQuestSingle " ..
+      "of " .. takenRef .. " is what is wrong, fix that instead. " .. removalNote .. " " .. hiddenNote
+  elseif kind == "ambiguous versions" then
+    local fitting = {}
+    for index, listedId in ipairs(listedIds) do fitting[index] = entityLabel(context, "Quest", listedId) end
+    lines[#lines + 1] = "  Problem: For " .. characters .. ", more than one quest in the exclusiveTo of " ..
+      nextLabel .. ", the next quest after " .. questLabel .. ", fits: " .. table.concat(fitting, ", ") ..
+      ". Questie takes " .. takenRef .. " only because it is listed first."
+    lines[#lines + 1] = "  Why: The versions of one chain step should have class/race audiences that do not " ..
+      "overlap, so exactly one fits each character. Here list order decides, and reordering the exclusiveTo " ..
+      "of " .. nextRef .. " would silently change which quest those characters get."
+    lines[#lines + 1] = "  Effect: Those characters see " .. takenRef .. " as the next quest after " .. questRef ..
+      " in the map tooltip and the Journey chain, and only " .. takenRef .. " being completed or in the quest " ..
+      "log counts as \"later quest done\" for " .. questRef .. ", which can hide it. That is right only if " ..
+      takenRef .. " is their version; completing another fitting version does not count."
+    lines[#lines + 1] = "  Fix: Make the versions' audiences disjoint (requiredClasses, requiredRaces), or order " ..
+      "the exclusiveTo of " .. nextRef .. " deliberately so the right version comes first. If Questie hides all " ..
+      "but one of them in this flavor, players are not affected."
+  elseif kind == "missing exclusiveTo quest" then
+    lines[#lines + 1] = "  Problem: The exclusiveTo of " .. nextLabel .. ", the next quest after " .. questLabel ..
+      ", lists " .. takenLabel .. ". For " .. characters .. ", Questie walks past this ID while looking " ..
+      "for their version of that step."
+    lines[#lines + 1] = "  Why: The ID points nowhere, so the version intended for those characters may be " ..
+      "missing. It is usually a typo, or a quest removed from this flavor."
+    lines[#lines + 1] = "  Effect: Questie skips the ID. Those characters may see a different version as the " ..
+      "next quest after " .. questRef .. ", or the chain stops there for them."
+    lines[#lines + 1] = "  Fix: Correct or remove " .. takenRef .. " in the exclusiveTo of " .. nextRef .. "."
+  else
+    lines[#lines + 1] = "  Problem: " .. reason
+  end
+
+  -- The fields the rule reads, for the quest, its next quest and each quest named in the finding.
+  local function showFields(questId, fields)
+    for _, field in ipairs(fields) do
+      lines[#lines + 1] = "  Actual " .. entityLabel(context, "Quest", questId) .. "." .. field .. " = " ..
+        display(fieldValue(context, "Quest", questId, field))
+    end
+  end
+  showFields(id, {"nextQuestInChain", "requiredClasses", "requiredRaces"})
+  showFields(nextId, {"requiredClasses", "requiredRaces", "preQuestSingle", "exclusiveTo"})
+  for _, listedId in ipairs(listedIds) do
+    if context.loaded.Quest.entities[listedId] then
+      showFields(listedId, {"requiredClasses", "requiredRaces", "preQuestSingle"})
+    end
+  end
+  lines[#lines + 1] = "  If unsure, contact Logon."
+  return lines, paths
+end
+
+--------------------------------------------------------------------------------------------
 -- Report assembly: stable identity, domain explanation, then data origin and inspection paths
 --------------------------------------------------------------------------------------------
 
@@ -261,6 +371,8 @@ function diagnostics.format(fingerprint, context, status)
   local areaList = reason:match("^areaIds (.+)$")
   if areaList then
     lines, paths = spawnDetails(context, entityType, id, rule.fields[1], areaList)
+  elseif checkName == "chainStepVersions" then
+    lines, paths = chainStepDetails(context, id, reason)
   else
     lines, paths = entityDetails(context, checkName, entityType, id, rule, reason)
   end
