@@ -74,6 +74,14 @@ local rules = {
   objectSpawnAreaIds = {fields = {"spawns"}},
   questExtraObjectiveSpawnAreaIds = {fields = {"extraObjectives"}},
   questTriggerEndSpawnAreaIds = {fields = {"triggerEnd"}},
+
+  -- Questie maps quest log rows by index.
+  questExtraObjectiveRows = {
+    fields = {"extraObjectives", "objectives", "triggerEnd"},
+    why = "An extraObjective's index [4] names a quest log row. Past the rows objectives and triggerEnd describe, " ..
+      "Questie lets the extraObjective describe that row, which must be the next one: rows cannot be skipped. " ..
+      "Use 0 for an extraObjective that is shown until the quest is complete.",
+  },
 }
 
 --------------------------------------------------------------------------------------------

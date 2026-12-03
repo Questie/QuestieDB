@@ -1069,6 +1069,74 @@ function Validators.checkQuestTriggerEndSpawnAreaIds(quests, questKeys, canResol
     end
 end
 
+---Counts the quest log rows a quest's objectives and triggerEnd describe, one per entry as Questie's QuestieDB.GetQuest
+---maps them. Their order does not matter here.
+---@param questData table
+---@param questKeys DatabaseQuestKeys
+---@return integer rows
+local function describedQuestLogRows(questData, questKeys)
+    local rows = 0
+    local objectives = questData[questKeys.objectives]
+    if objectives then
+        for _, kind in ipairs({1, 2, 3, 5, 6}) do
+            for _, entry in pairs(objectives[kind] or {}) do
+                if entry then rows = rows + 1 end
+            end
+        end
+        if objectives[4] then rows = rows + 1 end
+    end
+    if questData[questKeys.triggerEnd] then rows = rows + 1 end
+    return rows
+end
+
+---Questie maps quest log rows by index. Past the rows objectives and triggerEnd describe, an extraObjective with
+---index [4] describes that row itself (Questie/Questie QuestieDB.GetQuest), but only when it is the next row:
+---walking the list in order, a later index would skip rows, and Questie keeps it as a separate extraObjective.
+---@param quests table<QuestId, Quest>
+---@param questKeys DatabaseQuestKeys
+---@return table<QuestId, string[]>|nil
+function Validators.checkQuestExtraObjectiveRows(quests, questKeys)
+    print("\n\27[36mSearching for quest extraObjectives that skip quest log rows...\27[0m")
+    local invalidQuests = {}
+
+    for questId, questData in pairs(quests) do
+        local extraObjectives = questData[questKeys.extraObjectives]
+        if extraObjectives then
+            local rows = describedQuestLogRows(questData, questKeys)
+            for position, extraObjective in ipairs(extraObjectives) do
+                local index = extraObjective[4]
+                if index == rows + 1 then
+                    rows = index
+                elseif index and index > rows then
+                    invalidQuests[questId] = invalidQuests[questId] or {}
+                    table.insert(invalidQuests[questId], "extraObjective " .. position .. " has index " .. index ..
+                        ", but only " .. rows .. " quest log rows are described before it")
+                end
+            end
+        end
+    end
+
+    local count = 0
+    for _ in pairs(invalidQuests) do count = count + 1 end
+
+    if count > 0 then
+        print("\27[31mFound " .. count .. " quests with extraObjectives that skip quest log rows:\27[0m")
+        for questId, reasons in pairsByKeys(invalidQuests) do
+            print("\27[31m- Quest " .. questId .. ":")
+            for _, reason in ipairs(reasons) do
+                print("  - " .. reason)
+            end
+            print("\27[0m")
+        end
+
+        Validators.failed = true
+        return invalidQuests
+    else
+        print("\27[32mNo quests found with extraObjectives that skip quest log rows\27[0m")
+        return nil
+    end
+end
+
 --------------------------------------------------------------------------------------------
 -- Chain step versions
 --------------------------------------------------------------------------------------------

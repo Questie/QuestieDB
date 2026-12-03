@@ -309,6 +309,8 @@ local CHECKS = {
   { name = "chainStepVersions", run = function(db)
     return Validators.checkChainStepVersions(db.quest, db.questKeys, Validators.PlayableCharacters(db.enum, db.flavor))
   end },
+  -- QuestieDB's own: guards the quest log rows Questie lets extraObjectives describe.
+  { name = "questExtraObjectiveRows", run = function(db) return Validators.checkQuestExtraObjectiveRows(db.quest, db.questKeys) end },
 }
 
 --------------------------------------------------------------------------------------------

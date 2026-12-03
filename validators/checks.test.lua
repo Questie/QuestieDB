@@ -283,6 +283,70 @@ local function checkChainSteps(rows, characters)
     return result or {}, failed
 end
 
+---Runs the extraObjective row check with its console report silenced.
+---@return table<QuestId, string[]> findings
+---@return boolean failed
+local function checkExtraObjectiveRows(rows)
+    local realPrint = print
+    _G.print = function() end
+    Validators.failed = false
+    local ok, result = pcall(Validators.checkQuestExtraObjectiveRows, rows, questMeta.keys)
+    _G.print = realPrint
+    assert(ok, result)
+    local failed = Validators.failed
+    Validators.failed = false
+    return result or {}, failed
+end
+
+-- Synthetic quests. An extraObjective is {spawnList?, iconType, text?, index, references?}.
+local towerSpawns = {[405] = {{39.07, 27.43}}}
+local extraObjectiveRowCases = {
+    {
+        name = "an extraObjective may describe the row after the described rows",
+        quests = {[1] = {objectives = {{{100}}}, extraObjectives = {{towerSpawns, 3, nil, 2}}}},
+        findings = {},
+    },
+    {
+        name = "consecutive rows are described in list order, around one linked to a described row",
+        quests = {[1] = {
+            triggerEnd = {"Camp scouted", towerSpawns},
+            extraObjectives = {{towerSpawns, 3, nil, 2}, {towerSpawns, 3, "Light the beacon", 1}, {towerSpawns, 3, nil, 3}},
+        }},
+        findings = {},
+    },
+    {
+        name = "0 and a missing index are shown until the quest is complete",
+        quests = {[1] = {extraObjectives = {{towerSpawns, 3, "Look around", 0}, {towerSpawns, 3, "Look around"}}}},
+        findings = {},
+    },
+    {
+        name = "an index past the next row skips rows",
+        quests = {[1] = {objectives = {{{100}}}, extraObjectives = {{towerSpawns, 3, nil, 3}}}},
+        findings = {[1] = {"extraObjective 1 has index 3, but only 1 quest log rows are described before it"}},
+    },
+    {
+        name = "rows listed out of order skip a row before the next one is described",
+        quests = {[1] = {objectives = {{{100}}}, extraObjectives = {{towerSpawns, 3, nil, 3}, {towerSpawns, 3, nil, 2}}}},
+        findings = {[1] = {"extraObjective 1 has index 3, but only 1 quest log rows are described before it"}},
+    },
+    {
+        name = "every objective entry and triggerEnd describe one row",
+        quests = {
+            [1] = {
+                objectives = {{{100}, {101}}, {{200}}, {{300}}, {69, 3000}, {{{400, 401}, 400}}, {{500, nil, 300}}},
+                triggerEnd = {"Camp scouted", towerSpawns},
+                extraObjectives = {{towerSpawns, 3, nil, 9}},
+            },
+            [2] = {
+                objectives = {{{100}, {101}}, {{200}}, {{300}}, {69, 3000}, {{{400, 401}, 400}}, {{500, nil, 300}}},
+                triggerEnd = {"Camp scouted", towerSpawns},
+                extraObjectives = {{towerSpawns, 3, nil, 10}},
+            },
+        },
+        findings = {[2] = {"extraObjective 1 has index 10, but only 8 quest log rows are described before it"}},
+    },
+}
+
 ---@param flavorName string
 ---@param traitsField "classes"|"races"
 ---@param valueField "flag"|"name"
@@ -321,5 +385,12 @@ return function(check, equal)
                 check(text:find(fragment, 1, true) ~= nil, case.name .. ": message must say " .. fragment .. "\n" .. text)
             end
         end
+    end
+
+    -- Quest log rows described by extraObjectives
+    for _, case in ipairs(extraObjectiveRowCases) do
+        local findings, failed = checkExtraObjectiveRows(questRows(case.quests))
+        equal(findings, case.findings, case.name)
+        equal(failed, next(case.findings) ~= nil, case.name .. ": the check fails exactly when it finds problems")
     end
 end
