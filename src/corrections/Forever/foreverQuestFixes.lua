@@ -8748,6 +8748,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {98477},
         },
         [98517] = { -- Call of Fire
+            [questKeys.requiredRaces] = raceIDs.SKYBORNE_HORDE,
             [questKeys.requiredClasses] = classIDs.SHAMAN,
             [questKeys.breadcrumbForQuestId] = 97243, -- to be tested
             [questKeys.nextQuestInChain] = 97243,
