@@ -325,6 +325,21 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{68,28.9}}},
             [npcKeys.zoneID] = zoneIDs.STORMWIND_CITY,
         },
+        [16012] = { -- Mokvar
+            -- Replaced by Mokvar 230317 on Forever; traces show no one dealing with this ID.
+            [npcKeys.spawns] = {},
+            [npcKeys.questStarts_remove] = {8923,8930},
+            [npcKeys.questEnds_remove] = {8978,8998},
+        },
+        [16013] = { -- Deliana
+            -- Replaced by Deliana 230319 on Forever; traces show no one dealing with this ID.
+            [npcKeys.spawns] = {},
+            [npcKeys.questStarts_remove] = {8922,8929,8960},
+            [npcKeys.questEnds_remove] = {8977,8997},
+        },
+        [16016] = { -- Anthion Harmon
+            [npcKeys.questStarts] = {8945,8947,8948,84179,84180,84181,84182,84183,84184,84185,84186,84187,84188,84189,84190,84191,84192,84193,84194,97413,97449},
+        },
         [18232] = { -- Nimrida
             [npcKeys.name] = "Nimrida",
             [npcKeys.subName] = "Keyanomir's Minion",
@@ -468,6 +483,16 @@ function ForeverNpcFixes:Load()
         [228956] = { -- Sebastian Jurgens
             [npcKeys.spawns] = {[zoneIDs.TANARIS] = {{59.2,99.6}}},
             [npcKeys.zoneID] = zoneIDs.TANARIS,
+        },
+        [230317] = { -- Mokvar
+            [npcKeys.questStarts] = {8923,8930,8960,84155,84156,84157,84158,84159,84160,84161,84162,84171,84172,84173,84174,84175,84176,84177,84178,84203,84204,84205,84206,84207,84208,84209,84210,97411,97412,97414},
+            [npcKeys.questEnds] = {8978,8998,84155,84156,84157,84158,84159,84160,84161,84162,84171,84172,84173,84174,84175,84176,84177,84178,84187,84188,84189,84190,84191,84192,84193,84194,84203,84204,84205,84206,84207,84208,84209,84210,97411,97412,97413,97414},
+        },
+        [230319] = { -- Deliana
+            -- The traced Dun Morogh spawn is this same spot seen on the parent map.
+            [npcKeys.spawns] = {[zoneIDs.IRONFORGE] = {{43.56,52.65}}},
+            [npcKeys.questStarts] = {8922,8929,8960,84147,84148,84149,84150,84151,84152,84153,84154,84163,84164,84165,84166,84167,84168,84169,84170,84195,84196,84197,84198,84199,84200,84201,84202,97447,97448,97450},
+            [npcKeys.questEnds] = {8977,8997,84147,84148,84149,84150,84151,84152,84153,84154,84163,84164,84165,84166,84167,84168,84169,84170,84179,84180,84181,84182,84183,84184,84185,84186,84195,84196,84197,84198,84199,84200,84201,84202,97447,97448,97449,97450},
         },
         [235325] = { -- Fathom Dweller
             [npcKeys.name] = "Fathom Dweller",
