@@ -215,6 +215,9 @@ function ForeverQuestFixes:Load()
         [590] = { -- A Rogue's Deal
             [questKeys.objectives] = {{{6784}}},
         },
+        [611] = { -- The Curse of the Tides
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Destroy the Altar"), 0, {{"object", 2576}}}},
+        },
         [614] = { -- The Captain's Chest
             [questKeys.exclusiveTo] = {8551},
         },
