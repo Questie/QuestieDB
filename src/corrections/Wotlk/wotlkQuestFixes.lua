@@ -1852,7 +1852,7 @@ function QuestieWotlkQuestFixes:Load()
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Ring the gong outside Drakil'jin to summon Warlord Jin'arrak"),0,{{"object", 188510}}}},
         },
         [12124] = { -- Informing the Queen
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_TALK, l10n("Take a drake to the top of the temple"),1,{{"monster", 26443}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_TALK, l10n("Take a drake to the top of the temple"),0,{{"monster", 26443}}}},
         },
         [12125] = { -- In Service of Blood
             [questKeys.objectives] = {{{26411}},nil,{{36828}}},
@@ -4699,10 +4699,10 @@ function QuestieWotlkQuestFixes:Load()
             [questKeys.requiredSourceItems] = {40971},
         },
         [13418] = { -- Preparations for War
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_TALK, l10n("Take a ride to the ship"), 1, {{"monster", 31081}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_TALK, l10n("Take a ride to the ship"), 0, {{"monster", 31081}}}},
         },
         [13419] = { -- Preparations for War
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_TALK, l10n("Take a ride to the ship"), 1, {{"monster", 31085}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_TALK, l10n("Take a ride to the ship"), 0, {{"monster", 31085}}}},
         },
         [13420] = { -- Everfrost
             [questKeys.startedBy] = {nil,nil,{44725}},
