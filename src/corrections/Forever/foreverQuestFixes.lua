@@ -7531,6 +7531,7 @@ function ForeverQuestFixes:Load()
         },
         [97271] = { -- Maul or Nothing!
             [questKeys.requiredLevel] = 55,
+            [questKeys.questLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = 3217, -- The Maul
         },
