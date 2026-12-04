@@ -484,6 +484,10 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{65.2,25},{66.4,25.5},{67.1,29},{68.4,29.2},{68.5,29.1},{74.8,39.6}}},
             [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
         },
+        [650929] = { -- The Lost Magic of the Runemasters
+            [objectKeys.spawns] = {[zoneIDs.SCARLET_MONASTERY] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.SCARLET_MONASTERY,
+        },
         [652227] = { -- Dwarven Heirloom
             [objectKeys.name] = "Dwarven Heirloom",
             [objectKeys.spawns] = {[zoneIDs.THE_HALL_OF_THANES] = {{-1,-1}}},
