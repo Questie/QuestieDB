@@ -3390,7 +3390,7 @@ function CataQuestFixes.Load()
             [questKeys.nextQuestInChain] = 14256,
         },
         [14256] = { -- The Emerging Threat
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_TALK, l10n("Talk to Korrah"), 2, {{"monster", 35773}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_TALK, l10n("Talk to Korrah"), 1, {{"monster", 35773}}}},
             [questKeys.preQuestSingle] = {},
             [questKeys.objectives] = {},
             [questKeys.triggerEnd] = {"Naga Forces Scouted",{[zoneIDs.DESOLACE] = {{39.07,27.43}}}},
@@ -3454,7 +3454,7 @@ function CataQuestFixes.Load()
             [questKeys.requiredRaces] = raceIDs.WORGEN,
         },
         [14284] = { -- A Revenant's Vengeance
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_TALK, l10n("Talk to Lord Hydronis"), 2, {{"monster", 35902}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_TALK, l10n("Talk to Lord Hydronis"), 1, {{"monster", 35902}}}},
         },
         [14293] = { -- Save Krennan Aranas
             [questKeys.objectives] = {{{35753,nil,Questie.ICON_TYPE_EVENT}}},
