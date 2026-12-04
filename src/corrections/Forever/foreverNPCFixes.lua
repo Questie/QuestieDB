@@ -407,6 +407,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.BATTLEMASTER,
             [npcKeys.friendlyToFaction] = "A",
         },
+        [41861] = { -- Fayran Elthas <Flight Master>
+            [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.FLIGHT_MASTER,
+        },
         [185317]= { -- Incubus
             [npcKeys.name] = "Incubus",
         },
@@ -1084,6 +1087,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.RUINS_OF_LORDAERON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.RUINS_OF_LORDAERON,
         },
+        [255993] = { -- Grakna <Wind Rider Master>
+            [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.FLIGHT_MASTER,
+        },
         [255995] = { -- Strashaz Soldier
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
@@ -1174,6 +1180,9 @@ function ForeverNpcFixes:Load()
         },
         [257059] = { -- Chub'chob 
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{65.56,21.47}}},
+        },
+        [257087] = { -- Gretchen Mayberry <Gryphon Master>
+            [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.FLIGHT_MASTER,
         },
         [257196] = { -- Zaal Stormshield
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{56.63,50.37}}},
