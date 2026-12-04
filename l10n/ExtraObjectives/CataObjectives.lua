@@ -410,18 +410,6 @@ local cataObjectiveLocales = {
         ["zhCN"] = "营救撞击幸存者",
         ["zhTW"] = false,
     },
-    ["Unlock the Ball and Chain"] = {
-        ["enUS"] = true,
-        ["deDE"] = "Entferne die Kugelfesseln",
-        ["esES"] = false,
-        ["esMX"] = false,
-        ["frFR"] = false,
-        ["koKR"] = false,
-        ["ptBR"] = false,
-        ["ruRU"] = false,
-        ["zhCN"] = "解开锁链",
-        ["zhTW"] = false,
-    },
     ["Run away from the Blazing Trainer"] = {
         ["enUS"] = true,
         ["deDE"] = "Lauf von dem Flammenden Trainer davon",
