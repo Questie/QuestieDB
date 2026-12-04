@@ -1666,6 +1666,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
         },
+        [269057] = { -- Mirrorscale
+            [npcKeys.spawns] = {[zoneIDs.FERALAS] = {{48.99,46.27}}},
+        },
         [269068] = { -- Eylah Sunhorn
             [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{38,55.9}}},
         },
