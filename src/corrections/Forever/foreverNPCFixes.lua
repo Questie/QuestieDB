@@ -239,6 +239,9 @@ function ForeverNpcFixes:Load()
         [5600] = { -- Khan Dez'hepah
             [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{74.71,48.84},{73.34,41.63},{72.94,46.68}}},
         },
+        [5601] = { -- Khan Jehn
+            [npcKeys.waypoints] = {},
+        },
         [5622] = { -- Ongeku
             [npcKeys.spawns] = {[zoneIDs.SWAMP_OF_SORROWS] = {{61.39,21.72}}},
         },
