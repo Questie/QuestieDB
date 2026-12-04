@@ -683,6 +683,9 @@ function ForeverNpcFixes:Load()
         [248474] = { -- Geosculptor Yip
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{61.38,48.93}}},
         },
+        [248840] = { -- Trevan Rol
+            [npcKeys.spawns] = {[zoneIDs.SILVERPINE_FOREST] = {{43.4,41.1}}}, -- Traces show incorrect spawn in Tarrens Mill/Hillsbrad
+        },
         [249713] = { -- Odd Child
             [npcKeys.spawns] = {[zoneIDs.WESTFALL] = {{42.83,72.76}}},
         },
