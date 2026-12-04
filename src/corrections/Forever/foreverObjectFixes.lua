@@ -31,6 +31,10 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.ALTERAC_VALLEY] = {{43.27,16.52}}},
             [objectKeys.zoneID] = zoneIDs.ALTERAC_VALLEY,
         },
+        [181597] = { -- Silithyst Mound
+            [objectKeys.spawns] = {[zoneIDs.SILITHUS] = {{49.8,71.3}}}, -- wowhead
+            [objectKeys.zoneID] = zoneIDs.SILITHUS,
+        },
         [386691] = { -- Library Book
             [objectKeys.spawns] = {[zoneIDs.IRONFORGE] = {{76,10.4}}},
             [objectKeys.zoneID] = zoneIDs.IRONFORGE,
