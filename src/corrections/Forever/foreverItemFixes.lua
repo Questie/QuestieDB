@@ -394,6 +394,9 @@ function ForeverItemFixes:Load()
         [259893] = { -- Corpsefeeder's Carapace
             [itemKeys.startQuest] = 93574,
         },
+        [260247] = { -- Forlorn Necklace
+            [itemKeys.startQuest] = 93609,
+        },
         [260347] = { -- Tattered Journal
             [itemKeys.startQuest] = 93644,
         },

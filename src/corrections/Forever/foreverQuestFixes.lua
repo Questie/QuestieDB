@@ -3436,6 +3436,7 @@ function ForeverQuestFixes:Load()
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.reputationReward] = {{factionIDs.MAGRAM_CLAN_CENTAUR,750},{factionIDs.GELKIS_CLAN_CENTAUR,-3750}},
             [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 0},
+            [questKeys.requiredMaxRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 42000},
         },
         [92812] = { -- Economic Warfare
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -3443,6 +3444,7 @@ function ForeverQuestFixes:Load()
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.reputationReward] = {{factionIDs.GELKIS_CLAN_CENTAUR,750},{factionIDs.MAGRAM_CLAN_CENTAUR,-3750}},
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 0},
+            [questKeys.requiredMaxRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 42000},
         },
         [92814] = { -- I Need a Tailor
             [questKeys.preQuestSingle] = {1370},
@@ -3669,11 +3671,17 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 93128,
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.triggerEnd] = {},
+            [questKeys.extraObjectives] = {
+                {{[zoneIDs.SHEN_DRALAS] = {{60.93,54.66}}}, Questie.ICON_TYPE_EVENT, nil, 1},
+                {{[zoneIDs.SHEN_DRALAS] = {{35.23,75.41}}}, Questie.ICON_TYPE_EVENT, nil, 2},
+            },
         },
         [93125] = { -- Going Home
-            [questKeys.availableStartingWith] = 93122,
+            [questKeys.preQuestGroup] = {93058,93062}, -- might be available earlier
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.triggerEnd] = {"Escort Rokren out of the Outcast Hideaway", {[zoneIDs.SHEN_DRALAS] = {{48.61,47.62}}}},
         },
         [93127] = { -- Summit Sentries
             [questKeys.requiredLevel] = 54,
@@ -3932,6 +3940,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93604},
             [questKeys.nextQuestInChain] = 93609,
+            [questKeys.requiredSourceItems] = {260245},
         },
         [93609] = { -- Forlorn Necklace
             [questKeys.startedBy] = {nil,nil,{260247}},
