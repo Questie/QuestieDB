@@ -1039,6 +1039,9 @@ function ForeverNpcFixes:Load()
         [255534] = { -- "Badwind" Bennic
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{50.62,34.27}}},
         },
+        [255669] = { -- Virulent Blood of Agamaggan
+            [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{49.12,93.47}}},
+        },
         [255701] = { -- Maralus
             [npcKeys.npcFlags] = npcFlags.VENDOR,
         },
@@ -1497,8 +1500,8 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.MULGORE] = {{33.74,6.77}}},
         },
         [264770] = { -- Mason Connery
-            [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
-            [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
             [npcKeys.questStarts] = {96335,96337},
             [npcKeys.questEnds] = {96335},
         },

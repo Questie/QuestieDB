@@ -4145,8 +4145,8 @@ function CataQuestFixes.Load()
         },
         [24575] = { -- Liberation Day
             [questKeys.requiredSourceItems] = {49881},
-            [questKeys.objectives] = {{{37694,nil,Questie.ICON_TYPE_INTERACT}}},
-            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_INTERACT,l10n("Unlock the Ball and Chain"),0,{{"object",201775}}}},
+            [questKeys.objectives] = {{{37694,nil,Questie.ICON_TYPE_EVENT}}},
+            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Unlock the Ball and Chain"),0,{{"object",201775}}}},
         },
         [24577] = { -- Desolation Hold Inspection
             [questKeys.objectives] = {{{37811,nil,Questie.ICON_TYPE_TALK}}},
@@ -7274,9 +7274,9 @@ function CataQuestFixes.Load()
             [questKeys.preQuestSingle] = {26255},
         },
         [26261] = { -- Question the Slaves
-            [questKeys.objectives] = {{{44768,nil,Questie.ICON_TYPE_INTERACT}}},
+            [questKeys.objectives] = {{{44768,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.requiredSourceItems] = {60739},
-            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_INTERACT,l10n("Unlock the Ball and Chain"),0,{{"object",205098}}}},
+            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Unlock the Ball and Chain"),0,{{"object",205098}}}},
         },
         [26264] = { -- What's Left Behind
             [questKeys.zoneOrSort] = zoneIDs.CHILL_BREEZE_VALLEY,

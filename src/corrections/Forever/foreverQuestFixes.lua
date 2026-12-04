@@ -13,6 +13,7 @@ local QuestieCorrections = QuestieLoader:ImportModule("QuestieCorrections")
 local l10n = QuestieLoader:ImportModule("l10n")
 
 QuestieCorrections.itemObjectiveFirst[92682] = true
+QuestieCorrections.itemObjectiveFirst[93045] = true
 QuestieCorrections.itemObjectiveFirst[93404] = true
 QuestieCorrections.killCreditObjectiveFirst[94489] = true
 QuestieCorrections.objectObjectiveFirst[95885] = true
@@ -97,6 +98,9 @@ function ForeverQuestFixes:Load()
         [299] = { -- Uncovering the Past
             [questKeys.nextQuestInChain] = 98216,
         },
+        [304] = { -- A Grim Task
+            [questKeys.breadcrumbs] = {472},
+        },
         [305] = { -- In Search of The Excavation Team
             [questKeys.breadcrumbs] = {98461},
         },
@@ -151,7 +155,12 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestGroup] = {464,98221},
         },
         [469] = { -- Daily Delivery
+            [questKeys.nextQuestInChain] = 484,
             [questKeys.breadcrumbForQuestId] = 484,
+        },
+        [472] = { -- Fall of Dun Modr
+            [questKeys.nextQuestInChain] = 304,
+            [questKeys.breadcrumbForQuestId] = 304,
         },
         [479] = { -- Ambermill Investigations
             [questKeys.nextQuestInChain] = 0,
@@ -214,6 +223,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {8553},
         },
         [618] = { -- Facing Negolash
+            [questKeys.preQuestSingle] = {615,8553},
             [questKeys.exclusiveTo] = {8554},
         },
         [656] = { -- Summoning the Princess
@@ -329,6 +339,9 @@ function ForeverQuestFixes:Load()
         [1434] = { -- Befouled by Satyr
             [questKeys.nextQuestInChain] = 0,
         },
+        [1462] = { -- Earth Sapta
+            [questKeys.preQuestSingle] = {1517,1520},
+        },
         [1486] = { -- Deviate Hides
             [questKeys.startedBy_remove] = {nil,{659159}},
         },
@@ -385,6 +398,12 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {4485,4486},
             [questKeys.exclusiveTo] = {},
         },
+        [1712] = { -- Cyclonian
+            [questKeys.breadcrumbs] = {1791},
+        },
+        [1791] = { -- The Windwatcher
+            [questKeys.breadcrumbForQuestId] = 1712,
+        },
         [1799] = { -- Fragments of the Orb of Orahil
             [questKeys.nextQuestInChain] = 0,
             [questKeys.preQuestSingle] = {},
@@ -407,6 +426,9 @@ function ForeverQuestFixes:Load()
         [2758] = { -- The Origins of Smithing
             [questKeys.exclusiveTo] = {80241},
         },
+        [2849] = { -- Wild Leather Vest
+            [questKeys.exclusiveTo] = {82657},
+        },
         [2856] = { -- Wild Leather Vest
             [questKeys.exclusiveTo] = {82656},
         },
@@ -417,6 +439,9 @@ function ForeverQuestFixes:Load()
             [questKeys.finishedBy_remove] = {{247449}},
             [questKeys.preQuestSingle] = {},
             [questKeys.nextQuestInChain] = 91497,
+        },
+        [3631] = { -- Summon Felsteed
+            [questKeys.breadcrumbForQuestId] = 4490,
         },
         [3641] = { -- Show Your Work
             [questKeys.exclusiveTo] = {3638,3639,3643},
@@ -442,6 +467,18 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 1661,
             [questKeys.breadcrumbForQuestId] = 1661,
             [questKeys.exclusiveTo] = {4485},
+        },
+        [4487] = { -- Summon Felsteed
+            [questKeys.breadcrumbForQuestId] = 4490,
+        },
+        [4488] = { -- Summon Felsteed
+            [questKeys.breadcrumbForQuestId] = 4490,
+        },
+        [4489] = { -- Summon Felsteed
+            [questKeys.breadcrumbForQuestId] = 4490,
+        },
+        [4490] = { -- Summon Felsteed
+            [questKeys.breadcrumbs] = {3631,4487,4488,4489},
         },
         [4763] = { -- The Blackwood Corrupted
             [questKeys.extraObjectives] = {
@@ -3587,13 +3624,18 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [93045] = { -- Test Your Theory
-            [questKeys.requiredRaces] = raceIDs.ALL_HORDE, -- wowhead
+            [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {93044},
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {nil,{{587339}},{{256061}},{92,9000}},
+            [questKeys.requiredSourceItems] = {256058},
         },
         [93058] = { -- Saving Our Own
             [questKeys.preQuestSingle] = {93045},
             [questKeys.requiredMinRep] = {factionIDs.GELKIS_CLAN_CENTAUR, 3000},
+            [questKeys.objectives] = {{{253431,nil,Questie.ICON_TYPE_EVENT}},nil,nil,{92,9000}},
+            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Unlock the Ball and Chain"),0,{{"monster",254762}}}},
         },
         [93062] = { -- Bone Burying
             [questKeys.preQuestSingle] = {93045},
@@ -3884,6 +3926,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.preQuestSingle] = {93601},
             [questKeys.nextQuestInChain] = 93606,
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Cauldron"), 0, {{"object", 614524}}}},
         },
         [93606] = { -- Not on Squealing Terms
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
@@ -6717,7 +6760,7 @@ function ForeverQuestFixes:Load()
         [96322] = { -- A Revenge Now Bitter
             [questKeys.requiredRaces] = raceIDs.NONE, -- unverified
             [questKeys.objectives] = {{{263757,nil,Questie.ICON_TYPE_TALK}}},
-            [questKeys.preQuestSingle] = {96255},
+            [questKeys.preQuestGroup] = {96255,95379},
         },
         [96332] = { -- A Little Payback
             [questKeys.preQuestSingle] = {95285},

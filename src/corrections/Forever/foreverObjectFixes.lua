@@ -390,6 +390,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{65.55,50.33}}},
             [objectKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
         },
+        [587339] = { -- Accursed Skull
+            [objectKeys.name] = "Accursed Skull",
+            [objectKeys.spawns] = {[zoneIDs.DESOLACE] = {{42.48,82.05}}},
+            [objectKeys.zoneID] = zoneIDs.DESOLACE,
+        },
         [612179] = { -- Earth Song Splash
             [objectKeys.spawns] = {[zoneIDs.MARAUDON] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.MARAUDON,
@@ -403,6 +408,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.name] = "Wall of Fire",
             [objectKeys.spawns] = {[zoneIDs.DESOLACE] = {{80.49,76.61},{80.61,76.96}}},
             [objectKeys.zoneID] = zoneIDs.DESOLACE,
+        },
+        [614524] = { -- Cauldron of Agamaggan's Blood
+            [objectKeys.name] = "Cauldron of Agamaggan's Blood",
+            [objectKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{49.12,93.47}}},
+            [objectKeys.zoneID] = zoneIDs.THE_BARRENS,
         },
         [614679] = { -- Crest of Lordaeron
             [objectKeys.name] = "Crest of Lordaeron",
