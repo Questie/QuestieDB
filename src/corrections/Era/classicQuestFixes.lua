@@ -2542,6 +2542,7 @@ function QuestieQuestFixes:Load()
         },
         [3568] = { -- Seeping Corruption
             [questKeys.nextQuestInChain] = 3569,
+            [questKeys.requiredSourceItems] = {10687,10688,10689,10690},
         },
         [3569] = { -- Seeping Corruption
             [questKeys.nextQuestInChain] = 3570,
