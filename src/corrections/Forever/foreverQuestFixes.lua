@@ -435,6 +435,13 @@ function ForeverQuestFixes:Load()
         [2856] = { -- Wild Leather Vest
             [questKeys.exclusiveTo] = {82656},
         },
+        [2933] = { -- Venom Bottles
+            [questKeys.startedBy] = {nil,{142702,142703,142704,142705,142706,142707,142708,142709,142710,142711,142712,142713,142714}},
+        },
+        [2936] = { -- The Spider God
+            [questKeys.objectives] = {nil,{{142715}}},
+            [questKeys.triggerEnd] = {},
+        },
         [3450] = { -- An Easy Pickup
             [questKeys.preQuestSingle] = {},
         },

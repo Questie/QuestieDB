@@ -2873,6 +2873,9 @@ function QuestieNPCFixes:Load()
             [npcKeys.questStarts] = {7886,7887,7888,7921,8289},
             [npcKeys.questEnds] = {7886,7887,7888,7921,8289},
         },
+        [14737] = { -- Smith Slagtree
+            [npcKeys.waypoints] = {},
+        },
         [14748] = { -- Vilebranch Kidnapper
             [npcKeys.spawns] = {[zoneIDs.THE_HINTERLANDS] = {{84.6,41.2}}},
             [npcKeys.zoneID] = zoneIDs.THE_HINTERLANDS,
