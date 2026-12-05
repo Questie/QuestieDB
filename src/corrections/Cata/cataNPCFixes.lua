@@ -2728,7 +2728,7 @@ function CataNpcFixes.Load()
             [npcKeys.spawns] = {[zoneIDs.SILITHUS] = {{54.48,32.94}}},
         },
         [17105] = { -- Emissary Valustraa
-            [npcKeys.subName] = nil,
+            [npcKeys.subName] = "",
         },
         [17120] = { -- Behomat
             [npcKeys.questStarts] = {27225,28258},

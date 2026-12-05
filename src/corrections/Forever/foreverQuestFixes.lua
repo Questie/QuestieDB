@@ -453,6 +453,9 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {},
             [questKeys.nextQuestInChain] = 91497,
         },
+        [3568] = { -- Seeping Corruption
+            [questKeys.requiredSourceItems] = {10687,10688,10689,10690},
+        },
         [3631] = { -- Summon Felsteed
             [questKeys.breadcrumbForQuestId] = 4490,
         },
@@ -750,6 +753,14 @@ function ForeverQuestFixes:Load()
         },
         [8249] = { -- Junkboxes Needed
             [questKeys.zoneOrSort] = zoneIDs.ALTERAC_MOUNTAINS,
+        },
+        [8254] = { -- Cenarion Aid
+            [questKeys.breadcrumbForQuestId] = 8254,
+            [questKeys.nextQuestInChain] = 8254,
+        },
+        [8255] = { -- Of Coursers We Know
+            [questKeys.preQuestSingle] = {},
+            [questKeys.breadcrumbs] = {8254},
         },
         [8258] = { -- The Darkreaver Menace
             [questKeys.exclusiveTo] = {7668,97169},

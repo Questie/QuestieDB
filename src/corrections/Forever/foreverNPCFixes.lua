@@ -178,6 +178,10 @@ function ForeverNpcFixes:Load()
         [3605] = { -- Nadyia Maneweaver
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.TRAINER + npcFlags.VENDOR, -- Era flags, sells Forever items
         },
+        [3621] = { -- Kurll
+            [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.INNKEEPER + npcFlags.VENDOR,
+            [npcKeys.subName] = "",
+        },
         [3682] = { -- Vrang Wildgore
             [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{43.77,12.17}}},
         },
