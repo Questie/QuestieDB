@@ -18,6 +18,53 @@ function ForeverObjectFixes:Load()
         [61934] = { -- Brazier of the Dormant Flame
             [objectKeys.spawns_add] = {[zoneIDs.LOCH_MODAN] = {{31.79,64.52}}},
         },
+        [142702] = { -- Venom Bottle
+            [objectKeys.questStarts] = {2933},
+        },
+        [142703] = { -- Venom Bottle
+            [objectKeys.questStarts] = {2933},
+        },
+        [142704] = { -- Venom Bottle
+            [objectKeys.questStarts] = {2933},
+        },
+        [142705] = { -- Venom Bottle
+            [objectKeys.questStarts] = {2933},
+        },
+        [142706] = { -- Venom Bottle
+            [objectKeys.questStarts] = {2933},
+        },
+        [142707] = { -- Venom Bottle
+            [objectKeys.questStarts] = {2933},
+        },
+        [142708] = { -- Venom Bottle
+            [objectKeys.spawns] = {[zoneIDs.THE_HINTERLANDS] = {{31.55,57.69}}},
+            [objectKeys.zoneID] = zoneIDs.THE_HINTERLANDS,
+            [objectKeys.questStarts] = {2933},
+        },
+        [142709] = { -- Venom Bottle
+            [objectKeys.spawns] = {[zoneIDs.THE_HINTERLANDS] = {{31.53,57.72}}},
+            [objectKeys.zoneID] = zoneIDs.THE_HINTERLANDS,
+            [objectKeys.questStarts] = {2933},
+        },
+        [142710] = { -- Venom Bottle
+            [objectKeys.spawns] = {[zoneIDs.THE_HINTERLANDS] = {{31.55,57.73}}},
+            [objectKeys.zoneID] = zoneIDs.THE_HINTERLANDS,
+            [objectKeys.questStarts] = {2933},
+        },
+        [142711] = { -- Venom Bottle
+            [objectKeys.spawns] = {[zoneIDs.THE_HINTERLANDS] = {{31.57,57.79}}},
+            [objectKeys.zoneID] = zoneIDs.THE_HINTERLANDS,
+            [objectKeys.questStarts] = {2933},
+        },
+        [142712] = { -- Venom Bottle
+            [objectKeys.questStarts] = {2933},
+        },
+        [142713] = { -- Venom Bottle
+            [objectKeys.questStarts] = {2933},
+        },
+        [142714] = { -- Venom Bottle
+            [objectKeys.questStarts] = {2933},
+        },
         [164690] = { -- Krom'zar's Banner
             [objectKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{44.53,28.15}}},
             [objectKeys.zoneID] = zoneIDs.THE_BARRENS,
