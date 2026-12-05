@@ -1067,7 +1067,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.zoneID] = zoneIDs.RUINS_OF_LORDAERON,
         },
         [255993] = { -- Grakna <Wind Rider Master>
-            [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.FLIGHT_MASTER,
+            [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.FLIGHT_MASTER,
         },
         [255995] = { -- Strashaz Soldier
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
@@ -1161,7 +1161,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{65.56,21.47}}},
         },
         [257087] = { -- Gretchen Mayberry <Gryphon Master>
-            [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.FLIGHT_MASTER,
+            [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.FLIGHT_MASTER,
         },
         [257196] = { -- Zaal Stormshield
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{56.63,50.37}}},
