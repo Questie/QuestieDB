@@ -2349,8 +2349,11 @@ function QuestieQuestFixes:Load()
         [2932] = { -- Grim Message
             [questKeys.triggerEnd] = {"Place the grim message.", {[zoneIDs.THE_HINTERLANDS] = {{23.41, 58.06}}}},
         },
+        [2933] = { -- Venom Bottles
+            [questKeys.startedBy] = {nil,{142702,142703,142704,142705,142706,142707,142708,142709,142710,142711,142712,142713,142714}},
+        },
         [2936] = { -- The Spider God
-            [questKeys.triggerEnd] = {"Find the Spider God's Name", {[zoneIDs.TANARIS] = {{38.73, 19.88}}}},
+            [questKeys.objectives] = {nil,{{142715}}},
         },
         [2937] = { -- Summoning Shadra
             [questKeys.nextQuestInChain] = 2938,
