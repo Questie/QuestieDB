@@ -115,6 +115,49 @@ function CataObjectFixes.Load()
         [142487] = { -- The Sparklematic 5200
             [objectKeys.spawns] = {[zoneIDs.GNOMEREGAN_THE_DORMITORY] = {{65.78,57.63},{68.67,62.02},{63.05,68.12}},[zoneIDs.GNOMEREGAN] = {{-1,-1}}},
         },
+        [142702] = { -- Venom Bottle
+            [objectKeys.questStarts] = {},
+        },
+        [142703] = { -- Venom Bottle
+            [objectKeys.questStarts] = {},
+        },
+        [142704] = { -- Venom Bottle
+            [objectKeys.questStarts] = {},
+        },
+        [142705] = { -- Venom Bottle
+            [objectKeys.questStarts] = {},
+        },
+        [142706] = { -- Venom Bottle
+            [objectKeys.questStarts] = {},
+        },
+        [142707] = { -- Venom Bottle
+            [objectKeys.questStarts] = {},
+        },
+        [142708] = { -- Venom Bottle
+            [objectKeys.name] = "Venom Bottle",
+            [objectKeys.questStarts] = {},
+        },
+        [142709] = { -- Venom Bottle
+            [objectKeys.name] = "Venom Bottle",
+            [objectKeys.questStarts] = {},
+        },
+        [142710] = { -- Venom Bottle
+            [objectKeys.name] = "Venom Bottle",
+            [objectKeys.questStarts] = {},
+        },
+        [142711] = { -- Venom Bottle
+            [objectKeys.name] = "Venom Bottle",
+            [objectKeys.questStarts] = {},
+        },
+        [142712] = { -- Venom Bottle
+            [objectKeys.questStarts] = {},
+        },
+        [142713] = { -- Venom Bottle
+            [objectKeys.questStarts] = {},
+        },
+        [142714] = { -- Venom Bottle
+            [objectKeys.questStarts] = {},
+        },
         [144052] = { -- Sandsorrow Watch Water Hole
             [objectKeys.name] = "Sandsorrow Watch Water Hole",
         },
