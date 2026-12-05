@@ -793,6 +793,18 @@ function QuestieItemFixes:Load()
             [itemKeys.class] = itemClasses.QUEST,
             [itemKeys.npcDrops] = {8440},
         },
+        [10687] = { -- Empty Vial Labeled #1
+            [itemKeys.class] = itemClasses.QUEST,
+        },
+        [10688] = { -- Empty Vial Labeled #2
+            [itemKeys.class] = itemClasses.QUEST,
+        },
+        [10689] = { -- Empty Vial Labeled #3
+            [itemKeys.class] = itemClasses.QUEST,
+        },
+        [10690] = { -- Empty Vial Labeled #4
+            [itemKeys.class] = itemClasses.QUEST,
+        },
         [10691] = { -- Filled Vial Labeled #1 (#1396)
             [itemKeys.relatedQuests] = {3568},
             [itemKeys.npcDrops] = {},
