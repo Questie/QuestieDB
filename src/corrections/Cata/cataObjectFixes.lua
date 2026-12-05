@@ -115,6 +115,18 @@ function CataObjectFixes.Load()
         [142487] = { -- The Sparklematic 5200
             [objectKeys.spawns] = {[zoneIDs.GNOMEREGAN_THE_DORMITORY] = {{65.78,57.63},{68.67,62.02},{63.05,68.12}},[zoneIDs.GNOMEREGAN] = {{-1,-1}}},
         },
+        [142708] = { -- Venom Bottle
+            [objectKeys.name] = "Venom Bottle",
+        },
+        [142709] = { -- Venom Bottle
+            [objectKeys.name] = "Venom Bottle",
+        },
+        [142710] = { -- Venom Bottle
+            [objectKeys.name] = "Venom Bottle",
+        },
+        [142711] = { -- Venom Bottle
+            [objectKeys.name] = "Venom Bottle",
+        },
         [144052] = { -- Sandsorrow Watch Water Hole
             [objectKeys.name] = "Sandsorrow Watch Water Hole",
         },
