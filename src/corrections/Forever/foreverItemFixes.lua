@@ -268,6 +268,9 @@ function ForeverItemFixes:Load()
         [9299] = { -- Thermaplugg's Safe Combination
             [itemKeys.npcDrops] = {7800},
         },
+        [10663] = { -- Essence of Hakkar
+            [itemKeys.npcDrops] = {8443},
+        },
         [10687] = { -- Empty Vial Labeled #1
             [itemKeys.class] = itemClasses.QUEST,
         },

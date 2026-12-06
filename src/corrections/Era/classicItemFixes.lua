@@ -791,7 +791,6 @@ function QuestieItemFixes:Load()
         },
         [10663] = { -- Essence of Hakkar
             [itemKeys.class] = itemClasses.QUEST,
-            [itemKeys.npcDrops] = {8440},
         },
         [10687] = { -- Empty Vial Labeled #1
             [itemKeys.class] = itemClasses.QUEST,

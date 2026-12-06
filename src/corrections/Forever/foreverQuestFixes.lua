@@ -2601,9 +2601,11 @@ function ForeverQuestFixes:Load()
         },
         [86747] = { -- Legashi Horns
             [questKeys.requiredLevel] = 47,
+            [questKeys.questLevel] = 53,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {86746},
             [questKeys.zoneOrSort] = zoneIDs.AZSHARA,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [86758] = { -- Twisting the Knife
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
@@ -4077,6 +4079,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {93952},
             [questKeys.zoneOrSort] = zoneIDs.FELWOOD,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [93926] = { -- The Western Watch
             [questKeys.preQuestSingle] = {92528},
