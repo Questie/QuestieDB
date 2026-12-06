@@ -295,6 +295,9 @@ function ForeverItemFixes:Load()
         [16976] = { -- Murgut's Totem
             [itemKeys.npcDrops] = {},
         },
+        [19034] = { -- Lard's Lunch
+            [itemKeys.objectDrops] = {},
+        },
         [206157] = { -- Seaforium Mining Charge
             [itemKeys.name] = "Seaforium Mining Charge",
             [itemKeys.objectDrops] = {403041},
@@ -468,6 +471,9 @@ function ForeverItemFixes:Load()
         },
         [278744] = { -- Mirage Mirror
             [itemKeys.startQuest] = 97821,
+        },
+        [280459] = { -- Crystal Infused Scale
+            [itemKeys.startQuest] = 87494,
         },
         [281030] = { -- Treaty of Understanding
             [itemKeys.objectDrops] = {673474},

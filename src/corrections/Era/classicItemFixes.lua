@@ -1340,9 +1340,6 @@ function QuestieItemFixes:Load()
         [18956] = { -- Miniaturization Residue (#1470)
             [itemKeys.npcDrops] = {5357, 5358, 5359, 5360, 5361, 14603, 14604, 14638, 14639, 14640},
         },
-        [19034] = { -- Lard's Lunch
-            [itemKeys.objectDrops] = {179910},
-        },
         [19016] = { -- Vessel of Rebirth
             [itemKeys.relatedQuests] = {7785},
             [itemKeys.npcDrops] = {14347},

@@ -707,6 +707,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.nextQuestInChain] = 8152,
         },
+        [7840] = { -- Lard Lost His Lunch
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the basket"), 0, {{"object", 179910},}}},
+        },
         [8105] = { -- The Battle for Arathi Basin!
             [questKeys.exclusiveTo] = {8120,8166,8167,8168,8169,8170,8171},
         },
@@ -2646,6 +2649,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.AZSHARA,
         },
         [87494] = { -- Microcrystal Contamination
+            [questKeys.startedBy] = {nil,nil,{280459}},
             [questKeys.requiredLevel] = 45,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.UN_GORO_CRATER,
@@ -5677,6 +5681,9 @@ function ForeverQuestFixes:Load()
         [95278] = { -- It Is Time, Brother...
             [questKeys.preQuestSingle] = {94768},
             [questKeys.nextQuestInChain] = 94968,
+        },
+        [95283] = { -- The Missing Kor'kron
+            [questKeys.availableUntilCompleted] = 95284,
         },
         [95284] = { -- The Elite of the Elite
             [questKeys.nextQuestInChain] = 95285,

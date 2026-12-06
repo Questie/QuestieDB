@@ -4611,6 +4611,9 @@ function QuestieQuestFixes:Load()
         [7838] = { -- Arena Grandmaster
             [questKeys.specialFlags] = specialFlags.REPEATABLE, -- #1589
         },
+        [7840] = { -- Lard Lost His Lunch
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the basket"), 0, {{"object", 179910},}}},
+        },
         [7843] = { -- The Final Message to the Wildhammer
             [questKeys.triggerEnd] = {"Message to the Wildhammer Delivered", {[zoneIDs.THE_HINTERLANDS] = {{14.34, 48.07}}}},
         },
