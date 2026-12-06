@@ -6651,6 +6651,10 @@ function ForeverQuestFixes:Load()
         },
         [96602] = { -- More Unstable Magic
             [questKeys.preQuestSingle] = {96603},
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
+        },
+        [96603] = { -- Unstable Magic
+            [questKeys.nextQuestInChain] = 96602,
         },
         [96604] = { -- The Great Outdoors
             [questKeys.breadcrumbs] = {96652},
@@ -8428,6 +8432,10 @@ function ForeverQuestFixes:Load()
         },
         [98476] = { -- More Unstable Magic
             [questKeys.preQuestSingle] = {98477},
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
+        },
+        [98477] = { -- Unstable Magic
+            [questKeys.nextQuestInChain] = 98476,
         },
         [98517] = { -- Call of Fire
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_HORDE,
@@ -9081,7 +9089,7 @@ function ForeverQuestFixes:Load()
             [questKeys.finishedBy] = {{276171}},
             [questKeys.requiredLevel] = 50,
             [questKeys.questLevel] = 60,
-            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.preQuestGroup] = {99196,99197,99198},
             [questKeys.nextQuestInChain] = 99195,
             [questKeys.objectives] = {nil,nil,{{14047}}},
@@ -9092,7 +9100,7 @@ function ForeverQuestFixes:Load()
             [questKeys.finishedBy] = {{276171}},
             [questKeys.requiredLevel] = 50,
             [questKeys.questLevel] = 60,
-            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.preQuestSingle] = {99199},
             [questKeys.objectives] = {nil,nil,{{14047}}},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
