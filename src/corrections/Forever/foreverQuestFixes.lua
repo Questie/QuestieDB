@@ -4912,13 +4912,13 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {1516,1519,92466},
         },
         [94374] = { -- Call of Earth
-            [questKeys.preQuestSingle] = {94373},
+            [questKeys.preQuestSingle] = {1516,1519,92466,94373},
             [questKeys.nextQuestInChain] = 94375,
             [questKeys.exclusiveTo] = {1517,1520,92467},
         },
         [94375] = { -- Call of Earth
+            [questKeys.preQuestSingle] = {1517,1520,92467,94374},
             [questKeys.startedBy_add] = {{257446}},
-            [questKeys.preQuestSingle] = {94374},
             [questKeys.exclusiveTo] = {1518,1521,92468},
         },
         [94411] = { -- Meddlesome Mages
