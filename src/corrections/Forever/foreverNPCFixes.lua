@@ -1342,6 +1342,12 @@ function ForeverNpcFixes:Load()
         [259013] = { -- Resaan Nimbuswalker
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{57.05,29.35}}},
         },
+        [259118] = { -- Muln Earthfury
+            [npcKeys.spawns] = {[zoneIDs.MULGORE] = {{33.4,22.58}}},
+        },
+        [259119] = { -- Alaana Stormwalker
+            [npcKeys.spawns] = {[zoneIDs.MULGORE] = {{33.35,22.54}}},
+        },
         [259256] = { -- Tunk
             [npcKeys.spawns] = {[zoneIDs.KROLDOK_STRONGHOLD] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.KROLDOK_STRONGHOLD,
