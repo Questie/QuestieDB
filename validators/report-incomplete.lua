@@ -48,17 +48,23 @@ for _, kind in ipairs({ "Npc", "Object", "Item", "Quest" }) do
 end
 
 local keys = loaded.Quest.meta.keys
-for _, field in ipairs({ "zoneOrSort" }) do
+for _, field in ipairs({ "zoneOrSort", "requiredLevel" }) do
   local missing = {}
   for _, id in ipairs(sortedIds(loaded.Quest.entities)) do
     if incomplete.isMissing(loaded.Quest.entities[id][keys[field]]) then missing[#missing + 1] = id end
   end
-  -- Dynamic Corrections can fill the field per faction, so only what they leave open is reported.
   local lines = {}
-  for _, item in ipairs(incomplete.unresolved(missing, dynamicRows, keys[field])) do
-    local line = ("%d (%s)"):format(item.id, tostring(loaded.Quest.entities[item.id][keys.name]))
-    if #item.factions < #incomplete.factions then line = line .. " " .. table.concat(item.factions, ",") end
-    lines[#lines + 1] = line
+  if field == "zoneOrSort" then
+    -- Dynamic Corrections can fill the zone per faction, so only what they leave open is reported.
+    for _, item in ipairs(incomplete.unresolved(missing, dynamicRows, keys[field])) do
+      local line = ("%d (%s)"):format(item.id, tostring(loaded.Quest.entities[item.id][keys.name]))
+      if #item.factions < #incomplete.factions then line = line .. " " .. table.concat(item.factions, ",") end
+      lines[#lines + 1] = line
+    end
+  else
+    for _, id in ipairs(missing) do
+      lines[#lines + 1] = ("%d (%s)"):format(id, tostring(loaded.Quest.entities[id][keys.name]))
+    end
   end
   section(flavor.name .. " quests with " .. field .. " nil or 0", lines)
 end
