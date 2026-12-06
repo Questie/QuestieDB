@@ -352,7 +352,7 @@ function ForeverQuestFixes:Load()
             [questKeys.startedBy_remove] = {nil,{659159}},
         },
         [1516] = { -- Call of Earth
-            [questKeys.exclusiveTo] = {1519,92466},
+            [questKeys.exclusiveTo] = {1519,92466,94373},
         },
         [1517] = { -- Call of Earth
             [questKeys.preQuestSingle] = {1516,1519,92466,94373},
@@ -363,7 +363,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {1521,92468,94375},
         },
         [1519] = { -- Call of Earth
-            [questKeys.exclusiveTo] = {1516,92466},
+            [questKeys.exclusiveTo] = {1516,92466,94373},
         },
         [1520] = { -- Call of Earth
             [questKeys.preQuestSingle] = {1516,1519,92466,94373},
