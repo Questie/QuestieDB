@@ -3219,12 +3219,12 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {1516,1519,94373},
         },
         [92467] = { -- Call of Earth
-            [questKeys.preQuestSingle] = {1516,1519,92466},
+            [questKeys.preQuestSingle] = {1516,1519,92466,94373},
             [questKeys.nextQuestInChain] = 92468,
             [questKeys.exclusiveTo] = {1517,1520,94374},
         },
         [92468] = { -- Call of Earth
-            [questKeys.preQuestSingle] = {92467},
+            [questKeys.preQuestSingle] = {1517,1520,92467,94374},
             [questKeys.exclusiveTo] = {1518,1521,94375},
         },
         [92469] = { -- Return to Rorian
