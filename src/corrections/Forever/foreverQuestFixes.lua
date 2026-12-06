@@ -9091,7 +9091,7 @@ function ForeverQuestFixes:Load()
             [questKeys.questLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.preQuestGroup] = {99196,99197,99198},
-            [questKeys.nextQuestInChain] = 99195,
+            [questKeys.nextQuestInChain] = 99200,
             [questKeys.objectives] = {nil,nil,{{14047}}},
         },
         [99200] = { -- Additional Runecloth
