@@ -3216,7 +3216,7 @@ function ForeverQuestFixes:Load()
         },
         [92466] = { -- Call of Earth
             [questKeys.nextQuestInChain] = 92467,
-            [questKeys.exclusiveTo] = {1516,1519},
+            [questKeys.exclusiveTo] = {1516,1519,94373},
         },
         [92467] = { -- Call of Earth
             [questKeys.preQuestSingle] = {1516,1519,92466},
