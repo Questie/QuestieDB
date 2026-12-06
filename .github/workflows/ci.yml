@@ -52,6 +52,7 @@ jobs:
         run: |
           python3 tools/cli/questiedb.test.py
           python3 tools/validation/test-scopes.test.py
+          python3 tools/validation/affected-flavors.test.py
           python3 tools/dbc/coordinates.test.py
           python3 tools/dbc/download.test.py
           python3 tools/dbc/rewrite.test.py
@@ -75,9 +76,44 @@ jobs:
         working-directory: QuestieDB
         run: lua5.1 test.lua --shared
 
+  changes:
+    name: Affected flavors
+    runs-on: ubuntu-latest
+    outputs:
+      flavors: ${{ steps.affected.outputs.flavors }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+
+      - name: Install Lua 5.1
+        uses: leafo/gh-actions-lua@32909a2dea0a48c433aec79e7fcd31b4cd55800f # v13.1.0
+        with:
+          luaVersion: "5.1"
+
+      # Release still checks every flavor; this only narrows per-commit CI. Without a usable
+      # base (manual run, new branch, force push) every flavor is checked.
+      - id: affected
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -o pipefail
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && [ -n "$BASE" ] &&
+            git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            # Without renames, a moved file lists both paths, so its old scope still counts.
+            flavors=$(git diff --name-only --no-renames "$BASE" HEAD | lua tools/validation/affected-flavors.lua | xargs)
+          else
+            flavors=$(lua tools/validation/affected-flavors.lua < /dev/null | xargs)
+          fi
+          [ -n "$flavors" ] || { echo "::error::no affected flavors computed"; exit 1; }
+          echo "Fully checked: $flavors"
+          echo "flavors=$flavors" >> "$GITHUB_OUTPUT"
+
   database:
     name: Database
+    needs: changes
     uses: ./.github/workflows/database-checks.yml
+    with:
+      flavors: ${{ needs.changes.outputs.flavors }}
 
   package:
     name: Package

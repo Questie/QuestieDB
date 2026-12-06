@@ -15,6 +15,12 @@ on:
         description: Commit to check. Defaults to the triggering commit.
         default: ""
         type: string
+      flavors:
+        description: >-
+          Space-separated flavors to fully check. The others only generate their TOC for
+          packaging. Defaults to every flavor.
+        default: "Vanilla TBC Wrath Cata Mists Forever"
+        type: string
 
 permissions:
   contents: read
@@ -25,15 +31,39 @@ env:
   QUESTIEDB_RELEASE: ${{ inputs.release && 'true' || 'false' }}
 
 jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - id: plan
+        env:
+          CHECKED: ${{ inputs.flavors }}
+        run: |
+          # Every flavor still generates (as its verify leg) so packaging gets all TOCs;
+          # unchecked flavors skip the tests, validators and the other two checks.
+          # Equivalence is the load-bearing test: two permanent read modes mean it never retires.
+          matrix=$(jq -cn --arg checked "$CHECKED" '
+            ($checked | split(" ") | map(select(. != ""))) as $c
+            | [("Vanilla TBC Wrath Cata Mists Forever" | split(" "))[] as $f
+               | if ($c | index($f)) then
+                   ({flavor: $f, full: true} | ., (.check = "equivalence"), (.check = "reconstruct"))
+                   | .check //= "verify"
+                 else {flavor: $f, check: "verify", full: false} end]
+            | {include: .}')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "count=$(jq '.include | length' <<<"$matrix")" >> "$GITHUB_OUTPUT"
+          jq -r '.include[] | "\(.flavor) \(.check) full=\(.full)"' <<<"$matrix"
+
   check:
-    name: ${{ matrix.flavor }} (${{ matrix.check }})
+    name: ${{ matrix.flavor }} (${{ matrix.full && matrix.check || 'generate only' }})
+    needs: plan
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix:
-        flavor: [Vanilla, TBC, Wrath, Cata, Mists, Forever]
-        # Equivalence is the load-bearing test: two permanent read modes mean it never retires.
-        check: [verify, equivalence, reconstruct]
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       FLAVOR: ${{ matrix.flavor }}
       CHECK: ${{ matrix.check }}
@@ -71,26 +101,27 @@ jobs:
 
       # The short checks ride with verification instead of provisioning more runners.
       - name: Flavor unit tests
-        if: matrix.check == 'verify'
+        if: matrix.full && matrix.check == 'verify'
         working-directory: QuestieDB
         run: lua5.1 test.lua --flavor="$FLAVOR"
 
       - name: Run ${{ matrix.check }}
+        if: matrix.full
         working-directory: QuestieDB
         run: lua5.1 "$CHECK.lua" "$FLAVOR"
 
       - name: Data validators
-        if: matrix.check == 'verify'
+        if: matrix.full && matrix.check == 'verify'
         working-directory: QuestieDB
         run: lua5.1 validators/run.lua "$FLAVOR"
 
       - name: Report incomplete Forever entities
-        if: matrix.check == 'verify' && matrix.flavor == 'Forever'
+        if: matrix.full && matrix.check == 'verify' && matrix.flavor == 'Forever'
         working-directory: QuestieDB
         run: lua5.1 validators/report-incomplete.lua Forever
 
       - name: Upload validator diagnostics
-        if: always() && matrix.check == 'verify'
+        if: always() && matrix.full && matrix.check == 'verify'
         uses: actions/upload-artifact@v7
         with:
           name: validator-diagnostics-${{ matrix.flavor }}
@@ -116,7 +147,7 @@ jobs:
 
   determinism:
     name: Determinism
-    needs: check
+    needs: [plan, check]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v8
@@ -125,6 +156,8 @@ jobs:
           path: sha
 
       - name: Require identical bytes from every Generation of a flavor
+        env:
+          EXPECTED: ${{ needs.plan.outputs.count }}
         run: |
           ok=1
           for dir in sha/database-sha-*; do
@@ -135,10 +168,10 @@ jobs:
               ok=0
             fi
           done
-          # Six flavors × three checks, as in the check matrix; a partial set must not pass.
+          # One per planned matrix leg; a partial set must not pass.
           found=$(find sha -mindepth 1 -maxdepth 1 -type d | wc -l)
-          if [ "$found" != 18 ]; then
-            echo "::error::found $found recorded Generations, expected 18"
+          if [ "$found" != "$EXPECTED" ]; then
+            echo "::error::found $found recorded Generations, expected $EXPECTED"
             ok=0
           fi
           cat sha/database-sha-*-verify/*.sha256
