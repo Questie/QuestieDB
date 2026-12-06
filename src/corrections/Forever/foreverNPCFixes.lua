@@ -1789,6 +1789,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{46.14,53.97}}},
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.TRANSMOGRIFIER,
         },
+        [270772] = { -- Witch Doctor Ti'ik
+            [npcKeys.spawns] = {[zoneIDs.THE_HINTERLANDS] = {{24.49,65.32}}},
+        },
         [271181] = { -- Eye of Kilrogg
             [npcKeys.spawns] = {[zoneIDs.ASHENVALE] = {{44.37,56.48}}},
         },
