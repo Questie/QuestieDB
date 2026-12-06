@@ -18,14 +18,15 @@ end
 
 local affected, any = {}, false
 for path in io.stdin:lines() do
-  if path ~= "" then
+  -- Keep reading after an unscoped path: closing stdin early would fail the writer under pipefail.
+  if path ~= "" and affected then
     any = true
     local gameTypes = scopedPaths[path]
     if (not gameTypes) then
       affected = nil
-      break
+    else
+      for _, gameType in ipairs(gameTypes) do affected[flavorByGameType[gameType]] = true end
     end
-    for _, gameType in ipairs(gameTypes) do affected[flavorByGameType[gameType]] = true end
   end
 end
 
