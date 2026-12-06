@@ -1071,6 +1071,18 @@ local classicObjectiveLocales = {
         ["zhCN"] = false,
         ["zhTW"] = false,
     },
+    ["Destroy the Altar"] = {
+        ["enUS"] = true,
+        ["deDE"] = "Zerstöre den Altar",
+        ["esES"] = false,
+        ["esMX"] = false,
+        ["frFR"] = false,
+        ["koKR"] = false,
+        ["ptBR"] = false,
+        ["ruRU"] = false,
+        ["zhCN"] = false,
+        ["zhTW"] = false,
+    },
     ["Unlock the Ball and Chain"] = {
         ["enUS"] = true,
         ["deDE"] = "Entferne die Kugelfesseln",
@@ -1083,9 +1095,9 @@ local classicObjectiveLocales = {
         ["zhCN"] = "解开锁链",
         ["zhTW"] = false,
     },
-    ["Destroy the Altar"] = {
+    ["Open the basket"] = {
         ["enUS"] = true,
-        ["deDE"] = "Zerstöre den Altar",
+        ["deDE"] = false,
         ["esES"] = false,
         ["esMX"] = false,
         ["frFR"] = false,
