@@ -3215,15 +3215,18 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 92469,
         },
         [92466] = { -- Call of Earth
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.nextQuestInChain] = 92467,
             [questKeys.exclusiveTo] = {1516,1519,94373},
         },
         [92467] = { -- Call of Earth
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.preQuestSingle] = {1516,1519,92466,94373},
             [questKeys.nextQuestInChain] = 92468,
             [questKeys.exclusiveTo] = {1517,1520,94374},
         },
         [92468] = { -- Call of Earth
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.preQuestSingle] = {1517,1520,92467,94374},
             [questKeys.exclusiveTo] = {1518,1521,94375},
         },
