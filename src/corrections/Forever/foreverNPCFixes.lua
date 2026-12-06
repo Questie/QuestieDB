@@ -289,6 +289,9 @@ function ForeverNpcFixes:Load()
         [9087] = { -- Bashana Runetotem
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- base data adds a wrong innkeeper bit
         },
+        [9619] = { -- Torwa Pathfinder
+            [npcKeys.questStarts_remove] = {87494},
+        },
         [10276] = { -- Rotgath Stonebeard
             [npcKeys.questStarts_add] = {95818},
             [npcKeys.questEnds_add] = {95817,95818},
