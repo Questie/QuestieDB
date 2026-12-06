@@ -5765,11 +5765,9 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 94968,
         },
         [95283] = { -- The Missing Kor'kron
-            [questKeys.breadcrumbForQuestId] = 95284,
-            [questKeys.nextQuestInChain] = 95284,
+            [questKeys.availableUntilCompleted] = 95284,
         },
         [95284] = { -- The Elite of the Elite
-            [questKeys.breadcrumbs] = {95283},
             [questKeys.nextQuestInChain] = 95285,
         },
         [95285] = { -- Right Place, Wrong Time
