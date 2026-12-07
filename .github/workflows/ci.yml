@@ -90,15 +90,13 @@ jobs:
         with:
           luaVersion: "5.1"
 
-      # Release still checks every flavor; this only narrows per-commit CI. Without a usable
-      # base (manual run, new branch, force push) every flavor is checked.
+      # Only pull requests are narrowed; the default branch and Release check every flavor.
       - id: affected
         env:
-          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           set -o pipefail
-          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && [ -n "$BASE" ] &&
-            git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
             # Without renames, a moved file lists both paths, so its old scope still counts.
             flavors=$(git diff --name-only --no-renames "$BASE" HEAD | lua tools/validation/affected-flavors.lua | xargs)
           else
