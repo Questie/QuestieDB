@@ -5503,6 +5503,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.KROLDOK_STRONGHOLD,
         },
         [94992] = { -- Rescue Roundup
+            [questKeys.triggerEnd] = {"Escort the lost horse to Wheeler's Grange", {[zoneIDs.RIVERGLADES] = {{55.08,72.95}}}},
             [questKeys.preQuestSingle] = {94618},
         },
         [94997] = { -- Lingering Essence
