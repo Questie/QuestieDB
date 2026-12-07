@@ -502,6 +502,9 @@ function ForeverQuestFixes:Load()
                 {nil, Questie.ICON_TYPE_SLAY, l10n("Kill Xabraxxis"), 0, {{"monster", 10373}}},
             },
         },
+        [4903] = { -- Warlord's Command
+            [questKeys.availableStartingWith] = 98325,
+        },
         [4921] = { -- Lost in Battle
             [questKeys.nextQuestInChain] = 95774,
         },
@@ -5664,7 +5667,7 @@ function ForeverQuestFixes:Load()
         [95262] = { -- The Secret Prison
             [questKeys.finishedBy] = {nil,{630604}},
             [questKeys.preQuestSingle] = {95198},
-            [questKeys.objectives] = {{{255702},{264770,nil,Questie.ICON_TYPE_TALK}}}, -- TODO sure hope it's this one 264770
+            [questKeys.objectives] = {{{255702},{264770,nil,Questie.ICON_TYPE_TALK}}}, -- TODO it could also be 264845
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
             [questKeys.nextQuestInChain] = 95263,
         },
@@ -5870,7 +5873,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.RIVERGLADES,
         },
         [95483] = { -- Thrall Needs to Know
-            [questKeys.startedBy] = {{260386}},
+            [questKeys.startedBy] = {{260386,264663}},
             [questKeys.preQuestSingle] = {96369},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
         },
@@ -6025,6 +6028,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.THE_DROWNED_CITY,
         },
+        [95790] = { -- Digestible Research
+            [questKeys.zoneOrSort] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
         [95791] = { -- The Saltseer Captain
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.THE_DROWNED_CITY,
@@ -6160,6 +6166,19 @@ function ForeverQuestFixes:Load()
         [95913] = { -- Fit for a Princess
             [questKeys.preQuestSingle] = {95561},
             [questKeys.nextQuestInChain] = 95961,
+        },
+        [95924] = { -- Panic at the Digsite
+            [questKeys.zoneOrSort] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [95925] = { -- Mapping the Way Forward
+            [questKeys.zoneOrSort] = zoneIDs.THE_SHAPERS_TERRACE,
+            [questKeys.objectives] = {{{263458,nil,Questie.ICON_TYPE_EVENT},{263277,nil,Questie.ICON_TYPE_EVENT},{263461,nil,Questie.ICON_TYPE_EVENT},{263460,nil,Questie.ICON_TYPE_EVENT},{263462,nil,Questie.ICON_TYPE_EVENT}}},
+        },
+        [95926] = { -- The Dark Crystal
+            [questKeys.zoneOrSort] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [95928] = { -- Crystalline Elements
+            [questKeys.zoneOrSort] = zoneIDs.THE_SHAPERS_TERRACE,
         },
         [95936] = { -- Hail the Dragonslayer
             [questKeys.startedBy] = {nil,nil,{271613}},
@@ -6542,14 +6561,15 @@ function ForeverQuestFixes:Load()
         [96332] = { -- A Little Payback
             [questKeys.preQuestSingle] = {95285},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
+            [questKeys.objectives] = {{{255995},{255373}},nil,{{273883}}},
         },
         [96334] = { -- Blood Red Bandanas
             [questKeys.preQuestSingle] = {95285},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
         },
         [96335] = { -- The Man in the Iron Chains
-            [questKeys.startedBy] = {{264770}}, -- TODO sure hope it's this one
-            [questKeys.finishedBy] = {{264770}}, -- TODO sure hope it's this one
+            [questKeys.startedBy] = {{264770}},
+            [questKeys.finishedBy] = {{264770}}, -- TODO it could also be 264845
             [questKeys.requiredLevel] = 48,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
@@ -6557,7 +6577,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 96337,
         },
         [96337] = { -- More Valuable Than Gold
-            [questKeys.startedBy] = {{264770}}, -- TODO sure hope it's this one
+            [questKeys.startedBy] = {{264770,264845}},
             [questKeys.preQuestSingle] = {96335},
             [questKeys.zoneOrSort] = zoneIDs.ALCAZ_PRISON,
             [questKeys.objectives] = {nil,{{653847}}},
@@ -7096,6 +7116,9 @@ function ForeverQuestFixes:Load()
         },
         [97048] = { -- Returning to Port
             [questKeys.preQuestSingle] = {97047},
+        },
+        [97049] = { -- Essence of Seeping Slimes
+            [questKeys.zoneOrSort] = zoneIDs.THE_SHAPERS_TERRACE,
         },
         [97065] = { -- Tip the Scales - Keefer's Angelfish
             [questKeys.finishedBy_add] = {{267806}},
@@ -8299,6 +8322,9 @@ function ForeverQuestFixes:Load()
         [98323] = { -- Secure the Mountain
             [questKeys.preQuestSingle] = {98319},
         },
+        [98325] = { -- Blood and Thunder
+            [questKeys.objectives] = {{{9077,nil,Questie.ICON_TYPE_TALK}}},
+        },
         [98338] = { -- REUSE ME
             [questKeys.preQuestSingle] = {79360},
             [questKeys.exclusiveTo] = {79364},
@@ -9319,6 +9345,9 @@ function ForeverQuestFixes:LoadDynamic()
         [687] = { -- Theldurin the Lost
             [questKeys.preQuestSingle] = {688},
         },
+        [2278] = { -- The Platinum Discs
+            [questKeys.nextQuestInChain] = 2280,
+        },
         [2945] = { -- Grime-Encrusted Ring
             [questKeys.nextQuestInChain] = 2949,
         },
@@ -9671,6 +9700,9 @@ function ForeverQuestFixes:LoadDynamic()
         },
         [687] = { -- Theldurin the Lost
             [questKeys.preQuestSingle] = {653},
+        },
+        [2278] = { -- The Platinum Discs
+            [questKeys.nextQuestInChain] = 2279,
         },
         [2945] = { -- Grime-Encrusted Ring
             [questKeys.nextQuestInChain] = 2947,

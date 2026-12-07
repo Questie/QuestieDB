@@ -770,6 +770,27 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
         },
+        [648579] = { -- Drained Crystal Fragment
+            [objectKeys.name] = "Drained Crystal Fragment",
+            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [649097] = { -- Charged Crystal Fragment
+            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [649099] = { -- Fiery Crystal Fragment
+            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [649100] = { -- Noxious Crystal Fragment
+            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [649103] = { -- Moist Crystal Fragment
+            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
         [653847] = { -- Loose Floorboard
             [objectKeys.name] = "Loose Floorboard",
             [objectKeys.spawns] = {[zoneIDs.WESTFALL] = {{43.37,67.83}}}, -- wowhead, adjust
