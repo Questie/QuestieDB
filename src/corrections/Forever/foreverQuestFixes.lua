@@ -5974,6 +5974,10 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {95495},
             [questKeys.nextQuestInChain] = 95508,
         },
+        [95642] = { -- Abominable Magics
+            [questKeys.objectives] = {nil,nil,nil,nil,{{{261711,262006,262169},261711,nil,Questie.ICON_TYPE_INTERACT}}},
+            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_SLAY,l10n("Kill Twilight's Hammer cultists"),0,{{"monster",261711},{"monster",262169}}}},
+        },
         [95646] = { -- Horrors in the Highland
             [questKeys.preQuestSingle] = {275},
         },
