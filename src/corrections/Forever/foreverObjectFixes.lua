@@ -558,6 +558,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{12.04,56.21}}},
             [objectKeys.zoneID] = zoneIDs.ALTERAC_MOUNTAINS,
         },
+        [642517] = { -- Burned Memorial Candle
+            [objectKeys.name] = "Burned Memorial Candle",
+            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{61.7,83.65},{61.89,83.9},{61.95,83.79},{62.02,83.7},{62.09,83.61},{62.02,83.49},{61.95,83.6},{61.89,83.69}}},
+            [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
+        },
         [649051] = { -- Wanted: Incinerator Gar'im
             [objectKeys.spawns] = {[zoneIDs.REDRIDGE_MOUNTAINS] = {{24.29,46.18}}},
         },

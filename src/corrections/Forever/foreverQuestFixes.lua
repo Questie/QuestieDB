@@ -5966,6 +5966,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 95615,
         },
         [95615] = { -- In Memoriam
+            [questKeys.objectives] = {nil,{{642517}}},
             [questKeys.preQuestSingle] = {95613},
         },
         [95621] = { -- Trouble in the Valley
