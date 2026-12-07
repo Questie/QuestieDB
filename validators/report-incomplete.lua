@@ -2,7 +2,7 @@
 -- validators/report-incomplete.lua
 --
 -- Informational report, never fails (findings surface as GitHub warning annotations):
--- entities without a name, and quests whose zoneOrSort is nil or 0.
+-- entities without a name, and quests whose requiredLevel or zoneOrSort is nil or 0.
 --
 -- Usage: lua validators/report-incomplete.lua [Flavor]   (default: Forever)
 
@@ -48,7 +48,7 @@ for _, kind in ipairs({ "Npc", "Object", "Item", "Quest" }) do
 end
 
 local keys = loaded.Quest.meta.keys
-for _, field in ipairs({ "zoneOrSort", "requiredLevel" }) do
+for _, field in ipairs({ "requiredLevel", "zoneOrSort" }) do
   local missing = {}
   for _, id in ipairs(sortedIds(loaded.Quest.entities)) do
     if incomplete.isMissing(loaded.Quest.entities[id][keys[field]]) then missing[#missing + 1] = id end
