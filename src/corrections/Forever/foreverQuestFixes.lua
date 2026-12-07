@@ -649,6 +649,16 @@ function ForeverQuestFixes:Load()
         [7070] = { -- Shadowshard Fragments
             [questKeys.exclusiveTo] = {7068},
         },
+        [7141] = { -- The Battle of Alterac
+            [questKeys.requiredLevel] = 58,
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{11946}}},
+        },
+        [7142] = { -- The Battle for Alterac
+            [questKeys.requiredLevel] = 58,
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{11948}}},
+        },
         [7165] = { -- Earned Reverence
             [questKeys.exclusiveTo] = {7170},
         },
