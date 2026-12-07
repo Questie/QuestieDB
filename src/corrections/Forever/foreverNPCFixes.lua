@@ -449,6 +449,9 @@ function ForeverNpcFixes:Load()
         [212753] = { -- Tortured Soul
             [npcKeys.spawns] = {[zoneIDs.SILVERPINE_FOREST] = {{58.19,69.83}}},
         },
+        [213795] = { -- Gharrik
+            [npcKeys.spawns] = {[zoneIDs.BADLANDS] = {{21.74,68.17}}},
+        },
         [214519] = { -- Incinerator Gar'im
             [npcKeys.spawns] = {[zoneIDs.REDRIDGE_MOUNTAINS] = {{72.82,86.33}}},
         },

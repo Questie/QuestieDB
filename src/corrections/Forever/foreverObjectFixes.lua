@@ -220,6 +220,11 @@ function ForeverObjectFixes:Load()
         [410369] = { -- Dead Drop
             [objectKeys.questStarts_add] = {78307,78699},
         },
+        [413699] = { -- Large Nest
+            [objectKeys.name] = "Large Nest",
+            [objectKeys.spawns] = {[zoneIDs.BADLANDS] = {{22.37,67.74}}},
+            [objectKeys.zoneID] = zoneIDs.BADLANDS,
+        },
         [415106] = { -- Burned-Out Remains
             [objectKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{46.36,73.9}}},
             [objectKeys.questStarts] = {79007},
