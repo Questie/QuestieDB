@@ -5308,6 +5308,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {94829},
         },
         [94861] = { -- Helping Hands
+            [questKeys.objectives] = {{{258935,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.preQuestSingle] = {94857},
         },
         [94863] = { -- Taming the Beast
