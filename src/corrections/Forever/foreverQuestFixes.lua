@@ -771,8 +771,8 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.ALTERAC_MOUNTAINS,
         },
         [8254] = { -- Cenarion Aid
-            [questKeys.breadcrumbForQuestId] = 8254,
-            [questKeys.nextQuestInChain] = 8254,
+            [questKeys.breadcrumbForQuestId] = 8255,
+            [questKeys.nextQuestInChain] = 8255,
         },
         [8255] = { -- Of Coursers We Know
             [questKeys.preQuestSingle] = {},
@@ -1194,6 +1194,8 @@ function ForeverQuestFixes:Load()
         [78830] = { -- Terror of the Desert Skies
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {78823},
+            [questKeys.requiredSourceItems] = {211273},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the Trapped Critter"), 0, {{"object", 413699}}}},
         },
         [79007] = { -- ... and that note you found
             [questKeys.startedBy] = {nil,{415106}},
@@ -3577,6 +3579,7 @@ function ForeverQuestFixes:Load()
         [92859] = { -- Shroud of the Winter Wilds
             [questKeys.requiredLevel] = 55,
             [questKeys.zoneOrSort] = zoneIDs.WINTERSPRING,
+            [questKeys.nextQuestInChain] = 98462,
         },
         [92860] = { -- In Service of Zephras
             [questKeys.preQuestSingle] = {92840},
@@ -8220,6 +8223,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 22,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.nextQuestInChain] = 98209,
+            [questKeys.zoneOrSort] = zoneIDs.WETLANDS,
         },
         [98209] = { -- Bloom of the Heavens
             [questKeys.preQuestSingle] = {98208},
@@ -8475,6 +8479,7 @@ function ForeverQuestFixes:Load()
         [98462] = { -- Shroud of the Winter Wilds
             [questKeys.name] = "Shroud of the Winter Wilds",
             [questKeys.preQuestSingle] = {92859},
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [98476] = { -- More Unstable Magic
             [questKeys.preQuestSingle] = {98477},

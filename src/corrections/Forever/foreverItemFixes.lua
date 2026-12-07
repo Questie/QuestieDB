@@ -331,6 +331,9 @@ function ForeverItemFixes:Load()
             [itemKeys.name] = "The Lessons of Ta'zo",
             [itemKeys.objectDrops] = {405149},
         },
+        [211273] = { -- Trapped Critter
+            [itemKeys.class] = itemClasses.QUEST,
+        },
         [213562] = { -- Bug Catching Net
             [itemKeys.class] = itemClasses.QUEST,
         },
