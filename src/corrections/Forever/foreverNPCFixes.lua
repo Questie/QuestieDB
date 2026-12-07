@@ -1362,6 +1362,9 @@ function ForeverNpcFixes:Load()
         [259119] = { -- Alaana Stormwalker
             [npcKeys.spawns] = {[zoneIDs.MULGORE] = {{33.35,22.54}}},
         },
+        [259254] = { -- Lost Horse
+            [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{53.67,66.27}}},
+        },
         [259256] = { -- Tunk
             [npcKeys.spawns] = {[zoneIDs.KROLDOK_STRONGHOLD] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.KROLDOK_STRONGHOLD,
