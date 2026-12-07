@@ -4313,12 +4313,12 @@ function QuestieQuestFixes:Load()
             [questKeys.breadcrumbs] = {7123},
         },
         [7141] = { -- The Battle of Alterac
-            [questKeys.triggerEnd] = {"Defeat Drek'thar.", {[zoneIDs.ALTERAC_VALLEY] = {{47.22, 86.95}}}},
+            [questKeys.objectives] = {{{11946}}},
             [questKeys.nextQuestInChain] = 8271,
         },
         [7142] = { -- The Battle for Alterac
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
-            [questKeys.triggerEnd] = {"Defeat Vanndar Stormpike.", {[zoneIDs.ALTERAC_VALLEY] = {{42.29, 12.85}}}},
+            [questKeys.objectives] = {{{11948}}},
             [questKeys.nextQuestInChain] = 8272,
         },
         [7161] = { -- Proving Grounds
