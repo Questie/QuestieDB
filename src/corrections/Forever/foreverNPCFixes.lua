@@ -923,6 +923,14 @@ function ForeverNpcFixes:Load()
         [253204] = { -- Dondallion Whisperwind
             [npcKeys.questEnds_remove] = {92850},
         },
+        [253214] = { -- Ravasaur Hunter
+            [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [253215] = { -- Ravasaur Matriarch
+            [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
         [253370] = { -- [DNT] Kill Credit: Place Explosives
             [npcKeys.spawns] = {[zoneIDs.THE_DEADMINES] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.THE_DEADMINES,
@@ -1453,6 +1461,14 @@ function ForeverNpcFixes:Load()
         [261367] = { -- Terry Longdrink
             [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{41.89,11.4}}},
         },
+        [261786] = { -- Ironhide Ravasaur
+            [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [261813] = { -- Venomridge
+            [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
         [262006] = { -- Twilight Ritual Circle
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{49.18,46.76},{47.19,49.2},{46.96,52.22},{47.69,51.48},{44.99,50.34},{45.79,50.43},{45.3,51.68},{45.76,52.01},{48.65,49.67},{47.73,47.8},{48.17,49.94},{50.22,49.32}}},
         },
@@ -1471,12 +1487,32 @@ function ForeverNpcFixes:Load()
             [npcKeys.questEnds] = {95647},
             [npcKeys.questStarts] = {95809},
         },
+        [262684] = { -- Seeping Slime
+            [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [262685] = { -- Ravasaur Trapper
+            [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [262696] = { -- Ravasaur Juvenile
+            [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [262697] = { -- Ravasaur Trapper
+            [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
         [263141] = { -- Scaldaron
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{31.48,73.2}}},
         },
         [263196] = { -- Profane Necromancer
             [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [263277] = { -- [DNT] Kill Credit: Drained Crystal
+            [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
         },
         [263315] = { -- Ombassa
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{59.41,53.89}}},
@@ -1498,6 +1534,23 @@ function ForeverNpcFixes:Load()
         },
         [263399] = { -- Sam Sarsaparilla
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{44.9,63.36}}},
+        },
+        [263458] = { -- [DNT] Kill Credit: Pillar of Assimilation
+            [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [263460] = { -- [DNT] Kill Credit:Regrowth Vestibule
+            [npcKeys.name] = "[DNT] Kill Credit: Regrowth Vestibule",
+            [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [263461] = { -- [DNT] Kill Credit: The Doors
+            [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [263462] = { -- [DNT] Kill Credit: Destroyed Watcher
+            [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
         },
         [263570] = { -- Creeg Bothunk
             [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{65.05,34.62}}},
@@ -1530,11 +1583,19 @@ function ForeverNpcFixes:Load()
         [264082] = { -- Broodmother Valraxx
             [npcKeys.spawns] = {[zoneIDs.MULGORE] = {{33.74,6.77}}},
         },
+        [264663] = { -- Dead Orc
+            [npcKeys.questStarts] = {95483},
+        },
         [264770] = { -- Mason Connery
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
             [npcKeys.questStarts] = {96335,96337},
             [npcKeys.questEnds] = {96335},
+        },
+        [264845] = { -- Mason Connery
+            [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+            [npcKeys.questStarts] = {96337},
         },
         [264936] = { -- Earthseer Farsen
             [npcKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{64.87,58.47}}},
@@ -1717,6 +1778,9 @@ function ForeverNpcFixes:Load()
         [269151] = { -- Sabella No-Eyes
             [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [269756] = { -- Malevolent Mirage
+            [npcKeys.spawns] = {[zoneIDs.BADLANDS] = {{31.1,72.5},{15.7,74.4},{67.7,36.8},{38.09,45.9}}},
         },
         -- [270094] = { -- Stormheart -- TODO spawns + patrol
             -- [npcKeys.spawns] = {[400] = {{50.4, 46.3}, {51.4, 48.3}, {51.5, 48.4}, {51.5, 48.5}, {54.5, 45.6}, {56.9, 56.2}, {57.9, 56.3}, {59.1, 56.6}, {64.2, 53.4}}},
