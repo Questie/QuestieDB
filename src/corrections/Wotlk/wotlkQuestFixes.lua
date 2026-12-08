@@ -12,6 +12,8 @@ local QuestieProfessions = QuestieLoader:ImportModule("QuestieProfessions")
 local QuestieCorrections = QuestieLoader:ImportModule("QuestieCorrections")
 ---@type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
+---@type ConditionBuilder
+local C = QuestieLoader:ImportModule("ConditionBuilder")
 
 
 QuestieCorrections.killCreditObjectiveFirst[11652] = true
@@ -1653,6 +1655,7 @@ function QuestieWotlkQuestFixes:Load()
         },
         [11995] = { -- Your Presence is Required at Stars' Rest
             [questKeys.disabledByQuest] = 12439, -- also by 12440
+            [questKeys.conditions] = C.Not(C.QuestInLog(12439)), -- mirrors disabledByQuest
             [questKeys.breadcrumbForQuestId] = 12000,
             [questKeys.nextQuestInChain] = 12000,
         },
@@ -2314,11 +2317,13 @@ function QuestieWotlkQuestFixes:Load()
         [12439] = { -- A Disturbance In The West
             [questKeys.exclusiveTo] = {12000},
             [questKeys.disabledByQuest] = 11995,
+            [questKeys.conditions] = C.Not(C.QuestInLog(11995)), -- mirrors disabledByQuest
         },
         [12440] = { -- To Stars' Rest!
             [questKeys.breadcrumbForQuestId] = 12000,
             [questKeys.nextQuestInChain] = 12000,
             [questKeys.disabledByQuest] = 11995,
+            [questKeys.conditions] = C.Not(C.QuestInLog(11995)), -- mirrors disabledByQuest
         },
         [12446] = { -- Always Seeking Solvent
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
@@ -3408,6 +3413,7 @@ function QuestieWotlkQuestFixes:Load()
             [questKeys.exclusiveTo] = {12954},
             [questKeys.nextQuestInChain] = 12933,
             [questKeys.availableUntilCompleted] = 9977, -- This is the version of the quest you get if you have NOT completed 9977
+            [questKeys.conditions] = C.Not(C.QuestRewarded(9977)), -- mirrors availableUntilCompleted
             [questKeys.breadcrumbs] = {12974},
         },
         [12933] = { -- The Amphitheater of Anguish: Magnataur!

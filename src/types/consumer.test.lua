@@ -2,7 +2,7 @@
 
 -- Consumers ask for the contract they were written against, by name. GetLibQuestieDB returns the
 -- library, or nil and why, and everything below reads through the library it returned.
-local requested, refusal = GetLibQuestieDB(8, "ConsumerTest")
+local requested, refusal = GetLibQuestieDB(9, "ConsumerTest")
 ---@type LibQuestieDB?
 local maybeLibrary = requested
 ---@type string?
@@ -11,7 +11,7 @@ if not requested then return end
 local LibQuestieDB = requested
 
 -- A consumer can show its warnings its own way, from a handler given once.
-local _ = GetLibQuestieDB(8, "ConsumerTest", function(message, reason)
+local _ = GetLibQuestieDB(9, "ConsumerTest", function(message, reason)
   ---@type string
   local line = message
   ---@type "refused"|"removed"|"contract"|"deprecated"|"global"
@@ -86,6 +86,21 @@ local questName = LibQuestieDB.Quest.name(2)
 local extraObjectives = LibQuestieDB.Quest.extraObjectives(2)
 ---@type QuestieDBReference
 local itemReference = { "item", 6948 }
+
+-- Contract 9 adds availability checks by expression or quest ID.
+local conditions = LibQuestieDB.Conditions
+---@type QuestieDBConditionFunctions
+local replacements = { HasAura = function() return conditions.UNKNOWN end }
+---@type string?
+local expression = conditions.Get(questId)
+---@type boolean?
+local available = conditions.Evaluate(expression, replacements)
+---@type boolean?
+local questAvailable = conditions.EvaluateQuest(questId)
+---@type QuestieDBConditionNode?
+local explanation = conditions.Explain(LibQuestieDB.Quest.conditions(questId))
+---@type QuestieDBConditionNode?
+local questExplanation = conditions.ExplainQuest(questId, replacements)
 
 -- Correction methods are dot-called. Registrar methods already bind their owner.
 ---@type QuestieDBCorrectionProvider

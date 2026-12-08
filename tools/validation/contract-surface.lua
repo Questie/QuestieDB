@@ -139,4 +139,11 @@ add(7, "function", { "LibQuestieDB.RegisterCorrectionsChangedCallback" })
 add(8, "table", { "LibQuestieDB.Support.Get(StartingReputation).byFaction" })
 add(8, "function", { "LibQuestieDB.GetStartingReputation" })
 
+-- Quest Conditions (ADR 0018).
+add(9, "table", { "LibQuestieDB.Conditions", "LibQuestieDB.Conditions.UNKNOWN" })
+add(9, "function", {
+  "LibQuestieDB.Quest.conditions", "LibQuestieDB.Conditions.Get", "LibQuestieDB.Conditions.Evaluate",
+  "LibQuestieDB.Conditions.EvaluateQuest", "LibQuestieDB.Conditions.Explain", "LibQuestieDB.Conditions.ExplainQuest",
+})
+
 return entries

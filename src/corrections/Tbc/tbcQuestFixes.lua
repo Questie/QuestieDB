@@ -16,6 +16,8 @@ local QuestieProfessions = QuestieLoader:ImportModule("QuestieProfessions")
 local QuestieCorrections = QuestieLoader:ImportModule("QuestieCorrections")
 ---@type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
+---@type ConditionBuilder
+local C = QuestieLoader:ImportModule("ConditionBuilder")
 
 
 QuestieCorrections.killCreditObjectiveFirst[10503] = true -- The Bladespire Threat
@@ -2427,10 +2429,12 @@ function QuestieTBCQuestFixes:Load()
         },
         [9415] = { -- Report to Marshal Bluewall
             [questKeys.availableUntilCompleted] = 9419,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(9419)), -- mirrors availableUntilCompleted
             [questKeys.requiredLevel] = 55,
         },
         [9416] = { -- Report to General Kirika
             [questKeys.availableUntilCompleted] = 9422,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(9422)), -- mirrors availableUntilCompleted
             [questKeys.requiredLevel] = 55,
         },
         [9417] = { -- The Arakkoa Threat
@@ -2486,6 +2490,7 @@ function QuestieTBCQuestFixes:Load()
         [9454] = { -- The Great Moongraze Hunt
             [questKeys.preQuestSingle] = {},
             [questKeys.disabledByQuest] = 9453,
+            [questKeys.conditions] = C.Not(C.QuestInLog(9453)), -- mirrors disabledByQuest
         },
         [9455] = { -- Strange Findings
             [questKeys.startedBy] = {nil,nil,{23678}},
@@ -2691,6 +2696,7 @@ function QuestieTBCQuestFixes:Load()
         [9564] = { -- Gurf's Dignity
             [questKeys.preQuestSingle] = {9559},
             [questKeys.availableStartingWith] = 9562,
+            [questKeys.conditions] = C.QuestStarted(9562), -- mirrors availableStartingWith
         },
         [9565] = { -- Search Stillpine Hold
             [questKeys.preQuestGroup] = {},
@@ -2807,6 +2813,7 @@ function QuestieTBCQuestFixes:Load()
         [9634] = { -- Alien Predators
             [questKeys.preQuestSingle] = {},
             [questKeys.disabledByQuest] = 9625,
+            [questKeys.conditions] = C.Not(C.QuestInLog(9625)), -- mirrors disabledByQuest
         },
         [9635] = { -- The Zapthrottle Mote Extractor!
             [questKeys.requiredSkill] = {202,305},
@@ -2903,6 +2910,7 @@ function QuestieTBCQuestFixes:Load()
         },
         [9693] = { -- What Argus Means to Me
             [questKeys.disabledByQuest] = 9668,
+            [questKeys.conditions] = C.Not(C.QuestInLog(9668)), -- mirrors disabledByQuest
         },
         [9694] = { -- Blood Watch
             [questKeys.nextQuestInChain] = 9779,
@@ -4233,6 +4241,7 @@ function QuestieTBCQuestFixes:Load()
         },
         [10567] = { -- Creating the Pendant
             [questKeys.disabledByQuest] = 10615,
+            [questKeys.conditions] = C.Not(C.QuestInLog(10615)), -- mirrors disabledByQuest
             [questKeys.extraObjectives] = {{{[zoneIDs.BLADES_EDGE_MOUNTAINS] = {{64.48,33.11}}}, Questie.ICON_TYPE_EVENT, l10n("Use 6 Ruuan'ok Claws to summon a Harbinger of the Raven")}},
         },
         [10570] = { -- To Catch A Thistlehead
@@ -5551,6 +5560,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.disabledByQuest] = 11356,
+            [questKeys.conditions] = C.Not(C.QuestInLog(11356)), -- mirrors disabledByQuest
         },
         [11132] = { -- Oooh, Shinies!
             [questKeys.breadcrumbs] = {11130},
@@ -5564,6 +5574,7 @@ function QuestieTBCQuestFixes:Load()
         [11135] = { -- The Headless Horseman
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.availableStartingWith] = 11131, -- is being offered once HH is killed during 11131
+            [questKeys.conditions] = C.QuestStarted(11131), -- mirrors availableStartingWith
         },
         [11136] = { -- A Disturbing Development
             [questKeys.breadcrumbForQuestId] = 11137,
@@ -5692,10 +5703,12 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.disabledByQuest] = 11357,
+            [questKeys.conditions] = C.Not(C.QuestInLog(11357)), -- mirrors disabledByQuest
         },
         [11220] = { -- The Headless Horseman
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.availableStartingWith] = 11219, -- is being offered once HH is killed during 11219
+            [questKeys.conditions] = C.QuestStarted(11219), -- mirrors availableStartingWith
         },
         [11222] = { -- Warn Bolvar!
             [questKeys.nextQuestInChain] = 11223,
@@ -5760,12 +5773,14 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.availableUntilCompleted] = 11360, -- also add 11439,11440
+            [questKeys.conditions] = C.Not(C.QuestRewarded(11360)), -- mirrors availableUntilCompleted
         },
         [11357] = { -- Masked Orphan Matron
             [questKeys.startedBy] = {{19169,19175,19176,19177,19178}},
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.availableUntilCompleted] = 11361, -- also add 11449,11450
+            [questKeys.conditions] = C.Not(C.QuestRewarded(11361)), -- mirrors availableUntilCompleted
         },
         [11360] = { -- Fire Brigade Practice
             [questKeys.exclusiveTo] = {11439,11440},
@@ -5774,6 +5789,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.disabledByQuest] = 11356,
+            [questKeys.conditions] = C.Not(C.QuestInLog(11356)), -- mirrors disabledByQuest
             [questKeys.nextQuestInChain] = 12135,
         },
         [11361] = { -- Fire Training
@@ -5784,6 +5800,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.objectives] = {{{23537,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.disabledByQuest] = 11357,
+            [questKeys.conditions] = C.Not(C.QuestInLog(11357)), -- mirrors disabledByQuest
             [questKeys.nextQuestInChain] = 12139,
         },
         [11379] = { -- Super Hot Stew
@@ -5847,6 +5864,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.disabledByQuest] = 11356,
+            [questKeys.conditions] = C.Not(C.QuestInLog(11356)), -- mirrors disabledByQuest
             [questKeys.nextQuestInChain] = 12135,
         },
         [11440] = { -- Fire Brigade Practice
@@ -5857,6 +5875,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.disabledByQuest] = 11356,
+            [questKeys.conditions] = C.Not(C.QuestInLog(11356)), -- mirrors disabledByQuest
             [questKeys.nextQuestInChain] = 12135,
         },
         [11441] = { -- Brewfest!
@@ -5887,6 +5906,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.disabledByQuest] = 11357,
+            [questKeys.conditions] = C.Not(C.QuestInLog(11357)), -- mirrors disabledByQuest
             [questKeys.nextQuestInChain] = 12139,
         },
         [11450] = { -- Fire Training
@@ -5897,6 +5917,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.disabledByQuest] = 11357,
+            [questKeys.conditions] = C.Not(C.QuestInLog(11357)), -- mirrors disabledByQuest
             [questKeys.nextQuestInChain] = 12139,
         },
         [11481] = { -- Crisis at the Sunwell

@@ -11,6 +11,8 @@ local QuestieProfessions = QuestieLoader:ImportModule("QuestieProfessions")
 local QuestieCorrections = QuestieLoader:ImportModule("QuestieCorrections")
 ---@type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
+---@type ConditionBuilder
+local C = QuestieLoader:ImportModule("ConditionBuilder")
 
 QuestieCorrections.itemObjectiveFirst[92682] = true
 QuestieCorrections.itemObjectiveFirst[93045] = true
@@ -90,6 +92,7 @@ function ForeverQuestFixes:Load()
         [287] = { -- Frostmane Hold
             [questKeys.triggerEnd] = {"Fully explore Frostmane Hold",{[zoneIDs.DUN_MOROGH]={{21.2,54}}}},
             [questKeys.disabledByQuest] = 420,
+            [questKeys.conditions] = C.Not(C.QuestInLog(420)), -- mirrors disabledByQuest
             [questKeys.nextQuestInChain] = 0,
         },
         [291] = { -- The Reports
@@ -110,6 +113,7 @@ function ForeverQuestFixes:Load()
         },
         [334] = { -- Package for Thurman
             [questKeys.disabledByQuest] = 333,
+            [questKeys.conditions] = C.Not(C.QuestInLog(333)), -- mirrors disabledByQuest
         },
         [339] = { -- Chapter I
             [questKeys.preQuestSingle] = {},
@@ -259,16 +263,26 @@ function ForeverQuestFixes:Load()
         },
         [808] = { -- Minshina's Skull
             [questKeys.disabledByQuest] = 805,
+            [questKeys.conditions] = C.Not(C.QuestInLog(805)), -- mirrors disabledByQuest
         },
         [823] = { -- Report to Orgnil
             [questKeys.disabledByQuest] = 805,
+            [questKeys.conditions] = C.Not(C.QuestInLog(805)), -- mirrors disabledByQuest
         },
         [826] = { -- Zalazane
             [questKeys.disabledByQuest] = 805,
+            [questKeys.conditions] = C.Not(C.QuestInLog(805)), -- mirrors disabledByQuest
         },
         [841] = { -- Another Power Source?
             [questKeys.exclusiveTo] = {},
             [questKeys.availableUntilCompleted] = 654,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(654)), -- mirrors availableUntilCompleted
+        },
+        [918] = { -- Timberling Seeds
+            [questKeys.conditions] = C.Not(C.QuestInLog(997)), -- mirrors inherited disabledByQuest
+        },
+        [919] = { -- Timberling Sprouts
+            [questKeys.conditions] = C.Not(C.QuestInLog(997)), -- mirrors inherited disabledByQuest
         },
         [932] = { -- Twisted Hatred
             [questKeys.nextQuestInChain] = 98403,
@@ -289,15 +303,28 @@ function ForeverQuestFixes:Load()
         [952] = { -- Grove of the Ancients
             [questKeys.zoneOrSort] = zoneIDs.DARKSHORE,
         },
+        [960] = { -- Onu is meditating
+            [questKeys.conditions] = C.Not(C.QuestRewarded(949)), -- mirrors inherited availableUntilCompleted
+        },
+        [961] = { -- Onu is meditating
+            [questKeys.conditions] = C.Not(C.QuestRewarded(950)), -- mirrors inherited availableUntilCompleted
+        },
         [971] = { -- Knowledge in the Deeps
             [questKeys.disabledByQuest] = 968,
+            [questKeys.conditions] = C.Not(C.QuestInLog(968)), -- mirrors disabledByQuest
             [questKeys.requiredLevel] = 18,
+        },
+        [972] = { -- Water Sapta
+            [questKeys.conditions] = C.Not(C.QuestRewarded(96)), -- mirrors inherited availableUntilCompleted
         },
         [976] = { -- Supplies to Auberdine
             [questKeys.triggerEnd] = {"Protect Feero Ironhand", {[zoneIDs.ASHENVALE] = {{29.5,16.8}}}},
         },
         [982] = { -- Deep Ocean, Vast Sea
             [questKeys.breadcrumbs_add] = {97894},
+        },
+        [1008] = { -- The Zoram Strand
+            [questKeys.conditions] = C.Not(C.QuestInLog(1133)), -- mirrors inherited disabledByQuest
         },
         [1045] = { -- Raene's Cleansing
             [questKeys.objectives] = {{{3932}},nil,{{5388}}},
@@ -325,6 +352,12 @@ function ForeverQuestFixes:Load()
             [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {nil,{{19594}}},
         },
+        [1103] = { -- Call of Water
+            [questKeys.conditions] = C.Not(C.QuestRewarded(96)), -- mirrors inherited availableUntilCompleted
+        },
+        [1105] = { -- Hardened Shells
+            [questKeys.conditions] = C.Not(C.QuestInLog(1179)), -- mirrors inherited disabledByQuest
+        },
         [1119] = { -- Zanzil's Mixture and a Fool's Stout
             [questKeys.childQuests] = {},
         },
@@ -335,9 +368,13 @@ function ForeverQuestFixes:Load()
         [1127] = { -- Fool's Stout
             [questKeys.parentQuest] = 0,
         },
+        [1135] = { -- Highperch Venom
+            [questKeys.conditions] = C.Not(C.QuestInLog(1132)), -- mirrors inherited disabledByQuest
+        },
         [1148] = { -- Parts of the Swarm
             [questKeys.preQuestSingle] = {},
             [questKeys.availableStartingWith] = 1147,
+            [questKeys.conditions] = C.QuestStarted(1147), -- mirrors availableStartingWith
         },
         [1149] = { -- Test of Faith
             [questKeys.triggerEnd] = {},
@@ -363,6 +400,12 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {},
             [questKeys.preQuestGroup] = {1273,1323},
         },
+        [1282] = { -- They Call Him Smiling Jim
+            [questKeys.conditions] = C.Not(C.QuestRewarded(1302)), -- mirrors inherited availableUntilCompleted
+        },
+        [1301] = { -- James Hyal
+            [questKeys.conditions] = C.Not(C.QuestRewarded(1282)), -- mirrors inherited availableUntilCompleted
+        },
         [1369] = { -- Broken Tears
             [questKeys.nextQuestInChain] = 92743,
         },
@@ -379,10 +422,15 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 0,
         },
         [1462] = { -- Earth Sapta
+            [questKeys.conditions] = C.Not(C.QuestRewarded(1521)), -- mirrors inherited availableUntilCompleted
             [questKeys.preQuestSingle] = {1517,1520},
         },
         [1463] = { -- Earth Sapta
+            [questKeys.conditions] = C.Not(C.QuestRewarded(1518)), -- mirrors inherited availableUntilCompleted
             [questKeys.preQuestSingle] = {1517,1520},
+        },
+        [1464] = { -- Fire Sapta
+            [questKeys.conditions] = C.Not(C.QuestRewarded(1526)), -- mirrors inherited availableUntilCompleted
         },
         [1472] = { -- Devourer of Souls
             [questKeys.questLevel] = 20,
@@ -497,8 +545,22 @@ function ForeverQuestFixes:Load()
         },
         [1918] = { -- The Befouled Element
             [questKeys.availableStartingWith] = 25,
+            [questKeys.conditions] = C.QuestStarted(25), -- mirrors availableStartingWith
+        },
+        [2259] = { -- Erion Shadewhisper
+            [questKeys.conditions] = C.Not(C.QuestRewarded(2281)), -- mirrors inherited availableUntilCompleted
+        },
+        [2260] = { -- Erion's Behest
+            [questKeys.conditions] = C.Not(C.QuestRewarded(2281)), -- mirrors inherited availableUntilCompleted
+        },
+        [2298] = { -- Kingly Shakedown
+            [questKeys.conditions] = C.Not(C.QuestRewarded(2281)), -- mirrors inherited availableUntilCompleted
+        },
+        [2299] = { -- To Hulfdan!
+            [questKeys.conditions] = C.Not(C.QuestRewarded(2281)), -- mirrors inherited availableUntilCompleted
         },
         [2300] = { -- SI:7
+            [questKeys.conditions] = C.Not(C.QuestRewarded(2281)), -- mirrors inherited availableUntilCompleted
             [questKeys.nextQuestInChain] = 0,
         },
         [2519] = { -- The Temple of the Moon
@@ -518,6 +580,7 @@ function ForeverQuestFixes:Load()
         },
         [2841] = { -- Rig Wars
             [questKeys.disabledByQuest] = 0,
+            [questKeys.conditions] = "", -- clears the condition that mirrored disabledByQuest
         },
         [2849] = { -- Wild Leather Vest
             [questKeys.exclusiveTo] = {82657},
@@ -537,8 +600,17 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {nil,{{142715}}},
             [questKeys.triggerEnd] = {},
         },
+        [3375] = { -- Replacement Phial
+            [questKeys.conditions] = C.Not(C.QuestRewarded(2361)), -- mirrors inherited availableUntilCompleted
+        },
         [3450] = { -- An Easy Pickup
             [questKeys.preQuestSingle] = {},
+        },
+        [3451] = { -- Signal for Pickup
+            [questKeys.conditions] = C.Not(C.QuestRewarded(3449)), -- mirrors inherited availableUntilCompleted
+        },
+        [3483] = { -- Signal for Pickup
+            [questKeys.conditions] = C.Not(C.QuestRewarded(3449)), -- mirrors inherited availableUntilCompleted
         },
         [3505] = { -- Betrayed
             [questKeys.finishedBy] = {{247449}},
@@ -573,6 +645,9 @@ function ForeverQuestFixes:Load()
         },
         [4001] = { -- What Is Going On?
             [questKeys.preQuestSingle] = {3982},
+        },
+        [4023] = { -- A Taste of Flame
+            [questKeys.conditions] = C.Not(C.QuestRewarded(3481)), -- mirrors inherited availableUntilCompleted
         },
         [4182] = { -- Dragonkin Menace
             [questKeys.objectives] = {{{7047},{7040},{7041},{7044}}},
@@ -618,12 +693,17 @@ function ForeverQuestFixes:Load()
         [4771] = { -- Dawn's Gambit
             [questKeys.preQuestSingle] = {5522},
         },
+        [4785] = { -- Fine Gold Thread
+            [questKeys.conditions] = C.Not(C.QuestRewarded(4784)), -- mirrors inherited availableUntilCompleted
+        },
         [4882] = { -- Guarding Secrets
             [questKeys.preQuestSingle] = {},
             [questKeys.availableStartingWith] = 4721,
+            [questKeys.conditions] = C.QuestStarted(4721), -- mirrors availableStartingWith
         },
         [4903] = { -- Warlord's Command
             [questKeys.availableStartingWith] = 98325,
+            [questKeys.conditions] = C.QuestStarted(98325), -- mirrors availableStartingWith
         },
         [4921] = { -- Lost in Battle
             [questKeys.nextQuestInChain] = 95774,
@@ -763,6 +843,7 @@ function ForeverQuestFixes:Load()
         },
         [6022] = { -- To Kill With Purpose
             [questKeys.disabledByQuest] = 5961,
+            [questKeys.conditions] = C.Not(C.QuestInLog(5961)), -- mirrors disabledByQuest
         },
         [6031] = { -- Runecloth
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD_AZSHARA,
@@ -772,6 +853,7 @@ function ForeverQuestFixes:Load()
         },
         [6042] = { -- Un-Life's Little Annoyances
             [questKeys.disabledByQuest] = 5961,
+            [questKeys.conditions] = C.Not(C.QuestInLog(5961)), -- mirrors disabledByQuest
         },
         [6063] = { -- Taming the Beast
             [questKeys.exclusiveTo] = {94013},
@@ -781,12 +863,14 @@ function ForeverQuestFixes:Load()
         },
         [6133] = { -- The Ranger Lord's Behest
             [questKeys.disabledByQuest] = 5961,
+            [questKeys.conditions] = C.Not(C.QuestInLog(5961)), -- mirrors disabledByQuest
         },
         [6146] = { -- Nathanos' Ruse
             [questKeys.requiredSourceItems] = {15875},
         },
         [6382] = { -- The Ashenvale Hunt
             [questKeys.availableUntilCompleted] = 0,
+            [questKeys.conditions] = "", -- clears the condition that mirrored availableUntilCompleted
         },
         [6403] = { -- The Great Masquerade
             [questKeys.exclusiveTo] = {99435},
@@ -797,9 +881,16 @@ function ForeverQuestFixes:Load()
         [6501] = { -- The Dragon's Eye
             [questKeys.preQuestSingle] = {6403,99435},
         },
+        [6541] = { -- Report to Kadrak
+            [questKeys.conditions] = C.Not(C.QuestInLog(6542)), -- mirrors inherited disabledByQuest
+        },
+        [6542] = { -- Report to Kadrak
+            [questKeys.conditions] = C.Not(C.QuestInLog(6541)), -- mirrors inherited disabledByQuest
+        },
         [6564] = { -- Allegiance to the Old Gods
             [questKeys.preQuestSingle] = {},
             [questKeys.availableStartingWith] = 6563,
+            [questKeys.conditions] = C.QuestStarted(6563), -- mirrors availableStartingWith
         },
         [6566] = { -- What the Wind Carries
             [questKeys.triggerEnd] = {},
@@ -831,6 +922,7 @@ function ForeverQuestFixes:Load()
         },
         [6922] = { -- Baron Aquanis
             [questKeys.availableStartingWith] = 6921,
+            [questKeys.conditions] = C.QuestStarted(6921), -- mirrors availableStartingWith
         },
         [6983] = { -- You're a Mean One...
             [questKeys.questLevel] = 60,
@@ -1288,6 +1380,12 @@ function ForeverQuestFixes:Load()
         },
         [9022] = { -- Anthion's Parting Words
             [questKeys.startedBy_remove] = {{16016}}, -- Anthion Harmon
+        },
+        [9419] = { -- Scouring the Desert
+            [questKeys.conditions] = C.Not(C.QuestInLog(9415)), -- mirrors inherited disabledByQuest
+        },
+        [9422] = { -- Scouring the Desert
+            [questKeys.conditions] = C.Not(C.QuestInLog(9416)), -- mirrors inherited disabledByQuest
         },
         [60860] = { -- Your Reward has Arrived!
             [questKeys.name] = "Your Reward has Arrived!",
@@ -3165,6 +3263,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {},
             [questKeys.nextQuestInChain] = 91547,
             [questKeys.availableStartingWith] = 91500,
+            [questKeys.conditions] = C.QuestStarted(91500), -- mirrors availableStartingWith
         },
         [91547] = { -- Sin'dorei Tome of Summoning
             [questKeys.preQuestSingle] = {91538},
@@ -3632,6 +3731,7 @@ function ForeverQuestFixes:Load()
         },
         [92464] = { -- Elemental Unrest
             [questKeys.availableUntilCompleted] = 92465,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(92465)), -- mirrors availableUntilCompleted
         },
         [92465] = { -- Agitators
             [questKeys.objectives] = {{{251160},{251143}}},
@@ -3752,11 +3852,13 @@ function ForeverQuestFixes:Load()
         [92595] = { -- The Windshapers
             [questKeys.nextQuestInChain] = 94411,
             [questKeys.availableStartingWith] = 92514, -- available even after abandoning 92514, but this is next best thing
+            [questKeys.conditions] = C.QuestStarted(92514), -- mirrors availableStartingWith
             [questKeys.objectives] = {{{251902,nil,Questie.ICON_TYPE_TALK}}},
         },
         [92596] = { -- The High Order
             [questKeys.nextQuestInChain] = 94413,
             [questKeys.availableStartingWith] = 93461, -- available even after abandoning 93461, but this is next best thing
+            [questKeys.conditions] = C.QuestStarted(93461), -- mirrors availableStartingWith
             [questKeys.objectives] = {{{251903,nil,Questie.ICON_TYPE_TALK}}},
         },
         [92597] = { -- Reading the Ley Lines
@@ -5464,11 +5566,13 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {94373},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.availableUntilCompleted] = 94374,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(94374)), -- mirrors availableUntilCompleted
         },
         [94473] = { -- Fire Sapta
             [questKeys.preQuestSingle] = {94466},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.availableUntilCompleted] = 94467,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(94467)), -- mirrors availableUntilCompleted
         },
         [94479] = { -- One Person's Trash
             [questKeys.requiredLevel] = 54,
@@ -5591,6 +5695,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {94501},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.availableUntilCompleted] = 94502,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(94502)), -- mirrors availableUntilCompleted
         },
         [94617] = { -- Coyote Huntin'
             [questKeys.preQuestSingle] = {94615},
@@ -6199,6 +6304,7 @@ function ForeverQuestFixes:Load()
         },
         [95283] = { -- The Missing Kor'kron
             [questKeys.availableUntilCompleted] = 95284,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(95284)), -- mirrors availableUntilCompleted
         },
         [95284] = { -- The Elite of the Elite
             [questKeys.nextQuestInChain] = 95285,
@@ -6745,6 +6851,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96627},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {96101,96604,96605,96606,96607,96608},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96628),
+                C.QuestInLog(96630),
+                C.QuestInLog(96638),
+                C.QuestInLog(96652),
+                C.QuestInLog(96656),
+                C.QuestInLog(96659)
+            )),
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.requiredClasses] = classIDs.NONE,
         },
@@ -6968,6 +7083,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96638},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96604,96605,96606,96607,96608},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96627),
+                C.QuestInLog(96628),
+                C.QuestInLog(96630),
+                C.QuestInLog(96652),
+                C.QuestInLog(96656),
+                C.QuestInLog(96659)
+            )),
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
         },
@@ -7062,6 +7186,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 4,
             [questKeys.questLevel] = 4,
             [questKeys.availableUntilCompleted] = 94373,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(94373)), -- mirrors availableUntilCompleted
             [questKeys.requiredRaces] = raceIDs.DWARF,
         },
         [96246] = { -- Blackmaw Pouches
@@ -7273,6 +7398,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96652},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96605,96606,96607,96608},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96627),
+                C.QuestInLog(96628),
+                C.QuestInLog(96630),
+                C.QuestInLog(96638),
+                C.QuestInLog(96656),
+                C.QuestInLog(96659)
+            )),
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
@@ -7280,6 +7414,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96659},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96606,96607,96608},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96627),
+                C.QuestInLog(96628),
+                C.QuestInLog(96630),
+                C.QuestInLog(96638),
+                C.QuestInLog(96652),
+                C.QuestInLog(96656)
+            )),
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
@@ -7287,6 +7430,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96630},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96605,96607,96608},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96627),
+                C.QuestInLog(96628),
+                C.QuestInLog(96638),
+                C.QuestInLog(96652),
+                C.QuestInLog(96656),
+                C.QuestInLog(96659)
+            )),
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
@@ -7294,6 +7446,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96656},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96605,96606,96608},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96627),
+                C.QuestInLog(96628),
+                C.QuestInLog(96630),
+                C.QuestInLog(96638),
+                C.QuestInLog(96652),
+                C.QuestInLog(96659)
+            )),
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
@@ -7302,6 +7463,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96628},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96605,96606,96607},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96627),
+                C.QuestInLog(96630),
+                C.QuestInLog(96638),
+                C.QuestInLog(96652),
+                C.QuestInLog(96656),
+                C.QuestInLog(96659)
+            )),
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
@@ -7852,6 +8022,7 @@ function ForeverQuestFixes:Load()
         [97225] = { -- Forgotten Loa Idols
             [questKeys.startedBy] = {{3304}},
             [questKeys.disabledByQuest] = 805,
+            [questKeys.conditions] = C.Not(C.QuestInLog(805)), -- mirrors disabledByQuest
         },
         [97234] = { -- Reading Room
             [questKeys.nextQuestInChain] = 97237,
@@ -8153,6 +8324,7 @@ function ForeverQuestFixes:Load()
         },
         [97540] = { -- Oasis
             [questKeys.availableStartingWith] = 1560,
+            [questKeys.conditions] = C.QuestStarted(1560), -- mirrors availableStartingWith
         },
         [97583] = { -- WRIGGLE.
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
