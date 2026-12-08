@@ -159,6 +159,8 @@ local function buildModules(flavor)
   }
   modules.QuestieCorrections = compat.objectiveFirst
   modules.Phasing = { phases = pick("phases", flavor) }
+  -- Correction files write Quest Conditions with the builder, which checks every call.
+  modules.ConditionBuilder = LibQuestieDB.ConditionBuilder
 
   -- `l10n(...)` appears ~100 times in classicQuestFixes and ~207 times in tbcQuestFixes,
   -- always inside `extraObjectives`. **Store the enUS string, translate at render time** —

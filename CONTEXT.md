@@ -119,6 +119,17 @@ _Avoid_: Conditional registration, feature flag
 The composed query-time layer of Dynamic Corrections that entity reads resolve through.
 _Avoid_: Runtime override, override table, merged correction
 
+**Quest Condition**:
+A quest's availability rule that the fixed quest fields can't express, stored in the Quest
+`conditions` field as an expression over the Condition vocabulary. Written with
+`ConditionBuilder`, evaluated and explained by `LibQuestieDB.Conditions` (ADR 0017).
+_Avoid_: Requirement script, availability script
+
+**Condition vocabulary**:
+The condition functions an expression may call, such as `QuestInLog` and `HasAura`. Part of the
+contract.
+_Avoid_: Condition API, predicates
+
 ### Localization
 
 **Entity localization**:

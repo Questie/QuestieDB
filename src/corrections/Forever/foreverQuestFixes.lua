@@ -11,6 +11,8 @@ local QuestieProfessions = QuestieLoader:ImportModule("QuestieProfessions")
 local QuestieCorrections = QuestieLoader:ImportModule("QuestieCorrections")
 ---@type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
+---@type ConditionBuilder
+local C = QuestieLoader:ImportModule("ConditionBuilder")
 
 QuestieCorrections.itemObjectiveFirst[92682] = true
 QuestieCorrections.itemObjectiveFirst[93045] = true
@@ -89,6 +91,7 @@ function ForeverQuestFixes:Load()
         [287] = { -- Frostmane Hold
             [questKeys.triggerEnd] = {"Fully explore Frostmane Hold",{[zoneIDs.DUN_MOROGH]={{21.2,54}}}},
             [questKeys.disabledByQuest] = 420,
+            [questKeys.conditions] = C.Not(C.QuestInLog(420)), -- mirrors disabledByQuest
             [questKeys.nextQuestInChain] = 0,
         },
         [291] = { -- The Reports
@@ -109,6 +112,7 @@ function ForeverQuestFixes:Load()
         },
         [334] = { -- Package for Thurman
             [questKeys.disabledByQuest] = 333,
+            [questKeys.conditions] = C.Not(C.QuestInLog(333)), -- mirrors disabledByQuest
         },
         [339] = { -- Chapter I
             [questKeys.preQuestSingle] = {},
@@ -243,12 +247,15 @@ function ForeverQuestFixes:Load()
         },
         [808] = { -- Minshina's Skull
             [questKeys.disabledByQuest] = 805,
+            [questKeys.conditions] = C.Not(C.QuestInLog(805)), -- mirrors disabledByQuest
         },
         [823] = { -- Report to Orgnil
             [questKeys.disabledByQuest] = 805,
+            [questKeys.conditions] = C.Not(C.QuestInLog(805)), -- mirrors disabledByQuest
         },
         [826] = { -- Zalazane
             [questKeys.disabledByQuest] = 805,
+            [questKeys.conditions] = C.Not(C.QuestInLog(805)), -- mirrors disabledByQuest
         },
         [932] = { -- Twisted Hatred
             [questKeys.nextQuestInChain] = 98403,
@@ -271,6 +278,7 @@ function ForeverQuestFixes:Load()
         },
         [971] = { -- Knowledge in the Deeps
             [questKeys.disabledByQuest] = 968,
+            [questKeys.conditions] = C.Not(C.QuestInLog(968)), -- mirrors disabledByQuest
             [questKeys.requiredLevel] = 18,
         },
         [976] = { -- Supplies to Auberdine
@@ -310,6 +318,7 @@ function ForeverQuestFixes:Load()
         [1148] = { -- Parts of the Swarm
             [questKeys.preQuestSingle] = {},
             [questKeys.availableStartingWith] = 1147,
+            [questKeys.conditions] = C.QuestStarted(1147), -- mirrors availableStartingWith
         },
         [1149] = { -- Test of Faith
             [questKeys.triggerEnd] = {},
@@ -422,6 +431,7 @@ function ForeverQuestFixes:Load()
         },
         [1918] = { -- The Befouled Element
             [questKeys.availableStartingWith] = 25,
+            [questKeys.conditions] = C.QuestStarted(25), -- mirrors availableStartingWith
         },
         [2300] = { -- SI:7
             [questKeys.nextQuestInChain] = 0,
@@ -504,6 +514,7 @@ function ForeverQuestFixes:Load()
         },
         [4903] = { -- Warlord's Command
             [questKeys.availableStartingWith] = 98325,
+            [questKeys.conditions] = C.QuestStarted(98325), -- mirrors availableStartingWith
         },
         [4921] = { -- Lost in Battle
             [questKeys.nextQuestInChain] = 95774,
@@ -611,6 +622,7 @@ function ForeverQuestFixes:Load()
         [6564] = { -- Allegiance to the Old Gods
             [questKeys.preQuestSingle] = {},
             [questKeys.availableStartingWith] = 6563,
+            [questKeys.conditions] = C.QuestStarted(6563), -- mirrors availableStartingWith
         },
         [6621] = { -- King of the Foulweald
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_SLAY, l10n("Kill Chief Murgut"), 0, {{"monster", 12918}}}},
@@ -630,6 +642,7 @@ function ForeverQuestFixes:Load()
         },
         [6922] = { -- Baron Aquanis
             [questKeys.availableStartingWith] = 6921,
+            [questKeys.conditions] = C.QuestStarted(6921), -- mirrors availableStartingWith
         },
         [7029] = { -- Vyletongue Corruption
             [questKeys.exclusiveTo] = {7041},
@@ -3222,6 +3235,7 @@ function ForeverQuestFixes:Load()
         },
         [92464] = { -- Elemental Unrest
             [questKeys.availableUntilCompleted] = 92465,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(92465)), -- mirrors availableUntilCompleted
         },
         [92465] = { -- Agitators
             [questKeys.objectives] = {{{251160},{251143}}},
@@ -3342,11 +3356,13 @@ function ForeverQuestFixes:Load()
         [92595] = { -- The Windshapers
             [questKeys.nextQuestInChain] = 94411,
             [questKeys.availableStartingWith] = 92514, -- available even after abandoning 92514, but this is next best thing
+            [questKeys.conditions] = C.QuestStarted(92514), -- mirrors availableStartingWith
             [questKeys.objectives] = {{{251902,nil,Questie.ICON_TYPE_TALK}}},
         },
         [92596] = { -- The High Order
             [questKeys.nextQuestInChain] = 94413,
             [questKeys.availableStartingWith] = 93461, -- available even after abandoning 93461, but this is next best thing
+            [questKeys.conditions] = C.QuestStarted(93461), -- mirrors availableStartingWith
             [questKeys.objectives] = {{{251903,nil,Questie.ICON_TYPE_TALK}}},
         },
         [92597] = { -- Reading the Ley Lines
@@ -4996,11 +5012,13 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {94373},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.availableUntilCompleted] = 94374,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(94374)), -- mirrors availableUntilCompleted
         },
         [94473] = { -- Fire Sapta
             [questKeys.preQuestSingle] = {94466},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.availableUntilCompleted] = 94467,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(94467)), -- mirrors availableUntilCompleted
         },
         [94479] = { -- One Person's Trash
             [questKeys.requiredLevel] = 54,
@@ -5123,6 +5141,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {94501},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.availableUntilCompleted] = 94502,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(94502)), -- mirrors availableUntilCompleted
         },
         [94617] = { -- Coyote Huntin'
             [questKeys.preQuestSingle] = {94615},
@@ -5700,6 +5719,7 @@ function ForeverQuestFixes:Load()
         },
         [95283] = { -- The Missing Kor'kron
             [questKeys.availableUntilCompleted] = 95284,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(95284)), -- mirrors availableUntilCompleted
         },
         [95284] = { -- The Elite of the Elite
             [questKeys.nextQuestInChain] = 95285,
@@ -6235,6 +6255,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96627},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {96101,96604,96605,96606,96607,96608},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96628),
+                C.QuestInLog(96630),
+                C.QuestInLog(96638),
+                C.QuestInLog(96652),
+                C.QuestInLog(96656),
+                C.QuestInLog(96659)
+            )),
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.requiredClasses] = classIDs.NONE,
         },
@@ -6422,6 +6451,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96638},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96604,96605,96606,96607,96608},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96627),
+                C.QuestInLog(96628),
+                C.QuestInLog(96630),
+                C.QuestInLog(96652),
+                C.QuestInLog(96656),
+                C.QuestInLog(96659)
+            )),
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
         },
@@ -6516,6 +6554,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 4,
             [questKeys.questLevel] = 4,
             [questKeys.availableUntilCompleted] = 94373,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(94373)), -- mirrors availableUntilCompleted
             [questKeys.requiredRaces] = raceIDs.DWARF,
         },
         [96246] = { -- Blackmaw Pouches
@@ -6700,6 +6739,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96652},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96605,96606,96607,96608},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96627),
+                C.QuestInLog(96628),
+                C.QuestInLog(96630),
+                C.QuestInLog(96638),
+                C.QuestInLog(96656),
+                C.QuestInLog(96659)
+            )),
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
@@ -6707,6 +6755,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96659},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96606,96607,96608},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96627),
+                C.QuestInLog(96628),
+                C.QuestInLog(96630),
+                C.QuestInLog(96638),
+                C.QuestInLog(96652),
+                C.QuestInLog(96656)
+            )),
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
@@ -6714,6 +6771,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96630},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96605,96607,96608},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96627),
+                C.QuestInLog(96628),
+                C.QuestInLog(96638),
+                C.QuestInLog(96652),
+                C.QuestInLog(96656),
+                C.QuestInLog(96659)
+            )),
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
@@ -6721,6 +6787,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96656},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96605,96606,96608},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96627),
+                C.QuestInLog(96628),
+                C.QuestInLog(96630),
+                C.QuestInLog(96638),
+                C.QuestInLog(96652),
+                C.QuestInLog(96659)
+            )),
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
@@ -6729,6 +6804,15 @@ function ForeverQuestFixes:Load()
             [questKeys.breadcrumbs] = {96628},
             [questKeys.objectives] = {nil,{{460003},{460003}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96605,96606,96607},
+            -- Not while any other The Adventurer is in the quest log
+            [questKeys.conditions] = C.Not(C.Any(
+                C.QuestInLog(96627),
+                C.QuestInLog(96630),
+                C.QuestInLog(96638),
+                C.QuestInLog(96652),
+                C.QuestInLog(96656),
+                C.QuestInLog(96659)
+            )),
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
@@ -7244,6 +7328,7 @@ function ForeverQuestFixes:Load()
         [97225] = { -- Forgotten Loa Idols
             [questKeys.startedBy] = {{3304}},
             [questKeys.disabledByQuest] = 805,
+            [questKeys.conditions] = C.Not(C.QuestInLog(805)), -- mirrors disabledByQuest
         },
         [97234] = { -- Reading Room
             [questKeys.nextQuestInChain] = 97237,

@@ -13,6 +13,8 @@ local QuestieProfessions = QuestieLoader:ImportModule("QuestieProfessions")
 local QuestieCorrections = QuestieLoader:ImportModule("QuestieCorrections")
 ---@type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
+---@type ConditionBuilder
+local C = QuestieLoader:ImportModule("ConditionBuilder")
 
 QuestieCorrections.itemObjectiveFirst[503] = true
 QuestieCorrections.itemObjectiveFirst[5088] = true
@@ -769,9 +771,11 @@ function QuestieQuestFixes:Load()
         [918] = { -- Timberling Seeds
             [questKeys.preQuestSingle] = {},
             [questKeys.disabledByQuest] = 997,
+            [questKeys.conditions] = C.Not(C.QuestInLog(997)), -- mirrors disabledByQuest
         },
         [919] = { -- Timberling Sprouts
             [questKeys.disabledByQuest] = 997,
+            [questKeys.conditions] = C.Not(C.QuestInLog(997)), -- mirrors disabledByQuest
         },
         [923] = { -- Tumors
             [questKeys.nextQuestInChain] = 2498,
@@ -825,6 +829,7 @@ function QuestieQuestFixes:Load()
             [questKeys.questLevel] = 1,
             [questKeys.preQuestSingle] = {944},
             [questKeys.availableUntilCompleted] = 949,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(949)), -- mirrors availableUntilCompleted
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.DARKSHORE,
@@ -836,6 +841,7 @@ function QuestieQuestFixes:Load()
             [questKeys.finishedBy] = {{3616}},
             [questKeys.preQuestSingle] = {949},
             [questKeys.availableUntilCompleted] = 950,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(950)), -- mirrors availableUntilCompleted
             [questKeys.exclusiveTo] = {},
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
@@ -848,6 +854,7 @@ function QuestieQuestFixes:Load()
             [questKeys.parentQuest] = 0,
             [questKeys.preQuestSingle] = {220},
             [questKeys.availableUntilCompleted] = 96,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(96)), -- mirrors availableUntilCompleted
         },
         [974] = { -- Finding the Source
             [questKeys.objectives] = {nil, {{148503, nil, Questie.ICON_TYPE_EVENT}}}
@@ -887,6 +894,7 @@ function QuestieQuestFixes:Load()
         [1008] = { -- The Zoram Strand
             [questKeys.nextQuestInChain] = 1134,
             [questKeys.disabledByQuest] = 1133,
+            [questKeys.conditions] = C.Not(C.QuestInLog(1133)), -- mirrors disabledByQuest
         },
         [1010] = { -- Bathran's Hair
             [questKeys.nextQuestInChain] = 1020,
@@ -1002,10 +1010,12 @@ function QuestieQuestFixes:Load()
             [questKeys.parentQuest] = 0,
             [questKeys.childQuests] = {},
             [questKeys.availableUntilCompleted] = 96,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(96)), -- mirrors availableUntilCompleted
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [1105] = { -- Hardened Shells
             [questKeys.disabledByQuest] = 1179,
+            [questKeys.conditions] = C.Not(C.QuestInLog(1179)), -- mirrors disabledByQuest
         },
         [1106] = { -- Martek the Exiled
             [questKeys.preQuestSingle] = {},
@@ -1071,6 +1081,7 @@ function QuestieQuestFixes:Load()
         },
         [1135] = { -- Highperch Venom
             [questKeys.disabledByQuest] = 1132,
+            [questKeys.conditions] = C.Not(C.QuestInLog(1132)), -- mirrors disabledByQuest
         },
         [1136] = { -- Frostmaw
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use a Fresh Carcass at the Flame of Uzel"), 0, {{"object", 1770}}}},
@@ -1189,6 +1200,7 @@ function QuestieQuestFixes:Load()
         },
         [1282] = { -- They Call Him Smiling Jim
             [questKeys.availableUntilCompleted] = 1302,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(1302)), -- mirrors availableUntilCompleted
             [questKeys.exclusiveTo] = {},
         },
         [1284] = { -- Suspicious Hoofprints
@@ -1198,6 +1210,7 @@ function QuestieQuestFixes:Load()
         [1301] = { -- James Hyal
             [questKeys.breadcrumbForQuestId] = 1302, -- #889
             [questKeys.availableUntilCompleted] = 1282,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(1282)), -- mirrors availableUntilCompleted
         },
         [1302] = { -- James Hyal
             [questKeys.preQuestSingle] = {},
@@ -1341,18 +1354,21 @@ function QuestieQuestFixes:Load()
             [questKeys.objectivesText] = {},
             [questKeys.parentQuest] = 0,
             [questKeys.availableUntilCompleted] = 1521,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(1521)), -- mirrors availableUntilCompleted
         },
         [1463] = { -- Earth Sapta
             [questKeys.preQuestSingle] = {1517},
             [questKeys.objectivesText] = {},
             [questKeys.parentQuest] = 0,
             [questKeys.availableUntilCompleted] = 1518,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(1518)), -- mirrors availableUntilCompleted
         },
         [1464] = { -- Fire Sapta
             [questKeys.preQuestSingle] = {1525},
             [questKeys.objectivesText] = {},
             [questKeys.parentQuest] = 0,
             [questKeys.availableUntilCompleted] = 1526,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(1526)), -- mirrors availableUntilCompleted
         },
         [1470] = { -- Piercing the Veil
             [questKeys.exclusiveTo] = {1485}, -- #999
@@ -2000,11 +2016,13 @@ function QuestieQuestFixes:Load()
             [questKeys.preQuestSingle] = {},
             [questKeys.breadcrumbForQuestId] = 2260, -- #2476
             [questKeys.availableUntilCompleted] = 2281,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(2281)), -- mirrors availableUntilCompleted
         },
         [2260] = { -- Erion's Behest
             [questKeys.preQuestSingle] = {},
             [questKeys.breadcrumbs] = {2259}, -- #2476
             [questKeys.availableUntilCompleted] = 2281,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(2281)), -- mirrors availableUntilCompleted
         },
         [2278] = { -- The Platinum Discs
             [questKeys.objectives] = {{{7172, nil, Questie.ICON_TYPE_TALK}}},
@@ -2013,15 +2031,18 @@ function QuestieQuestFixes:Load()
             [questKeys.preQuestSingle] = {},
             [questKeys.breadcrumbs] = {2299}, -- #2476
             [questKeys.availableUntilCompleted] = 2281,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(2281)), -- mirrors availableUntilCompleted
         },
         [2299] = { -- To Hulfdan!
             [questKeys.preQuestSingle] = {},
             [questKeys.breadcrumbForQuestId] = 2298, -- #2476
             [questKeys.availableUntilCompleted] = 2281,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(2281)), -- mirrors availableUntilCompleted
         },
         [2300] = { -- SI:7
             [questKeys.preQuestSingle] = {}, -- #1825
             [questKeys.availableUntilCompleted] = 2281,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(2281)), -- mirrors availableUntilCompleted
             [questKeys.nextQuestInChain] = 0,
         },
         [2318] = { -- Translating the Journal
@@ -2206,6 +2227,7 @@ function QuestieQuestFixes:Load()
         },
         [2841] = { -- Rig Wars
             [questKeys.disabledByQuest] = 2842,
+            [questKeys.conditions] = C.Not(C.QuestInLog(2842)), -- mirrors disabledByQuest
             [questKeys.childQuests] = {},
         },
         [2842] = { -- Chief Engineer Scooty
@@ -2450,6 +2472,7 @@ function QuestieQuestFixes:Load()
         [3375] = { -- Replacement Phial
             [questKeys.preQuestSingle] = {2201},
             [questKeys.availableUntilCompleted] = 2361,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(2361)), -- mirrors availableUntilCompleted
         },
         [3377] = { -- Prayer to Elune
             [questKeys.objectives] = {{{8436, nil, Questie.ICON_TYPE_TALK}}},
@@ -2477,6 +2500,7 @@ function QuestieQuestFixes:Load()
         },
         [3451] = { -- Signal for Pickup
             [questKeys.availableUntilCompleted] = 3449,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(3449)), -- mirrors availableUntilCompleted
             [questKeys.nextQuestInChain] = 3483,
         },
         [3453] = { -- The Torch of Retribution
@@ -2494,6 +2518,7 @@ function QuestieQuestFixes:Load()
         [3483] = { -- Signal for Pickup
             [questKeys.specialFlags] = specialFlags.REPEATABLE, -- #1131
             [questKeys.availableUntilCompleted] = 3449,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(3449)), -- mirrors availableUntilCompleted
         },
         [3520] = { -- Screecher Spirits
             [questKeys.objectives] = {{{8612, nil, Questie.ICON_TYPE_TALK}}},
@@ -2721,6 +2746,7 @@ function QuestieQuestFixes:Load()
         },
         [4023] = { -- A Taste of Flame
             [questKeys.availableUntilCompleted] = 3481,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(3481)), -- mirrors availableUntilCompleted
         },
         [4024] = { -- A Taste of Flame
             [questKeys.objectivesText] = {"Travel to Blackrock Depths and slay Bael'Gar.", "", "You only know that the giant resides inside Blackrock Depths. Remember to use the Altered Black Dragonflight Molt on Bael'Gar's remains to capture the Fiery Essence.", "", "Return the Encased Fiery Essence to Cyrus Therepentous."},
@@ -3074,6 +3100,7 @@ function QuestieQuestFixes:Load()
         [4785] = { -- Fine Gold Thread
             [questKeys.specialFlags] = specialFlags.REPEATABLE, -- #1367
             [questKeys.availableUntilCompleted] = 4784,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(4784)), -- mirrors availableUntilCompleted
         },
         [4786] = { -- The Completed Robe
             [questKeys.objectives] = {{{6266, nil, Questie.ICON_TYPE_EVENT}}},
@@ -4008,6 +4035,7 @@ function QuestieQuestFixes:Load()
         [6382] = { -- The Ashenvale Hunt
             [questKeys.preQuestSingle] = {882},
             [questKeys.availableUntilCompleted] = 6383,
+            [questKeys.conditions] = C.Not(C.QuestRewarded(6383)), -- mirrors availableUntilCompleted
         },
         [6383] = { -- The Ashenvale Hunt
             [questKeys.preQuestSingle] = {},
@@ -4035,11 +4063,13 @@ function QuestieQuestFixes:Load()
             [questKeys.breadcrumbForQuestId] = 6543,
             [questKeys.exclusiveTo] = {},
             [questKeys.disabledByQuest] = 6542,
+            [questKeys.conditions] = C.Not(C.QuestInLog(6542)), -- mirrors disabledByQuest
         },
         [6542] = { -- Report to Kadrak
             [questKeys.breadcrumbForQuestId] = 6543,
             [questKeys.exclusiveTo] = {},
             [questKeys.disabledByQuest] = 6541,
+            [questKeys.conditions] = C.Not(C.QuestInLog(6541)), -- mirrors disabledByQuest
         },
         [6543] = { -- The Warsong Reports
             [questKeys.breadcrumbs] = {6541, 6542},
@@ -6707,6 +6737,7 @@ function QuestieQuestFixes:Load()
             [questKeys.preQuestSingle] = {},
             [questKeys.requiredLevel] = 1,
             [questKeys.disabledByQuest] = 9415,
+            [questKeys.conditions] = C.Not(C.QuestInLog(9415)), -- mirrors disabledByQuest
             [questKeys.objectives] = {{{17090, nil, Questie.ICON_TYPE_EVENT}}},
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Silithyst"), 0, {{"object", 181597}, {"object", 181598}}}},
         },
@@ -6714,6 +6745,7 @@ function QuestieQuestFixes:Load()
             [questKeys.preQuestSingle] = {},
             [questKeys.requiredLevel] = 1,
             [questKeys.disabledByQuest] = 9416,
+            [questKeys.conditions] = C.Not(C.QuestInLog(9416)), -- mirrors disabledByQuest
             [questKeys.objectives] = {{{18199, nil, Questie.ICON_TYPE_EVENT}}},
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Silithyst"), 0, {{"object", 181597}, {"object", 181598}}}},
         },

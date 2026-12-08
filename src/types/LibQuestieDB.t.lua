@@ -39,6 +39,28 @@ local Support = {}
 ---@overload fun(moduleName: "StartingReputation"): QuestieDBStartingReputation
 function Support.Get(moduleName) end
 
+---A condition function answers true, false, or `Conditions.UNKNOWN` when the client hides what it reads. Any other value counts as false.
+---@alias QuestieDBConditionFunction fun(...): boolean|table|nil
+
+---Replacements for condition functions by vocabulary name, for one evaluation.
+---@alias QuestieDBConditionFunctions table<string, QuestieDBConditionFunction>
+
+---One node of an explained condition: a condition function call (`call`, `args`) or All, Any or Not (`op`, `children`).
+---@class QuestieDBConditionNode
+---@field call string? Condition function name, on a leaf.
+---@field args (number|string)[]? Leaf arguments.
+---@field op "and"|"or"|"not"|nil All, Any or Not, on an inner node.
+---@field children QuestieDBConditionNode[]? Operands.
+---@field result boolean? True, false, or nil when unknown.
+
+---@class QuestieDBConditions
+---@field UNKNOWN table Returned by a condition function, including a replacement, when the client hides what it reads.
+---@field Get fun(questId: QuestId): string? A quest's condition expression; nil without one.
+---@field Evaluate fun(expression: string?, replacements: QuestieDBConditionFunctions?): boolean? True for nil or ""; nil when unknown.
+---@field EvaluateQuest fun(questId: QuestId, replacements: QuestieDBConditionFunctions?): boolean? True without a condition; nil when unknown.
+---@field Explain fun(expression: string?, replacements: QuestieDBConditionFunctions?): QuestieDBConditionNode? The tree with every node's result; the root's equals Evaluate's.
+---@field ExplainQuest fun(questId: QuestId, replacements: QuestieDBConditionFunctions?): QuestieDBConditionNode? Explain a quest's condition.
+
 ---@class LibQuestieDB
 ---@field Quest QuestDB Quest entity reads.
 ---@field Npc NpcDB NPC entity reads.
@@ -63,6 +85,7 @@ function Support.Get(moduleName) end
 ---@field ObjectiveFirst QuestieDBObjectiveFirst Shared objective-ordering hints; read-only for consumers.
 ---@field l10n QuestieDBL10n Localization controls and state.
 ---@field Support QuestieDBSupport Whole-table support data.
+---@field Conditions QuestieDBConditions Quest Condition expressions and their evaluator.
 ---@field EraToForever fun(areaId: AreaId, x: number, y: number): number, number Explicit Era-to-Forever zone percentages (0-100), unrounded; other AreaIDs pass through. Preserves (-1,-1), rejects partial sentinels. Never apply to already-Forever points.
 ---@field EraToForeverByUiMapId fun(uiMapId: integer, x: number, y: number): number, number Same projection using the point's Era UiMapID; other UiMapIDs pass through. No automatic flavor selection.
 ---@field GetStartingReputation fun(factionId: FactionId, raceId: integer?, classId: integer?): integer Reputation a race and class start with at a faction, -42000 to 42999; the player's race and class when nil. Their standing at a faction they haven't met.
