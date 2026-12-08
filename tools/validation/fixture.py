@@ -38,11 +38,11 @@ class LuaFixture(unittest.TestCase):
 
     def copy_inputs(self, expansion):
         """No symlink privileges or full localization tree are needed for a tracer artifact."""
-        for directory in ("generator", "src", "support"):
+        for directory in ("emulator", "generator", "src", "support"):
             shutil.copytree(ROOT / directory, self.root / directory, ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copytree(ROOT / "data" / expansion, self.root / "data" / expansion)
         shutil.copytree(ROOT / "l10n" / "ExtraObjectives", self.root / "l10n" / "ExtraObjectives")
-        for filename in ("generate.lua", "reconstruct.lua"):
+        for filename in ("generate.lua", "verify.lua"):
             shutil.copyfile(ROOT / filename, self.root / filename)
 
     def write(self, relative, content):

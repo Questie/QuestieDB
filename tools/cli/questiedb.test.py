@@ -262,7 +262,7 @@ class CommandFlowTest(unittest.TestCase):
         self.env.pop("CHANGE_ARTIFACT", None)
         self.env.pop("FAIL_READ", None)
         shutil.copyfile(FIXTURES / "generate.lua", self.root / "generate.lua")
-        for script in ("verify.lua", "equivalence.lua", "reconstruct.lua", "validators/run.lua", "test.lua"):
+        for script in ("verify.lua", "equivalence.lua", "validators/run.lua", "test.lua"):
             shutil.copyfile(FIXTURES / "read.lua", self.root / script)
         for script in ("tools/cli/questiedb.test.py", "tools/validation/test-scopes.test.py",
                        "tools/distribution/forever.test.py",
@@ -283,7 +283,7 @@ class CommandFlowTest(unittest.TestCase):
         self.assertEqual(1, events.count("generate:Mists"))
         last_generation = max(events.index("generate:Vanilla"), events.index("generate:Mists"))
         reads = [index for index, event in enumerate(events) if event.startswith("read:")]
-        self.assertEqual(20, len(reads))
+        self.assertEqual(18, len(reads))
         self.assertEqual(1, sum(event.endswith("tools/distribution/forever.test.py") for event in events))
         self.assertTrue(all(index > last_generation for index in reads))
         self.assertFalse((self.root / ".out/dist").exists())
@@ -309,8 +309,8 @@ class CommandFlowTest(unittest.TestCase):
         result = self.run_cli("check")
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         events = (self.root / "events.log").read_text().splitlines()
-        self.assertEqual(24, sum(event.startswith("read:") for event in events))
-        self.assertIn("all 24 checks jobs passed", result.stdout)
+        self.assertEqual(18, sum(event.startswith("read:") for event in events))
+        self.assertIn("all 18 checks jobs passed", result.stdout)
 
     def test_forever_determinism_checks_toc(self):
         result = self.run_cli("generate", "determinism", "Forever")

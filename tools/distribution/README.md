@@ -227,8 +227,8 @@ Use the workflow to publish, rather than invoking the publisher outside its gate
 
 After choosing the tag, shared checks and the
 [database checks](../../README.md#independent-test-scopes) run independently. Each flavor runs
-Generation, Determinism, scoped tests, Reconstruction, Verification, Equivalence, and validators.
-Both CI and Release reconstruct all six flavors.
+Generation, Determinism, scoped tests, Verification, Equivalence, and validators.
+Release fully checks all six flavors; CI pull requests fully check only the affected ones.
 
 Release records each TOC's checksum at Generation, matches it against the flavor's other
 Generations, and checks it again after collecting all six.

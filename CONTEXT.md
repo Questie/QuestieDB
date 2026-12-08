@@ -210,11 +210,6 @@ A gate's built-in demonstration that it fails when it should — an injected div
 corrupted byte that must be detected exactly once. A gate without one is decoration.
 _Avoid_: Sanity check, canary
 
-**Reconstruction gate**:
-The check that an artifact's data directives match the exact bytes re-derived from
-QuestieDB-owned sources, including entity localization.
-_Avoid_: Round-trip verification (which compares decoded values)
-
 **Persona**:
 The emulator's mocked client identity — faction, race, class, season — letting gated and
 faction-differentiated correction branches execute offline.

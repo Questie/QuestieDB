@@ -9,7 +9,10 @@ Compiler comparisons, full-data golden snapshots, import scripts, schema derivat
 pinned Questie checkout are removed rather than retained as optional gates. Repeatedly accepting
 new hashes or divergence counts would burden legitimate data changes without proving them correct.
 Small fixtures with literal expected results protect behavior; whole-database verification,
-Source/Baked equivalence, reconstruction, validators, determinism, and package checks remain.
+Source/Baked equivalence, validators, determinism, and package checks remain. (Byte-exact
+reconstruction was removed in December 2026: it re-ran the generator's own emission code
+against output that code had just produced. Verification now compares localization blocks with
+their sources, the one case it alone covered.)
 These checks do not establish that every authored gameplay fact is correct.
 
 `src/meta/` is the canonical schema. Generation checks data-file field keys against it. Public

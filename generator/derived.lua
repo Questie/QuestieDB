@@ -31,7 +31,7 @@ end
 --- Run every Derived Pass over one flavor's loaded tables.
 ---
 --- Called from generator/flavor.lua after Static Corrections, which puts it in the pipeline
---- for generate.lua, verify.lua and reconstruct.lua at once — they all route through
+--- for generate.lua and verify.lua at once — both route through
 --- flavorLoader.load, so they cannot disagree about what the stored bytes should be.
 ---@param loaded table entityTypeName -> { meta, entities, path }
 ---@param flavor table An entry from config.flavors

@@ -43,13 +43,13 @@ jobs:
           CHECKED: ${{ inputs.flavors }}
         run: |
           # Every flavor still generates (as its verify leg) so packaging gets all TOCs;
-          # unchecked flavors skip the tests, validators and the other two checks.
+          # unchecked flavors skip the tests, validators and equivalence.
           # Equivalence is the load-bearing test: two permanent read modes mean it never retires.
           matrix=$(jq -cn --arg checked "$CHECKED" '
             ($checked | split(" ") | map(select(. != ""))) as $c
             | [("Vanilla TBC Wrath Cata Mists Forever" | split(" "))[] as $f
                | if ($c | index($f)) then
-                   ({flavor: $f, full: true} | ., (.check = "equivalence"), (.check = "reconstruct"))
+                   ({flavor: $f, full: true} | ., (.check = "equivalence"))
                    | .check //= "verify"
                  else {flavor: $f, check: "verify", full: false} end]
             | {include: .}')

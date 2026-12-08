@@ -926,6 +926,15 @@ suite("negative-controls", "Vanilla", function()
     check(false, "no chunked value found to corrupt")
   end
 
+  -- 6. Well-formed localization blocks under the wrong locale must not match their sources.
+  -- Each block decodes and reads back consistently, so only the source comparison sees it.
+  local swapped, swapCount = original:gsub("## X%-l10n%-(%a%a%a%a)%-Quest", function(locale)
+    if locale == "deDE" then return "## X-l10n-frFR-Quest" end
+    if locale == "frFR" then return "## X-l10n-deDE-Quest" end
+  end)
+  check(swapCount > 0, "corruption fixture did not apply (swapped locale blocks)")
+  runVerify(swapped, "deDE and frFR quest blocks swapped")
+
   -- Later suites share the client emulator, so restore valid metadata after the intentional
   -- corruption instead of relying on their setup order to replace this global accessor.
   client.reset()
@@ -4099,39 +4108,6 @@ suite("perf-guard", "Vanilla", function()
       :format(viaGet - baseline, baseline, N))
 
   client.reset()
-end)
-
---------------------------------------------------------------------------------------------
--- Reconstruction negative control: the byte gate must detect one corrupted Scalar row
---------------------------------------------------------------------------------------------
-
-suite("reconstruct-control", "Vanilla", function()
-  local flavor = config.flavorByName.Vanilla
-  local sourceToc = config.tocPath(flavor)
-  if not lib.fileExists(sourceToc) then
-    io.write("  SKIP reconstruct-control: ", sourceToc, " not generated\n")
-    return
-  end
-
-  lib.mkdirp(".out/corrupt")
-  local original = lib.readAll(sourceToc)
-  local corrupted, corruptedCount =
-    replaceScalarInRow(original, "Npc", 30, 1, "Not A Forest Spider")
-  check(corruptedCount == 1, "corruption fixture did not apply")
-  lib.writeAll(".out/corrupt/" .. sourceToc, corrupted)
-
-  local countFile = ".out/reconstruct-count.txt"
-  local ok = lib.execute(shellQuote(LUA_BIN) ..
-    " reconstruct.lua Vanilla --toc-dir=.out/corrupt --count-only > " ..
-    shellQuote(countFile) .. " 2>" .. lib.nullDevice)
-  local failed
-  if type(ok) == "number" then failed = ok ~= 0 else failed = not ok end
-  check(failed, "reconstruct accepted a corrupted artifact")
-  local counted = tonumber((lib.readAll(countFile):match("(%d+)")))
-  equal(counted, 1, "one corrupted byte is exactly one localized mismatch")
-
-  os.remove(".out/corrupt/" .. sourceToc)
-  os.remove(countFile)
 end)
 
 --------------------------------------------------------------------------------------------

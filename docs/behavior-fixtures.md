@@ -75,7 +75,7 @@ not invoke the full `generate.lua` orchestration. Existing tests cover those bou
 | CBOR holes, presence-mask limits, chunk boundaries, malformed/unsafe metadata, constant fields | `cbor`, `rows`, `chunking`, `wire-safety`, `constant-fields` |
 
 Some existing integration suites require their flavor's generated artifact. Full Generation,
-verification, equivalence, reconstruction, and validators continue to run on actual data in CI.
+verification, equivalence, and validators continue to run on actual data in CI.
 They complement these independent fixtures rather than supplying their expected results.
 
 ## Table correction matrix

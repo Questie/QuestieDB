@@ -228,7 +228,6 @@ The individual entry points remain useful while developing a gate. The Lua ones 
 lua5.1 generate.lua all
 lua5.1 verify.lua
 lua5.1 equivalence.lua
-lua5.1 reconstruct.lua Vanilla
 lua5.1 validators/run.lua
 lua5.1 test.lua
 lua-language-server --check=src/types --checklevel=Warning --check_format=pretty
@@ -240,7 +239,7 @@ Generation and the Lua validation commands use only this repository's owned inpu
 
 CI and Release run shared checks alongside
 [`database-checks.yml`](.github/workflows/database-checks.yml). Each flavor runs one job per
-heavy check (Verification, Source/Baked Equivalence, and Reconstruction), and each job generates
+heavy check (Verification and Source/Baked Equivalence), and each job generates
 its own TOC, so a flavor finishes in one Generation plus its slowest check. Flavor unit tests
 and data validators run with Verification. Determinism then requires every Generation of a
 flavor to be byte-identical, one of them made by the bundled interpreter, which also proves each
@@ -377,7 +376,7 @@ recorded checks do not establish native Windows/macOS or live-client acceptance.
 
 ### Owned inputs
 
-Generation, Reconstruction, and all validation gates read this repository's inputs. No Questie
+Generation and all validation gates read this repository's inputs. No Questie
 checkout or migration pin is required. Edit the canonical schema in `src/meta/`, Corrections
 in `src/corrections/`, translations in `l10n/`, and support data under `support/`.
 See [localization inputs](l10n/README.md) and [support data](docs/support-data.md).
@@ -519,9 +518,8 @@ support/                  zones, quest XP, drop tables, faction templates
 
 questiedb.sh / .ps1        thin contributor launchers for the shared Python command
 generate.lua              data + Static Corrections -> TOC
-verify.lua                round-trip verification
+verify.lua                round-trip verification, including localization blocks against l10n/
 equivalence.lua           source/baked equivalence, every read form, self-proving
-reconstruct.lua           byte-exact artifact reconstruction against the generator
 test.lua                  unit tests and negative controls
 generator/                offline internals, deterministic CBOR and vendored codecs
 emulator/                 metadata and C_EncodingUtil stand-ins, client stubs, freeze substitute

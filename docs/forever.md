@@ -144,7 +144,7 @@ lua5.1 test.lua --flavor=Forever
 Run these commands in a disposable copy if the checkout is linked to a client. Use the bundled
 Lua path or another Lua 5.1-compatible interpreter for the direct test command.
 
-`check Forever` includes Verification, Equivalence, Reconstruction and validators.
+`check Forever` includes Verification, Equivalence and validators.
 The `test Forever` command also runs shared behavior fixtures and tooling tests. All flavors
 use owned inputs, without a Questie checkout or golden refresh. See
 [test scopes](../README.md#independent-test-scopes).

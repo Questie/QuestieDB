@@ -6,7 +6,7 @@ Usage: questiedb.sh <task> [task ...] [flavor ...] [options]
 
 Tasks:
   generate       Generate Baked TOCs
-  check          Verify, equivalence, reconstruct, validators
+  check          Verify, equivalence, validators
   all            Generate, check, and unit tests (not packaging)
   package        Package existing TOCs: package [all|Vanilla TBC Wrath Cata Mists Forever]
   bootstrap      Download an install: bootstrap <AddOns-path> [tag] [--repo=OWNER/REPO]
@@ -14,7 +14,7 @@ Tasks:
   convert-forever  Convert Era data/corrections into separate Forever files (--help)
   dbc-support     Generate candidate-only Forever map support from local DBC (--help)
   food-type       Regenerate pet food support data from wago.tools (--help)
-  verify equivalence reconstruct validators test determinism
+  verify equivalence validators test determinism
 
 Flavors: Vanilla TBC Wrath Cata Mists Forever; omitted means all applicable flavors.
 Test runs shared suites once and artifact suites for each selected flavor; generate those TOCs first.
@@ -43,7 +43,7 @@ from typing import Any, BinaryIO, Optional
 
 ROOT = Path(__file__).resolve().parents[2]
 FLAVORS = ("Vanilla", "TBC", "Wrath", "Cata", "Mists", "Forever")
-CHECKS = ("verify", "equivalence", "reconstruct", "validators")
+CHECKS = ("verify", "equivalence", "validators")
 GATES = ("generate", *CHECKS, "test", "determinism")
 WEIGHTS = dict(zip(FLAVORS, (450, 700, 1000, 1400, 1750, 450)))
 MAX_BUDGET_MB = 2147483647
