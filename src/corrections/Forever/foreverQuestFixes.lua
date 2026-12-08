@@ -6983,7 +6983,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectivesText] = {"Complete 3 Arathi Basin battles."},
             [questKeys.zoneOrSort] = zoneIDs.ARATHI_BASIN,
         },
-        [96915] = { -- Field of Honor: Week 5
+        [96916] = { -- Field of Honor: Week 5
             [questKeys.requiredLevel] = 60,
             [questKeys.zoneOrSort] = zoneIDs.ARATHI_BASIN,
         },
