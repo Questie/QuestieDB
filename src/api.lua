@@ -85,28 +85,76 @@ LibQuestieDB.Enum.npcFlags = activeConstants("npcFlags")
 --- this at init and fails with a specific message.
 LibQuestieDB.contractVersion = config.contractVersion
 LibQuestieDB.minSupportedContract = config.minSupportedContract
+LibQuestieDB.plannedMinSupportedContract = config.plannedMinSupportedContract
 
 LibQuestieDB.addonName = ADDON_NAME
 
---- Check compatibility from a consumer's init in one call, so the failure message is specific
---- rather than an obscure nil index three files later.
+local deprecation = LibQuestieDB.deprecation
+
+---Check a consumer's contract, and queue the deprecation warning when it is below the
+---planned floor.
 ---
---- The check is a **range, not an equality** (ADR 0003 D12): a consumer written against an
---- older contract keeps working across additive releases, down to `minSupportedContract`.
---- Equality would force lockstep updates — the exact thing two independent release streams
---- exist to avoid.
----@param required integer The positive contract version the consumer was written against
+---The check is a **range, not an equality** (ADR 0003 D12): a consumer written against an
+---older contract keeps working across additive releases, down to `minSupportedContract`.
+---Equality would force lockstep updates — the exact thing two independent release streams
+---exist to avoid.
+---@param required any The contract the consumer was written against.
+---@param addonName string? The consumer's name; read from the stack when nil.
 ---@return boolean ok
 ---@return string? message
-function LibQuestieDB.RequireContract(required)
+local function checkContract(required, addonName)
   if type(required) == "number" and required >= 1 and required % 1 == 0 and
      required >= config.minSupportedContract and required <= config.contractVersion then
+    if required < config.plannedMinSupportedContract then
+      deprecation.Warn(addonName or deprecation.RequestingAddon(), required)
+    end
     return true
   end
   return false, ("QuestieDB contract mismatch: this consumer needs version %s, the installed " ..
     "QuestieDB provides %s (supporting consumers back to %s). Update whichever is older.")
     :format(tostring(required), tostring(config.contractVersion),
             tostring(config.minSupportedContract))
+end
+
+local function checkAddonName(functionName, addonName)
+  if type(addonName) ~= "string" or addonName == "" then
+    error(("%s: pass your addon's name, the first value of `...` in your files, as the second " ..
+      "argument"):format(functionName), 3)
+  end
+end
+
+--- Get QuestieDB for the contract a consumer was written against. This is how consumers reach
+--- QuestieDB: the failure message is specific rather than an obscure nil index three files
+--- later, and QuestieDB knows each consumer by name, for example to warn the player when a
+--- release will stop supporting its contract.
+---
+--- A contract below `plannedMinSupportedContract` is returned, and the player is warned once per
+--- session, 20 seconds after login, to update that addon. When names the consumer may use were
+--- deprecated or removed since its contract (deprecations.lua), it gets a view of the library
+--- that warns about them; otherwise the library itself.
+---@param contract integer The positive contract version the consumer was written against.
+---@param addonName string The consumer's addon name, the first value of `...` in its files.
+---@return LibQuestieDB? lib Nil when this release doesn't support `contract`.
+---@return string? message Why, when `lib` is nil.
+local function getLibQuestieDB(contract, addonName)
+  checkAddonName("GetLibQuestieDB", addonName)
+  local ok, message = checkContract(contract, addonName)
+  if not ok then return nil, message end
+  return deprecation.ViewFor(contract, addonName)
+end
+
+--- Check whether this release supports a consumer's contract. Prefer `GetLibQuestieDB`, which
+--- also returns the library. Consumers released before it read the `LibQuestieDB` global and
+--- call this without a name; QuestieDB then reads the name from the stack.
+---@param required integer The positive contract version the consumer was written against.
+---@param addonName string? The consumer's addon name.
+---@return boolean ok
+---@return string? message
+function LibQuestieDB.RequireContract(required, addonName)
+  -- Released consumers never passed a name. A colon call passes the contract here instead; it
+  -- fails on `required` as it always has rather than raising an error.
+  if type(addonName) ~= "string" or addonName == "" then addonName = nil end
+  return checkContract(required, addonName)
 end
 
 --- "source" or "baked". Mode must be unmistakable, so this is public rather than internal.
@@ -174,6 +222,32 @@ if LibQuestieDB.ModeIndicator then
   LibQuestieDB.ModeIndicator.Initialize()
 end
 
-_G.LibQuestieDB = LibQuestieDB
+-- Consumers call GetLibQuestieDB. The LibQuestieDB global stays for consumers released before
+-- it, which were all written against contract 5 or older, so it serves the contract 5 view.
+local GLOBAL_CONTRACT = 5
+_G.GetLibQuestieDB = getLibQuestieDB
+local globalView = deprecation.ViewFor(GLOBAL_CONTRACT)
+if config.deprecateLibQuestieDBGlobal and type(CreateFrame) == "function" then
+  -- The global is a proxy that notes which addons read it while addons load and log in, when
+  -- consumers bind it. Reading the stack on every lookup costs too much to keep up, so from
+  -- the frame after PLAYER_LOGIN, once every addon's login handler has run, the proxy only
+  -- forwards: about twice a plain lookup, and only for the first step, since
+  -- `LibQuestieDB.Quest` returns the real table.
+  local proxyMeta = { __newindex = globalView }
+  proxyMeta.__index = function(_, key)
+    -- Only a named addon is warned: Blizzard's own code, such as /dump, names none, and
+    -- "update your addons" would give the player nothing to act on.
+    local addonName = deprecation.RequestingAddon()
+    if addonName ~= "" then
+      deprecation.Warn(addonName, nil,
+        "reads QuestieDB through the LibQuestieDB global, which an upcoming QuestieDB release removes")
+    end
+    return globalView[key]
+  end
+  _G.LibQuestieDB = setmetatable({}, proxyMeta)
+  deprecation.WhenLoggedIn(function() C_Timer.After(0, function() proxyMeta.__index = globalView end) end)
+else
+  _G.LibQuestieDB = globalView
+end
 
 return LibQuestieDB

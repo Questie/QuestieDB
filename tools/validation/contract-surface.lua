@@ -6,7 +6,9 @@
 -- Rules:
 --   * A new contract appends entries with `since` set to that contract.
 --   * Never edit or delete a promised entry. To drop one, set `removedIn` to the first
---     contract without it, and raise config.minSupportedContract to at least that contract.
+--     contract without it, and either raise config.minSupportedContract to at least that
+--     contract or list the name in deprecations.lua, whose stub keeps it answering for older
+--     consumers (docs/api.md "Deprecated contracts").
 --   * The `since = 1` baseline was recorded at contract 4; earlier history is not split out.
 --   * `expansions` limits a promise to some expansions; leave it out for a name all of them provide.
 --   * `Name(Argument)` in a path stands for the result of calling that function with one string.
@@ -126,5 +128,10 @@ add(5, "table", {
   "LibQuestieDB.Support.Get(PetFood).foodTypesByFamily",
   "LibQuestieDB.Support.Get(PetFood).foodTypesByName",
 }, { Classic = true, TBC = true, Wotlk = true, Forever = true })
+
+-- GetLibQuestieDB is how consumers reach QuestieDB; contracts below the planned floor still pass,
+-- with a warning to the player.
+add(6, "function", { "GetLibQuestieDB" })
+add(6, "number", { "LibQuestieDB.plannedMinSupportedContract" })
 
 return entries

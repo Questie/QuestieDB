@@ -76,6 +76,8 @@ function fixture.load(mode, entities, metadata)
     assert(loadfile(config.runtimeFiles.bakedReader))("QuestieDB", db)
   end
   assert(loadfile("src/l10n/overlay.lua"))("QuestieDB", db)
+  assert(loadfile("deprecations.lua"))("QuestieDB", db)
+  assert(loadfile("src/deprecation.lua"))("QuestieDB", db)
   assert(loadfile("src/api.lua"))("QuestieDB", db)
   return db
 end

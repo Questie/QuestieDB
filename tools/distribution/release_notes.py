@@ -186,6 +186,7 @@ def render(
     commit: str,
     minimum_contract: int,
     contract: int,
+    planned_minimum_contract: int,
     files: list[str],
     changes: str,
     repository_url: str,
@@ -269,7 +270,14 @@ def render(
         "<details>\n<summary>Build details and checksums</summary>\n\n"
         f"- Addon version: `{version}`\n"
         f"- Producing commit: {producer}\n"
-        f"- Supported API contracts: `{minimum_contract}` to `{contract}`\n\n"
+        f"- Supported API contracts: `{minimum_contract}` to `{contract}`\n"
+        + (
+            f"- Deprecated API contracts: below `{planned_minimum_contract}`; an upcoming release "
+            "stops supporting them\n"
+            if planned_minimum_contract > minimum_contract
+            else ""
+        )
+        + "\n"
         "The attached `release.json` records full commit hashes and each ZIP's SHA-256 checksum. "
         "Compare your download's hash with its entry before installing:\n\n"
         "```sh\nsha256sum QuestieDB-*.zip       # Linux\n"

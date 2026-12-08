@@ -59,7 +59,14 @@ lua-language-server --check=src/types --checklevel=Warning --check_format=pretty
 `tools/validation/contract-surface.lua` lists the public names each consumer contract promises;
 the `contract-surface` suite fails when a supported contract's name is missing. When bumping
 `contractVersion`, append the new names with `since` set to the new contract. Never delete or
-edit a promised entry: to drop one, set `removedIn` and raise `minSupportedContract` past it.
+edit a promised entry: to drop one, set `removedIn`, then either raise `minSupportedContract` past
+it or list it in `deprecations.lua` (below).
+
+Deprecating or removing a public name goes through [`deprecations.lua`](./deprecations.lua) at the
+repository root. Consumers asking `GetLibQuestieDB` for an older contract then get a view that
+warns the player to update the addon and, after removal, answers the entry's fallback instead of
+crashing. The file's header lists the steps; `src/deprecation.lua` applies them; ADR 0017
+(`docs/adr/0017-consumer-contracts-and-deprecation.md`) records why it works this way.
 
 ## Agent skills
 

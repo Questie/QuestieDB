@@ -41,6 +41,17 @@ Start at **[`docs/api.md`](docs/api.md)**. It is written so a third-party addon 
 source reading. Release zips also include LuaLS declarations under `QuestieDB/Types`; point the
 consumer's `workspace.library` at that folder for completion and diagnostics.
 
+Get QuestieDB by asking for the contract your addon was written against, with your addon's name:
+
+```lua
+local addonName = ...
+local LibQuestieDB, message = GetLibQuestieDB(6, addonName)  -- nil and a message when unsupported
+```
+
+Names QuestieDB deprecates or removes are listed in [`deprecations.lua`](deprecations.lua). An
+addon using one keeps working, and the player is told to update it;
+[ADR 0017](docs/adr/0017-consumer-contracts-and-deprecation.md) explains how.
+
 ```lua
 QuestDB.name(2)                                  --> "Sharptalon's Claw"
 QuestDB.Get(2, "requiredLevel")                  --> 20
@@ -500,6 +511,7 @@ such as quest availability blacklists and content-phase selection, stays in Ques
 ```text
 QuestieDB.toc            base TOC — source mode (committed)
 QuestieDB_<Flavor>.toc   generated Baked TOCs for all six flavors (gitignored)
+deprecations.lua         public names that are deprecated or removed, and their fallbacks
 
 src/
   config.lua              flavors, entity types, file lists, l10n block contract
@@ -547,6 +559,7 @@ lists; Baked mode also exposes scalar rows and table producers for its cache fas
 | [`CONTEXT.md`](CONTEXT.md) | vocabulary |
 | [`docs/adr/`](docs/adr/) | decision records |
 | [`ADR 0016`](docs/adr/0016-table-correction-operations.md) | why table Corrections use shape-aware add/remove operations |
+| [`ADR 0017`](docs/adr/0017-consumer-contracts-and-deprecation.md) | how consumers ask for a contract, and how names are deprecated and removed without breaking them |
 | [`docs/adr/0005-element-level-nil-semantics.md`](docs/adr/0005-element-level-nil-semantics.md) | never-nil structures and element-level nil→0, which amend the storage contract |
 | [`docs/adr/0014-owned-data-after-migration.md`](docs/adr/0014-owned-data-after-migration.md) | migration checkpoint and owned-data workflow |
 | [`PROVENANCE.md`](PROVENANCE.md) | source references and prototype lineage |

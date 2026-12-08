@@ -2,8 +2,12 @@
 
 Everything a consumer needs, without reading the source.
 
-QuestieDB publishes a single global, `LibQuestieDB`, plus the shorthand Entity globals
-`QuestDB`, `NpcDB`, `ItemDB` and `ObjectDB`. Declare a hard dependency:
+Get QuestieDB by calling the global `GetLibQuestieDB` with the contract your addon was written
+against and your addon's name (see [Contract version](#contract-version)). QuestieDB also
+publishes the global `LibQuestieDB`, which is going away (see
+[The LibQuestieDB global](#the-libquestiedb-global)), and the shorthand Entity globals
+`QuestDB`, `NpcDB`, `ItemDB` and `ObjectDB` for `/dump`. Declare a hard
+dependency:
 
 ```toc
 ## Dependencies: QuestieDB
@@ -885,15 +889,28 @@ indicator as a fallback, but a consumer's own settings panel or map is the bette
 
 ## Contract version
 
-Independent release cycles make skew inevitable.
+Independent release cycles make skew inevitable. Ask for the contract your addon was written
+against, with your addon's name:
 
 ```lua
-local ok, message = LibQuestieDB.RequireContract(1)
-if not ok then
-    print(message)
+local addonName = ...
+local LibQuestieDB, message = GetLibQuestieDB and GetLibQuestieDB(6, addonName)
+if not LibQuestieDB then
+    print(message or "Update QuestieDB")
     return
 end
 ```
+
+`GetLibQuestieDB(contract, addonName)` returns the library, or nil and a message when this
+release doesn't support the contract. The name is required, and raises an error when missing;
+QuestieDB uses it to tell the player which addon to update (see
+[Deprecated contracts](#deprecated-contracts)). Contract 6 adds it; releases before have no
+`GetLibQuestieDB`, so a missing function means QuestieDB is outdated.
+
+Consumers released before `GetLibQuestieDB` read the `LibQuestieDB` global and call
+`LibQuestieDB.RequireContract(contract)`, which answers the same way without returning the
+library. It takes the addon name as an optional second argument; without it, QuestieDB reads
+the name from the stack, which can fail for long file paths.
 
 `LibQuestieDB.contractVersion` and `LibQuestieDB.minSupportedContract` expose the current
 contract and oldest supported consumer contract directly. Both are positive integers;
@@ -916,14 +933,107 @@ provider fails the version check before the lookup.
 Contract 5 adds `Support.Get("PetFood")` on Vanilla, TBC, Wrath and Forever. Contracts 1 to 4 remain
 supported.
 
+Contract 6 adds the global `GetLibQuestieDB` and `LibQuestieDB.plannedMinSupportedContract`.
+Contracts 1 to 5 remain supported.
+
 The check is a **range**: `RequireContract(v)` passes for any
 `minSupportedContract <= v <= contractVersion`, so a consumer built against an older
 contract keeps working across additive releases. Requirements must be positive integers;
 fractional numbers, numeric strings, missing values, NaN, and infinity are rejected.
 The floor rises only when a breaking change genuinely abandons older consumers.
 
-Published `release.json` manifests include `questiedb.version`, `questiedb.contractVersion`, and
-`questiedb.minSupportedContract`. `version` is the actual packaged TOC version, including the
+### Deprecated contracts
+
+[ADR 0017](adr/0017-consumer-contracts-and-deprecation.md) records why the system below works the
+way it does.
+
+Before a release raises `minSupportedContract`, an earlier release announces it by setting
+`plannedMinSupportedContract` in `src/config.lua` to the new floor. A consumer that requests a
+contract below it still passes `RequireContract`, but QuestieDB tells the player to update that
+addon:
+
+> QuestieDB: Questie uses QuestieDB contract 5, which an upcoming QuestieDB release no longer
+> supports. Update Questie to keep it working.
+
+- QuestieDB prints the message itself, so consumers released before this mechanism existed are covered too.
+- The addon is named by the name passed to `GetLibQuestieDB` or `RequireContract`. Without one,
+  QuestieDB reads it from the caller's stack: the first addon in the file paths other than
+  QuestieDB and Blizzard's own `Blizzard_*` addons. When the stack names none, the message says "An addon" instead.
+- Each addon is warned once per session, 20 seconds after `PLAYER_LOGIN`, so the message isn't
+  lost while a slow client loads. An addon loaded after login is warned with the next pending
+  warning, or 20 seconds after its request when none is pending.
+- `plannedMinSupportedContract` equals `minSupportedContract` when no removal is planned; then
+  nothing is printed. It must lie between `minSupportedContract` and `contractVersion`.
+
+A consumer that wants its own message can compare its contract with
+`LibQuestieDB.plannedMinSupportedContract` (contract 6).
+
+### Deprecated and removed names
+
+Every deprecated or removed public name is listed in
+[`deprecations.lua`](../deprecations.lua) at the repository root. A consumer gets, from
+`GetLibQuestieDB`:
+
+- **the library itself** when nothing it may use was deprecated or removed since its contract.
+  This is the normal case and costs nothing;
+- **a view of the library** otherwise. The view shares every table with the library except those
+  on the path to a changed name. There, a wrapper tells the player to update the addon (named
+  by the `addonName` passed in) and keeps answering:
+  - a deprecated name still works as before;
+  - a removed name answers the entry's `fallback` instead of crashing the addon. Removed
+    functions stay callable, and removed fields answer through `Get`, `GetAll`, `GetRaw`,
+    `GetByIndex` and their accessor.
+
+A name removed in contract N is only served to consumers asking for a contract below N;
+consumers of N and later never see it. Each view is built once per contract and addon. Writes
+to a view reach the library, and values added to the library later show through.
+
+The warning reads, for example:
+
+> QuestieDB: Questie uses LibQuestieDB.Quest.disabledByQuest, which an upcoming QuestieDB
+> release removes. Update Questie to keep it working.
+
+### The LibQuestieDB global
+
+The `LibQuestieDB` global is going away; `GetLibQuestieDB` replaces it. Consumers that read the
+global were written against contract 5 or older, so the global serves the contract 5 view.
+
+While `config.deprecateLibQuestieDBGlobal` is on, which it is from contract 6, the global is a
+proxy, and QuestieDB tells the player to update each addon that reads it:
+
+> QuestieDB: Questie reads QuestieDB through the LibQuestieDB global, which an upcoming
+> QuestieDB release removes. Update Questie to keep it working.
+
+Questie ships with QuestieDB and moved to `GetLibQuestieDB` in the same release, so the warning
+only reaches addons that have an update to install. A later release removes the global.
+
+The proxy reads the stack to name the reading addon only while addons load and log in, which is
+when consumers bind the global; that includes other addons' `PLAYER_LOGIN` handlers, such as
+AceAddon's `OnEnable`. From the frame after `PLAYER_LOGIN` it only forwards, so a load-on-demand
+addon that reads the global later isn't named: a lookup such as `LibQuestieDB.Quest` costs about
+twice a plain one, and `LibQuestieDB.Quest.Get` is the real function, so bound functions cost
+nothing extra. Reads that name no addon, such as Blizzard's `/dump`, aren't warned about. Lua 5.1
+has no `__pairs`, so `pairs(LibQuestieDB)` sees nothing through the proxy, and the global doesn't
+equal the table `GetLibQuestieDB` returns.
+
+### Removing something from the contract
+
+Replacing a name, with the replacement arriving in contract N:
+
+1. Contract N adds the replacement. `deprecations.lua` lists the old name with
+   `deprecatedIn = N`, and `plannedMinSupportedContract` becomes N. Consumers below N, and any
+   consumer still using the old name, are warned.
+2. Leave that out for a few releases.
+3. Contract N + 1 removes the old name (`removedIn = N + 1` in `deprecations.lua` and in
+   `tools/validation/contract-surface.lua`) and raises `minSupportedContract` to N. A consumer
+   that moved to the replacement during step 2 keeps working without another release.
+
+Removing a name without a replacement works the same way, with a `fallback` that older consumers
+can live with. The stub keeps the name answering for them, so the floor doesn't have to rise.
+
+Published `release.json` manifests include `questiedb.version`, `questiedb.contractVersion`,
+`questiedb.minSupportedContract`, and `questiedb.plannedMinSupportedContract`; the release notes
+list deprecated contracts when the planned floor is above the current one. `version` is the actual packaged TOC version, including the
 `-dev.<commit>` suffix for previews. Packaging verifies that all selected flavors agree
 on their version and that their contract matches the shipped runtime configuration.
 Consumers selecting published releases must check the complete supported range, not

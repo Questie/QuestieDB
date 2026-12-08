@@ -65,6 +65,8 @@ return function(check, equal)
         end
       end
       assert(loadfile("src/l10n/overlay.lua"))("QuestieDB", db)
+      assert(loadfile("deprecations.lua"))("QuestieDB", db)
+      assert(loadfile("src/deprecation.lua"))("QuestieDB", db)
       assert(loadfile("src/api.lua"))("QuestieDB", db)
       local l10n, quest = db.l10n, db.Quest
       local label = mode .. ": "

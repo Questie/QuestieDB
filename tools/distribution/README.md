@@ -27,7 +27,8 @@ composition rules. The details below describe QuestieDB's packaging.
   interface version in its packaged TOCs. Per-flavor ZIPs list only their own declarations;
   the combined ZIP lists all included flavors. Interface values are integers, not strings.
 - `questiedb` contains the entire provider manifest: `repository`, `producerCommit`,
-  `version`, `contractVersion`, `minSupportedContract`, `builtAt`, `nolib`, `artifacts`, and
+  `version`, `contractVersion`, `minSupportedContract`, `plannedMinSupportedContract`, `builtAt`,
+  `nolib`, `artifacts`, and
   `changelog`. All fields are wrapped unchanged, including additional fields rather than a
   fixed subset.
 
