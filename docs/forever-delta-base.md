@@ -195,9 +195,11 @@ the current composed data.
 5. Run the correction audit, correction/import/native-selection suites, full Forever Generation
    with localization, alias byte comparison, Verification, Equivalence and its Self-proof,
    Forever artifact tests, Baked import witnesses and all gameplay validators
-   with their Self-check. Use the exact commands in the validation report. Continue independent
-   checks after failures, recording logs, exit codes and timings. Never update gameplay baselines
-   to hide findings or bypass localization or Self-proofs.
+   with their Self-check. Use the exact commands in the validation report, except its
+   `07-reconstruct` step: `reconstruct.lua` was removed, and Verification now covers its
+   localization check. Continue independent checks after failures, recording logs, exit codes
+   and timings. Never update gameplay baselines to hide findings or bypass localization or
+   Self-proofs.
    For a formatting-only refresh, complete decoded equality against both the prior standalone
    providers and prior working import, unchanged report data/policy, correction audit, Source
    suites and gameplay Self-checks may reuse the prior full artifact gates. Record that scope
