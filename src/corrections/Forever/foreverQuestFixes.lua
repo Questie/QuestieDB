@@ -5299,6 +5299,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 94843,
         },
         [94843] = { -- From Seed to Sprout
+            [questKeys.objectives] = {nil,{{621767}}},
             [questKeys.preQuestSingle] = {94842},
         },
         [94857] = { -- If a Tree Falls, and No One Hears...
