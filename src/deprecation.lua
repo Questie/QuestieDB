@@ -214,10 +214,18 @@ for index, entry in ipairs(entries) do
     problem = "deprecatedIn must be a positive integer"
   elseif entry.removedIn ~= nil and (not isContract(entry.removedIn) or entry.removedIn <= entry.deprecatedIn) then
     problem = "removedIn must be a positive integer above deprecatedIn"
-  elseif entry.field and not entry.name:match("^[%a_][%w_]*%.[%a_][%w_]*$") then
-    problem = "a field is named Entity.field"
   end
   if problem then error(("QuestieDB: deprecations.lua entry %d: %s"):format(index, problem), 0) end
+end
+
+---Whether a name in deprecations.lua is an entity field, such as "Quest.disabledByQuest": a
+---lowercase name directly below Quest, Npc, Item or Object. Fields are lowercase and entity
+---methods uppercase (the contract-surface suite checks it), so a removed field is still known.
+---@param name string
+function deprecation.IsEntityField(name)
+  local entityName, fieldName = name:match("^([%a_][%w_]*)%.([%a_][%w_]*)$")
+  local meta = entityName and LibQuestieDB.Meta and LibQuestieDB.Meta[entityName]
+  return type(meta) == "table" and type(meta.keys) == "table" and fieldName:match("^%l") ~= nil
 end
 
 ---The entries a consumer of `contract` should be warned about: deprecated by this release, and
@@ -286,14 +294,15 @@ local function buildView(contract, addonName)
   for _, entry in ipairs(applicable) do
     local parts = split(entry.name)
     local leaf = parts[#parts]
+    local field = deprecation.IsEntityField(entry.name)
     local parent, libraryParent = layerAt(parts, #parts - 1)
     if parent then
       local real = libraryParent[leaf]
-      if entry.field then
+      if field then
         fieldsByEntity[parts[1]] = fieldsByEntity[parts[1]] or {}
         fieldsByEntity[parts[1]][leaf] = entry
       end
-      if type(real) == "function" or (real == nil and (entry.field or entry.callable)) then
+      if type(real) == "function" or (real == nil and (field or entry.callable)) then
         -- Field accessors and functions keep working, then answer the fallback once removed.
         rawset(parent, leaf, function(...)
           warnAbout(entry)

@@ -97,6 +97,14 @@ answering:
   `GetAll`, `GetRaw` and `GetByIndex`, by name and by index. The addon already behaves
   differently, so its warning says updating fixes it rather than keeps it working.
 
+An entry doesn't say whether its name is a field: a lowercase name directly below Quest, Npc,
+Item or Object is one, since fields are lowercase and entity methods uppercase. That still holds
+once a field is removed, when nothing else in the library would tell. A removed function
+elsewhere can't be told apart from a removed value, so its entry says `callable = true`. The
+`contract-surface` suite checks both: the naming rule, and that `callable` is set exactly on
+functions that aren't fields. A forgotten flag fails the suite rather than crashing an addon
+after the removal.
+
 An entry applies to a consumer of contract `c` when this release deprecates it and `c` is below
 its `removedIn`. A name deprecated but not removed therefore wraps the latest contract too: a
 consumer written for the latest contract that still uses it should hear about it. Views are built

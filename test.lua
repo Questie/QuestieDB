@@ -3290,7 +3290,7 @@ suite("deprecation-views", "shared", function()
 
     -- Names removed before contract 6: only consumers of older contracts get a view.
     local GetLibQuestieDB = reload({
-      { name = "Quest.oldField", deprecatedIn = 4, removedIn = 6, field = true, fallback = 0 },
+      { name = "Quest.oldField", deprecatedIn = 4, removedIn = 6, fallback = 0 },
       { name = "OldFunction", deprecatedIn = 3, removedIn = 5, callable = true, fallback = "stub" },
     })
     check(GetLibQuestieDB(6, "Latest") == Lib, "a consumer of the latest contract gets the library itself")
@@ -3332,7 +3332,7 @@ suite("deprecation-views", "shared", function()
 
     -- Names deprecated by contract 6 and still present: every consumer may use them.
     GetLibQuestieDB = reload({
-      { name = "Quest.questLevel", deprecatedIn = 6, field = true },
+      { name = "Quest.questLevel", deprecatedIn = 6 },
       { name = "Enum.factionIDs", deprecatedIn = 6 },
     })
     local fresh = GetLibQuestieDB(6, "Fresh")
@@ -3410,32 +3410,108 @@ local function contractSurfaceProblems(entries, contract, minimum, root, expansi
   return problems
 end
 
+---Report deprecations.lua entries that no contract promised before deprecating them, and entries
+---whose stub would be the wrong kind once removed: a function needs `callable = true` unless it
+---is an entity field, and nothing else may have it.
+---@param deprecations table[] Entries in deprecations.lua's format.
+---@param surface table[] Entries from tools/validation/contract-surface.lua.
+---@param isEntityField fun(name: string): boolean QuestieDB's own test for an entity field.
+---@return string[] problems
+local function deprecationProblems(deprecations, surface, isEntityField)
+  local promised = {}
+  for _, entry in ipairs(surface) do promised[entry.path] = entry end
+  local problems = {}
+  for _, entry in ipairs(deprecations) do
+    local surfaceEntry = promised["LibQuestieDB." .. entry.name]
+    if not surfaceEntry or surfaceEntry.since >= entry.deprecatedIn then
+      problems[#problems + 1] = entry.name .. " was not promised before contract " .. entry.deprecatedIn
+    elseif surfaceEntry.kind == "function" and not isEntityField(entry.name) and not entry.callable then
+      problems[#problems + 1] = entry.name .. " is a function: add callable = true"
+    elseif surfaceEntry.kind ~= "function" and entry.callable then
+      problems[#problems + 1] = entry.name .. " is a " .. surfaceEntry.kind .. ": remove callable"
+    end
+  end
+  return problems
+end
+
+---Report promised entity members named against the rule deprecations.lua relies on to tell a
+---field from a method: fields lowercase, methods uppercase.
+---@param surface table[] Entries from tools/validation/contract-surface.lua.
+---@param meta table LibQuestieDB.Meta, whose entities have a `keys` table of their fields.
+---@return string[] problems
+local function misnamedEntityMembers(surface, meta)
+  local problems = {}
+  for _, entry in ipairs(surface) do
+    local entityName, member = entry.path:match("^LibQuestieDB%.([%a_][%w_]*)%.([%a_][%w_]*)$")
+    local keys = entityName and type(meta[entityName]) == "table" and meta[entityName].keys
+    if keys and entry.removedIn == nil and (member:match("^%l") ~= nil) ~= (keys[member] ~= nil) then
+      problems[#problems + 1] = entry.path
+    end
+  end
+  for entityName, entityMeta in pairs(meta) do
+    for key in pairs(type(entityMeta) == "table" and type(entityMeta.keys) == "table" and entityMeta.keys or {}) do
+      if type(key) == "string" and not key:match("^%l") then problems[#problems + 1] = entityName .. "." .. key end
+    end
+  end
+  table.sort(problems)
+  return problems
+end
+
 suite("contract-surface", "shared", function()
   local entries = dofile("tools/validation/contract-surface.lua")
-
-  -- deprecations.lua may only list names a contract promised, from before they were deprecated.
-  local promisedSince = {}
-  for _, entry in ipairs(entries) do promisedSince[entry.path] = entry.since end
-  local listed = {}
-  assert(loadfile("deprecations.lua"))(config.addonName, listed)
-  local unpromised = {}
-  for _, entry in ipairs(listed.deprecations) do
-    local since = promisedSince["LibQuestieDB." .. entry.name]
-    if not since or since >= entry.deprecatedIn then unpromised[#unpromised + 1] = entry.name end
-  end
-  equal(unpromised, {}, "deprecations.lua lists only names a contract promised before deprecating them")
   for _, entry in ipairs(entries) do
     for expansion in pairs(entry.expansions or {}) do
       check(client.projectIds[expansion] ~= nil, entry.path .. " is limited to a known expansion: " .. expansion)
     end
   end
+  local loaded
   for expansion in pairs(client.projectIds) do
     client.reset()
     client.install({ expansion = expansion })
-    local loaded = emulator.loadAddon(config.addonName .. ".toc", config.addonName)
+    loaded = emulator.loadAddon(config.addonName .. ".toc", config.addonName)
     equal(contractSurfaceProblems(entries, loaded.contractVersion, loaded.minSupportedContract, _G, expansion), {},
       expansion .. " provides every name its supported contracts promise")
+    equal(misnamedEntityMembers(entries, loaded.Meta), {},
+      expansion .. ": entity fields are lowercase and entity methods uppercase")
   end
+
+  -- deprecations.lua may only list names a contract promised before deprecating them, and marks
+  -- `callable` exactly on functions that aren't entity fields. Its commented examples get copied,
+  -- so they must hold too.
+  local isEntityField = loaded.deprecation.IsEntityField
+  local listed = {}
+  assert(loadfile("deprecations.lua"))(config.addonName, listed)
+  equal(deprecationProblems(listed.deprecations, entries, isEntityField), {}, "deprecations.lua entries are valid")
+  local examples = {}
+  for line in io.lines("deprecations.lua") do
+    local example = line:match("^%s*%-%-%s*(%{ name = .-%}),?%s*$")
+    if example then examples[#examples + 1] = assert(loadstring("return " .. example))() end
+  end
+  check(#examples > 0, "deprecations.lua has commented examples")
+  equal(deprecationProblems(examples, entries, isEntityField), {}, "deprecations.lua's commented examples are valid")
+
+  local surface = {
+    { path = "LibQuestieDB.Quest.name", kind = "function", since = 1 },
+    { path = "LibQuestieDB.RequireContract", kind = "function", since = 1 },
+    { path = "LibQuestieDB.Enum", kind = "table", since = 1 },
+  }
+  equal(deprecationProblems({
+    { name = "Quest.name", deprecatedIn = 6, removedIn = 7 },
+    { name = "RequireContract", deprecatedIn = 6, callable = true },
+    { name = "Enum", deprecatedIn = 6 },
+  }, surface, isEntityField), {}, "a field needs no flag, a function has callable, and a table has none")
+  equal(deprecationProblems({ { name = "RequireContract", deprecatedIn = 6 } }, surface, isEntityField),
+    { "RequireContract is a function: add callable = true" }, "a function without callable fails")
+  equal(deprecationProblems({ { name = "Enum", deprecatedIn = 6, callable = true } }, surface, isEntityField),
+    { "Enum is a table: remove callable" }, "a table with callable fails")
+  equal(#deprecationProblems({ { name = "Unpromised", deprecatedIn = 6 }, { name = "Quest.name", deprecatedIn = 1 } },
+    surface, isEntityField), 2, "a name no contract promised before its deprecation fails")
+  local meta = { Quest = { keys = { name = 1, Level = 2 } } }
+  equal(misnamedEntityMembers({
+    { path = "LibQuestieDB.Quest.name", kind = "function", since = 1 },
+    { path = "LibQuestieDB.Quest.lookup", kind = "function", since = 1 },
+    { path = "LibQuestieDB.Quest.Get", kind = "function", since = 1 },
+  }, meta), { "LibQuestieDB.Quest.lookup", "Quest.Level" }, "an uppercase field and a lowercase method fail")
 
   -- Negative controls: the check must notice removals, kind changes, and premature drops.
   local root = { Lib = { Get = function() end, Enum = { npcFlags = {} } } }
