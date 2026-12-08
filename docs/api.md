@@ -902,7 +902,9 @@ end
 ```
 
 `GetLibQuestieDB(contract, addonName)` returns the library, or nil and a message when this
-release doesn't support the contract. The name is required, and raises an error when missing;
+release doesn't support the contract. QuestieDB also prints the refusal for the player, naming
+what to update, so a consumer only needs to stop loading; printing the message as well shows the
+player both. The name is required, and raises an error when missing;
 QuestieDB uses it to tell the player which addon to update (see
 [Deprecated contracts](#deprecated-contracts)). Contract 6 adds it; releases before have no
 `GetLibQuestieDB`, so a missing function means QuestieDB is outdated.
@@ -953,16 +955,21 @@ Before a release raises `minSupportedContract`, an earlier release announces it 
 contract below it still passes `RequireContract`, but QuestieDB tells the player to update that
 addon:
 
-> QuestieDB: Questie uses QuestieDB contract 5, which an upcoming QuestieDB release no longer
-> supports. Update Questie to keep it working.
+> Questie: this version uses QuestieDB contract 5, which an upcoming QuestieDB release no longer
+> supports. To keep it working, update Questie. If that doesn't help, tell its author.
 
-- QuestieDB prints the message itself, so consumers released before this mechanism existed are covered too.
+- QuestieDB prints the message itself, so consumers released before this mechanism existed are
+  covered too. It starts with the addon's name, since the fix is in that addon.
 - The addon is named by the name passed to `GetLibQuestieDB` or `RequireContract`. Without one,
-  QuestieDB reads it from the caller's stack: the first addon in the file paths other than
-  QuestieDB and Blizzard's own `Blizzard_*` addons. When the stack names none, the message says "An addon" instead.
-- Each addon is warned once per session, 20 seconds after `PLAYER_LOGIN`, so the message isn't
-  lost while a slow client loads. An addon loaded after login is warned with the next pending
-  warning, or 20 seconds after its request when none is pending.
+  QuestieDB reads it from the stack: the file of the code that called QuestieDB, past C functions
+  such as `pcall`. When that caller isn't code from an addon's file, or is Blizzard's own, the
+  message starts with "QuestieDB: An addon" instead.
+- An addon gets one line per reason, each once per session: a refused contract, a deprecated
+  contract, reading the global, and each deprecated or removed name it uses. A refused contract
+  prints first, then removed names. A refusal for an addon newer than QuestieDB starts with
+  "QuestieDB:" and says to update QuestieDB. The lines come 20 seconds after `PLAYER_LOGIN`, so
+  they aren't lost while a slow client loads. An addon loaded after login is warned with the next
+  pending warning, or 20 seconds after its request when none is pending.
 - `plannedMinSupportedContract` equals `minSupportedContract` when no removal is planned; then
   nothing is printed. It must lie between `minSupportedContract` and `contractVersion`.
 
@@ -991,8 +998,11 @@ to a view reach the library, and values added to the library later show through.
 
 The warning reads, for example:
 
-> QuestieDB: Questie uses LibQuestieDB.Quest.disabledByQuest, which an upcoming QuestieDB
-> release removes. Update Questie to keep it working.
+> Questie: this version uses LibQuestieDB.Quest.disabledByQuest, which an upcoming QuestieDB
+> release removes. To keep it working, update Questie. If that doesn't help, tell its author.
+
+Once the name is removed, it ends "which QuestieDB removed. To fix it, update Questie. If that
+doesn't help, tell its author."
 
 ### The LibQuestieDB global
 
@@ -1002,8 +1012,9 @@ global were written against contract 5 or older, so the global serves the contra
 While `config.deprecateLibQuestieDBGlobal` is on, which it is from contract 6, the global is a
 proxy, and QuestieDB tells the player to update each addon that reads it:
 
-> QuestieDB: Questie reads QuestieDB through the LibQuestieDB global, which an upcoming
-> QuestieDB release removes. Update Questie to keep it working.
+> Questie: this version reads QuestieDB through the LibQuestieDB global, which an upcoming
+> QuestieDB release removes. To keep it working, update Questie. If that doesn't help, tell its
+> author.
 
 Questie ships with QuestieDB and moved to `GetLibQuestieDB` in the same release, so the warning
 only reaches addons that have an update to install. A later release removes the global.
@@ -1014,8 +1025,9 @@ AceAddon's `OnEnable`. From the frame after `PLAYER_LOGIN` it only forwards, so 
 addon that reads the global later isn't named: a lookup such as `LibQuestieDB.Quest` costs about
 twice a plain one, and `LibQuestieDB.Quest.Get` is the real function, so bound functions cost
 nothing extra. Reads that name no addon, such as Blizzard's `/dump`, aren't warned about, and
-neither are addons that asked `GetLibQuestieDB` by name: such an addon reads the global only to
-finish loading after its contract was refused, and its own message says which side to update. Lua 5.1
+neither are addons `GetLibQuestieDB` refused for asking a contract newer than QuestieDB: such an
+addon may read the global only to finish loading, and its own message says to update QuestieDB.
+An addon that got the library from `GetLibQuestieDB` and still reads the global is warned. Lua 5.1
 has no `__pairs`, so `pairs(LibQuestieDB)` sees nothing through the proxy, and the global doesn't
 equal the table `GetLibQuestieDB` returns.
 

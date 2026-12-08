@@ -10,7 +10,7 @@
 -- of crashing the addon. A consumer with nothing to warn about gets the library itself, at full
 -- speed.
 
-local _, LibQuestieDB = ...
+local ADDON_NAME, LibQuestieDB = ...
 
 local deprecation = {}
 
@@ -21,8 +21,8 @@ local deprecation = {}
 --- Seconds after PLAYER_LOGIN before warning, so the message isn't lost on a slow login.
 local WARNING_DELAY = 20
 
-local pendingWarnings = {} -- addon name -> { contract = oldest deprecated contract?, text = first reason? }
-local warnedAddons = {} -- addon name -> true once warned this session
+local pendingWarnings = {} -- addon name -> reason key -> reason, until printed
+local warnedReasons = {} -- addon name -> reason key -> true once printed this session
 local warningScheduled = false
 local loggedIn = false -- Set by our own PLAYER_LOGIN handler, so later handlers don't wait again.
 local loginCallbacks
@@ -48,53 +48,154 @@ function deprecation.WhenLoggedIn(callback)
   loginCallbacks[#loginCallbacks + 1] = callback
 end
 
----The addon whose code called into QuestieDB: the first addon other than QuestieDB and
----Blizzard's own in the stack's file paths, such as `Interface/AddOns/Questie/Modules/X.lua`.
----Several frames are read, so a consumer calling through pcall or a helper is still found.
----Only files carry an addon path: code from an inline XML handler or `loadstring` names none,
----and a path that `loadstring` code mentions reads as one (docs/debugstack.md).
----@return string addonName Empty when the stack names no other addon.
+--- Stack levels searched for the caller. QuestieDB's own frames, C functions and tail calls
+--- come first, a handful at most; a tail-recursive loop leaves one level per lost call.
+local CALLER_SEARCH_LEVELS = 20
+
+---The addon whose code called into QuestieDB. The stack is read one frame at a time, past
+---QuestieDB's own frames, C functions such as pcall, and frames lost to tail calls. The first
+---frame after those is the caller, and it names an addon when it runs code from one of that
+---addon's files, printed as `[Interface/AddOns/<Name>/…]`. Frames below the caller aren't read,
+---since they belong to whoever called it (docs/debugstack.md). A caller that tail-called into
+---QuestieDB has left the stack, so the frame below it, its own caller, is named instead.
+---@return string addonName Empty when the caller is Blizzard's code or code outside any addon's
+---files, such as an inline XML handler or `loadstring` code, or when the stack ends first.
 function deprecation.RequestingAddon()
   if type(debugstack) ~= "function" then return "" end
-  local stack = debugstack(2, 6, 0) or ""
-  for addonName in stack:gmatch("[Aa][Dd][Dd][Oo][Nn][Ss][/\\]([^/\\]+)[/\\]") do
-    if addonName ~= LibQuestieDB.addonName and addonName:sub(1, 9) ~= "Blizzard_" then return addonName end
+  for level = 2, CALLER_SEARCH_LEVELS + 1 do -- Level 2 is the function that called this one.
+    local frame = debugstack(level, 1, 0)
+    if not frame or frame == "" then return "" end
+    local addonName = frame:match("^%[Interface/AddOns/([^/]+)/")
+    local passedOver = addonName == ADDON_NAME or frame:find("^%[C%]") or frame:find("^%[tail call%]")
+    if not passedOver then
+      if addonName and addonName:sub(1, 9) ~= "Blizzard_" then return addonName end
+      return ""
+    end
   end
   return ""
 end
 
+-- Chat colours: the addon to update, what it uses, and a name QuestieDB already removed.
+local ADDON_COLOR, SUBJECT_COLOR, REMOVED_COLOR = "ff8000", "ffd100", "ff2020"
+local function paint(color, text) return ("|cff%s%s|r"):format(color, text) end
+
+--- An addon's lines print most urgent first: a refused contract stops it, and a removed name
+--- already changes how it behaves.
+local RANK_REFUSED, RANK_REMOVED, RANK_CONTRACT, RANK_DEPRECATED, RANK_GLOBAL = 1, 2, 3, 4, 5
+
+---What the addon does, and what updating it achieves.
+---@return string what
+---@return string outcome
+local function describe(reason)
+  if reason.refused then
+    return ("uses %s, which %s"):format(paint(SUBJECT_COLOR, "QuestieDB contract " .. reason.contract),
+      paint(REMOVED_COLOR, "QuestieDB no longer supports")), "fix it"
+  elseif reason.contract then
+    return ("uses %s, which an upcoming QuestieDB release no longer supports")
+      :format(paint(SUBJECT_COLOR, "QuestieDB contract " .. reason.contract)), "keep it working"
+  elseif reason.global then
+    return ("reads QuestieDB through the %s, which an upcoming QuestieDB release removes")
+      :format(paint(SUBJECT_COLOR, "LibQuestieDB global")), "keep it working"
+  elseif reason.removed then
+    return ("uses %s, which %s"):format(paint(SUBJECT_COLOR, "LibQuestieDB." .. reason.name),
+      paint(REMOVED_COLOR, "QuestieDB removed")), "fix it"
+  end
+  return ("uses %s, which an upcoming QuestieDB release removes")
+    :format(paint(SUBJECT_COLOR, "LibQuestieDB." .. reason.name)), "keep it working"
+end
+
+-- A line starts with the addon's name: the fix is in that addon, and players report a chat line
+-- to the name it starts with. The sentence still names QuestieDB, so the addon's author can tell
+-- where it comes from. When updating doesn't help, often because no update exists yet, the
+-- player is asked to tell the author.
+local function message(addonName, reason)
+  if reason.newer then
+    -- The addon is newer than QuestieDB, so QuestieDB is what to update and starts the line.
+    return ("%s %s needs %s, which this version doesn't support yet. To use %s, update %s.")
+      :format(paint(ADDON_COLOR, "QuestieDB:"), addonName ~= "" and addonName or "An addon",
+        paint(SUBJECT_COLOR, "QuestieDB contract " .. reason.contract), addonName ~= "" and addonName or "it",
+        paint(ADDON_COLOR, "QuestieDB"))
+  end
+  local what, outcome = describe(reason)
+  if addonName == "" then
+    return ("%s An addon %s. To %s, update your addons. If that doesn't help, tell their authors.")
+      :format(paint(ADDON_COLOR, "QuestieDB:"), what, outcome)
+  end
+  return ("%s this version %s. To %s, update %s. If that doesn't help, tell its author.")
+    :format(paint(ADDON_COLOR, addonName .. ":"), what, outcome, paint(ADDON_COLOR, addonName))
+end
+
+local function byRankThenKey(a, b)
+  if a.reason.rank ~= b.reason.rank then return a.reason.rank < b.reason.rank end
+  return a.key < b.key
+end
+
 local function printWarnings()
   warningScheduled = false
-  for addonName, reason in pairs(pendingWarnings) do
+  local addonNames = {}
+  for addonName in pairs(pendingWarnings) do addonNames[#addonNames + 1] = addonName end
+  table.sort(addonNames)
+  for _, addonName in ipairs(addonNames) do
+    local lines = {}
+    for key, reason in pairs(pendingWarnings[addonName]) do lines[#lines + 1] = { key = key, reason = reason } end
     pendingWarnings[addonName] = nil
-    if not warnedAddons[addonName] then
-      warnedAddons[addonName] = true
-      local who = addonName ~= "" and addonName or "An addon"
-      local fix = addonName ~= "" and ("Update " .. addonName) or "Update your addons"
-      local what = reason.text
-      if reason.contract then
-        what = ("uses QuestieDB contract %d, which an upcoming QuestieDB release no longer supports"):format(reason.contract)
-      end
-      local message = ("|cffff8000QuestieDB:|r %s %s. %s to keep it working."):format(who, what, fix)
-      if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage(message) else print(message) end
+    table.sort(lines, byRankThenKey)
+    warnedReasons[addonName] = warnedReasons[addonName] or {}
+    for _, line in ipairs(lines) do
+      warnedReasons[addonName][line.key] = true
+      local text = message(addonName, line.reason)
+      if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage(text) else print(text) end
     end
   end
 end
 
----Queue a warning for an addon; each addon is warned at most once per session. A deprecated
----contract is named in preference to other reasons, since updating the addon fixes them all.
+---Queue a line for an addon, unless it already has one for the same reason this session.
 ---@param addonName string Empty when unknown.
----@param contract integer? A deprecated contract the addon asked for.
----@param text string? Otherwise, what the addon does, such as "reads … through the global".
-function deprecation.Warn(addonName, contract, text)
-  if warnedAddons[addonName] then return end
-  local reason = pendingWarnings[addonName] or {}
-  if contract then reason.contract = math.min(reason.contract or contract, contract) end
-  reason.text = reason.text or text
-  pendingWarnings[addonName] = reason
+---@param key string What the line is about; one line per addon and key.
+---@param reason table What describe() reads, with the line's rank.
+local function queue(addonName, key, reason)
+  if warnedReasons[addonName] and warnedReasons[addonName][key] then return end
+  pendingWarnings[addonName] = pendingWarnings[addonName] or {}
+  local pending = pendingWarnings[addonName][key]
+  if key == "contract" and pending then reason.contract = math.min(pending.contract, reason.contract) end
+  pendingWarnings[addonName][key] = reason
   if warningScheduled then return end
   warningScheduled = true
   deprecation.WhenLoggedIn(function() C_Timer.After(WARNING_DELAY, printWarnings) end)
+end
+
+-- Each addon gets one line per reason per session, so its author sees everything to fix at once.
+
+---Warn that an addon asked for a contract below the planned floor. One line names the oldest
+---contract it asked for.
+---@param addonName string Empty when unknown.
+---@param contract integer
+function deprecation.WarnContract(addonName, contract)
+  queue(addonName, "contract", { rank = RANK_CONTRACT, contract = contract })
+end
+
+---Warn that a contract check refused an addon's contract: newer than this release, or older than
+---it still supports. The check's caller also gets the reason; this tells the player.
+---@param addonName string Empty when unknown.
+---@param contract integer
+function deprecation.WarnRefused(addonName, contract)
+  queue(addonName, "refused", { rank = RANK_REFUSED, contract = contract,
+    newer = contract > LibQuestieDB.config.contractVersion, refused = true })
+end
+
+---Warn that an addon reads the LibQuestieDB global.
+---@param addonName string
+function deprecation.WarnGlobal(addonName)
+  queue(addonName, "global", { rank = RANK_GLOBAL, global = true })
+end
+
+---Warn that an addon uses a name listed in deprecations.lua.
+---@param addonName string
+---@param name string The path below LibQuestieDB, such as "Quest.questLevel".
+---@param removed boolean True once QuestieDB removed it, so updating fixes the addon.
+function deprecation.WarnName(addonName, name, removed)
+  queue(addonName, "name:" .. name,
+    { rank = removed and RANK_REMOVED or RANK_DEPRECATED, name = name, removed = removed })
 end
 
 --------------------------------------------------------------------------------------------
@@ -157,9 +258,7 @@ local function buildView(contract, addonName)
   local function warnAbout(entry)
     local name = addonName or deprecation.RequestingAddon()
     if name == "" then return end
-    local when = entry.removedIn and entry.removedIn <= current and "which QuestieDB removed"
-      or "which an upcoming QuestieDB release removes"
-    deprecation.Warn(name, nil, ("uses LibQuestieDB.%s, %s"):format(entry.name, when))
+    deprecation.WarnName(name, entry.name, entry.removedIn ~= nil and entry.removedIn <= current)
   end
 
   local view = layer(LibQuestieDB)

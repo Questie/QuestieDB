@@ -4,8 +4,8 @@ QuestieDB reads the call stack to name the addon behind a request when the addon
 who it is: a read of the `LibQuestieDB` global, or `RequireContract` called without a name
 (`deprecation.RequestingAddon`, `src/deprecation.lua`, ADR 0017). This document records how
 `debugstack` and its neighbours behave on a live client, where the "long paths truncate" belief
-comes from, and what QuestieDB can do about the cases where the stack names the wrong addon or
-none. Recorded so the probes are not repeated, like [`table.freeze.md`](./table.freeze.md).
+comes from, and how QuestieDB reads the caller so it names the wrong addon less often. Recorded
+so the probes are not repeated, like [`table.freeze.md`](./table.freeze.md).
 
 ## Verification scope
 
@@ -26,9 +26,13 @@ Two harnesses, kept apart because the bridge is not a neutral observer:
   with `@`-named chunks and for timings. Wherever both harnesses covered a case, the stack text
   was the same.
 
-Only Forever was measured. Warcraft Wiki's version tables list `GetSourceLocation` from 1.15.8
-(Era), 2.5.5 (TBC), 5.5.0 (Mists) and 1.60.1 (Forever), so the other flavors probably run the
-same engine, but nothing here was checked on them.
+Only Forever was measured live. Era's line format is confirmed from stacks BugGrabber saved on
+an Era client (current as of 2026-12-04): the same `[Interface/AddOns/…]:N: in function '…'`,
+`[C]: ?` and `[tail call]: ?` lines, bracketed paths complete up to the longest saved
+(78 characters), and stock-truncated `<...dOns/…>` definitions. TBC, Wrath, Cata and Mists were
+not checked.
+Warcraft Wiki's version tables list `GetSourceLocation` from 1.15.8 (Era), 2.5.5 (TBC), 5.5.0
+(Mists) and 1.60.1 (Forever), which suggests one shared engine.
 
 ## Answers
 
@@ -40,17 +44,16 @@ same engine, but nothing here was checked on them.
   Lua 5.1's 60-byte chunk id: `...` plus the last 52 characters of the path.
 - **The hard limit on paths is Windows', not Lua's.** The client does not load a file whose full
   path reaches 260 characters, so the deepest chunk name depends on where WoW is installed.
-- **The PR's scan named every file-loaded consumer correctly in game**, at the maximum path, with
-  backslashes in the TOC, through `pcall`, timers, events and tail calls. It also named the real
-  Questie, installed through a symlink.
-- **It names the wrong addon in two cases.** A `loadstring` chunk is named by its own source
-  text, so a path *mentioned* in that code is read as the caller. And when the first frame
-  outside QuestieDB names no addon, the scan keeps reading and names whichever addon sits deeper
+- **PR #319's first version, a six-frame text scan, named every file-loaded consumer correctly
+  in game**, at the maximum path, with backslashes in the TOC, through `pcall`, timers, events
+  and tail calls. It also named the real Questie, installed through a symlink.
+- **It named the wrong addon in two cases.** A `loadstring` chunk is named by its own source
+  text, so a path *mentioned* in that code was read as the caller. And when the first frame
+  outside QuestieDB named no addon, the scan kept reading and named whichever addon sat deeper
   in the stack. Both were reproduced against QuestieDB itself (below).
-- **What follows:** `addonName` stays required in `GetLibQuestieDB`, and ADR 0017, the
-  `RequestingAddon` comment and `docs/api.md` now give these reasons instead of truncation.
-  Still open: replacing the six-frame text scan with a walker that reads only the first frame
-  outside QuestieDB.
+- **What QuestieDB does now:** `addonName` stays required in `GetLibQuestieDB`.
+  `RequestingAddon` reads only the caller's frame, which fixes both cases. Warnings start with
+  the addon's name. ADR 0017 and `docs/api.md` give these reasons instead of truncation.
 
 ## How `debugstack` works
 
@@ -93,7 +96,9 @@ Details that matter when parsing:
   `'RunCallback'` for a field. It is not the name the function was defined under.
 - **Inline XML handlers carry only the XML file's base name**, `*ZZSPXml.xml:5_OnLoad`, with no
   addon folder. Handlers bound with `<OnLoad function="Name"/>` show the Lua file that defines
-  `Name`.
+  `Name`. An inline `<Script>` block does carry its path, as
+  `[Interface/AddOns/BagBrother/libs/TaintLess/TaintLess.xml:<Scripts>]` (Era BugGrabber; the
+  `ZZSPWalk` probe named its own block on Forever).
 - **An unnamed `loadstring` chunk is named by its source text**, printed whole. A 9.8 KB chunk
   made `debugstack(1, 2, 0)` return 10,294 bytes; a 120 KB chunk produced one 120,064-byte line.
   The wiki's "long lines may become truncated" was not observed at any size tried.
@@ -166,7 +171,9 @@ Blizzard's error handler uses to turn "the stack when the error happened" into a
 level (`Blizzard_ScriptErrors/Blizzard_ScriptErrors.lua:48-63`,
 `Blizzard_SharedXMLBase/ErrorUtil.lua:1-6`). They count frames; they don't name them.
 
-## What `RequestingAddon` does on a live client
+## How the six-frame scan fared
+
+Until the walker below replaced it, `RequestingAddon` was this scan (PR #319 at `b6a4b63`):
 
 ```lua
 local stack = debugstack(2, 6, 0) or ""
@@ -176,8 +183,8 @@ end
 return ""
 ```
 
-It reads six frames as one string and returns the first `AddOns/<Name>/` anywhere in that text
-that isn't QuestieDB or Blizzard. The probe library ran this loop verbatim, with its own name in
+It read six frames as one string and returned the first `AddOns/<Name>/` anywhere in that text
+that wasn't QuestieDB or Blizzard. The probe library ran this loop verbatim, with its own name in
 place of QuestieDB's, from file-loaded consumers:
 
 | Caller | Named |
@@ -192,9 +199,7 @@ place of QuestieDB's, from file-loaded consumers:
 | `loadstring` whose code mentions `Interface\AddOns\FakeAddonInComment\x.blp` | **`FakeAddonInComment`** ✗ |
 | `loadstring(code, "@Interface/AddOns/SpoofedAddon/file.lua")` | `SpoofedAddon`: any chunk can claim a name |
 
-### End to end against QuestieDB
-
-Three probe addons read `LibQuestieDB.Quest` while loading, against QuestieDB on this branch. The
+Three probe addons read `LibQuestieDB.Quest` while loading, against QuestieDB at `b6a4b63`. The
 chat 20 seconds after login:
 
 ```text
@@ -210,90 +215,89 @@ QuestieDB: SomeOtherAddon reads QuestieDB through the LibQuestieDB global, which
   installed.
 - `ZZSPQDBXml` reads in an inline `<OnLoad>` and gets no warning.
 
-## Where attribution still fails
+The scan named the wrong addon in two ways, neither of them truncation:
 
-1. **Source text is read as paths.** An unnamed `loadstring` chunk's name is its code, so any
-   `AddOns\X\` text in that code, such as a texture path or a comment, names `X`. The same text
-   makes the stack string as long as the code.
-2. **The scan reads past the caller.** When the first frame outside QuestieDB names no addon
-   (inline XML, `loadstring`, `/run`), the loop continues to deeper frames and returns whichever
-   addon is there. An inline handler run by a callback library that ships in `ConsumerD`'s folder
-   comes out as `ConsumerD`. With full paths in the stack, this, and not truncation, is how the
-   scan blames the wrong addon.
-3. **Some callers have no name to find:** inline XML handlers, `loadstring` code, `/run` and
-   `/dump`. ADR 0017 already chooses silence over "update your addons" for these.
-4. **Names can be claimed.** Any chunk compiled with an `@Interface/AddOns/X/…` name reads as
-   addon `X`. That only decides whose name a warning carries, so it is not a security concern.
-5. **The window is six frames.** Today's call paths put the consumer within the first three
-   (`RequestingAddon` ← proxy `__index` ← reader; ← `checkContract` ← `RequireContract` ← caller).
+1. **Source text read as paths.** An unnamed `loadstring` chunk's name is its code, so any
+   `AddOns\X\` text in that code, such as a texture path or a comment, named `X`. The same text
+   made the stack string as long as the code.
+2. **Reading past the caller.** When the first frame outside QuestieDB named no addon (inline
+   XML, `loadstring`, `/run`), the loop went on to deeper frames and returned whichever addon was
+   there. An inline handler run by a callback library shipped in `ConsumerD`'s folder came out as
+   `ConsumerD`, and an addon that called Blizzard's `/dump` code was blamed for what `/dump` read.
 
-## What we can do
+## What QuestieDB does now
 
-**Keep `addonName` required in `GetLibQuestieDB`.** The stack is only for the global and for
+**`addonName` stays required in `GetLibQuestieDB`.** The stack is only for the global and for
 `RequireContract` without a name, both of which go away with the global. A passed name has none
-of the failure modes above and costs nothing.
+of the failure modes here and costs nothing.
 
-**State the real reasons (done).** ADR 0017, the comment on `RequestingAddon` and `docs/api.md`
-used to say Lua shortens long paths in the stack. They now give the reasons listed above: inline
-XML and `loadstring` code have no path, and `loadstring` source text gets read as paths.
+**`RequestingAddon` reads only the caller's frame** (`src/deprecation.lua`). It walks the stack
+one frame at a time with `debugstack(level, 1, 0)`, passes over QuestieDB's own frames, `[C]` and
+`[tail call]`, and takes the addon from the chunk name at the start of the next frame. If that
+frame names no addon, or a Blizzard one, it answers `""` instead of reading further.
 
-**Read only the first frame outside QuestieDB.** Walk the stack one frame at a time, skip
-QuestieDB's own frames, `[C]` and `[tail call]`, and take the addon from the chunk name at the
-start of the next frame. If that frame names no addon, or a Blizzard one, answer `""` instead of
-reading further:
-
-```lua
-function deprecation.RequestingAddon()
-  if type(debugstack) ~= "function" then return "" end
-  for level = 2, 12 do
-    local frame = debugstack(level, 1, 0)
-    if frame == "" then return "" end
-    local addonName = frame:match("^%[Interface/AddOns/([^/]+)/")
-    if addonName ~= LibQuestieDB.addonName and not frame:find("^%[C%]") and not frame:find("^%[tail call%]") then
-      if addonName and addonName:sub(1, 9) ~= "Blizzard_" then return addonName end
-      return ""
-    end
-  end
-  return ""
-end
-```
-
-Checked live against the six-frame scan on `@`-named chunks that mimic QuestieDB's stacks:
+Compared with the scan through the bridge, on `@`-named chunks that mimic QuestieDB's stacks:
 
 | Case | Scan | Walker |
 | --- | --- | --- |
 | Direct call, `pcall`, `__index` read, tail call from a consumer file | consumer | consumer |
 | `loadstring` code mentioning `Interface\AddOns\SomeOtherAddon\` | `SomeOtherAddon` ✗ | nobody |
 | Inline XML run by another addon's callback library | that addon ✗ | nobody |
-| Cost per call, called straight from a consumer file (bridge) | 19.3 µs | 2.0 µs |
+| Cost per call, called straight from a consumer file | 19.3 µs | 2.0 µs |
 
-The scan's cost depends on what sits deeper in the stack: here its window reached the bridge's
+The scan's cost depended on what sat deeper in the stack: here its window reached the bridge's
 3 KB chunk name, while from plain addon files it measured about 5 µs. The walker reads only up
 to the caller. Either is cheap next to how rarely it runs, since the proxy stops reading the stack
 the frame after `PLAYER_LOGIN`.
 
-Replayed over the stacks the file-loaded probes recorded, the walker's rule agrees with the scan
-for every file caller: `pcall` (direct and wrapping a function), `xpcall`, `securecallfunction`,
-`coroutine.wrap`, a tail call, a local helper, a `C_Timer` callback, a `PLAYER_LOGIN` handler,
-XML `<Script file>` and `<OnLoad function=…>`, the 222-character path, backslashes in the TOC,
-the 60-character folder name, and a callback run by another addon's helper. It differs only for
-`loadstring` chunks, where it names nobody. The replay applies the rule to recorded six-frame
-stacks, so the walker itself has still not run from file-loaded code or inside QuestieDB's call
-paths.
+The shipped `RequestingAddon`, called from the `ZZSPWalk` probe's own files on Forever:
 
-The trade-off: code an addon compiles with `loadstring` and runs itself is no longer credited to
-that addon. WeakAuras custom code would have produced "update WeakAuras", which doesn't fix an
-aura either.
+| Caller | Named |
+| --- | --- |
+| Direct, `pcall`, `xpcall`, `securecallfunction`, a local helper, a tail call | the addon ✓ |
+| `coroutine.wrap` body, `C_Timer.After` callback, `PLAYER_LOGIN` handler | the addon ✓ |
+| A file at the 222-character limit; an inline XML `<Script>` block | the addon ✓ |
+| A callback the addon hands to another addon's helper | the addon ✓ |
+| QuestieDB's function handed to another addon's helper, which calls it | that helper's addon |
+| Inline XML `<OnLoad>`; `loadstring` code, plain or mentioning another addon's path | nobody |
+| A tail call at the bottom of a coroutine, which leaves no caller on the stack | nobody |
 
-The risk: the walker only accepts frames that start with `[Interface/AddOns/`, a format measured
-only on Forever. On a client that prints stack lines differently it would name nobody, and so
-warn nobody, where the scan still finds a name. Check one Era stack line before shipping it.
+After a reload with the walker and the first name-first wording (since reworded), the same three
+`ZZSPQDB*` readers and Questie produced:
 
-The tests would need the client's real line format. `test.lua` currently builds stack fixtures in
-stock Lua's shape (`path:46: in function <path:40>`, `` [C]: in function `pcall' ``) and
-includes a backslash path, which the client's file loader never produces. The walker anchors on `[Interface/AddOns/`,
-so those fixtures should be rebuilt from the lines recorded above, and the stub must answer per
-level.
+```text
+Questie: this version reads QuestieDB through the LibQuestieDB global, which an upcoming QuestieDB release removes. Update Questie to keep it working.
+ZZSPQDBDeep: this version reads QuestieDB through the LibQuestieDB global, which an upcoming QuestieDB release removes. Update ZZSPQDBDeep to keep it working.
+```
+
+`SomeOtherAddon` is no longer blamed, and the inline-XML reader is still silent.
+
+**What still can't be named:**
+
+- Callers outside addon files: inline XML handlers, `loadstring` code, `/run` and `/dump`. ADR
+  0017 chooses silence over "update your addons" for these. Code an addon compiles with
+  `loadstring` and runs itself is not credited to that addon. WeakAuras custom code would have
+  produced "update WeakAuras", which doesn't fix an aura either.
+- A library from another addon that calls QuestieDB on an addon's behalf is named itself.
+- A caller that tail-calls into QuestieDB (`return LibQuestieDB.RequireContract(5)`) leaves the
+  stack, so its own caller is named. That is usually the same addon, but it is another addon's
+  library when such a library ran the caller.
+- The search stops after 20 levels, so a tail-recursive loop that ends in a call into QuestieDB
+  can't make it read thousands of `[tail call]` frames.
+- Any chunk compiled with an `@Interface/AddOns/X/…` name reads as addon `X`. That only decides
+  whose name a warning carries, so it is not a security concern.
+
+**Other clients.** The walker only accepts frames that start with `[Interface/AddOns/`. Era's
+format matches (see Verification scope); TBC, Wrath, Cata and Mists were not checked. On a
+client that printed stack lines differently, the walker would not even recognise QuestieDB's own
+frame, so it would name nobody and warn nobody rather than blame the wrong addon.
+
+**Tests.** `test.lua` builds its stack fixtures in the client's line format, with QuestieDB's own
+frame on top, and its `debugstack` stub answers per level. The cases for Blizzard's `/dump`, an
+inline XML handler run by another addon's library, and `loadstring` code mentioning a path fail
+against the six-frame scan and pass with the walker. Further cases catch a walker that names the
+last addon it saw when the stack ends, one that matches a path anywhere in the frame, and warnings
+that let a deprecated contract or an earlier reason outrank a removed name.
 
 **Rejected:** `GetSourceLocation` (no level argument); `AddSourceLocationExclude` with a script
 object per lookup (leaks, client-wide); parsing error positions or the `<file:line>` part (cut at
@@ -303,8 +307,10 @@ object per lookup (leaks, client-wide); parsing error positions or the `<file:li
 
 1. `uv run python tools/probe-addon/gen-debugstack-probes.py <WoW>/_forever_/Interface/AddOns`.
    It writes the `ZZSP*` addons. `ZZSPDeep` deliberately lists files past the path limit, so
-   expect "Error loading" warnings; `ZZSPQDB*` need QuestieDB installed.
-2. `/reload`, then read the `ZZSP` global (`ZZSP.order`, `ZZSP.results[label]`) through
-   `wow-lua-bridge run`, and the QuestieDB chat lines 20 seconds after login with
-   `wow-lua-bridge messages -C 'QuestieDB:'`.
-3. Remove every folder starting with `ZZSP` and `ZZStackProbeLib` when done.
+   expect "Error loading" warnings; `ZZSPQDB*` and `ZZSPWalk` need QuestieDB installed.
+2. `/reload`, then read the `ZZSP` global through `wow-lua-bridge run`: `ZZSP.order` and
+   `ZZSP.results[label]` for the stack probes, and `ZZSP.results.walk`, where every case holds
+   its `expected` and `actual` name, for QuestieDB's own `RequestingAddon`.
+3. Read QuestieDB's chat lines 20 seconds after login with
+   `wow-lua-bridge messages -C 'QuestieDB'`.
+4. Remove every folder starting with `ZZSP` and `ZZStackProbeLib` when done.

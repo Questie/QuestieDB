@@ -65,7 +65,8 @@ function Support.Get(moduleName) end
 LibQuestieDB = {}
 
 ---Get QuestieDB for the contract the consumer was written against. Nil and a message when this
----release doesn't support it. Added in contract 6; a missing function means an older QuestieDB.
+---release doesn't support it; QuestieDB also prints the refusal for the player. Added in
+---contract 6; a missing function means an older QuestieDB.
 ---@param contract integer
 ---@param addonName string The consumer's addon name, the first value of `...` in its files.
 ---@return LibQuestieDB? lib

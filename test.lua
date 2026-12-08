@@ -2975,11 +2975,18 @@ local function withDeprecationClient(body)
   local replaced = { "DEFAULT_CHAT_FRAME", "C_Timer", "IsLoggedIn", "debugstack", "CreateFrame", "LibQuestieDB" }
   local saved = {}
   for _, name in ipairs(replaced) do saved[name] = rawget(_G, name) end
-  local state = { messages = {}, timers = {}, loginFrames = {}, stack = "", stackReads = 0, loggedIn = false }
+  -- `stack` lists the frames above the code reading it, from its caller (level 2) outward, as
+  -- the client prints them (docs/debugstack.md).
+  local state = { messages = {}, timers = {}, loginFrames = {}, stack = {}, stackReads = 0, loggedIn = false }
   rawset(_G, "DEFAULT_CHAT_FRAME", { AddMessage = function(_, text) state.messages[#state.messages + 1] = text end })
   rawset(_G, "C_Timer", { After = function(delay, fn) state.timers[#state.timers + 1] = { delay = delay, fn = fn } end })
   rawset(_G, "IsLoggedIn", function() return state.loggedIn end)
-  rawset(_G, "debugstack", function() state.stackReads = state.stackReads + 1; return state.stack end)
+  rawset(_G, "debugstack", function(start, count)
+    state.stackReads = state.stackReads + 1
+    local lines = {}
+    for level = start, start + count - 1 do lines[#lines + 1] = state.stack[level - 1] end
+    return #lines > 0 and table.concat(lines, "\n") .. "\n" or ""
+  end)
   -- The emulator's frames, recording event registration; the Source-mode indicator needs the rest.
   local emulatorCreateFrame = saved.CreateFrame
   rawset(_G, "CreateFrame", function(...)
@@ -2995,7 +3002,17 @@ local function withDeprecationClient(body)
     state.loginFrames[#state.loginFrames + 1] = frame
     return frame
   end)
-  function state.from(path) return path .. ":46: in function <" .. path .. ":40>\n" end
+  ---A frame running code from the file at `path`.
+  function state.from(path) return ("[%s]:46: in function <%s:40>"):format(path, path) end
+  local questieDBFrame = state.from("Interface/AddOns/" .. config.addonName .. "/src/api.lua")
+  ---Make QuestieDB's caller `frames`: QuestieDB's own frame first, then each frame outward.
+  function state.calledFrom(...) state.stack = { questieDBFrame, ... } end
+  ---The chat lines printed so far, without their colour codes.
+  function state.plain()
+    local lines = {}
+    for index, text in ipairs(state.messages) do lines[index] = (text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+    return lines
+  end
   ---Fire PLAYER_LOGIN on every frame waiting for it.
   function state.login()
     for _, frame in ipairs(state.loginFrames) do
@@ -3037,14 +3054,25 @@ suite("global-deprecation", "shared", function()
     check(state.waitingForLogin() == 1, "the proxy waits for PLAYER_LOGIN")
 
     -- While addons load, each read notes the reading addon.
-    state.stack = state.from("Interface/AddOns/Questie/Database/QuestieDB.lua")
+    state.calledFrom(state.from("Interface/AddOns/Questie/Database/QuestieDB.lua"))
     check(proxy.Quest == Lib.Quest and proxy.Quest.Get == Lib.Quest.Get, "reads return the library's own tables")
     proxy.WrittenThroughProxy = true
     equal(rawget(Lib, "WrittenThroughProxy"), true, "writes reach the library")
     Lib.WrittenThroughProxy = nil
-    state.stack = state.from("Interface/AddOns/Blizzard_DebugTools/Dump.lua")
+    -- Blizzard's /dump reads for whoever called it, so the addon below it isn't the reader.
+    state.calledFrom(state.from("Interface/AddOns/Blizzard_DebugTools/Dump.lua"),
+      state.from("Interface/AddOns/DumpingAddon/Debug.lua"))
     local _ = proxy.Npc
     check(state.stackReads > 0, "the stack is read while addons load")
+
+    -- An addon that moved to GetLibQuestieDB, with a deprecated contract, but still reads the
+    -- global somewhere is warned about both.
+    local declaredFloor, oldest = Lib.config.plannedMinSupportedContract, Lib.config.minSupportedContract
+    Lib.config.plannedMinSupportedContract = oldest + 1
+    check(rawget(_G, "GetLibQuestieDB")(oldest, "Migrating") ~= nil, "a deprecated contract still gets the library")
+    state.calledFrom(state.from("Interface/AddOns/Migrating/Core.lua"))
+    _ = proxy.Quest
+    Lib.config.plannedMinSupportedContract = declaredFloor
 
     state.login()
     equal(state.delays(), { 0, 20 }, "login schedules the proxy's switch for the next frame and the warning for 20 seconds")
@@ -3056,25 +3084,44 @@ suite("global-deprecation", "shared", function()
     check(proxy.Item == Lib.Item, "after login the proxy still serves the library")
     equal(state.stackReads, readsAtLogin, "from the next frame on, the proxy no longer reads the stack")
     state.runTimers()
-    equal(state.messages, {
-      "|cffff8000QuestieDB:|r Questie reads QuestieDB through the LibQuestieDB global, which an upcoming " ..
-      "QuestieDB release removes. Update Questie to keep it working.",
-    }, "the reading addon is warned once; Blizzard's own code is not")
+    equal(state.plain(), {
+      ("Migrating: this version uses QuestieDB contract %d, which an upcoming QuestieDB release no longer " ..
+      "supports. To keep it working, update Migrating. If that doesn't help, tell its author."):format(oldest),
+      "Migrating: this version reads QuestieDB through the LibQuestieDB global, which an upcoming QuestieDB " ..
+      "release removes. To keep it working, update Migrating. If that doesn't help, tell its author.",
+      "Questie: this version reads QuestieDB through the LibQuestieDB global, which an upcoming QuestieDB " ..
+      "release removes. To keep it working, update Questie. If that doesn't help, tell its author.",
+    }, "each reading addon is warned once per reason, also after asking GetLibQuestieDB; Blizzard's own code is not")
+    equal(state.messages[3],
+      "|cffff8000Questie:|r this version reads QuestieDB through the |cffffd100LibQuestieDB global|r, which an " ..
+      "upcoming QuestieDB release removes. To keep it working, update |cffff8000Questie|r. If that doesn't help, " ..
+      "tell its author.",
+      "the addon and what it uses are coloured")
     check(rawget(_G, "GetLibQuestieDB")(Lib.contractVersion, "Questie") == Lib,
       "GetLibQuestieDB returns the library, not the proxy")
 
-    -- An addon refused by GetLibQuestieDB may read the global to finish loading; its own message
-    -- says which side to update, so QuestieDB doesn't tell the player to update that addon.
+    -- An addon newer than QuestieDB, refused by GetLibQuestieDB, may read the global to finish
+    -- loading; its own message says to update QuestieDB, so it isn't told to update itself.
     local refused = rawget(_G, "GetLibQuestieDB")(Lib.contractVersion + 1, "Refused")
-    state.stack = state.from("Interface/AddOns/Refused/Init.lua")
+    state.calledFrom(state.from("Interface/AddOns/Refused/Init.lua"))
     Lib.config.deprecateLibQuestieDBGlobal = true
     assert(loadfile("src/api.lua"))(config.addonName, Lib)
     rawget(_G, "GetLibQuestieDB")(Lib.contractVersion + 1, "Refused")
     local _ = rawget(_G, "LibQuestieDB").Quest
+    -- An addon refused for being too old for QuestieDB is still told to update.
+    Lib.config.minSupportedContract = oldest + 1
+    local outdated = rawget(_G, "GetLibQuestieDB")(oldest, "Outdated")
+    Lib.config.minSupportedContract = oldest
+    state.calledFrom(state.from("Interface/AddOns/Outdated/Init.lua"))
+    _ = rawget(_G, "LibQuestieDB").Quest
     state.login()
     state.runTimers()
-    check(refused == nil and not table.concat(state.messages, "\n"):find("Refused", 1, true),
-      "an addon that asked GetLibQuestieDB isn't warned for reading the global")
+    local text = table.concat(state.plain(), "\n")
+    check(refused == nil and not text:find("Refused: this version", 1, true)
+      and text:find("QuestieDB: Refused needs QuestieDB contract", 1, true) ~= nil,
+      "an addon newer than QuestieDB is told to update QuestieDB, not warned for reading the global")
+    check(outdated == nil and text:find("Outdated: this version reads QuestieDB through the LibQuestieDB global", 1, true),
+      "an addon too old for QuestieDB is warned for reading the global")
 
     -- With the switch off, the global is the library itself (its contract 5 view, which is the
     -- library while nothing is deprecated).
@@ -3098,48 +3145,67 @@ suite("contract-warning", "shared", function()
     }
     Lib.config.minSupportedContract, Lib.config.plannedMinSupportedContract, Lib.config.contractVersion = 1, 1, 6
 
-    state.stack = state.from("Interface/AddOns/Questie/Modules/VersionCheckDB.lua")
+    state.calledFrom(state.from("Interface/AddOns/Questie/Modules/VersionCheckDB.lua"))
     equal(Lib.RequireContract(1), true, "the oldest supported contract passes")
     equal({ #state.messages, #state.timers }, { 0, 0 }, "without a planned floor above it, nothing is scheduled")
 
     Lib.config.plannedMinSupportedContract = 4
 
-    -- Before login: wait for PLAYER_LOGIN, then 20 seconds, then warn once.
+    -- Before login: wait for PLAYER_LOGIN, then 20 seconds, then warn once per reason.
     equal({ Lib.RequireContract(2), Lib.RequireContract(3) }, { true, true },
       "deprecated contracts still pass, also asked twice by one addon")
+    local _ = rawget(_G, "LibQuestieDB").Quest -- The same addon reads the global too.
     equal(#state.messages, 0, "nothing is printed while loading")
     state.login()
     equal(state.delays(), { 0, 20 }, "login starts one 20 second warning timer")
     equal(state.waitingForLogin(), 0, "QuestieDB stops listening for PLAYER_LOGIN")
     state.runTimers()
-    equal(state.messages, {
-      "|cffff8000QuestieDB:|r Questie uses QuestieDB contract 2, which an upcoming QuestieDB release no longer " ..
-      "supports. Update Questie to keep it working.",
-    }, "one warning names the addon and the oldest contract it asked for")
+    equal(state.plain(), {
+      "Questie: this version uses QuestieDB contract 2, which an upcoming QuestieDB release no longer supports. " ..
+      "To keep it working, update Questie. If that doesn't help, tell its author.",
+      "Questie: this version reads QuestieDB through the LibQuestieDB global, which an upcoming QuestieDB release " ..
+      "removes. To keep it working, update Questie. If that doesn't help, tell its author.",
+    }, "an addon gets a line for each reason, naming the oldest contract it asked for")
 
     equal(Lib.RequireContract(2), true, "a warned addon still passes")
-    equal(#state.timers + #state.messages, 1, "a warned addon is not warned again this session")
+    _ = rawget(_G, "LibQuestieDB").Quest
+    equal({ #state.timers, #state.messages }, { 0, 2 }, "an addon isn't warned twice for the same reason in a session")
 
     -- After login, a newly loaded addon is warned 20 seconds later, even where the client's
     -- IsLoggedIn still answers false, as it may in another addon's PLAYER_LOGIN handler.
-    state.stack = state.from("Interface\\AddOns\\OtherAddon\\Core.lua")
+    state.calledFrom(state.from("Interface/AddOns/OtherAddon/Core.lua"))
     equal(Lib.RequireContract(1), true, "a load-on-demand addon passes")
     equal({ state.waitingForLogin(), state.delays() }, { 0, { 20 } }, "after login, only the timer is needed")
     state.runTimers()
-    check(state.messages[2] and state.messages[2]:find("OtherAddon uses QuestieDB contract 1", 1, true) ~= nil,
-      "Windows paths name the addon too")
+    check(table.concat(state.plain(), "\n"):find("OtherAddon: this version uses QuestieDB contract 1", 1, true),
+      "the addon loaded after login is named")
 
-    -- QuestieDB's own frames are skipped; an unknown caller gets a generic warning.
-    state.stack = state.from("Interface/AddOns/QuestieDB/src/api.lua") .. state.from("Interface/AddOns/Third/Init.lua")
+    -- The caller is the first frame past QuestieDB's own, C functions such as pcall, and frames
+    -- lost to tail calls.
+    state.calledFrom(state.from("Interface/AddOns/" .. config.addonName .. "/src/deprecation.lua"),
+      "[C]: in function 'pcall'", "[tail call]: ?", state.from("Interface/AddOns/Third/Init.lua"))
     Lib.RequireContract(3)
-    state.stack = "[C]: in function `pcall'\n"
+    -- A caller that isn't code from an addon's file names no addon, and the frames below it belong
+    -- to whoever called it: here an inline XML handler run by another addon's library, and
+    -- loadstring code, which the stack shows as its source text, mentioning a third addon's path.
+    state.calledFrom('[*Panel.xml:5_OnLoad]:1: in function <[string "*Panel.xml:5_OnLoad"]:1>',
+      state.from("Interface/AddOns/LibraryHost/Libs/CallbackLib.lua"))
+    Lib.RequireContract(3)
+    state.calledFrom("[-- icon Interface/AddOns/MentionedAddon/icon.blp\nLibQuestieDB.RequireContract(3)]:2: in main chunk",
+      state.from("Interface/AddOns/Compiler/Run.lua"))
+    Lib.RequireContract(3)
+    state.calledFrom("[C]: in function 'pcall'")
     Lib.RequireContract(3)
     state.runTimers()
-    local text = table.concat(state.messages, "\n")
-    check(text:find("Third uses QuestieDB contract 3", 1, true) ~= nil,
-      "the first addon other than QuestieDB in the stack is named")
-    check(text:find("An addon uses QuestieDB contract 3", 1, true) ~= nil
-      and text:find("Update your addons", 1, true) ~= nil, "a caller without an addon path gets a generic warning")
+    local text = table.concat(state.plain(), "\n")
+    check(text:find("Third: this version uses QuestieDB contract 3", 1, true) ~= nil,
+      "QuestieDB's own frames, C functions and tail calls are passed over to the caller")
+    check(text:find("QuestieDB: An addon uses QuestieDB contract 3", 1, true) ~= nil
+      and text:find("update your addons. If that doesn't help, tell their authors.", 1, true) ~= nil,
+      "a caller without an addon path gets a generic warning")
+    check(not text:find("LibraryHost", 1, true) and not text:find("MentionedAddon", 1, true)
+      and not text:find("Compiler", 1, true), "frames below the caller, and paths in loadstring code, name nobody")
+    check(not text:find("QuestieDB: this version", 1, true), "a stack that ends before any caller names nobody")
 
     -- GetLibQuestieDB returns the library, and a passed name beats the stack.
     check(GetLibQuestieDB(6, "Current") == Lib, "GetLibQuestieDB returns the library")
@@ -3155,18 +3221,50 @@ suite("contract-warning", "shared", function()
     local colonOk, colonMessage = Lib:RequireContract(5)
     check(colonOk == false and type(colonMessage) == "string",
       "a colon call fails on the contract, as before names, instead of raising an error")
-    state.stack = state.from("Interface/AddOns/Truncated/Deep/Path.lua")
+    state.calledFrom(state.from("Interface/AddOns/StackAddon/Init.lua"))
     check(GetLibQuestieDB(2, "NamedAddon") == Lib, "a deprecated contract still returns the library")
     equal(Lib.RequireContract(3, "NamedByArgument"), true, "RequireContract takes the name too")
     state.runTimers()
-    text = table.concat(state.messages, "\n")
-    check(text:find("NamedAddon uses QuestieDB contract 2", 1, true) ~= nil
-      and text:find("NamedByArgument uses QuestieDB contract 3", 1, true) ~= nil
-      and text:find("Truncated", 1, true) == nil and #state.messages == 6,
+    text = table.concat(state.plain(), "\n")
+    check(text:find("NamedAddon: this version uses QuestieDB contract 2", 1, true) ~= nil
+      and text:find("NamedByArgument: this version uses QuestieDB contract 3", 1, true) ~= nil
+      and text:find("StackAddon", 1, true) == nil,
       "a passed name is used instead of the stack")
 
+    -- A refused contract is printed too, starting with what to update: QuestieDB when the addon is
+    -- newer, the addon when QuestieDB no longer supports its contract.
+    Lib.config.minSupportedContract = 2
+    check(GetLibQuestieDB(1, "OlderAddon") == nil, "a contract QuestieDB no longer supports is refused")
+    Lib.config.minSupportedContract = 1
+    state.calledFrom(state.from("Interface/AddOns/OldConsumer/Init.lua"))
+    equal(Lib.RequireContract(9), false, "a contract newer than QuestieDB is refused")
+    state.runTimers()
+    text = table.concat(state.plain(), "\n")
+    check(text:find("QuestieDB: Current needs QuestieDB contract 7, which this version doesn't support yet. To use " ..
+      "Current, update QuestieDB.", 1, true) ~= nil, "an addon newer than QuestieDB is told to update QuestieDB")
+    check(text:find("QuestieDB: An addon needs QuestieDB contract 7, which this version doesn't support yet. To use " ..
+      "it, update QuestieDB.", 1, true) ~= nil, "a refusal the stack can't name still says to update QuestieDB")
+    check(text:find("QuestieDB: OldConsumer needs QuestieDB contract 9", 1, true) ~= nil,
+      "RequireContract without a name is named from the stack")
+    check(text:find("OlderAddon: this version uses QuestieDB contract 1, which QuestieDB no longer supports. To fix " ..
+      "it, update OlderAddon. If that doesn't help, tell its author.", 1, true) ~= nil,
+      "an addon too old for QuestieDB is told to update")
+    check(table.concat(state.messages, "\n"):find("|cffff2020QuestieDB no longer supports|r", 1, true) ~= nil,
+      "a contract QuestieDB no longer supports is marked in red")
+
+    -- An invalid request is a bug in the asking code, not an outdated install.
+    local printed = #state.messages
+    state.calledFrom(state.from("Interface/AddOns/InvalidCaller/Init.lua"))
+    Lib:RequireContract(5)
+    Lib.RequireContract("6")
+    Lib.RequireContract(2.5)
+    Lib.RequireContract(0, "ZeroAddon")
+    GetLibQuestieDB(0 / 0, "NanAddon")
+    state.runTimers()
+    equal(#state.messages, printed, "an invalid request prints nothing")
+
     -- Requests at or above the planned floor are not deprecated.
-    state.stack = state.from("Interface/AddOns/Current/Init.lua")
+    state.calledFrom(state.from("Interface/AddOns/Current/Init.lua"))
     equal({ Lib.RequireContract(4), Lib.RequireContract(6) }, { true, true },
       "contracts at or above the planned floor pass")
     equal(#state.timers, 0, "contracts at or above the planned floor are not warned about")
@@ -3196,6 +3294,9 @@ suite("deprecation-views", "shared", function()
       { name = "OldFunction", deprecatedIn = 3, removedIn = 5, callable = true, fallback = "stub" },
     })
     check(GetLibQuestieDB(6, "Latest") == Lib, "a consumer of the latest contract gets the library itself")
+    -- Older's contract is below the planned floor too, so it has a deprecated contract to name.
+    local plannedFloor = Lib.config.plannedMinSupportedContract
+    Lib.config.plannedMinSupportedContract = 5
     local old = GetLibQuestieDB(4, "Older")
     check(old ~= Lib and GetLibQuestieDB(4, "Older") == old, "an older consumer gets a view, the same one each time")
     check(old.Npc == Lib.Npc and old.Enum == Lib.Enum and old.Quest ~= Lib.Quest,
@@ -3209,11 +3310,25 @@ suite("deprecation-views", "shared", function()
     Lib.WrittenThroughView = nil
     local five = GetLibQuestieDB(5, "Five")
     check(five ~= Lib and five.OldFunction == nil, "a contract that no longer had the function doesn't get its stub")
+    -- The global serves the contract 5 view, which still has the removed field's stub.
+    state.calledFrom(state.from("Interface/AddOns/GlobalReader/Init.lua"))
+    equal(rawget(_G, "LibQuestieDB").Quest.oldField(questId), 0, "the global's readers get the removed field's fallback")
     state.login()
     state.runTimers()
-    check(state.messages[1] and state.messages[1]:find("Older uses LibQuestieDB.OldFunction, which QuestieDB removed. " ..
-      "Update Older", 1, true) ~= nil, "the warning names the removed name and the addon passed in")
-    equal(#state.messages, 1, "an addon is warned once, and one that used nothing deprecated not at all")
+    equal(state.plain(), {
+      "GlobalReader: this version uses LibQuestieDB.Quest.oldField, which QuestieDB removed. To fix it, update " ..
+      "GlobalReader. If that doesn't help, tell its author.",
+      "GlobalReader: this version reads QuestieDB through the LibQuestieDB global, which an upcoming QuestieDB " ..
+      "release removes. To keep it working, update GlobalReader. If that doesn't help, tell its author.",
+      "Older: this version uses LibQuestieDB.OldFunction, which QuestieDB removed. To fix it, update Older. If " ..
+      "that doesn't help, tell its author.",
+      "Older: this version uses LibQuestieDB.Quest.oldField, which QuestieDB removed. To fix it, update Older. If " ..
+      "that doesn't help, tell its author.",
+      "Older: this version uses QuestieDB contract 4, which an upcoming QuestieDB release no longer supports. To " ..
+      "keep it working, update Older. If that doesn't help, tell its author.",
+    }, "each addon gets a line per reason, removed names first; an addon that used nothing deprecated gets none")
+    check(state.messages[1]:find("|cffff2020QuestieDB removed|r", 1, true) ~= nil, "a removal is marked in red")
+    Lib.config.plannedMinSupportedContract = plannedFloor
 
     -- Names deprecated by contract 6 and still present: every consumer may use them.
     GetLibQuestieDB = reload({
@@ -3233,16 +3348,18 @@ suite("deprecation-views", "shared", function()
     local _ = GetLibQuestieDB(6, "IndexReader").Quest.Get(questId, questLevelIndex)
     local quiet = GetLibQuestieDB(6, "Quiet")
     _ = quiet.Quest.Get(questId, "name")
-    state.stack = state.from("Interface/AddOns/Questie/Database/QuestieDB.lua")
+    state.calledFrom(state.from("Interface/AddOns/Questie/Database/QuestieDB.lua"))
     local proxy = rawget(_G, "LibQuestieDB")
     check(proxy.Quest ~= Lib.Quest and proxy.Quest.Get(questId, "questLevel") == Lib.Quest.questLevel(questId),
       "the global serves the contract 5 view")
     state.login()
     state.runTimers()
-    local text = table.concat(state.messages, "\n")
-    check(text:find("Fresh uses LibQuestieDB.Quest.questLevel, which an upcoming QuestieDB release removes", 1, true)
-      and text:find("EnumReader uses LibQuestieDB.Enum.factionIDs", 1, true)
-      and text:find("IndexReader uses LibQuestieDB.Quest.questLevel", 1, true) and not text:find("Quiet", 1, true),
+    local text = table.concat(state.plain(), "\n")
+    check(text:find("Fresh: this version uses LibQuestieDB.Quest.questLevel, which an upcoming QuestieDB release " ..
+      "removes. To keep it working, update Fresh. If that doesn't help, tell its author.", 1, true)
+      and text:find("EnumReader: this version uses LibQuestieDB.Enum.factionIDs", 1, true)
+      and text:find("IndexReader: this version uses LibQuestieDB.Quest.questLevel", 1, true)
+      and not text:find("Quiet", 1, true),
       "each addon using a deprecated name is warned about it, and no other")
 
     -- A malformed entry stops QuestieDB from loading.

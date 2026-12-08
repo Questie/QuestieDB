@@ -17,7 +17,8 @@ contracts" is the consumer-facing description.
 ## Consumers ask for a contract, by name
 
 `GetLibQuestieDB(contract, addonName)` is a global that returns the library, or nil and a
-message when this release doesn't support `contract`. The addon name is required and raises an
+message when this release doesn't support `contract`. QuestieDB also prints the refusal for the
+player (below), since a consumer may not. The addon name is required and raises an
 error at the caller's line when missing.
 
 Knowing who asks for what lets QuestieDB warn the right addon and serve it the right view
@@ -45,18 +46,35 @@ still passes, and the player is told to update that addon. It lies between
 `minSupportedContract` and `contractVersion`; equal to `minSupportedContract`, nothing is
 planned. Release notes and `release.json` carry it too, for addon authors and tooling.
 
-## Warnings come from QuestieDB, once, after login
+## Warnings come from QuestieDB, once per reason, after login
 
 Released consumers only read the contract check's yes or no, so QuestieDB prints the warning
 itself:
 
-> QuestieDB: Questie uses QuestieDB contract 5, which an upcoming QuestieDB release no longer
-> supports. Update Questie to keep it working.
+> Questie: this version uses QuestieDB contract 5, which an upcoming QuestieDB release no longer
+> supports. To keep it working, update Questie. If that doesn't help, tell its author.
 
 - **Players see it, not just authors.** Updating the addon is the one fix a player can apply, and
-  the message says which.
-- **Once per addon per session.** A deprecated contract is named in preference to other reasons,
-  since updating fixes them all.
+  the message says which. When updating doesn't help, often because no update exists yet, it
+  asks them to tell the author.
+- **The line starts with the addon's name,** not QuestieDB's. The fix is in that addon, and
+  players report a chat line to the name it starts with. The sentence still names QuestieDB, so
+  the addon's author can tell where it comes from. When no addon could be named, the line starts
+  with QuestieDB and says "An addon".
+- **Colour marks what matters:** the addon in orange, what it uses in gold, and a name QuestieDB
+  already removed in red.
+- **One line per reason, once per session.** An addon that asks for a deprecated contract and
+  also reads the global gets a line for each, so its author sees everything to fix at once. An
+  addon's lines print most urgent first: a refused contract, removed names, the deprecated
+  contract, deprecated names, then the global.
+- **Refusals are printed too.** A valid contract outside the supported range means one side is
+  outdated, and a consumer may ignore the message `GetLibQuestieDB` or `RequireContract` returns.
+  When the addon is newer, QuestieDB is what to update, so the line starts with it: "QuestieDB:
+  Questie needs QuestieDB contract 7, which this version doesn't support yet. To use Questie,
+  update QuestieDB." When QuestieDB no longer supports the contract, the line starts with the
+  addon. An invalid request, such as a colon call or a fraction, is a bug in the asking code, so
+  only the caller hears about it. A consumer that prints the returned message too shows the
+  player both, which is acceptable for something this rare.
 - **20 seconds after `PLAYER_LOGIN`,** so the message isn't lost while a slow client loads. An
   addon loaded later is warned with the next pending warning, or 20 seconds after its request.
 - **Login is QuestieDB's own flag,** set in its `PLAYER_LOGIN` handler, so a check in another
@@ -76,7 +94,8 @@ answering:
 - **Deprecated:** the name works as before.
 - **Removed:** the name answers the entry's `fallback` instead of crashing the addon. A removed
   function stays callable; a removed field answers through its accessor and through `Get`,
-  `GetAll`, `GetRaw` and `GetByIndex`, by name and by index.
+  `GetAll`, `GetRaw` and `GetByIndex`, by name and by index. The addon already behaves
+  differently, so its warning says updating fixes it rather than keeps it working.
 
 An entry applies to a consumer of contract `c` when this release deprecates it and `c` is below
 its `removedIn`. A name deprecated but not removed therefore wraps the latest contract too: a
@@ -101,12 +120,18 @@ that warns each addon reading it. A shared table carries no name, so the proxy r
   `PLAYER_LOGIN` it only forwards, so a stack read never lands on a hot path. Forwarding costs
   about twice a plain lookup on the first step only: `LibQuestieDB.Quest` returns the real
   table, and functions bound from it cost nothing extra.
+- **Only the caller's frame names it.** The stack is read one frame at a time, past QuestieDB's
+  own frames, C functions such as `pcall`, and frames lost to tail calls. The first frame after
+  those is the reader. Frames below it belong to whoever called the reader, so reading on would
+  name the wrong addon: a library that runs another addon's handler, for example.
 - **Only named addons are warned.** Blizzard's own code such as `/dump`, and code with no addon
   path such as an inline XML handler, would otherwise produce "update your addons", which gives
   the player nothing to act on.
-- **Addons that asked `GetLibQuestieDB` are not warned.** Such an addon has moved off the global
-  and reads it only to finish loading after its contract was refused. Its own message then says
-  which side to update; "update the addon" would be wrong when the addon is the newer one.
+- **Addons newer than QuestieDB are not warned.** `GetLibQuestieDB` refuses an addon that asks
+  for a contract this release doesn't have yet, and such an addon may read the global only to
+  finish loading. Its own message says to update QuestieDB; "update the addon" would be wrong.
+  Every other addon that asked `GetLibQuestieDB` is still warned when it reads the global, next
+  to any contract warning, since each is a separate thing to fix.
 
 The switch is on from contract 6, because Questie ships with QuestieDB and moves to
 `GetLibQuestieDB` in the same release: the warning reaches only addons that have an update to

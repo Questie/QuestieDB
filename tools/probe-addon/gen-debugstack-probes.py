@@ -256,4 +256,64 @@ local code = "-- icon Interface\\\\AddOns\\\\SomeOtherAddon\\\\icon.blp\\nZZSP.r
 loadstring(code)()
 ''')
 
+# --------------------------------------------------------------------------------------
+# QuestieDB's own RequestingAddon, called from real files in every calling convention.
+# Each result sits next to the answer it should give.
+# --------------------------------------------------------------------------------------
+
+WALK = r'''
+local addonName = ...
+local who = GetLibQuestieDB(6, addonName).deprecation.RequestingAddon
+ZZSPWalk_Who = who
+local r = {}
+ZZSP.results["walk"] = r
+local function expect(label, expected, actual) r[label] = { expected = expected, actual = actual } end
+
+expect("direct", addonName, who())
+expect("pcall", addonName, select(2, pcall(who)))
+expect("xpcall", addonName, select(2, xpcall(who, geterrorhandler())))
+expect("securecallfunction", addonName, securecallfunction(who))
+local function helper() local name = who() return name end
+expect("helper", addonName, helper())
+local function tailCaller() return who() end
+expect("tail call", addonName, tailCaller())
+expect("coroutine", addonName, coroutine.wrap(function() local name = who() return name end)())
+-- A tail call at the bottom of a coroutine leaves no caller on its stack.
+expect("coroutine tail call", "", coroutine.wrap(function() return who() end)())
+expect("loadstring", "", loadstring("local who = ... local name = who() return name")(who))
+expect("loadstring mentioning a path", "",
+  loadstring("-- Interface\\AddOns\\MentionedAddon\\x.blp\nlocal who = ... local name = who() return name")(who))
+expect("callback run by another addon", addonName, ZZSP.RunCallback(function() local name = who() return name end))
+-- Handing QuestieDB's function to another addon's library makes that library the caller.
+expect("called by another addon's library", "ZZStackProbeLib", ZZSP.RunCallback(who))
+C_Timer.After(0, function() local name = who() expect("timer", addonName, name) end)
+local frame = CreateFrame("Frame")
+frame:RegisterEvent("PLAYER_LOGIN")
+frame:SetScript("OnEvent", function() local name = who() expect("PLAYER_LOGIN", addonName, name) end)
+'''
+
+WALK_DEEP = 'local name = ZZSPWalk_Who()\nZZSP.results["walk"]["222-character path"] = { expected = "ZZSPWalk", actual = name }\n'
+
+WALK_XML = '''<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <Script>
+    local name = ZZSPWalk_Who()
+    ZZSP.results["walk"]["XML Script block"] = { expected = "ZZSPWalk", actual = name }
+  </Script>
+  <Frame name="ZZSPWalkInline">
+    <Scripts>
+      <OnLoad>
+        local name = ZZSPWalk_Who()
+        ZZSP.results["walk"]["XML inline OnLoad"] = { expected = "", actual = name }
+      </OnLoad>
+    </Scripts>
+  </Frame>
+</Ui>
+'''
+
+walk_rel, walk_line = deep_path("ZZSPWalk", 222, "/", "Deep")
+write("ZZSPWalk/Main.lua", WALK)
+write(f"ZZSPWalk/{walk_rel}", WALK_DEEP)
+write("ZZSPWalk/Walk.xml", WALK_XML)
+write("ZZSPWalk/ZZSPWalk.toc", toc("ZZSPWalk", ["Main.lua", walk_line, "Walk.xml"], deps="QuestieDB, ZZStackProbeLib"))
+
 print("generated into", out)

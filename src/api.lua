@@ -103,13 +103,16 @@ local deprecation = LibQuestieDB.deprecation
 ---@return boolean ok
 ---@return string? message
 local function checkContract(required, addonName)
-  if type(required) == "number" and required >= 1 and required % 1 == 0 and
-     required >= config.minSupportedContract and required <= config.contractVersion then
+  local isContract = type(required) == "number" and required >= 1 and required % 1 == 0
+  if isContract and required >= config.minSupportedContract and required <= config.contractVersion then
     if required < config.plannedMinSupportedContract then
-      deprecation.Warn(addonName or deprecation.RequestingAddon(), required)
+      deprecation.WarnContract(addonName or deprecation.RequestingAddon(), required)
     end
     return true
   end
+  -- A valid contract outside the range means one side is outdated, which the player can fix, so
+  -- QuestieDB tells them as well as the caller. An invalid one is a bug in the caller.
+  if isContract then deprecation.WarnRefused(addonName or deprecation.RequestingAddon(), required) end
   return false, ("QuestieDB contract mismatch: this consumer needs version %s, the installed " ..
     "QuestieDB provides %s (supporting consumers back to %s). Update whichever is older.")
     :format(tostring(required), tostring(config.contractVersion),
@@ -136,17 +139,17 @@ end
 ---@param addonName string The consumer's addon name, the first value of `...` in its files.
 ---@return LibQuestieDB? lib Nil when this release doesn't support `contract`.
 ---@return string? message Why, when `lib` is nil.
--- Addons that asked GetLibQuestieDB by name, even when refused. Such an addon has moved off the
--- global; it reads the global only to finish loading after a refusal, and then its own message
--- says which side to update, which "update the addon" could get wrong.
-local askedByName = {}
+-- Addons that asked GetLibQuestieDB for a contract newer than this release. Such an addon may
+-- read the global only to finish loading, and its own message says to update QuestieDB, so it
+-- isn't told to update itself.
+local newerAddons = {}
 
 local function getLibQuestieDB(contract, addonName)
   checkAddonName("GetLibQuestieDB", addonName)
-  askedByName[addonName] = true
   local ok, message = checkContract(contract, addonName)
-  if not ok then return nil, message end
-  return deprecation.ViewFor(contract, addonName)
+  if ok then return deprecation.ViewFor(contract, addonName) end
+  if type(contract) == "number" and contract > config.contractVersion then newerAddons[addonName] = true end
+  return nil, message
 end
 
 --- Check whether this release supports a consumer's contract. Prefer `GetLibQuestieDB`, which
@@ -241,12 +244,11 @@ if config.deprecateLibQuestieDBGlobal and type(CreateFrame) == "function" then
   -- `LibQuestieDB.Quest` returns the real table.
   local proxyMeta = { __newindex = globalView }
   proxyMeta.__index = function(_, key)
-    -- Only a named addon that never asked GetLibQuestieDB is warned: Blizzard's own code, such
-    -- as /dump, names none, and "update your addons" would give the player nothing to act on.
+    -- Only a named addon is warned: Blizzard's own code, such as /dump, names none, and "update
+    -- your addons" would give the player nothing to act on. An addon newer than QuestieDB isn't.
     local addonName = deprecation.RequestingAddon()
-    if addonName ~= "" and not askedByName[addonName] then
-      deprecation.Warn(addonName, nil,
-        "reads QuestieDB through the LibQuestieDB global, which an upcoming QuestieDB release removes")
+    if addonName ~= "" and not newerAddons[addonName] then
+      deprecation.WarnGlobal(addonName)
     end
     return globalView[key]
   end
