@@ -122,9 +122,29 @@ for name in pairs(builder.vocabulary) do
   end
 end
 
+-- Lua refuses functions with about 250 operands in one call or about 100 levels of nesting.
+-- These limits keep every expression the builder writes well inside both, so the generated
+-- evaluator always compiles and Evaluate agrees with Explain.
+local MAX_OPERANDS, MAX_DEPTH = 50, 20
+builder.MAX_OPERANDS, builder.MAX_DEPTH = MAX_OPERANDS, MAX_DEPTH
+
+---Deepest nesting of calls in an expression. src/conditions.lua applies the same limit.
+local function depthOf(expression)
+  local depth, deepest = 0, 0
+  for character in expression:gmatch("[()]") do
+    depth = depth + (character == "(" and 1 or -1)
+    if depth > deepest then deepest = depth end
+  end
+  return deepest
+end
+builder.DepthOf = depthOf
+
 ---Join conditions under All, Any or Not. Returns the expression, or nil and a problem.
 local function combine(name, minimum, maximum, ...)
   local count = select("#", ...)
+  if count > MAX_OPERANDS then
+    return nil, ("%s takes at most %d conditions, got %d; split it with nested All or Any"):format(name, MAX_OPERANDS, count)
+  end
   if count < minimum or count > maximum then
     if minimum == maximum then return nil, ("%s takes exactly %d condition, got %d"):format(name, minimum, count) end
     return nil, ("%s needs at least %d conditions, got %d"):format(name, minimum, count)
@@ -138,6 +158,9 @@ local function combine(name, minimum, maximum, ...)
     operands[index] = operand
   end
   local expression = name .. "(" .. table.concat(operands, ", ") .. ")"
+  if depthOf(expression) > MAX_DEPTH then
+    return nil, ("%s nests conditions more than %d levels deep"):format(name, MAX_DEPTH)
+  end
   built[expression] = true
   return expression
 end

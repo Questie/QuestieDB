@@ -34,9 +34,11 @@ both evaluate and show in the Journey with each part marked as met or not.
 
 | Write | True when |
 | --- | --- |
-| `C.All(a, b, ...)` | every condition is true (at least two) |
-| `C.Any(a, b, ...)` | at least one condition is true (at least two) |
+| `C.All(a, b, ...)` | every condition is true (2 to 50 conditions) |
+| `C.Any(a, b, ...)` | at least one condition is true (2 to 50 conditions) |
 | `C.Not(a)` | the condition is false |
+
+Conditions can nest up to 20 levels deep.
 
 "Not while any of these" is `C.Not(C.Any(...))`. `C.Not(C.All(...))` means "not while all of
 these at once", which is rarely what you want.

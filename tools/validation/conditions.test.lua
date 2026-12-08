@@ -69,6 +69,16 @@ return function(check, equal)
     { "All with one condition", function() local _ = { C.All(C.IsLevel(1)) } end },
     { "Not with two conditions", function() local _ = { C.Not(C.IsLevel(1), C.IsLevel(2)) } end },
     { "a hand-written operand", function() local _ = { C.Any("IsLevel(77)", C.IsLevel(2)) } end },
+    { "more than 50 operands", function()
+      local operands = {}
+      for level = 1, 51 do operands[level] = C.IsLevel(level) end
+      local _ = { C.Any(unpack(operands)) }
+    end },
+    { "nesting deeper than 20 levels", function()
+      local expression = C.IsLevel(1)
+      for _ = 1, 20 do expression = C.Not(expression) end
+      local _ = { expression }
+    end },
   }) do
     local message = errorOf(case[2]) or "no error"
     check(message:find("conditions%.test%.lua:%d+: ConditionBuilder: ") ~= nil,
@@ -82,15 +92,28 @@ return function(check, equal)
   stub("UnitLevel", function() return 30 end)
   local invalid = {
     "IsLevel(40", "Undefined(1)", "IsLevel(40, 1)", 'IsTeam("alliance")', "All(IsLevel(40))",
-    "IsLevel(40) and IsLevel(40)", "IsLevel(40), IsLevel(40)", 'IsTeam("Horde"):rep(2)', "IsLevel(4e1)", "",
+    "IsLevel(40) and IsLevel(40)", "IsLevel(40), IsLevel(40)", 'IsTeam("Horde"):rep(2)', "IsLevel(4e1)",
+    ("Not("):rep(20) .. "IsLevel(40)" .. (")"):rep(20), "Any(" .. ("IsLevel(40), "):rep(50) .. "IsLevel(40))", "",
   }
   local results, trees = {}, {}
   for index, expression in ipairs(invalid) do
     results[index] = Evaluate(expression)
     trees[index] = Explain(expression) or false
   end
-  equal(results, { true, true, true, true, true, true, true, true, true, true }, "invalid expressions count as true")
-  equal(trees, { false, false, false, false, false, false, false, false, false, false }, "invalid expressions have no tree")
+  local allTrueResults, noTrees = {}, {}
+  for index = 1, #invalid do allTrueResults[index], noTrees[index] = true, false end
+  equal(results, allTrueResults, "invalid expressions, including ones past the builder's limits, count as true")
+  equal(trees, noTrees, "invalid expressions have no tree")
+
+  -- The largest expression the builder allows still compiles into an evaluator that agrees
+  -- with Explain: 20 levels deep, 50 operands at the bottom.
+  local widest = {}
+  for level = 1, 49 do widest[level] = C.IsLevel(40) end
+  widest[50] = C.IsLevel(1)
+  local largest = C.Any(unpack(widest))
+  for _ = 1, 9 do largest = C.Not(C.Not(largest)) end
+  equal({ Evaluate(largest), Explain(largest).result }, { true, true },
+    "the largest expression the builder allows evaluates like Explain")
   equal(#reports, #invalid - 1, "each invalid expression is reported once; an empty one is no condition at all")
 
   ------------------------------------------------------------------------------------------
@@ -237,6 +260,9 @@ return function(check, equal)
     "a rejected table is rejected again, not remembered as checked")
   check(errorOf(function() local _ = Conditions.ExplainQuest(1, { IsLevel = true }) end) ~= nil,
     "a replacement must be a function")
+  equal({ errorOf(function() local _ = Evaluate("IsLevel(1)", "IsLevel") end) ~= nil,
+    errorOf(function() local _ = Evaluate("IsLevel(1)", "IsLevel") end) ~= nil }, { true, true },
+    "replacements that aren't a table are rejected every time")
 
   -- Evaluate runs generated Lua and Explain walks the tree: two implementations of the same
   -- rules. Random nested expressions, with every leaf true, false or unknown, must agree.
@@ -267,6 +293,13 @@ return function(check, equal)
   outer.IsLevel = function() return false end
   outer.QuestAvailable = function() return Evaluate("IsLevel(1)", { IsLevel = function() return true end }) end
   equal(Evaluate("All(QuestAvailable(1), Not(IsLevel(1)))", outer), true, "nested replacements end with their call")
+  -- Composite functions and Explain read the active replacements, so they show whether the
+  -- outer table is active again after the nested call.
+  local afterNested = {}
+  afterNested.QuestInLog = function() return true end
+  afterNested.QuestAvailable = function() return Evaluate("IsLevel(1)", { IsLevel = function() return true end }) end
+  equal(Explain("All(QuestAvailable(1), QuestStarted(5))", afterNested).result, true,
+    "a composite after a nested evaluation uses the outer replacements again")
 
   -- Quests requiring each other through QuestAvailable can't be answered: the repeated
   -- evaluation inside itself counts as true. The data test rejects such cycles.
