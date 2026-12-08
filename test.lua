@@ -926,6 +926,15 @@ suite("negative-controls", "Vanilla", function()
     check(false, "no chunked value found to corrupt")
   end
 
+  -- 6. Well-formed localization blocks under the wrong locale must not match their sources.
+  -- Each block decodes and reads back consistently, so only the source comparison sees it.
+  local swapped, swapCount = original:gsub("## X%-l10n%-(%a%a%a%a)%-Quest", function(locale)
+    if locale == "deDE" then return "## X-l10n-frFR-Quest" end
+    if locale == "frFR" then return "## X-l10n-deDE-Quest" end
+  end)
+  check(swapCount > 0, "corruption fixture did not apply (swapped locale blocks)")
+  runVerify(swapped, "deDE and frFR quest blocks swapped")
+
   -- Later suites share the client emulator, so restore valid metadata after the intentional
   -- corruption instead of relying on their setup order to replace this global accessor.
   client.reset()

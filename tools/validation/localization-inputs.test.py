@@ -1,4 +1,4 @@
-"""Local Generation/Reconstruction without Questie. Run: uv run tools/validation/localization-inputs.test.py."""
+"""Local Generation/verification without Questie. Run: uv run tools/validation/localization-inputs.test.py."""
 import json
 import shutil
 import unittest
@@ -23,12 +23,12 @@ class LocalizationInputsTest(LuaFixture):
                               'QuestieLoader:ImportModule("l10n").questLookupOverrides = function()\n'
                               'return { [2] = { "Owned override" } } end\n')
         generate = ("generate.lua", "TBC", "--types=Quest", "--quiet")
-        reconstruct = ("reconstruct.lua", "TBC", "--types=Quest", "--quiet")
+        verify = ("verify.lua", "TBC", "--types=Quest", "--quiet")
         self.assert_success(self.run_lua(*generate))
         baked = self.root / "QuestieDB_TBC.toc"
         source_bytes, baked_bytes = source.read_bytes(), baked.read_bytes()
         self.assertIn(b"## X-l10n-deDE-Quest:", baked_bytes)
-        self.assert_success(self.run_lua(*reconstruct))
+        self.assert_success(self.run_lua(*verify))
         # Real Git traces expose attempts to inspect/fetch external state without fake shell
         # executables. Only the producer commit lookup in this disposable root is permitted.
         calls = [json.loads(line)["argv"] for line in trace.read_text(encoding="utf-8").splitlines()
@@ -45,7 +45,9 @@ class LocalizationInputsTest(LuaFixture):
         self.assertIn("deDE.lua", result.stderr)
         self.assertEqual(source_bytes, source.read_bytes())
         self.assertEqual(baked_bytes, baked.read_bytes())
-        self.assertNotEqual(0, self.run_lua(*reconstruct).returncode)
+        result = self.run_lua(*verify)
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("deDE.lua", result.stderr)
         missing.write_bytes(translation)
 
         overrides = override.read_bytes()
@@ -55,7 +57,9 @@ class LocalizationInputsTest(LuaFixture):
         self.assertIn("lookupOverrides.lua", result.stderr)
         self.assertEqual(source_bytes, source.read_bytes())
         self.assertEqual(baked_bytes, baked.read_bytes())
-        self.assertNotEqual(0, self.run_lua(*reconstruct).returncode)
+        result = self.run_lua(*verify)
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("lookupOverrides.lua", result.stderr)
         override.write_bytes(overrides)
 
         # A missing extra objective translation fails before the artifact is opened.

@@ -29,7 +29,6 @@ class ForeverDistributionTest(LuaFixture):
             shutil.copyfile(ROOT / filename, self.root / filename)
         for expansion in ("Classic", "TBC", "Wotlk", "Cata", "MoP"):
             shutil.copytree(ROOT / "data" / expansion, self.root / "data" / expansion)
-        shutil.copytree(ROOT / "emulator", self.root / "emulator")
         shutil.copytree(ROOT / "tools/distribution", self.root / "tools/distribution",
                         ignore=shutil.ignore_patterns("__pycache__"))
         self.write("QuestieDB.toc", "## Version: 1.2.3\n")

@@ -2,7 +2,8 @@
 -- verify.lua
 --
 -- Round-trip verification: for every entity and field, the value read through the shipped
--- reader must equal the normalized Generation input represented by the storage format.
+-- reader must equal the normalized Generation input represented by the storage format, and
+-- every stored localization block must equal the block the l10n/ sources produce.
 --
 -- This is a required CI gate, not a smoke test. It is also the feedback signal every other
 -- part of the build leans on, so it runs the *real* runtime files out of src/ against the
@@ -298,13 +299,42 @@ local function verifyFlavor(flavor, opts)
     report.errors = report.errors + 1
   end
 
+  ---Name the first stored value that differs from the expected block, for a readable failure.
+  ---@return string
+  local function firstBlockDifference(stored, expected)
+    for columnIndex = 1, math.max(#stored, #expected) do
+      local storedColumn, expectedColumn = stored[columnIndex], expected[columnIndex] or {}
+      if type(storedColumn) ~= "table" then
+        return ("column %d is %s, expected a table"):format(columnIndex, type(storedColumn))
+      end
+      for _, pair in ipairs({ { storedColumn, expectedColumn }, { expectedColumn, storedColumn } }) do
+        for slot in pairs(pair[1]) do
+          if not lib.deepEqual(storedColumn[slot], expectedColumn[slot]) then
+            return ("column %d slot %s: expected %s, stored %s"):format(columnIndex,
+              lib.show(slot):sub(1, 60), lib.show(expectedColumn[slot]):sub(1, 100),
+              lib.show(storedColumn[slot]):sub(1, 100))
+          end
+        end
+      end
+    end
+    return "blocks differ outside the field columns"
+  end
+
   if storedL10nVersion then
+    -- Name missing localization sources up front rather than as block differences.
+    l10nGen.assertInputs(config.paths.l10n, { flavor }, opts.types)
     for _, entityType in ipairs(config.entityTypes) do
       if not opts.types or opts.types[entityType.name] then
         local typeName = entityType.name
         local typeConfig = l10nGen.types[typeName]
         local sourceIds = lib.sortedIds(loadedFlavor[typeName].entities)
-        for _, locale in ipairs(config.locales) do
+        -- Stored translations must be the localization sources, aligned to the stored ID
+        -- list. The reader checks below compare against the stored block itself, so without
+        -- this a misaligned or stale block would still pass.
+        local knownIds = {}
+        for _, id in ipairs(sourceIds) do knownIds[id] = true end
+        local sourceValues = l10nGen.extract(config.paths.l10n, flavor, typeName, knownIds)
+        for localeIndex, locale in ipairs(config.locales) do
           local key = config.l10nBlockKey(typeName, locale)
           local encoded, storedError = emulator.getValue(map, key)
           if not encoded then
@@ -321,6 +351,12 @@ local function verifyFlavor(flavor, opts)
               report.errors = report.errors + 1
             else
               l10nBlocks = l10nBlocks + 1
+              local expectedBlock = l10nGen.buildBlock(typeName, sourceValues, sourceIds, localeIndex)
+              if not lib.deepEqual(block, expectedBlock) then
+                io.write(("  L10N %s: differs from localization sources, %s\n")
+                  :format(key, firstBlockDifference(block, expectedBlock)))
+                report.errors = report.errors + 1
+              end
               for fieldIndex, fieldConfig in ipairs(typeConfig.fields) do
                 local column = block[fieldIndex]
                 if type(column) ~= "table" then
