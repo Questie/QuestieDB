@@ -60,8 +60,8 @@ therefore false; the data is written for Questie, which replaces both.
 ## Lua reads the expression and runs the evaluation
 
 Each distinct string compiles once with `loadstring`. Before compiling, QuestieDB checks that it
-holds only vocabulary names, integers, team strings, commas, spaces and parentheses; Lua would
-accept more, such as `and` or method calls. The chunk runs with an environment whose functions
+holds only vocabulary names, integers, strings of letters, commas, spaces and parentheses, and
+nests no deeper than the builder allows; Lua would accept more, such as `and` or method calls. The chunk runs with an environment whose functions
 build tree nodes and check their arguments with the builder's own check. The result is cached.
 There is no parser to maintain, and nothing outside the vocabulary can be called.
 
@@ -143,7 +143,8 @@ mapping to holiday IDs.
   and can be written as conditions: `Not(QuestInLog(X))`, `Not(QuestRewarded(X))` and
   `QuestStarted(X)`. Every correction that sets one also sets the matching condition, so both
   ways answer the same until a later contract removes the fields. The data test checks that they
-  agree in every flavor, and that a cleared field (`0`) also clears its condition (`""`). Removing
+  agree in every flavor, and that a single-quest condition comes with the field it mirrors, so a
+  cleared field (`0`) can't leave it behind; a correction clears the condition with `""`. Removing
   the fields is a breaking change; measured on all six flavors, it would make this part of
   Questie's availability pass about twice as fast, since one field read replaces three.
 - Race masks must be written with `raceIDs` so they resolve per flavor. Forever's `ALL_ALLIANCE`

@@ -25,8 +25,8 @@ A condition says it directly:
 },
 ```
 
-`foreverQuestFixes.lua` builds the seven with a local function, pairing each Great Outdoors with
-the Adventurer in its `breadcrumbs` field.
+`foreverQuestFixes.lua` writes the seven out in full; each lists the six Adventurers other than
+the one in its own `breadcrumbs` field.
 
 ## Format
 
@@ -122,9 +122,21 @@ For now every correction that sets one of these fields also sets its condition, 
 move to conditions first. The data test checks both ways in every flavor: the condition answers
 like the field whichever state the referenced quest is in, and a single-quest condition has the
 field it mirrors, so a cleared field (`0`) can't leave its condition behind (`""` clears it).
+Two gaps in that test: a cleared field is only matched to a single-quest condition, and season
+corrections (Season of Discovery, Titan Reforged) aren't applied, since the test runs without an
+active season. Neither matters for today's data: no season file sets these fields, and every
+mirror is a single-quest condition.
+
 Removing the fields then is a breaking change: `removedIn` on the three fields and a raised
 `minSupportedContract`, so an older Questie fails the version check instead of silently losing
 the rules.
+
+### Size limits
+
+Lua refuses a function call with about 250 operands, or code nested about 100 levels deep. The
+builder allows at most 50 operands per `All` or `Any` and 20 levels of nesting, and the runtime
+rejects stored strings past those limits as invalid, so the generated evaluator always compiles
+and agrees with `Explain`. Real conditions are far below both.
 
 ## Unknown results
 

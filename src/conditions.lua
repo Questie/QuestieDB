@@ -9,10 +9,11 @@
 --
 -- Each distinct expression compiles once into a tree. The compiled chunk runs with an
 -- environment whose functions return tree nodes, so Lua's own parser reads the expression and
--- nothing else can be called. Evaluate and Explain walk that tree:
---   - Evaluate stops at the first operand that decides the result;
---   - Explain evaluates every leaf and returns the tree with a result on each node.
--- Both combine results with the same three-valued logic, so they always agree.
+-- nothing else can be called. From that tree:
+--   - Evaluate runs Lua generated once per tree, which stops at the first operand that decides
+--     the result;
+--   - Explain walks the tree, evaluates every leaf, and returns it with a result on each node.
+-- Both apply the same three-valued rules, so they agree.
 
 local _, LibQuestieDB = ...
 
@@ -247,7 +248,9 @@ end
 local function groupConstructor(name, op, minimum, maximum)
   return function(...)
     local count = select("#", ...)
-    if count < minimum or count > maximum then error(name .. " has the wrong number of conditions", 0) end
+    if count < minimum or count > math.min(maximum, builder.MAX_OPERANDS) then
+      error(name .. " has the wrong number of conditions", 0)
+    end
     local children = { ... }
     for index = 1, count do
       if not isNode[children[index]] then error(name .. " operand " .. index .. " is not a condition", 0) end
@@ -291,17 +294,19 @@ local function onlyBuilderTokens(expression)
   return true
 end
 
----@return table|false tree False, reported once, when the expression isn't one the builder writes.
 -- pcall's results with the number of values after the first, so `A, B` can be rejected.
 local function countExtra(ok, result, ...)
   return ok, result, select("#", ...)
 end
 
+---@return table|false tree False, reported once, when the expression isn't one the builder writes.
 local function treeOf(expression)
   local tree = trees[expression]
   if tree ~= nil then return tree end
   local chunk, message
-  if onlyBuilderTokens(expression) then
+  if builder.DepthOf(expression) > builder.MAX_DEPTH then
+    message = "nests deeper than ConditionBuilder allows"
+  elseif onlyBuilderTokens(expression) then
     chunk, message = loadstring("return " .. expression, "condition")
   else
     message = "contains something ConditionBuilder never writes"
@@ -472,6 +477,7 @@ local checkedTables = setmetatable({}, { __mode = "k" })
 -- call cost a third of Evaluate's time.
 local function checkReplacements(replacements)
   if replacements == nil or checkedTables[replacements] then return end
+  if type(replacements) ~= "table" then error("QuestieDB: replacements must be a table", 3) end
   checkedTables[replacements] = true
   for name, fn in pairs(replacements) do
     if base[name] == nil or type(fn) ~= "function" then checkedTables[replacements] = nil end
