@@ -3041,6 +3041,12 @@ local function withDeprecationClient(body)
   end
 
   local Lib = emulator.loadAddon(config.addonName .. ".toc", config.addonName)
+  -- The suites describe the mechanism, so they start from an empty deprecations list rather than
+  -- the shipped one, whose entries would change their answers; contract-surface checks that one.
+  Lib.deprecations = {}
+  state.loginFrames = {}
+  assert(loadfile("src/deprecation.lua"))(config.addonName, Lib)
+  assert(loadfile("src/api.lua"))(config.addonName, Lib)
   local ok, problem = pcall(body, Lib, state)
   for _, name in ipairs(replaced) do rawset(_G, name, saved[name]) end
   client.reset()
