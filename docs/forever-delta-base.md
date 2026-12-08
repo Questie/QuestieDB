@@ -194,7 +194,7 @@ the current composed data.
    zeroes through current Derived Passes and both read modes.
 5. Run the correction audit, correction/import/native-selection suites, full Forever Generation
    with localization, alias byte comparison, Verification, Equivalence and its Self-proof,
-   Reconstruction, Forever artifact tests, Baked import witnesses and all gameplay validators
+   Forever artifact tests, Baked import witnesses and all gameplay validators
    with their Self-check. Use the exact commands in the validation report. Continue independent
    checks after failures, recording logs, exit codes and timings. Never update gameplay baselines
    to hide findings or bypass localization or Self-proofs.

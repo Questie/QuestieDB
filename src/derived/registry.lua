@@ -10,7 +10,7 @@
 --
 -- ## Where passes run
 --
---   Generation / verify / reconstruct   generator/flavor.lua, after corrections.applyStatic
+--   Generation / verify                 generator/flavor.lua, after corrections.applyStatic
 --   Source mode                         src/read/source.lua materialize(), after
 --                                       ApplyStaticToEntities and before Freeze
 --   Baked mode                          nowhere — Generation already applied them

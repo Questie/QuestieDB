@@ -596,7 +596,7 @@ Current provider checks have two purposes:
   expansion inheritance, seasonal admission, localization, and Derived Pass behavior. Expected
   results are reviewed, not regenerated from the implementation.
 - Whole-database checks validate current inputs and artifacts: round-trip Verification,
-  Source/Baked equivalence, byte-exact Reconstruction, data invariants, determinism, and
+  Source/Baked equivalence, data invariants, determinism, and
   ownership checks. Packaging also verifies that stripping Static Corrections preserves behavior.
 
 Compiler comparisons, imported-data fidelity checks, and full-data golden snapshots served the

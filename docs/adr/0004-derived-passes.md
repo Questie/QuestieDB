@@ -66,13 +66,13 @@ there is no compilation step here to be "pre" to.
 
 | | Insertion point |
 | --- | --- |
-| Generation, `verify.lua`, `reconstruct.lua` | `generator/flavor.lua`, after `corrections.applyStatic` |
+| Generation, `verify.lua` | `generator/flavor.lua`, after `corrections.applyStatic` |
 | Source mode | `src/read/source.lua` `materialize()`, after `ApplyStaticToEntities`, before `Freeze` |
 | Baked mode | nothing — Generation already applied them, exactly as with Static Corrections |
 
 This mirrors `registry.ApplyStaticToEntities`, which both modes already share; it is that
 seam widened, not a new one. Routing the offline side through `flavorLoader.load` means
-`generate.lua`, `verify.lua` and `reconstruct.lua` cannot drift apart.
+`generate.lua` and `verify.lua` cannot drift apart.
 
 **Order is load-bearing:**
 

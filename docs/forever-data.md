@@ -311,7 +311,7 @@ Add new entity Corrections to `src/corrections/Forever/forever*Fixes.lua`. The s
 providers live in `src/corrections/Forever/legacy/` and remain the baseline, not the normal
 editing surface. See [Correction authoring](forever.md#correction-authoring) for entry points
 and precedence. Other Forever inputs remain directly maintained. Intentional differences
-from Era are expected. Validate them with Forever's validators, Verification, Reconstruction,
+from Era are expected. Validate them with Forever's validators, Verification,
 Source/Baked equivalence, and focused behavior tests. No compiler comparison or full-data
 golden refresh is required. See [the integration guide](forever.md) for normal commands and
 client-acceptance requirements.

@@ -209,7 +209,7 @@ Every generated `.toc` carries provenance:
 `X-BUILD-COMMIT` is `git rev-parse HEAD`, or forty zeros when git is unavailable.
 
 The producer commit identifies the generator and all owned entity, correction, localization,
-and support inputs. Generation and Reconstruction require no external Questie checkout.
+and support inputs. Generation and verification require no external Questie checkout.
 The former `X-QUESTIE-COMMIT` header and release-manifest `questieCommit` field were migration
 stamps, not current inputs; new builds omit both. See
 [ADR 0014](adr/0014-owned-data-after-migration.md).
