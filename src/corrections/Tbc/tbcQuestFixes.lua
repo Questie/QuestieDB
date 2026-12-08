@@ -6920,7 +6920,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.startedBy] = {{26221}},
             [questKeys.finishedBy] = {{26221}},
             [questKeys.preQuestSingle] = {12012},
-            [questKeys.specialFlags] = specialFlags.NONE,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.requiredLevel] = 16,
             [questKeys.requiredMaxLevel] = 28,
             [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Summon one of Ahune's lieutenants"),0,{{"object",188049},{"object",188137},{"object",188138}}}},
@@ -6929,7 +6929,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.startedBy] = {{25975}},
             [questKeys.finishedBy] = {{25975}},
             [questKeys.preQuestSingle] = {11657},
-            [questKeys.specialFlags] = specialFlags.NONE,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.triggerEnd] = {"Hit 20 braziers.", {
                 [zoneIDs.STORMWIND_CITY] = {{39.2,61.72}},
                 [zoneIDs.IRONFORGE] = {{65,23.68}},
@@ -6966,7 +6966,7 @@ function QuestieTBCQuestFixes:Load()
         [11924] = { -- More Torch Catching
             [questKeys.startedBy] = {{25975}},
             [questKeys.finishedBy] = {{25975}},
-            [questKeys.specialFlags] = specialFlags.NONE,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.preQuestSingle] = {11657},
             [questKeys.triggerEnd] = {"Catch 10 torches in a row.", {
                 [zoneIDs.STORMWIND_CITY] = {{37.65,59.98}},
@@ -6980,7 +6980,7 @@ function QuestieTBCQuestFixes:Load()
         [11925] = { -- More Torch Catching
             [questKeys.startedBy] = {{26113}},
             [questKeys.finishedBy] = {{26113}},
-            [questKeys.specialFlags] = specialFlags.NONE,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.preQuestSingle] = {11923},
             [questKeys.triggerEnd] = {"Catch 10 torches in a row.", {
                 [zoneIDs.ORGRIMMAR] = {{47.02,36.83}},
@@ -6994,7 +6994,7 @@ function QuestieTBCQuestFixes:Load()
         [11926] = { -- More Torch Tossing
             [questKeys.startedBy] = {{26113}},
             [questKeys.finishedBy] = {{26113}},
-            [questKeys.specialFlags] = specialFlags.NONE,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.preQuestSingle] = {11923},
             [questKeys.triggerEnd] = {"Hit 20 braziers.", {
                 [zoneIDs.ORGRIMMAR] = {{45.35,37.72}},
@@ -7015,7 +7015,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.startedBy] = {{26221}},
             [questKeys.finishedBy] = {{26221}},
             [questKeys.preQuestSingle] = {12012},
-            [questKeys.specialFlags] = specialFlags.NONE,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.requiredLevel] = 29,
             [questKeys.requiredMaxLevel] = 38,
             [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Summon one of Ahune's lieutenants"),0,{{"object",188130},{"object",188134},{"object",188135}}}},
@@ -7024,7 +7024,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.startedBy] = {{26221}},
             [questKeys.finishedBy] = {{26221}},
             [questKeys.preQuestSingle] = {12012},
-            [questKeys.specialFlags] = specialFlags.NONE,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.requiredLevel] = 39,
             [questKeys.requiredMaxLevel] = 48,
             [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Summon one of Ahune's lieutenants"),0,{{"object",188139},{"object",188143},{"object",188144}}}},
@@ -7033,7 +7033,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.startedBy] = {{26221}},
             [questKeys.finishedBy] = {{26221}},
             [questKeys.preQuestSingle] = {12012},
-            [questKeys.specialFlags] = specialFlags.NONE,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.requiredLevel] = 49,
             [questKeys.requiredMaxLevel] = 55,
             [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Summon one of Ahune's lieutenants"),0,{{"object",188145},{"object",188146},{"object",188147}}}},
@@ -7042,7 +7042,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.startedBy] = {{26221}},
             [questKeys.finishedBy] = {{26221}},
             [questKeys.preQuestSingle] = {12012},
-            [questKeys.specialFlags] = specialFlags.NONE,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.requiredLevel] = 56,
             [questKeys.requiredMaxLevel] = 63,
             [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Summon one of Ahune's lieutenants"),0,{{"object",188148},{"object",188149},{"object",188150}}}},
@@ -7052,7 +7052,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.finishedBy] = {{26221}},
             [questKeys.preQuestSingle] = {12012},
             [questKeys.requiredLevel] = 64,
-            [questKeys.specialFlags] = specialFlags.NONE,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Summon one of Ahune's templars"),0,{{"object",188151},{"object",188152},{"object",188153},{"object",188154}}}},
         },
         [11955] = { -- Ahune, the Frost Lord
