@@ -708,6 +708,9 @@ function QuestieItemFixes:Load()
         [9316] = { -- Prismatic Punch Card
             [itemKeys.objectDrops] = {142696},
         },
+        [9319] = { -- Nimboya's Laden Pike
+            [itemKeys.class] = itemClasses.QUEST,
+        },
         [9330] = { -- Snapshot of Gammerita
             [itemKeys.relatedQuests] = {2944},
             [itemKeys.npcDrops] = {7977},

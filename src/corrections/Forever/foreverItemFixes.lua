@@ -268,6 +268,9 @@ function ForeverItemFixes:Load()
         [9299] = { -- Thermaplugg's Safe Combination
             [itemKeys.npcDrops] = {7800},
         },
+        [9319] = { -- Nimboya's Laden Pike
+            [itemKeys.class] = itemClasses.QUEST,
+        },
         [10663] = { -- Essence of Hakkar
             [itemKeys.npcDrops] = {8443},
         },

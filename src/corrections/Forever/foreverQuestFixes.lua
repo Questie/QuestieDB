@@ -229,6 +229,9 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {615,8553},
             [questKeys.exclusiveTo] = {8554},
         },
+        [629] = { -- The Vile Reef
+            [questKeys.nextQuestInChain] = 95748,
+        },
         [656] = { -- Summoning the Princess
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Summon Myzrael"), 0, {{"object", 138492}}}},
         },
@@ -237,6 +240,9 @@ function ForeverQuestFixes:Load()
         },
         [685] = { -- WANTED: Otto and Falconcrest
             [questKeys.name] = "WANTED: Otto and Falconcrest",
+        },
+        [747] = { -- The Hunt Begins
+            [questKeys.nextQuestInChain] = 750,
         },
         [760] = { -- Wildmane Cleansing
             [questKeys.nextQuestInChain] = 98435,
@@ -437,6 +443,9 @@ function ForeverQuestFixes:Load()
         },
         [2856] = { -- Wild Leather Vest
             [questKeys.exclusiveTo] = {82656},
+        },
+        [2932] = { -- Grim Message
+            [questKeys.requiredSourceItems] = {9319,9320},
         },
         [2933] = { -- Venom Bottles
             [questKeys.startedBy] = {nil,{142702,142703,142704,142705,142706,142707,142708,142709,142710,142711,142712,142713,142714}},
@@ -1567,6 +1576,9 @@ function ForeverQuestFixes:Load()
         },
         [82657] = { -- Wild Leather Vest
             [questKeys.exclusiveTo] = {2849},
+        },
+        [83934] = { -- Show Me the Money!
+            [questKeys.objectives] = {nil,nil,{{226404}}},
         },
         [84135] = { -- Beach Bot
             [questKeys.requiredRaces] = raceIDs.NONE,
