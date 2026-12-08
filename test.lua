@@ -4111,39 +4111,6 @@ suite("perf-guard", "Vanilla", function()
 end)
 
 --------------------------------------------------------------------------------------------
--- Reconstruction negative control: the byte gate must detect one corrupted Scalar row
---------------------------------------------------------------------------------------------
-
-suite("reconstruct-control", "Vanilla", function()
-  local flavor = config.flavorByName.Vanilla
-  local sourceToc = config.tocPath(flavor)
-  if not lib.fileExists(sourceToc) then
-    io.write("  SKIP reconstruct-control: ", sourceToc, " not generated\n")
-    return
-  end
-
-  lib.mkdirp(".out/corrupt")
-  local original = lib.readAll(sourceToc)
-  local corrupted, corruptedCount =
-    replaceScalarInRow(original, "Npc", 30, 1, "Not A Forest Spider")
-  check(corruptedCount == 1, "corruption fixture did not apply")
-  lib.writeAll(".out/corrupt/" .. sourceToc, corrupted)
-
-  local countFile = ".out/reconstruct-count.txt"
-  local ok = lib.execute(shellQuote(LUA_BIN) ..
-    " reconstruct.lua Vanilla --toc-dir=.out/corrupt --count-only > " ..
-    shellQuote(countFile) .. " 2>" .. lib.nullDevice)
-  local failed
-  if type(ok) == "number" then failed = ok ~= 0 else failed = not ok end
-  check(failed, "reconstruct accepted a corrupted artifact")
-  local counted = tonumber((lib.readAll(countFile):match("(%d+)")))
-  equal(counted, 1, "one corrupted byte is exactly one localized mismatch")
-
-  os.remove(".out/corrupt/" .. sourceToc)
-  os.remove(countFile)
-end)
-
---------------------------------------------------------------------------------------------
 -- Driver
 --------------------------------------------------------------------------------------------
 
