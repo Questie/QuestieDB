@@ -748,6 +748,7 @@ LibQuestieDB.Support.Get("QuestXP").db
 LibQuestieDB.Support.Get("DropDB")
 LibQuestieDB.Support.Get("QuestieDB").factionTemplate
 LibQuestieDB.Support.Get("PetFood")           -- nil on Cata and Mists
+LibQuestieDB.Support.Get("StartingReputation").byFaction
 ```
 
 The modules that wrap this data, including zone lookup, XP calculation, and drop resolution,
@@ -814,6 +815,28 @@ Item IDs come from the client's item table, so some are not QuestieDB entities. 
 `PetFood` on Vanilla, TBC, Wrath and Forever. On Cata and Mists, where pet happiness no longer exists, it
 is `nil` even though `RequireContract(5)` succeeds, so check for that as well. The `foodType` Item field
 is never populated.
+
+### Starting reputation
+
+The client has no standing for a faction the player hasn't met. Its Faction table still says where
+each race and class starts there, and `GetStartingReputation` answers from it:
+
+```lua
+LibQuestieDB.GetStartingReputation(576)        --> -3500 on Vanilla: Timbermaw Hold starts Hostile
+LibQuestieDB.GetStartingReputation(72, 2, 1)   --> -42000: an orc warrior starts Hated with Stormwind
+```
+
+`GetStartingReputation(factionId, raceId, classId)` returns the reputation as the client counts it,
+from -42000 (bottom of Hated) through 0 (Neutral) to 42999 (top of Exalted). `raceId` and `classId`
+are the third values of `UnitRace` and `UnitClass`; without them it uses the player's. It is the
+standing before any reputation is gained, so it is the player's current standing only for a faction
+they haven't met. A faction the data doesn't list starts at 0.
+
+The data behind it is `Support.Get("StartingReputation").byFaction`: faction ID to
+`{ raceMask, classMask, reputation }` entries in the client's order. The first entry whose masks
+include the player's race and class applies, and a mask of 0 includes everyone. Race masks use the
+`Enum.raceMaskById` encoding, so Forever's reach bits 32 and 33; test them with arithmetic, not the
+client's 32-bit `bit` library. Every flavor has this module.
 
 See [`support-data.md`](./support-data.md) for flavor selection and copied-data maintenance.
 
@@ -915,6 +938,9 @@ provider fails the version check before the lookup.
 
 Contract 5 adds `Support.Get("PetFood")` on Vanilla, TBC, Wrath and Forever. Contracts 1 to 4 remain
 supported.
+
+Contract 7 adds `Support.Get("StartingReputation")` and `GetStartingReputation` on every flavor (see
+[Starting reputation](#starting-reputation)). Contracts 1 to 6 remain supported.
 
 The check is a **range**: `RequireContract(v)` passes for any
 `minSupportedContract <= v <= contractVersion`, so a consumer built against an older

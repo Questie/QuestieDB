@@ -15,7 +15,7 @@ config.addonName = "QuestieDB"
 
 --- Bumped when the shape of the public API or the storage format changes in a way a consumer
 --- can observe. Questie checks this at init and fails with a specific message on mismatch.
-config.contractVersion = 5
+config.contractVersion = 7
 
 --- The oldest consumer contract this release still honors. `RequireContract` passes any
 --- required version in [minSupportedContract, contractVersion]; raise this floor only when a
@@ -170,6 +170,7 @@ config.runtimeFiles = {
     "src/ui/modeIndicator.lua",
     "src/api.lua",
     "src/support/eraToForever.lua",
+    "src/support/startingReputation.lua",
   },
 }
 
@@ -294,21 +295,24 @@ config.supportData = {
       "support/Zones/areaIdToUiMapId.lua", "support/Zones/uiMapIdToAreaId.lua",
       "support/QuestXP/xpDB-classic.lua", "support/FactionTemplates/factionTemplateClassic.lua",
       "support/DropTables/classicItemDrops.lua", "support/PetFood/petFoodClassic.lua",
+      "support/StartingReputation/startingReputationClassic.lua",
     },
     TBC = {
       "support/Zones/areaIdToUiMapId.lua", "support/Zones/uiMapIdToAreaId.lua",
       "support/QuestXP/xpDB-tbc.lua", "support/FactionTemplates/factionTemplateTBC.lua",
       "support/DropTables/tbcItemDrops.lua", "support/PetFood/petFoodTBC.lua",
+      "support/StartingReputation/startingReputationTBC.lua",
     },
     Wrath = {
       "support/Zones/areaIdToUiMapId.lua", "support/Zones/uiMapIdToAreaId.lua",
       "support/QuestXP/xpDB-wotlk.lua", "support/FactionTemplates/factionTemplateWotlk.lua",
       "support/DropTables/wotlkItemDrops.lua", "support/PetFood/petFoodWotlk.lua",
+      "support/StartingReputation/startingReputationWotlk.lua",
     },
     Cata = {
       "support/Zones/areaIdToUiMapId.lua", "support/Zones/uiMapIdToAreaId.lua",
       "support/QuestXP/xpDB-cata.lua", "support/FactionTemplates/factionTemplateCata.lua",
-      "support/DropTables/cataItemDrops.lua",
+      "support/DropTables/cataItemDrops.lua", "support/StartingReputation/startingReputationCata.lua",
     },
     -- Mists uses its own zone maps, and loads Cata's drop table alongside its own, exactly as
     -- Questie-Mists.toc does.
@@ -316,6 +320,7 @@ config.supportData = {
       "support/Zones/MoP/areaIdToUiMapId.lua", "support/Zones/MoP/uiMapIdToAreaId.lua",
       "support/QuestXP/xpDB-mop.lua", "support/FactionTemplates/factionTemplateMoP.lua",
       "support/DropTables/mopItemDrops.lua", "support/DropTables/cataItemDrops.lua",
+      "support/StartingReputation/startingReputationMoP.lua",
     },
   },
 }
@@ -330,6 +335,7 @@ config.supportData.perFlavor.Forever = {
   "support/Forever/FactionTemplates/factionTemplateClassic.lua",
   "support/Forever/DropTables/classicItemDrops.lua",
   "support/Forever/PetFood/petFoodForever.lua",
+  "support/Forever/StartingReputation/startingReputationForever.lua",
 }
 
 ---@param flavor table

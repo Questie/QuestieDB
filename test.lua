@@ -1026,13 +1026,15 @@ suite("correction-enums", "shared", function()
   client.install({ expansion = "Forever" })
   local source = emulator.loadAddon(config.addonName .. ".toc", config.addonName)
   equal(source.Enum.raceMaskById, expectedMasks, "actual Source TOC exposes race encoding")
-  equal(source.contractVersion, 5, "pet food support data is available under contract 5")
-  equal(source.RequireContract(5), true, "pet food consumers are supported")
+  equal(source.contractVersion, 7, "starting reputation is available under contract 7")
+  equal(source.RequireContract(7), true, "starting reputation consumers are supported")
+  equal(source.RequireContract(6), true, "contract 6 consumers remain supported")
+  equal(source.RequireContract(5), true, "contract 5 consumers remain supported")
   equal(source.RequireContract(4), true, "contract 4 consumers remain supported")
   equal(source.RequireContract(3), true, "contract 3 consumers remain supported")
   equal(source.RequireContract(1), true, "contract 1 consumers remain supported")
   equal(source.RequireContract(2), true, "contract 2 consumers remain supported")
-  equal(source.RequireContract(6), false, "future consumer contracts are rejected")
+  equal(source.RequireContract(8), false, "future consumer contracts are rejected")
 
   -- Controlled rows exercise both real backends; no generated artifact or authored eligibility changes.
   local fixture = dofile("tools/validation/storage-fixture.lua")
@@ -3477,6 +3479,94 @@ end)
 --------------------------------------------------------------------------------------------
 -- Support data
 --------------------------------------------------------------------------------------------
+
+suite("starting-reputation", "shared", function()
+  -- Expected values are read from each flavor's own client Faction table (tools/startingReputation).
+  local HUMAN, ORC, DWARF, BLOOD_ELF, DRAENEI, WORGEN, PANDAREN, PANDAREN_ALLIANCE = 1, 2, 3, 10, 11, 22, 24, 25
+  local TAUREN, SKYBORNE_ALLIANCE, SKYBORNE_HORDE = 6, 95, 96
+  local WARRIOR, DEATH_KNIGHT, DRUID = 1, 6, 11
+  local STORMWIND, ORGRIMMAR, BLOODSAIL, TIMBERMAW, CENARION_CIRCLE, MAGHAR, SPOREGGAR, KURENAI, NETHERWING,
+    EBON_BLADE, THERAZANE = 72, 76, 87, 576, 609, 941, 970, 978, 1015, 1098, 1171
+  -- Each case is { faction, race, expected reputation, label, class (warrior when nil) }.
+  local expectations = {
+    Classic = {
+      { TIMBERMAW, HUMAN, -3500, "Timbermaw Hold starts Hostile, not Hated" },
+      { BLOODSAIL, ORC, -6500, "Bloodsail Buccaneers start Hated" },
+      { STORMWIND, HUMAN, 4000, "humans start Neutral with Stormwind" },
+      { STORMWIND, DWARF, 3100, "other Alliance races start Friendly with Stormwind" },
+      { STORMWIND, ORC, -42000, "Horde races start Hated with Stormwind" },
+      { CENARION_CIRCLE, TAUREN, 2000, "tauren druids start Neutral with the Cenarion Circle", DRUID },
+      { CENARION_CIRCLE, TAUREN, 0, "other tauren classes start at 0 there" },
+    },
+    TBC = {
+      { MAGHAR, ORC, -500, "Horde start Unfriendly with the Mag'har" },
+      { MAGHAR, HUMAN, -42000, "Alliance start Hated with the Mag'har" },
+      { KURENAI, DRAENEI, -1200, "Alliance start Unfriendly with the Kurenai" },
+      { KURENAI, BLOOD_ELF, -42000, "Horde start Hated with the Kurenai" },
+      { SPOREGGAR, BLOOD_ELF, -2500, "everyone starts Unfriendly with Sporeggar" },
+      { NETHERWING, HUMAN, -42000, "a warrior starts Hated with Netherwing" },
+    },
+    Wotlk = {
+      { TIMBERMAW, HUMAN, -3500, "Timbermaw Hold is unchanged in Wrath" },
+      { EBON_BLADE, HUMAN, 3200, "death knights start Friendly with the Knights of the Ebon Blade", DEATH_KNIGHT },
+      { EBON_BLADE, HUMAN, 0, "other classes start at 0 there" },
+    },
+    Cata = {
+      { TIMBERMAW, WORGEN, -2900, "Cata moves Timbermaw Hold to -2900, for worgen too" },
+      { THERAZANE, WORGEN, -42000, "Therazane starts Hated" },
+    },
+    MoP = {
+      { STORMWIND, PANDAREN_ALLIANCE, 3100, "Alliance pandaren start Friendly with Stormwind" },
+      { STORMWIND, PANDAREN, 0, "a pandaren yet to choose a faction is in no Stormwind entry" },
+    },
+    Forever = {
+      { STORMWIND, SKYBORNE_ALLIANCE, 3100, "Skyborne Alliance (bit 32) start Friendly with Stormwind" },
+      { STORMWIND, SKYBORNE_HORDE, -42000, "Skyborne Horde (bit 33) start Hated with Stormwind" },
+      { ORGRIMMAR, SKYBORNE_HORDE, 2000, "Skyborne Horde start Neutral with Orgrimmar" },
+      { ORGRIMMAR, SKYBORNE_ALLIANCE, -42000, "Skyborne Alliance start Hated with Orgrimmar" },
+      { BLOODSAIL, SKYBORNE_ALLIANCE, -6500, "an all-races entry includes Skyborne" },
+    },
+  }
+
+  local function hasFlag(mask, flag) return mask % (flag * 2) >= flag end
+
+  for expansion in pairs(client.projectIds) do
+    client.reset()
+    client.install({ expansion = expansion })
+    local lib = emulator.loadAddon(config.addonName .. ".toc", config.addonName)
+    local answers, expected = {}, {}
+    for index, case in ipairs(expectations[expansion]) do
+      answers[index] = lib.GetStartingReputation(case[1], case[2], case[5] or WARRIOR)
+      expected[index] = case[3]
+    end
+    local labels = {}
+    for index, case in ipairs(expectations[expansion]) do labels[index] = case[4] end
+    equal(answers, expected, expansion .. ": " .. table.concat(labels, "; "))
+    equal(lib.GetStartingReputation(999999, HUMAN, WARRIOR), 0, expansion .. ": an unlisted faction starts at 0")
+
+    -- Masks must name races this flavor's players can choose, in QuestieDB's race encoding, or the
+    -- lookup tests the wrong bits. Pandaren choose a faction only after the start, so Mists adds them.
+    local playable = lib.Enum.factionRaceMasks.Alliance + lib.Enum.factionRaceMasks.Horde
+      + (expansion == "MoP" and lib.Enum.raceMaskById[PANDAREN] or 0)
+    local unplayableBits = {}
+    for factionId, entries in pairs(lib.Support.Get("StartingReputation").byFaction) do
+      for _, entry in ipairs(entries) do
+        for bit = 0, 40 do
+          if hasFlag(entry[1], 2 ^ bit) and not hasFlag(playable, 2 ^ bit) then
+            unplayableBits[#unplayableBits + 1] = factionId .. ": bit " .. bit
+          end
+        end
+      end
+    end
+    equal(unplayableBits, {}, expansion .. ": every race bit is a race this flavor's players can choose")
+
+    rawset(_G, "UnitRace", function() return "Orc", "Orc", ORC end)
+    rawset(_G, "UnitClass", function() return "Warrior", "WARRIOR", WARRIOR end)
+    equal(lib.GetStartingReputation(STORMWIND), lib.GetStartingReputation(STORMWIND, ORC, WARRIOR),
+      expansion .. ": without a race and class, the player's are used")
+  end
+  client.reset()
+end)
 
 suite("support", "shared", function()
   -- Loading the largest flavor before the smallest exposes leaked modules and map variants.

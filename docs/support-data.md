@@ -75,6 +75,13 @@ The files under `support/PetFood` and `support/Forever/PetFood` are generated. R
 used instead of the Item `foodType` field because the consumer asks which items a pet eats, which as a
 field would mean reading every item.
 
+## Starting reputation
+
+The files under `support/StartingReputation` and `support/Forever/StartingReputation` are generated, one
+per flavor. Regenerate them with `./questiedb.sh starting-reputation`; see
+[the tool](../tools/startingReputation/README.md) for its sources. `src/support/startingReputation.lua`
+answers `GetStartingReputation` from them.
+
 ## Maintaining inputs
 
 [`src/config.lua`](../src/config.lua), under `config.supportData`, owns the shared and
