@@ -1012,7 +1012,9 @@ when consumers bind the global; that includes other addons' `PLAYER_LOGIN` handl
 AceAddon's `OnEnable`. From the frame after `PLAYER_LOGIN` it only forwards, so a load-on-demand
 addon that reads the global later isn't named: a lookup such as `LibQuestieDB.Quest` costs about
 twice a plain one, and `LibQuestieDB.Quest.Get` is the real function, so bound functions cost
-nothing extra. Reads that name no addon, such as Blizzard's `/dump`, aren't warned about. Lua 5.1
+nothing extra. Reads that name no addon, such as Blizzard's `/dump`, aren't warned about, and
+neither are addons that asked `GetLibQuestieDB` by name: such an addon reads the global only to
+finish loading after its contract was refused, and its own message says which side to update. Lua 5.1
 has no `__pairs`, so `pairs(LibQuestieDB)` sees nothing through the proxy, and the global doesn't
 equal the table `GetLibQuestieDB` returns.
 

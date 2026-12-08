@@ -136,8 +136,14 @@ end
 ---@param addonName string The consumer's addon name, the first value of `...` in its files.
 ---@return LibQuestieDB? lib Nil when this release doesn't support `contract`.
 ---@return string? message Why, when `lib` is nil.
+-- Addons that asked GetLibQuestieDB by name, even when refused. Such an addon has moved off the
+-- global; it reads the global only to finish loading after a refusal, and then its own message
+-- says which side to update, which "update the addon" could get wrong.
+local askedByName = {}
+
 local function getLibQuestieDB(contract, addonName)
   checkAddonName("GetLibQuestieDB", addonName)
+  askedByName[addonName] = true
   local ok, message = checkContract(contract, addonName)
   if not ok then return nil, message end
   return deprecation.ViewFor(contract, addonName)
@@ -235,10 +241,10 @@ if config.deprecateLibQuestieDBGlobal and type(CreateFrame) == "function" then
   -- `LibQuestieDB.Quest` returns the real table.
   local proxyMeta = { __newindex = globalView }
   proxyMeta.__index = function(_, key)
-    -- Only a named addon is warned: Blizzard's own code, such as /dump, names none, and
-    -- "update your addons" would give the player nothing to act on.
+    -- Only a named addon that never asked GetLibQuestieDB is warned: Blizzard's own code, such
+    -- as /dump, names none, and "update your addons" would give the player nothing to act on.
     local addonName = deprecation.RequestingAddon()
-    if addonName ~= "" then
+    if addonName ~= "" and not askedByName[addonName] then
       deprecation.Warn(addonName, nil,
         "reads QuestieDB through the LibQuestieDB global, which an upcoming QuestieDB release removes")
     end

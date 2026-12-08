@@ -102,6 +102,9 @@ that warns each addon reading it. A shared table carries no name, so the proxy r
 - **Only named addons are warned.** Blizzard's own code such as `/dump`, and paths too long to
   name an addon, would otherwise produce "update your addons", which gives the player nothing to
   act on.
+- **Addons that asked `GetLibQuestieDB` are not warned.** Such an addon has moved off the global
+  and reads it only to finish loading after its contract was refused. Its own message then says
+  which side to update; "update the addon" would be wrong when the addon is the newer one.
 
 The switch is on from contract 6, because Questie ships with QuestieDB and moves to
 `GetLibQuestieDB` in the same release: the warning reaches only addons that have an update to

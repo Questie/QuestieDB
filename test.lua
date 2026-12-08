@@ -3063,6 +3063,19 @@ suite("global-deprecation", "shared", function()
     check(rawget(_G, "GetLibQuestieDB")(Lib.contractVersion, "Questie") == Lib,
       "GetLibQuestieDB returns the library, not the proxy")
 
+    -- An addon refused by GetLibQuestieDB may read the global to finish loading; its own message
+    -- says which side to update, so QuestieDB doesn't tell the player to update that addon.
+    local refused = rawget(_G, "GetLibQuestieDB")(Lib.contractVersion + 1, "Refused")
+    state.stack = state.from("Interface/AddOns/Refused/Init.lua")
+    Lib.config.deprecateLibQuestieDBGlobal = true
+    assert(loadfile("src/api.lua"))(config.addonName, Lib)
+    rawget(_G, "GetLibQuestieDB")(Lib.contractVersion + 1, "Refused")
+    local _ = rawget(_G, "LibQuestieDB").Quest
+    state.login()
+    state.runTimers()
+    check(refused == nil and not table.concat(state.messages, "\n"):find("Refused", 1, true),
+      "an addon that asked GetLibQuestieDB isn't warned for reading the global")
+
     -- With the switch off, the global is the library itself (its contract 5 view, which is the
     -- library while nothing is deprecated).
     Lib.config.deprecateLibQuestieDBGlobal = false
