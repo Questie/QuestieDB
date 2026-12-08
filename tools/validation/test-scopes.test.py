@@ -64,7 +64,7 @@ class TestScopes(unittest.TestCase):
         """Copy artifact-scope dependencies, without shared-only validators or entity data."""
         for path in ("generator", "src", "emulator", "l10n/ExtraObjectives"):
             shutil.copytree(ROOT / path, root / path)
-        for path in ("test.lua", "tools/validation/test-files.lua",
+        for path in ("test.lua", "deprecations.lua", "tools/validation/test-files.lua",
                      "tools/validation/storage-fixture.lua",
                      "tools/validation/test-scopes-fixture.lua",
                      "tools/validation/forever-delta-base.test.lua"):
