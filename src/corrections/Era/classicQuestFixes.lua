@@ -625,6 +625,9 @@ function QuestieQuestFixes:Load()
             [questKeys.breadcrumbForQuestId] = 6383,
             [questKeys.nextQuestInChain] = 6383,
         },
+        [747] = { -- The Hunt Begins
+            [questKeys.nextQuestInChain] = 750,
+        },
         [748] = { -- Poison Water
             [questKeys.nextQuestInChain] = 754,
         },
@@ -2348,6 +2351,7 @@ function QuestieQuestFixes:Load()
         },
         [2932] = { -- Grim Message
             [questKeys.triggerEnd] = {"Place the grim message.", {[zoneIDs.THE_HINTERLANDS] = {{23.41, 58.06}}}},
+            [questKeys.requiredSourceItems] = {9319,9320},
         },
         [2933] = { -- Venom Bottles
             [questKeys.startedBy] = {nil,{142702,142703,142704,142705,142706,142707,142708,142709,142710,142711,142712,142713,142714}},

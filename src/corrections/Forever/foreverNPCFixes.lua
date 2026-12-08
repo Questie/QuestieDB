@@ -1438,6 +1438,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns_add] = {[zoneIDs.EXCAVATION_SITE_WETLANDS] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.EXCAVATION_SITE_WETLANDS,
         },
+        [260873] = { -- Dudd Fizzlescroll
+            [npcKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{28.38,76.25}}},
+        },
         [260973] = { -- Klunk
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{73.86,26.67}}},
         },
