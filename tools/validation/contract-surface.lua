@@ -126,7 +126,7 @@ add(5, "table", {
   "LibQuestieDB.Support.Get(PetFood).foodTypesByFamily",
   "LibQuestieDB.Support.Get(PetFood).foodTypesByName",
 }, { Classic = true, TBC = true, Wotlk = true, Forever = true })
-add(6, "table", { "LibQuestieDB.Support.Get(StartingReputation).byFaction" })
-add(6, "function", { "LibQuestieDB.GetStartingReputation" })
+add(7, "table", { "LibQuestieDB.Support.Get(StartingReputation).byFaction" })
+add(7, "function", { "LibQuestieDB.GetStartingReputation" })
 
 return entries

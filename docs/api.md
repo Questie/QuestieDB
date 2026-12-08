@@ -939,8 +939,8 @@ provider fails the version check before the lookup.
 Contract 5 adds `Support.Get("PetFood")` on Vanilla, TBC, Wrath and Forever. Contracts 1 to 4 remain
 supported.
 
-Contract 6 adds `Support.Get("StartingReputation")` and `GetStartingReputation` on every flavor (see
-[Starting reputation](#starting-reputation)). Contracts 1 to 5 remain supported.
+Contract 7 adds `Support.Get("StartingReputation")` and `GetStartingReputation` on every flavor (see
+[Starting reputation](#starting-reputation)). Contracts 1 to 6 remain supported.
 
 The check is a **range**: `RequireContract(v)` passes for any
 `minSupportedContract <= v <= contractVersion`, so a consumer built against an older
