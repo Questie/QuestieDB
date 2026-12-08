@@ -910,7 +910,8 @@ QuestieDB uses it to tell the player which addon to update (see
 Consumers released before `GetLibQuestieDB` read the `LibQuestieDB` global and call
 `LibQuestieDB.RequireContract(contract)`, which answers the same way without returning the
 library. It takes the addon name as an optional second argument; without it, QuestieDB reads
-the name from the stack, which can fail for long file paths.
+the name from the stack, which fails for code not loaded from one of the addon's files, such as
+an inline XML handler or `loadstring` code.
 
 `LibQuestieDB.contractVersion` and `LibQuestieDB.minSupportedContract` expose the current
 contract and oldest supported consumer contract directly. Both are positive integers;

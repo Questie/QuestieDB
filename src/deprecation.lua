@@ -50,8 +50,9 @@ end
 
 ---The addon whose code called into QuestieDB: the first addon other than QuestieDB and
 ---Blizzard's own in the stack's file paths, such as `Interface/AddOns/Questie/Modules/X.lua`.
----Several frames are read, so a consumer calling through pcall or a helper is still found. Lua
----shortens long file paths in the stack, so a deeply nested file may name no addon.
+---Several frames are read, so a consumer calling through pcall or a helper is still found.
+---Only files carry an addon path: code from an inline XML handler or `loadstring` names none,
+---and a path that `loadstring` code mentions reads as one (docs/debugstack.md).
 ---@return string addonName Empty when the stack names no other addon.
 function deprecation.RequestingAddon()
   if type(debugstack) ~= "function" then return "" end

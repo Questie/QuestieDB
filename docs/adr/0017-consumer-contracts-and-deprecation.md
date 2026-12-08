@@ -27,8 +27,10 @@ Knowing who asks for what lets QuestieDB warn the right addon and serve it the r
   QuestieDB.
 - `C_AddOns` has no "calling addon" function: every function there looks up an addon already
   named (checked against the Era and Forever API documentation).
-- `debugstack` file paths name the caller, but Lua shortens long chunk names from the front, so
-  a deeply nested file can lose its `AddOns/<Name>/` prefix.
+- `debugstack` names the caller only when its code was loaded from a file. Inline XML handlers
+  and `loadstring` code carry no addon path, and a `loadstring` chunk shows its source text, so a
+  path that code merely mentions reads as the caller. File paths themselves come back whole; see
+  [`docs/debugstack.md`](../debugstack.md).
 
 `RequireContract(required, addonName?)` stays for consumers released before `GetLibQuestieDB`.
 It takes the name optionally and reads the stack without one. A name that isn't a string is
@@ -99,9 +101,9 @@ that warns each addon reading it. A shared table carries no name, so the proxy r
   `PLAYER_LOGIN` it only forwards, so a stack read never lands on a hot path. Forwarding costs
   about twice a plain lookup on the first step only: `LibQuestieDB.Quest` returns the real
   table, and functions bound from it cost nothing extra.
-- **Only named addons are warned.** Blizzard's own code such as `/dump`, and paths too long to
-  name an addon, would otherwise produce "update your addons", which gives the player nothing to
-  act on.
+- **Only named addons are warned.** Blizzard's own code such as `/dump`, and code with no addon
+  path such as an inline XML handler, would otherwise produce "update your addons", which gives
+  the player nothing to act on.
 - **Addons that asked `GetLibQuestieDB` are not warned.** Such an addon has moved off the global
   and reads it only to finish loading after its contract was refused. Its own message then says
   which side to update; "update the addon" would be wrong when the addon is the newer one.
@@ -134,8 +136,8 @@ live with. Its stub keeps the name answering for them, so the floor doesn't have
 - **No contract bump for a public field.** Publishing `plannedMinSupportedContract` without a
   bump would have left consumers unable to rely on it; contract 6 promises it together with
   `GetLibQuestieDB`.
-- **Stack reading alone.** It works for consumers already released, but long paths truncate, and
-  every new consumer can simply pass its name.
+- **Stack reading alone.** It works for consumers already released, but code outside an addon's
+  files names no addon or the wrong one, and every new consumer can simply pass its name.
 - **A metatable proxy over the whole library for every consumer.** Every lookup would pay for a
   function call, and `pairs` and `==` would break for everyone. Views pay only where a name
   changed, and only for the consumers that may use it.
