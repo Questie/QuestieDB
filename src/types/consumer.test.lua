@@ -176,3 +176,9 @@ if petFood then
   ---@type integer?
   local meat = petFood.foodTypesByName["Fleisch"]
 end
+---@type integer[][]?
+local stormwindStarts = LibQuestieDB.Support.Get("StartingReputation").byFaction[72]
+---@type integer
+local timbermawStart = LibQuestieDB.GetStartingReputation(576)
+---@type integer
+local orcAtStormwind = LibQuestieDB.GetStartingReputation(72, 2, 1)
