@@ -990,8 +990,9 @@ Every deprecated or removed public name is listed in
   - a deprecated name still works as before;
   - a removed name answers the entry's `fallback` instead of crashing the addon. Removed
     functions stay callable, and removed fields answer through `Get`, `GetAll`, `GetRaw`,
-    `GetByIndex` and their accessor. A lowercase name below Quest, Npc, Item or Object, such as
-    `Quest.disabledByQuest`, is a field; `deprecations.lua` has commented examples.
+    `GetByIndex` and their accessor; for an unknown id they still read nil. A lowercase name
+    below Quest, Npc, Item or Object, such as `Quest.disabledByQuest`, is a field;
+    `deprecations.lua` has commented examples.
 
 A name removed in contract N is only served to consumers asking for a contract below N;
 consumers of N and later never see it. Each view is built once per contract and addon. Writes

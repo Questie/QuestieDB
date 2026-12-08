@@ -249,6 +249,15 @@ local function layer(base)
   return setmetatable(copy, { __index = base, __newindex = base })
 end
 
+---A copy of `value`, so a consumer changing a table it read can't change what others read, as
+---with every other read. Fallbacks are literals in deprecations.lua, so they hold no cycles.
+local function copyValue(value)
+  if type(value) ~= "table" then return value end
+  local copy = {}
+  for key, inner in pairs(value) do copy[key] = copyValue(inner) end
+  return copy
+end
+
 local function split(name)
   local parts = {}
   for part in name:gmatch("[^%.]+") do parts[#parts + 1] = part end
@@ -307,7 +316,9 @@ local function buildView(contract, addonName)
         rawset(parent, leaf, function(...)
           warnAbout(entry)
           if real then return real(...) end
-          return entry.fallback
+          -- An unknown id reads nil for every field, so a fallback can't pass for a real row.
+          if field and not libraryParent.Exists((...)) then return nil end
+          return copyValue(entry.fallback)
         end)
       else
         rawset(parent, leaf, nil)
@@ -325,7 +336,7 @@ local function buildView(contract, addonName)
       if entry then
         warnAbout(entry)
         local value = base[key]
-        if value == nil then return entry.fallback end
+        if value == nil then return copyValue(entry.fallback) end
         return value
       end
       return base[key]
@@ -347,7 +358,10 @@ local function buildView(contract, addonName)
           local entry = byKey[key]
           if entry then
             warnAbout(entry)
-            if keys[entry.name:match("[^%.]+$")] == nil then return entry.fallback end
+            if keys[entry.name:match("[^%.]+$")] == nil then
+              if not entity.Exists(id) then return nil end
+              return copyValue(entry.fallback)
+            end
           end
           return original(id, key)
         end
@@ -357,10 +371,17 @@ local function buildView(contract, addonName)
       rawset(entityView, "GetByIndex", read(entity.GetByIndex))
       local getAll = entity.GetAll
       rawset(entityView, "GetAll", function(id, requestedKeys)
-        for _, key in ipairs(requestedKeys) do
-          if byKey[key] then warnAbout(byKey[key]) end
+        local values = getAll(id, requestedKeys)
+        -- Counted as the library counts them, so a hole in the list doesn't end the walk early.
+        for index = 1, #requestedKeys do
+          local entry = byKey[requestedKeys[index]]
+          if entry then
+            warnAbout(entry)
+            -- The library no longer knows a removed field, so it left the slot empty.
+            if values and keys[entry.name:match("[^%.]+$")] == nil then values[index] = copyValue(entry.fallback) end
+          end
         end
-        return getAll(id, requestedKeys)
+        return values
       end)
     end
   end

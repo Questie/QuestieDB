@@ -3291,7 +3291,9 @@ suite("deprecation-views", "shared", function()
     -- Names removed before contract 6: only consumers of older contracts get a view.
     local GetLibQuestieDB = reload({
       { name = "Quest.oldField", deprecatedIn = 4, removedIn = 6, fallback = 0 },
+      { name = "Quest.oldList", deprecatedIn = 4, removedIn = 6, fallback = {} },
       { name = "OldFunction", deprecatedIn = 3, removedIn = 5, callable = true, fallback = "stub" },
+      { name = "OldTable", deprecatedIn = 4, removedIn = 6, fallback = {} },
     })
     check(GetLibQuestieDB(6, "Latest") == Lib, "a consumer of the latest contract gets the library itself")
     -- Older's contract is below the planned floor too, so it has a deprecated contract to name.
@@ -3304,9 +3306,24 @@ suite("deprecation-views", "shared", function()
     equal({ old.OldFunction(), Lib.OldFunction }, { "stub", nil }, "a removed function answers its fallback")
     equal({ old.Quest.oldField(questId), old.Quest.Get(questId, "oldField") }, { 0, 0 },
       "a removed field answers its fallback by accessor and by name")
+    equal(old.Quest.GetAll(questId, { "oldField", "name" }), { 0, Lib.Quest.name(questId), n = 2 },
+      "a removed field answers its fallback through GetAll too, in the slot it was asked for")
+    equal(old.Quest.GetAll(questId, { "name", nil, "oldField" }), { Lib.Quest.name(questId), nil, 0, n = 3 },
+      "GetAll fills a removed field's slot past a hole in the list, as the library counts the list")
+    local unknownId = 999999999
+    equal({ Lib.Quest.Exists(unknownId), old.Quest.oldField(unknownId), old.Quest.Get(unknownId, "oldField"),
+      old.Quest.GetAll(unknownId, { "oldField" }) }, { false, nil, nil, nil },
+      "a removed field reads nil for an unknown id, like every field, so its fallback can't pass for a real row")
+    old.Quest.oldList(questId)[1] = "changed"
+    old.Quest.Get(questId, "oldList")[1] = "changed"
+    old.Quest.GetAll(questId, { "oldList" })[1][1] = "changed"
+    old.OldTable[1] = "changed"
+    equal({ old.Quest.oldList(questId), old.Quest.Get(questId, "oldList"), old.Quest.GetAll(questId, { "oldList" })[1],
+      old.OldTable }, { {}, {}, {}, {} },
+      "a table fallback is a fresh copy on every read, so changing one changes no other")
     equal(old.Quest.Get(questId, "name"), Lib.Quest.Get(questId, "name"), "other fields read through")
     old.WrittenThroughView = true
-    equal(rawget(Lib, "WrittenThroughView"), true, "writes reach the library")
+    equal(rawget(Lib, "WrittenThroughView"), true, "a key the view doesn't hold is written to the library")
     Lib.WrittenThroughView = nil
     local five = GetLibQuestieDB(5, "Five")
     check(five ~= Lib and five.OldFunction == nil, "a contract that no longer had the function doesn't get its stub")
@@ -3322,7 +3339,11 @@ suite("deprecation-views", "shared", function()
       "release removes. To keep it working, update GlobalReader. If that doesn't help, tell its author.",
       "Older: this version uses LibQuestieDB.OldFunction, which QuestieDB removed. To fix it, update Older. If " ..
       "that doesn't help, tell its author.",
+      "Older: this version uses LibQuestieDB.OldTable, which QuestieDB removed. To fix it, update Older. If " ..
+      "that doesn't help, tell its author.",
       "Older: this version uses LibQuestieDB.Quest.oldField, which QuestieDB removed. To fix it, update Older. If " ..
+      "that doesn't help, tell its author.",
+      "Older: this version uses LibQuestieDB.Quest.oldList, which QuestieDB removed. To fix it, update Older. If " ..
       "that doesn't help, tell its author.",
       "Older: this version uses QuestieDB contract 4, which an upcoming QuestieDB release no longer supports. To " ..
       "keep it working, update Older. If that doesn't help, tell its author.",
