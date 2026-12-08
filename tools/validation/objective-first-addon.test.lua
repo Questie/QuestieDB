@@ -65,7 +65,8 @@ return function(check, equal, selectedFlavor)
         lib.copyFile(toc, stage .. "/" .. toc)
         for _, file in ipairs(fixture.tocFiles(toc)) do
           if not copied[file] then
-            lib.mkdirp(stage .. "/" .. assert(file:match("^(.+)/")))
+            local directory = file:match("^(.+)/") -- Nil for a root file such as deprecations.lua.
+            if directory then lib.mkdirp(stage .. "/" .. directory) end
             lib.copyFile(file, stage .. "/" .. file)
             copied[file] = true
           end
