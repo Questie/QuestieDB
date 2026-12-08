@@ -129,4 +129,11 @@ add(5, "table", {
 add(7, "table", { "LibQuestieDB.Support.Get(StartingReputation).byFaction" })
 add(7, "function", { "LibQuestieDB.GetStartingReputation" })
 
+-- Quest Conditions (ADR 0017).
+add(8, "table", { "LibQuestieDB.Conditions", "LibQuestieDB.Conditions.UNKNOWN" })
+add(8, "function", {
+  "LibQuestieDB.Quest.conditions", "LibQuestieDB.Conditions.Get", "LibQuestieDB.Conditions.Evaluate",
+  "LibQuestieDB.Conditions.EvaluateQuest", "LibQuestieDB.Conditions.Explain", "LibQuestieDB.Conditions.ExplainQuest",
+})
+
 return entries

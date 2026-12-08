@@ -253,10 +253,12 @@ function CataQuestFixes.Load()
         [918] = { -- Timberling Seeds
             [questKeys.preQuestSingle] = {997},
             [questKeys.disabledByQuest] = 0,
+            [questKeys.conditions] = "", -- clears the condition that mirrored disabledByQuest
         },
         [919] = { -- Timberling Sprouts
             [questKeys.preQuestSingle] = {997},
             [questKeys.disabledByQuest] = 0,
+            [questKeys.conditions] = "", -- clears the condition that mirrored disabledByQuest
         },
         [929] = { -- Teldrassil: The Refusal of the Aspects
             [questKeys.preQuestSingle] = {28731},

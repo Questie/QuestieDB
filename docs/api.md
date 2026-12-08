@@ -883,6 +883,111 @@ when supporting those releases.
 
 ---
 
+## Quest Conditions
+
+Some quests carry an availability rule in the Quest `conditions` field (contract 8). The design is
+in [ADR 0017](adr/0017-quest-conditions.md), with measurements and background in the
+[design notes](quest-conditions.md); Correction authors read
+[HOW_TO_CONDITIONS.md](../src/corrections/HOW_TO_CONDITIONS.md).
+
+```lua
+-- On Forever, "The Great Outdoors" can't be accepted while another "The Adventurer" is in the log.
+LibQuestieDB.Conditions.Get(95998)            --> "Not(Any(QuestInLog(96628), QuestInLog(96630), ...))"
+LibQuestieDB.Conditions.EvaluateQuest(95998)  --> true, false, or nil (unknown)
+LibQuestieDB.Conditions.ExplainQuest(95998)   --> the tree, with a result on every node
+```
+
+An expression is nested calls of the functions below and `All`, `Any` and `Not`. `Get` returns
+nil for a quest without one; read conditions through it rather than `Quest.conditions`, which
+returns `""` where a Correction cleared an inherited condition.
+
+`Evaluate(expression, replacements)` and `EvaluateQuest(questId, replacements)` return:
+
+- `true` when there is no condition or it holds;
+- `false` when it doesn't hold;
+- `nil` when it's unknown: a function couldn't read its state, such as auras hidden behind secret
+  values in combat, and no other part decides the result. Keep your previous answer and evaluate
+  again later.
+
+`Explain(expression, replacements)` and `ExplainQuest(questId, replacements)` evaluate every part
+and return the tree for display. Leaves are `{ call = "QuestInLog", args = { 96628 }, result }`;
+`All`, `Any` and `Not` are `{ op = "and"|"or"|"not", children, result }`. `result` is true, false,
+or nil when unknown, and the root's always equals Evaluate's. Explain returns nil when there is
+no condition, or when Evaluate counts it as true because it is broken (below).
+
+An expression that ConditionBuilder couldn't have written, or one whose functions raise an
+error, counts as true and is reported through `geterrorhandler()`: invalid expressions once each,
+runtime errors once per message. QuestieDB caches compiled trees, never answers, and registers no
+events: the caller decides when to evaluate again.
+
+| Function | True when | Base version |
+| --- | --- | --- |
+| `QuestRewarded(questId)` | the quest is turned in | `IsQuestFlaggedCompleted` |
+| `QuestInLog(questId)` | the quest is in the quest log | quest log index |
+| `QuestComplete(questId)` | the quest is in the log and ready to turn in | quest log |
+| `QuestStarted(questId)` | `QuestInLog` or `QuestRewarded` | uses those two |
+| `QuestAvailable(questId)` | the player could accept the quest now | always true |
+| `HasAura(spellId)` | the player has the aura | unknown while auras are hidden |
+| `HasItem(itemId, count?)` | the bags hold at least `count` (default 1) | `GetItemCount` |
+| `HasItemOrBank(itemId, count?)` | the bags and bank hold at least `count` | `GetItemCount` |
+| `HasItemEquipped(itemId)` | the item is equipped | `IsEquippedItem` |
+| `KnowsSpell(spellId)` | the player knows the spell | `C_SpellBook.IsSpellKnown`, else `IsPlayerSpell` |
+| `HasAchievement(achievementId)` | the achievement is earned | always true before Wrath rules |
+| `HasSkill(skillId, level?)` | the profession is at least `level` | always true |
+| `HasRep(factionId, rank)` | the standing is at least `rank` (0 Hated to 7 Exalted) | unmet factions: `GetStartingReputation` |
+| `RepBelow(factionId, rank)` | the standing is at most `rank` | unmet factions: `GetStartingReputation` |
+| `IsTeam(team)` | `UnitFactionGroup` is `"Alliance"`, `"Horde"`, or `"Neutral"` | `UnitFactionGroup` |
+| `IsRace(raceMask)` | the player's race is in the mask; 0 matches everyone | `Enum.raceMaskById` |
+| `IsClass(classMask)` | the player's class is in the mask; 0 matches everyone | class bit `2^(classId - 1)` |
+| `IsRaceClass(raceMask, classMask)` | both `IsRace` and `IsClass` | uses those two |
+| `IsLevel(level)`, `IsLevelExact(level)`, `IsLevelBelow(level)` | the level is at least, exactly, or at most `level` | `UnitLevel` |
+
+`QuestStarted` is cMaNGOS's `QuestNone` renamed and flipped: `QuestNone(X)` is
+`Not(QuestStarted(X))`.
+
+A faction the player hasn't met has no standing on the client; its rank is the rank of
+[`GetStartingReputation`](#starting-reputation) for the player's race and class.
+
+Until a later contract removes them, the Quest fields `disabledByQuest`,
+`availableUntilCompleted` and `availableStartingWith` are mirrored as conditions:
+`Not(QuestInLog(X))`, `Not(QuestRewarded(X))` and `QuestStarted(X)`. A consumer may check either
+the fields or the condition, but shouldn't count both as separate rules.
+
+The functions are part of the contract: a new one is an additive contract bump, and removing or
+renaming one is breaking.
+
+### Replacing functions
+
+The base `QuestAvailable` and `HasSkill` allow everything, because only a consumer knows its
+availability rules and skill mapping. Pass your own in a table; they replace the functions of
+the same name for that call only, and never affect another consumer. `QuestStarted` and
+`IsRaceClass` use your replacements of the functions they call.
+
+```lua
+local replacements = {
+  QuestAvailable = function(questId) return MyAddon.CanAccept(questId) end,
+  HasAura = function(spellId)
+    if MyAddon.AurasHidden() then return LibQuestieDB.Conditions.UNKNOWN end
+    return MyAddon.HasAura(spellId)
+  end,
+}
+LibQuestieDB.Conditions.EvaluateQuest(95998, replacements)
+```
+
+- Return `true`, `false`, or `LibQuestieDB.Conditions.UNKNOWN`. Any other value, nil included,
+  counts as false.
+- A name that isn't a condition function raises an error. A table is checked the first time
+  it's used, so build it once and don't add names to it afterwards.
+- Replacements run inside `pcall`, so they must not yield.
+- A replacement that evaluates another condition passes the same table on. An expression
+  evaluated inside its own evaluation counts as true there.
+
+`ConditionBuilder`, which Correction files use to write conditions, is reachable as
+`LibQuestieDB.ConditionBuilder`. Its functions are not part of any contract; the vocabulary they
+write is.
+
+---
+
 ## Read mode
 
 ```lua
@@ -941,6 +1046,11 @@ supported.
 
 Contract 7 adds `Support.Get("StartingReputation")` and `GetStartingReputation` on every flavor (see
 [Starting reputation](#starting-reputation)). Contracts 1 to 6 remain supported.
+
+Contract 8 adds the Quest `conditions` field and `LibQuestieDB.Conditions` (see
+[Quest Conditions](#quest-conditions)). Contracts 1 to 7 remain supported. A consumer that
+evaluates conditions must request contract 8 so an older provider fails the version check
+before the lookup.
 
 The check is a **range**: `RequireContract(v)` passes for any
 `minSupportedContract <= v <= contractVersion`, so a consumer built against an older
