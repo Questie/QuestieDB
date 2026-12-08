@@ -894,10 +894,13 @@ against, with your addon's name:
 
 ```lua
 local addonName = ...
-local LibQuestieDB, message = GetLibQuestieDB and GetLibQuestieDB(6, addonName)
-if not LibQuestieDB then
-    print(message or "Update QuestieDB")
+if not GetLibQuestieDB then
+    print(addonName .. " needs a newer QuestieDB. Update QuestieDB.") -- Older than contract 6.
     return
+end
+local LibQuestieDB, message = GetLibQuestieDB(6, addonName)
+if not LibQuestieDB then
+    return -- QuestieDB already told the player; `message` says why, for your own logs.
 end
 ```
 
@@ -995,8 +998,10 @@ Every deprecated or removed public name is listed in
     `deprecations.lua` has commented examples.
 
 A name removed in contract N is only served to consumers asking for a contract below N;
-consumers of N and later never see it. Each view is built once per contract and addon. Writes
-to a view reach the library, and values added to the library later show through.
+consumers of N and later never see it. Each view is built once per contract and addon. Where a
+view has a table of its own, that table copies the library's keys when the view is built: keys
+added to the library later show through, and writing a new key reaches the library, but writing
+a copied key changes only the view.
 
 The warning reads, for example:
 

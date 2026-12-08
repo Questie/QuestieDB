@@ -87,8 +87,10 @@ contract. That is the normal case, and it costs nothing.
 
 Otherwise it gets a view built from `deprecations.lua`. The view shares every table with the
 library except those on the path to a changed name, where it has a layer of its own: a plain
-table holding the library's values, reading anything missing from the library and writing into
-it. At the changed name, a wrapper warns, naming the addon passed to `GetLibQuestieDB`, and keeps
+table holding a copy of the library's values, which reads any key it doesn't hold from the
+library and writes such keys into it. A key it holds is the view's own, so writing it changes
+only the view, and a plain value the library changes later, such as a flag or the current
+locale, stays as it was in the view. At the changed name, a wrapper warns, naming the addon passed to `GetLibQuestieDB`, and keeps
 answering:
 
 - **Deprecated:** the name works as before.
