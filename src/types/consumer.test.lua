@@ -11,6 +11,24 @@ local contractSupported = supported
 ---@type string?
 local contractMessage = mismatch
 
+-- Contract 6: consumers ask by name, and GetLibQuestieDB returns the library or nil and why.
+---@type integer
+local plannedMinimum = LibQuestieDB.plannedMinSupportedContract
+local namedSupported, namedMismatch = LibQuestieDB.RequireContract(minimumContract, "ConsumerTest")
+---@type boolean
+local namedContractSupported = namedSupported
+---@type string?
+local namedContractMessage = namedMismatch
+local requested, refusal = GetLibQuestieDB(contractVersion, "ConsumerTest")
+---@type LibQuestieDB?
+local maybeLibrary = requested
+---@type string?
+local refusalMessage = refusal
+if requested then
+  ---@type integer
+  local requestedContract = requested.contractVersion
+end
+
 -- Literal arguments must select one concrete GetAllIds result shape.
 ---@type QuestId
 local questId = QuestDB.GetAllIds()[1]
