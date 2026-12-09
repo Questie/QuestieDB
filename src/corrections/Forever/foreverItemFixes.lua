@@ -493,6 +493,9 @@ function ForeverItemFixes:Load()
         [281030] = { -- Treaty of Understanding
             [itemKeys.objectDrops] = {673474},
         },
+        [281228] = { -- Filled Freshwater Phial
+            [itemKeys.objectDrops] = {649370},
+        },
         [285356] = { -- Advisor Emerson's Instructions
             [itemKeys.name] = "Advisor Emerson's Instructions",
             [itemKeys.npcDrops] = {275491},

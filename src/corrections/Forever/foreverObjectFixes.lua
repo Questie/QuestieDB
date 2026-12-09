@@ -806,6 +806,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
         },
+        [649370] = { -- Freshwater Spout
+            [objectKeys.name] = "Freshwater Spout",
+            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{61.97,56.26}}},
+            [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
+        },
         [653847] = { -- Loose Floorboard
             [objectKeys.name] = "Loose Floorboard",
             [objectKeys.spawns] = {[zoneIDs.WESTFALL] = {{43.37,67.83}}}, -- wowhead, adjust
