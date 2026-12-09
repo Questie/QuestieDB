@@ -78,6 +78,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 0,
         },
         [273] = { -- Resupplying the Excavation
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {nil,nil,nil,nil,{{{1379,2057},15885,nil,Questie.ICON_TYPE_EVENT}}},
         },
         [275] = { -- Blisters on The Land
@@ -213,6 +214,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 0,
         },
         [590] = { -- A Rogue's Deal
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{6784}}},
         },
         [611] = { -- The Curse of the Tides
@@ -304,7 +306,11 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {},
         },
         [1086] = { -- The Flying Machine Airport
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {nil,{{19594}}},
+        },
+        [1119] = { -- Zanzil's Mixture and a Fool's Stout
+            [questKeys.childQuests] = {},
         },
         [1122] = { -- Report Back to Fizzlebub
             [questKeys.nextQuestInChain] = 0,
@@ -334,6 +340,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 97378,
         },
         [1273] = { -- Questioning Reethe
+            [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{4980,nil,Questie.ICON_TYPE_EVENT}}},
         },
         [1276] = { -- The Black Shield
