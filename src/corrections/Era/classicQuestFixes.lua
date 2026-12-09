@@ -1115,7 +1115,8 @@ function QuestieQuestFixes:Load()
             [questKeys.nextQuestInChain] = 1173,
         },
         [1173] = { -- Challenge Overlord Mok'Morokk
-            [questKeys.triggerEnd] = {"Drive Overlord Mok'Morokk from Brackenwall Village", {[zoneIDs.DUSTWALLOW_MARSH] = {{36.41, 31.43}}}},
+            [questKeys.objectives] = {{{4500}}},
+            [questKeys.triggerEnd] = {},
         },
         [1177] = { -- Hungry!
             [questKeys.objectivesText] = {"Mudcrush Durtfeet in northern Dustwallow wants 12 Mirefin Heads."},
