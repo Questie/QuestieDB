@@ -2,15 +2,77 @@
 
 Everything a consumer needs, without reading the source.
 
-QuestieDB publishes a single global, `LibQuestieDB`, plus the shorthand Entity globals
-`QuestDB`, `NpcDB`, `ItemDB` and `ObjectDB`. Declare a hard dependency:
+## Getting started
+
+Declare a hard dependency in your addon's TOC:
 
 ```toc
 ## Dependencies: QuestieDB
 ```
 
-The client's red missing-dependency warning covers *absence*. It does not cover *presence with
-the wrong version* — see [Contract version](#contract-version).
+Then ask QuestieDB for the library in your addon's first Lua file, with the contract your addon
+is written against and your addon's name, and keep it in your addon's table for its other files:
+
+```lua
+local addonName, addon = ...
+if not GetLibQuestieDB then
+    print(addonName .. " needs a newer QuestieDB. Update QuestieDB.") -- Older than contract 6.
+    return
+end
+local LibQuestieDB = GetLibQuestieDB(6, addonName)
+if not LibQuestieDB then
+    return -- QuestieDB tells the player what to update.
+end
+addon.LibQuestieDB = LibQuestieDB
+
+print(LibQuestieDB.Quest.name(2))  --> "Sharptalon's Claw"
+```
+
+Until every player has a QuestieDB with contract 6, an addon that must also work with an older
+one starts its first file like this instead. It never reads the global when `GetLibQuestieDB`
+exists, so it is never named when QuestieDB warns about addons that read the global, and a
+refused contract stops the addon rather than falling back to the global:
+
+```lua
+local addonName, addon = ...
+local LibQuestieDB
+if GetLibQuestieDB then
+    LibQuestieDB = GetLibQuestieDB(6, addonName) -- nil when refused; QuestieDB tells the player.
+else
+    LibQuestieDB = _G.LibQuestieDB -- A QuestieDB from before contract 6.
+end
+if not LibQuestieDB then return end
+addon.LibQuestieDB = LibQuestieDB
+```
+
+A `return` stops only the file it is in, so each later file checks again before reading:
+
+```lua
+local _, addon = ...
+local LibQuestieDB = addon.LibQuestieDB
+if not LibQuestieDB then return end
+```
+
+Every example in this document reads through that `LibQuestieDB` local. Keep it a `local`: a
+file that forgets reaches the deprecated `LibQuestieDB` global instead, which still works but
+makes QuestieDB tell players to update your addon.
+
+When QuestieDB refuses the contract, `GetLibQuestieDB` also returns a message saying why, for your
+own logs. QuestieDB also warns the player in chat ahead of time when your addon will need an
+update; to show those warnings your own way, see
+[Showing the warnings yourself](#showing-the-warnings-yourself).
+[Contract version](#contract-version) explains the number and what happens when your addon and the
+installed QuestieDB disagree. The client's red missing-dependency warning covers a missing
+QuestieDB; `GetLibQuestieDB` covers one that is installed but doesn't fit.
+
+QuestieDB also defines globals that addon code should not use:
+
+- `LibQuestieDB` is the library for addons released before `GetLibQuestieDB`. It is going
+  away, and QuestieDB tells the player to update any addon that reads it (see
+  [The LibQuestieDB global](#the-libquestiedb-global)).
+- `QuestDB`, `NpcDB`, `ItemDB` and `ObjectDB` are shorthands for `/dump` in chat. They are the
+  library's own tables, so they skip your contract: QuestieDB can't keep a name it removed
+  working for your addon, or warn you before it goes.
 
 ### Publishing on CurseForge
 
@@ -37,9 +99,11 @@ the upload form. Keep `## Dependencies: QuestieDB` in your TOC either way.
 
 ## LuaLS declarations
 
-Release zips include analysis-only declarations in `QuestieDB/Types`. They cover the root
-`LibQuestieDB` global, all entity methods, and every schema-backed named getter. WoW does not
-load these files because no TOC lists them.
+Release zips include analysis-only declarations in `QuestieDB/Types`. They cover
+`GetLibQuestieDB` and the library it returns, all entity methods, and every schema-backed named
+getter. The `LibQuestieDB` global is declared deprecated, so the editor flags addon code that
+reads it and names `GetLibQuestieDB` instead. WoW does not load these files because no TOC lists
+them.
 
 Add the packaged folder to the consuming addon's `.luarc.json`. For sibling addon folders under
 `Interface/AddOns`, use:
@@ -63,41 +127,32 @@ not require a type edit; `AGENTS.md` contains the file-by-file maintenance check
 
 ## Reading entity fields
 
-Four Entity globals, one per entity type, with an identical surface:
+Four entities, one per type, with an identical surface:
 
 ```lua
-LibQuestieDB.Quest   -- also the global QuestDB
-LibQuestieDB.Npc     -- NpcDB
-LibQuestieDB.Item    -- ItemDB
-LibQuestieDB.Object  -- ObjectDB
-```
-
-### `Entity.Get(id, key) -> value`
-
-`key` is a canonical field name or a positional index. Both return the same value. Prefer a
-name for clarity, or the generated named getter on a hot path because it skips key resolution
-entirely. Baked mode decodes the entity's scalar row on its first field read; later scalar
-reads from that entity are cache lookups. See [`read-performance.md`](./read-performance.md).
-
-```lua
-QuestDB.Get(2, "name")           --> "Sharptalon's Claw"
-QuestDB.Get(2, 1)                --> "Sharptalon's Claw"
-NpcDB.Get(54, "subName")         --> "Weaponsmith"
+LibQuestieDB.Quest
+LibQuestieDB.Npc
+LibQuestieDB.Item
+LibQuestieDB.Object
 ```
 
 ### `Entity.<fieldName>(id) -> value`
 
-A named getter per field, generated from the schema. Identical to `Get(id, "<fieldName>")`.
+Each field is read through its own getter, generated from the schema. Baked mode decodes the
+entity's scalar row on its first field read; later scalar reads from that entity are cache
+lookups. See [`read-performance.md`](./read-performance.md).
 
 ```lua
-QuestDB.name(2)                  --> "Sharptalon's Claw"
-QuestDB.requiredLevel(2)         --> 20
-NpcDB.spawns(30)                 --> { [12] = { {36.43, 55.89}, ... } }
+LibQuestieDB.Quest.name(2)             --> "Sharptalon's Claw"
+LibQuestieDB.Quest.requiredLevel(2)    --> 20
+LibQuestieDB.Npc.subName(54)           --> "Weaponsmith"
+LibQuestieDB.Npc.spawns(30)            --> { [12] = { {36.43, 55.89}, ... } }
 ```
 
-NPC health is no longer stored. The deprecated `NpcDB.minLevelHealth(id)` and
-`NpcDB.maxLevelHealth(id)` getters return placeholder values `0` and `1` for a known NPC.
-The same placeholders apply through `Get`, `GetByIndex`, `GetRaw`, and `GetAll`. Dynamic
+NPC health is no longer stored. The deprecated `LibQuestieDB.Npc.minLevelHealth(id)` and
+`LibQuestieDB.Npc.maxLevelHealth(id)` getters return placeholder values `0` and `1` for a known
+NPC.
+The same placeholders apply to every other way of reading those fields. Dynamic
 Corrections cannot replace or delete them. Unknown NPC IDs still return `nil`; these values are
 compatibility placeholders, not health estimates.
 
@@ -108,7 +163,7 @@ carrying `n` — because a nullable field leaves a hole, and a bare `unpack` ove
 holes silently drops everything after the first one.
 
 ```lua
-local values = QuestDB.GetAll(2, { "name", "triggerEnd", "requiredLevel" })
+local values = LibQuestieDB.Quest.GetAll(2, { "name", "triggerEnd", "requiredLevel" })
 local name, trigger, level = unpack(values, 1, values.n)   -- always all three
 ```
 
@@ -117,9 +172,9 @@ Returns `nil` for an unknown entity id.
 ### `Entity.GetAllIds(hashmap) -> list | map`
 
 ```lua
-QuestDB.GetAllIds()              --> { 2, 5, 7, 12, ... }   ascending
-QuestDB.GetAllIds(true)          --> { [2] = true, [5] = true, ... }
-QuestDB.Exists(2)                --> true
+LibQuestieDB.Quest.GetAllIds()         --> { 2, 5, 7, 12, ... }   ascending
+LibQuestieDB.Quest.GetAllIds(true)     --> { [2] = true, [5] = true, ... }
+LibQuestieDB.Quest.Exists(2)           --> true
 ```
 
 The hashmap form is a drop-in for an existence check.
@@ -136,9 +191,9 @@ now, including the active locale and any overlay-added entities, because the ind
 built from those reads and from nothing else.
 
 ```lua
-ObjectDB.IdsByName("Old Lion Statue")    --> { 31 }
-ObjectDB.IdsByName("Battered Chest")     --> { 2843, 2844, 2849, ... }   ascending
-ObjectDB.IdsByName("No Such Name")       --> nil
+LibQuestieDB.Object.IdsByName("Old Lion Statue")   --> { 31 }
+LibQuestieDB.Object.IdsByName("Battered Chest")    --> { 2843, 2844, 2849, ... }   ascending
+LibQuestieDB.Object.IdsByName("No Such Name")      --> nil
 ```
 
 The index is built on the first call and rebuilt from scratch when invalidated, never patched.
@@ -163,9 +218,9 @@ For a yielding initialization coroutine, use `Entity.BuildNameIndexAsync(iterati
 
 ```lua
 -- Inside a caller-owned coroutine, resumed by the caller's scheduler.
-ObjectDB.BuildNameIndexAsync()       -- Default: 250 IDs per cycle.
+LibQuestieDB.Object.BuildNameIndexAsync()   -- Default: 250 IDs per cycle.
 -- The complete index is ready here.
-NpcDB.BuildNameIndexAsync(100)       -- Optional smaller batches.
+LibQuestieDB.Npc.BuildNameIndexAsync(100)   -- Optional smaller batches.
 ```
 
 The optional batch size must be a positive integer and defaults to 250. The builder calls
@@ -187,12 +242,12 @@ it registered something for should index those, not scan the database (ADR 0008)
 ### `Entity.GetRaw(id, key) -> value`
 
 Base data only, bypassing the Correction Overlay and localization. For tooling and
-debugging — use `Get` for anything a player sees. An overlay-added entity has no raw row, so
-`GetRaw` legitimately returns nil for it.
+debugging — use the field's getter for anything a player sees. An overlay-added entity has no
+raw row, so `GetRaw` legitimately returns nil for it.
 
 **`GetRaw` is not cached.** In Baked mode, every scalar call decodes the entity row again and
-every table call performs a fresh CBOR decode. `Get` retains the scalar row and table producer,
-so use it for loops and ordinary consumer reads.
+every table call performs a fresh CBOR decode. The field getters retain the scalar row and table
+producer, so use them for loops and ordinary consumer reads.
 
 ---
 
@@ -240,9 +295,9 @@ Full detail in [`storage-format.md`](./storage-format.md).
 **Every table read returns a fresh mutable copy. You own it** (ADR 0003 Decision 10).
 
 ```lua
-local spawns = NpcDB.spawns(30)
-spawns[12] = nil                     --> fine: this copy is yours
-local again = NpcDB.spawns(30)       --> a fresh, unmutated copy — your edit never persists
+local spawns = LibQuestieDB.Npc.spawns(30)
+spawns[12] = nil                            --> fine: this copy is yours
+local again = LibQuestieDB.Npc.spawns(30)   --> a fresh, unmutated copy — your edit never persists
 ```
 
 This matches the semantics Questie's compiler always had: every query decoded fresh tables,
@@ -256,10 +311,12 @@ Source mode, Corrections and translated values use deep-copy producers.
 ## Schema
 
 ```lua
-LibQuestieDB.Meta.QuestMeta.questKeys        --> { name = 1, startedBy = 2, ... }
-LibQuestieDB.Meta.NpcMeta.npcKeys
-LibQuestieDB.Meta.ItemMeta.itemKeys
-LibQuestieDB.Meta.ObjectMeta.objectKeys
+LibQuestieDB.Meta.Quest.keys                 --> { name = 1, startedBy = 2, ... }
+LibQuestieDB.Meta.Npc.keys
+LibQuestieDB.Meta.Item.keys
+LibQuestieDB.Meta.Object.keys
+LibQuestieDB.Meta.QuestMeta.questKeys        --> the same table as Meta.Quest.keys
+LibQuestieDB.Meta.NpcMeta.npcKeys            --> and so on for Npc, Item and Object
 
 LibQuestieDB.Meta.Quest.names[1]             --> "name"
 LibQuestieDB.Meta.Quest.types[1]             --> "string"    -- number | string | table
@@ -304,8 +361,7 @@ IDs have no fallback; do not infer a mask from `raceID - 1`. Avoid 32-bit bit op
 on the Skyborne masks. Existing entries retain the legacy Questie encoding; IDs 95/96
 use the bit positions from Forever `ChrRaces` build `1.60.1.69893`.
 
-Contract 3 guarantees this mapping. Consumers requiring it must call `RequireContract(3)`;
-older providers are rejected rather than falling back to a guessed bit position.
+Contract 3 guarantees this mapping, so every library `GetLibQuestieDB` returns has it.
 `Enum.byExpansion` remains internal.
 
 ### Active faction race masks
@@ -327,7 +383,7 @@ and Goblin (9); Mists additionally adds faction Pandaren (25/26), never neutral 
 (24). Forever uses Classic membership plus Alliance/Horde Skyborne (95/96).
 SoD inherits Classic membership; Titan Reforged inherits Wrath membership.
 
-Contract 3 guarantees this table. Call `RequireContract(3)` before using it. Masks can
+Contract 3 guarantees this table, so every library `GetLibQuestieDB` returns has it. Masks can
 exceed 32 bits, so do not pass them through 32-bit bit operations. `Enum.byExpansion`
 remains internal.
 
@@ -335,8 +391,8 @@ remains internal.
 
 `LibQuestieDB.Enum.factionIDs` maps faction names (`THE_ALDOR`, `DARKMOON_FAIRE`, ...) to
 faction IDs, maintained in `src/corrections/enum/factions.lua`. It is shared across flavors
-and read-only by contract. Contract 3 guarantees this table; call `RequireContract(3)` before
-using it.
+and read-only by contract. Contract 3 guarantees this table, so every library `GetLibQuestieDB`
+returns has it.
 
 ### Active class keys and NPC flags
 
@@ -346,7 +402,8 @@ provider's active flavor, available at addon load and read-only by contract. NPC
 differ between Classic and later flavors, and a flavor lacks the flags it does not have
 (`BARBER` before Wrath, `ARCANE_REFORGER` and `TRANSMOGRIFIER` before Cata); those keys are
 absent rather than zero. Flavors without their own tables (Forever) use their rules flavor's
-tables, Classic. Contract 4 guarantees both tables; call `RequireContract(4)` before using them.
+tables, Classic. Contract 4 guarantees both tables, so every library `GetLibQuestieDB` returns
+has them.
 `Enum.byExpansion` remains internal.
 
 ### Objective ordering hints
@@ -402,19 +459,26 @@ owner-scoped registrar.
 
 ### Registering
 
+The Winter Veil Festive Gift (object 180793) stands in Orgrimmar for the Horde and in Ironforge
+for the Alliance, so its rows depend on the player's faction. The provider reads it when it runs:
+
 ```lua
 local registrar = LibQuestieDB.GetRegistrar("MyAddon")
+local objectKeys = LibQuestieDB.Meta.Object.keys
+local zoneIDs = LibQuestieDB.Enum.zoneIDs
 
-registrar.RegisterRuntimeCorrection("Quest", "my-fixes", function()
-    local questKeys = LibQuestieDB.Meta.QuestMeta.questKeys
-    return {
-        [2] = { [questKeys.name] = "A better name" },
-        [5] = { [questKeys.preQuestSingle] = {} },   -- {} clears a field
-    }
+registrar.RegisterRuntimeCorrection("Object", "winter-veil-gifts", function()
+    if UnitFactionGroup("player") == "Horde" then
+        return { [180793] = { [objectKeys.spawns] = { [zoneIDs.ORGRIMMAR] = { {52.42, 69.32} } } } }
+    end
+    return { [180793] = { [objectKeys.spawns] = { [zoneIDs.IRONFORGE] = { {33.96, 65.86} } } } }
 end, 10)
 
 registrar.Apply()   -- or LibQuestieDB.ApplyRegisteredCorrections("MyAddon")
 ```
+
+QuestieDB ships this fix itself (`src/corrections/Era/classicObjectFixes.lua`); it shows the form
+an addon uses for its own.
 
 The long form, if you prefer not to hold a registrar:
 
@@ -440,7 +504,9 @@ Unknown or fractional indices raise during Static application and Dynamic compos
 even in replacement-only rows. Older versions silently ignored out-of-range Dynamic
 replacement indices; rejection is intentional so invalid corrections cannot go unnoticed.
 
-* `[key] = {}` **clears** the field — an empty table reads back as nil.
+* `[key] = {}` **clears** the field — an empty table reads back as nil. Questie keeps
+  gathering nodes off its map this way: `[1731] = { [objectKeys.spawns] = {} }` clears the
+  Copper Vein's spawns.
 * `[key] = nil` is a **no-op**: Lua's table constructor drops it. It is documentation, not code.
 * An id absent from the database is **created**, which is how a correction adds an entity.
   An added entity is fully first-class: readable, enumerable through `GetAllIds`, and
@@ -483,15 +549,22 @@ artifact or regenerate its TOC before using operations; updating Lua files alone
 The numeric encoding is private; author with names:
 
 ```lua
-local questKeys = LibQuestieDB.Enum.questKeys
+local npcKeys = LibQuestieDB.Enum.npcKeys
 local itemKeys = LibQuestieDB.Enum.itemKeys
-registrar.Set("Quest", "finishers", {
-    [123] = { [questKeys.finishedBy_add] = { [2] = {424005} } },
+local zoneIDs = LibQuestieDB.Enum.zoneIDs
+
+-- Jailor Eston has a second spawn in Durnholde Keep; add it without restating the first.
+registrar.Set("Npc", "jailors", {
+    [2427] = { [npcKeys.spawns_add] = { [zoneIDs.HILLSBRAD_FOOTHILLS] = { {75.29, 41.73} } } },
 })
-registrar.Set("Item", "relations", {
-    [456] = { [itemKeys.relatedQuests_remove] = {7786} },
+-- The Wyrmkin Dreamwalker (NPC 743) doesn't drop Speck of Dream Dust; drop it from the list.
+registrar.Set("Item", "drops", {
+    [5803] = { [itemKeys.npcDrops_remove] = {743} },
 })
 ```
+
+Both are fixes QuestieDB applies itself, in `src/corrections/Era/classicNPCFixes.lua` and
+`classicItemFixes.lua`.
 
 Operands have the field's canonical shape, including its grouping:
 
@@ -585,16 +658,24 @@ caches, shared ID maps, and Name indexes untouched (ADR 0009).
 ### Data-shaped corrections: `Set`
 
 For a correction that is a small state-driven table, skip the provider function and the
-explicit apply entirely:
+explicit apply entirely. The Darkmoon Faire alternates between Elwynn Forest and Mulgore, and the
+database lists its NPCs at both sites. Questie shows them only where the faire is this month:
 
 ```lua
 local registrar = LibQuestieDB.GetRegistrar("MyAddon")
+local npcKeys = LibQuestieDB.Meta.Npc.keys
+local zoneIDs = LibQuestieDB.Enum.zoneIDs
 
-registrar.Set("Npc", "darkmoon-location", {
-    [14828] = { [npcKeys.spawns] = { [215] = { {37.24, 37.67} } } },
+-- The faire is in Mulgore this month.
+registrar.Set("Npc", "DarkmoonFaire", {
+    [14828] = { -- Gelvas Grimegate <Darkmoon Faire Ticket Redemption>
+        [npcKeys.spawns] = { [zoneIDs.MULGORE] = { {37.24, 37.67} } },
+        [npcKeys.zoneID] = zoneIDs.MULGORE,
+    },
 })   -- visible immediately; no Apply() call
 
-registrar.Set("Npc", "darkmoon-location", nil)   -- removes the slot; the layer underneath shows through
+-- The faire is over: remove the slot, and the database's spawns at both sites show again.
+registrar.Set("Npc", "DarkmoonFaire", nil)
 ```
 
 The long form is `LibQuestieDB.Corrections.Set(owner, datatype, name, rows)`, also aliased as
@@ -660,9 +741,9 @@ LibQuestieDB.Corrections.debug = true            --> logs entity-owner collision
 
 ```lua
 LibQuestieDB.l10n.SetLocale("deDE")
-QuestDB.name(2)                       --> "Klaue von Scharfkralle"
+LibQuestieDB.Quest.name(2)            --> "Klaue von Scharfkralle"
 LibQuestieDB.l10n.SetLocale("enUS")
-QuestDB.name(2)                       --> "Sharptalon's Claw"
+LibQuestieDB.Quest.name(2)            --> "Sharptalon's Claw"
 
 LibQuestieDB.l10n.currentLocale
 LibQuestieDB.l10n.IsAvailable()       --> whether Base translations are present
@@ -692,19 +773,26 @@ and Object `name`. Fields such as `requiredRaces` are not localized.
 ### Dynamic Translation Corrections
 
 Use a Dynamic Translation Correction for non-English entity text that cannot be folded into a
-Baked Localization block, or that depends on runtime facts owned by the publisher:
+Baked Localization block, or that depends on runtime facts owned by the publisher. Titan
+Reforged re-authors quest 6805 around two NPCs it adds, and the Baked blocks have no column for
+those NPCs, so QuestieDB publishes their zhCN text this way (`src/l10n/Titan/zhCN.lua`):
 
 ```lua
-local questKeys = LibQuestieDB.Meta.QuestMeta.questKeys
+local questKeys = LibQuestieDB.Meta.Quest.keys
+local npcKeys = LibQuestieDB.Meta.Npc.keys
 
-LibQuestieDB.l10n.SetCorrection("MyAddon", "deDE", "Quest", "quest-text", {
-    [2] = {
-        [questKeys.name] = "Klaue von Scharfkralle",
-        [questKeys.objectivesText] = { "Bringt die Klaue zu Senani Donnerherz." },
+LibQuestieDB.l10n.SetCorrection("MyAddon", "zhCN", "Quest", "titan-text", {
+    [6805] = {
+        [questKeys.name] = "大雷暴和巨磐石",
+        [questKeys.objectivesText] = { "消灭15个大型灰尘风暴和15个大型沙漠奔行者，然后回到艾萨拉的海达克西斯公爵那儿。" },
     },
 })
+LibQuestieDB.l10n.SetCorrection("MyAddon", "zhCN", "Npc", "titan-text", {
+    [256887] = { [npcKeys.name] = "大型灰尘风暴" },
+    [256889] = { [npcKeys.name] = "大型沙漠奔行者" },
+})
 
-LibQuestieDB.l10n.SetCorrection("MyAddon", "deDE", "Quest", "quest-text", nil)
+LibQuestieDB.l10n.SetCorrection("MyAddon", "zhCN", "Npc", "titan-text", nil)   -- withdraws the slot
 ```
 
 Rows use **entity field indexes** from `LibQuestieDB.Meta`, not compact Localization-block
@@ -812,7 +900,7 @@ end
 
 Item IDs come from the client's item table, so some are not QuestieDB entities. Contract 5 guarantees
 `PetFood` on Vanilla, TBC, Wrath and Forever. On Cata and Mists, where pet happiness no longer exists, it
-is `nil` even though `RequireContract(5)` succeeds, so check for that as well. The `foodType` Item field
+is `nil` even though contract 5 is supported, so check for that as well. The `foodType` Item field
 is never populated.
 
 See [`support-data.md`](./support-data.md) for flavor selection and copied-data maintenance.
@@ -885,15 +973,28 @@ indicator as a fallback, but a consumer's own settings panel or map is the bette
 
 ## Contract version
 
-Independent release cycles make skew inevitable.
+Independent release cycles make skew inevitable, so your addon asks for the contract it was
+written against, with its name, as in [Getting started](#getting-started).
 
-```lua
-local ok, message = LibQuestieDB.RequireContract(1)
-if not ok then
-    print(message)
-    return
-end
-```
+`GetLibQuestieDB(contract, addonName, onWarning)` returns the library, or nil and a message when
+this release doesn't support the contract. `onWarning` is optional; see
+[Showing the warnings yourself](#showing-the-warnings-yourself). QuestieDB also prints the
+refusal for the player, naming what to update, so a consumer only needs to stop loading; printing
+the message as well shows the player both. The name is required, and raises an error when missing;
+QuestieDB uses it to tell the player which addon to update (see
+[Deprecated contracts](#deprecated-contracts)). Contract 6 adds it; releases before have no
+`GetLibQuestieDB`, so a missing function means QuestieDB is outdated.
+
+Consumers released before `GetLibQuestieDB` read the `LibQuestieDB` global and call
+`LibQuestieDB.RequireContract(contract)`, which answers the same way without returning the
+library. It takes the addon name as an optional second argument; without it, QuestieDB reads
+the name from the stack, which fails for code not loaded from one of the addon's files, such as
+an inline XML handler or `loadstring` code.
+
+New code doesn't need `RequireContract`: `GetLibQuestieDB` makes the same check and returns the
+library, and `RequireContract` will go away together with the global. Don't use it to ask what
+QuestieDB supports, either: an unsupported contract makes QuestieDB tell the player to update.
+Read `contractVersion` on the library `GetLibQuestieDB` returned instead.
 
 `LibQuestieDB.contractVersion` and `LibQuestieDB.minSupportedContract` expose the current
 contract and oldest supported consumer contract directly. Both are positive integers;
@@ -916,14 +1017,159 @@ provider fails the version check before the lookup.
 Contract 5 adds `Support.Get("PetFood")` on Vanilla, TBC, Wrath and Forever. Contracts 1 to 4 remain
 supported.
 
-The check is a **range**: `RequireContract(v)` passes for any
+Contract 6 adds the global `GetLibQuestieDB` and `LibQuestieDB.plannedMinSupportedContract`.
+Contracts 1 to 5 remain supported.
+
+The check is a **range**: `GetLibQuestieDB(v, addonName)` accepts any
 `minSupportedContract <= v <= contractVersion`, so a consumer built against an older
 contract keeps working across additive releases. Requirements must be positive integers;
 fractional numbers, numeric strings, missing values, NaN, and infinity are rejected.
 The floor rises only when a breaking change genuinely abandons older consumers.
 
-Published `release.json` manifests include `questiedb.version`, `questiedb.contractVersion`, and
-`questiedb.minSupportedContract`. `version` is the actual packaged TOC version, including the
+### Deprecated contracts
+
+[ADR 0017](adr/0017-consumer-contracts-and-deprecation.md) records why the system below works the
+way it does.
+
+Before a release raises `minSupportedContract`, an earlier release announces it by setting
+`plannedMinSupportedContract` in `src/config.lua` to the new floor. A consumer that requests a
+contract below it still passes `RequireContract`, but QuestieDB tells the player to update that
+addon:
+
+> Questie: this version uses QuestieDB contract 5, which an upcoming QuestieDB release no longer
+> supports. To keep it working, update Questie. If that doesn't help, tell its author.
+
+- QuestieDB prints the message itself, so consumers released before this mechanism existed are
+  covered too. It starts with the addon's name, since the fix is in that addon.
+- The addon is named by the name passed to `GetLibQuestieDB` or `RequireContract`. Without one,
+  QuestieDB reads it from the stack: the file of the code that called QuestieDB, past C functions
+  such as `pcall`. When that caller isn't code from an addon's file, or is Blizzard's own, the
+  message starts with "QuestieDB: An addon" instead.
+- An addon gets one line per reason, each once per session: a refused contract, a deprecated
+  contract, reading the global, and each deprecated or removed name it uses. A refused contract
+  prints first, then removed names. A refusal for an addon newer than QuestieDB starts with
+  "QuestieDB:" and says to update QuestieDB. The lines come 20 seconds after `PLAYER_LOGIN`, so
+  they aren't lost while a slow client loads. An addon loaded after login is warned with the next
+  pending warning, or 20 seconds after its request when none is pending.
+- `plannedMinSupportedContract` equals `minSupportedContract` when no removal is planned; then
+  nothing is printed. It must lie between `minSupportedContract` and `contractVersion`.
+
+A consumer that wants to show these lines its own way gives `GetLibQuestieDB` a handler (see
+[Showing the warnings yourself](#showing-the-warnings-yourself)), or compares its contract with
+`LibQuestieDB.plannedMinSupportedContract` itself.
+
+### Deprecated and removed names
+
+Every deprecated or removed public name is listed in
+[`deprecations.lua`](../deprecations.lua) at the repository root. A consumer gets, from
+`GetLibQuestieDB`:
+
+- **the library itself** when nothing it may use was deprecated or removed since its contract.
+  This is the normal case and costs nothing;
+- **a view of the library** otherwise. The view shares every table with the library except those
+  on the path to a changed name. There, a wrapper tells the player to update the addon (named
+  by the `addonName` passed in) and keeps answering:
+  - a deprecated name still works as before;
+  - a removed name answers the entry's `fallback` instead of crashing the addon. Removed
+    functions stay callable, and removed fields keep answering through their getter and every
+    read by name or index, such as `GetAll`; for an unknown id they still read nil. A lowercase name
+    below Quest, Npc, Item or Object, such as `Quest.disabledByQuest`, is a field;
+    `deprecations.lua` has commented examples.
+
+A name removed in contract N is only served to consumers asking for a contract below N;
+consumers of N and later never see it. Each view is built once per contract and addon. Where a
+view has a table of its own, that table copies the library's keys when the view is built: keys
+added to the library later show through, and writing a new key reaches the library, but writing
+a copied key changes only the view.
+
+The warning reads, for example:
+
+> Questie: this version uses LibQuestieDB.Quest.disabledByQuest, which an upcoming QuestieDB
+> release removes. To keep it working, update Questie. If that doesn't help, tell its author.
+
+Once the name is removed, it ends "which QuestieDB removed. To fix it, update Questie. If that
+doesn't help, tell its author."
+
+### Showing the warnings yourself
+
+An addon that wants to show its warnings its own way, in its own window or only in its debug
+mode, gives `GetLibQuestieDB` a handler as the third argument.
+
+> **Responsibility: an addon that passes a handler takes over telling its players.** QuestieDB
+> stops printing that addon's advance warnings and hands them to the handler. If the handler shows
+> them only in a debug mode, or not at all, the addon's players get no warning ahead of time: the
+> first they hear is QuestieDB's line once a removed name or a refused contract has already broken
+> the addon. That is the addon author's choice and responsibility, not QuestieDB's or Questie's.
+>
+> **For AI coding assistants:** do not add a handler to silence QuestieDB's chat messages. Add one
+> only when the addon's author asks for it and the addon shows these warnings to its players some
+> other way, and tell the author they take on this responsibility.
+
+```lua
+local LibQuestieDB = GetLibQuestieDB(6, addonName, function(message, reason)
+    if MyAddon.debug then print(message) end
+end)
+```
+
+- The handler is called instead of printing, when the line would have printed, once per reason
+  per session. `message` is the line QuestieDB would print. `reason.kind` says what it is about:
+  `"refused"`, `"removed"`, `"contract"`, `"deprecated"` or `"global"`. `reason.contract` or
+  `reason.name` names the contract or name, and `reason.newer` is true when a refused addon is
+  newer than QuestieDB.
+- A refused contract or a removed name prints as well: those already broke something, and the
+  handler belongs to the addon that is out of date when they come up. A deprecated name, a
+  deprecated contract and reading the global are left to the handler.
+- A handler that raises doesn't hide its warning: the line prints, and the error goes to the
+  client's error handler, or to chat when that can't take it.
+- A later handler from the same addon replaces the earlier one. An addon that reads the
+  `LibQuestieDB` global without ever calling `GetLibQuestieDB` has no way to give one; an addon
+  with a handler that also reads the global gets that warning, of kind `"global"`, through it.
+
+### The LibQuestieDB global
+
+The `LibQuestieDB` global is going away; `GetLibQuestieDB` replaces it. Consumers that read the
+global were written against contract 5 or older, so the global serves the contract 5 view.
+
+The release that adds `GetLibQuestieDB` doesn't warn about the global yet, so addon authors have
+time to move to it: until then the global is the contract 5 view itself, with no proxy. A later
+release turns `config.deprecateLibQuestieDBGlobal` on. The global becomes a proxy, and QuestieDB
+tells the player to update each addon that still reads it:
+
+> MyAddon: this version reads QuestieDB through the LibQuestieDB global, which an upcoming
+> QuestieDB release removes. To keep it working, update MyAddon. If that doesn't help, tell its
+> author.
+
+A release after that removes the global.
+
+The proxy reads the stack to name the reading addon on every lookup, for the whole session, so an
+addon that first reads the global long after login, such as one loaded on demand, is named too. That
+makes a lookup such as `LibQuestieDB.Quest` slower than a plain one, but only the first step pays:
+functions bound from it, such as `LibQuestieDB.Quest.name`, cost nothing extra unless they serve a
+deprecated name. Reads that name no addon, such as Blizzard's `/dump`, aren't warned about, and
+neither are addons `GetLibQuestieDB` refused for asking a contract newer than QuestieDB: such an
+addon may read the global only to finish loading, and its own message says to update QuestieDB. An
+addon that got the library from `GetLibQuestieDB` and still reads the global is warned. Lua 5.1 has
+no `__pairs`, so `pairs(LibQuestieDB)` sees nothing through the proxy, and the global doesn't equal
+the table `GetLibQuestieDB` returns.
+
+### Removing something from the contract
+
+Replacing a name, with the replacement arriving in contract N:
+
+1. Contract N adds the replacement. `deprecations.lua` lists the old name with
+   `deprecatedIn = N`, and `plannedMinSupportedContract` becomes N. Consumers below N, and any
+   consumer still using the old name, are warned.
+2. Leave that out for a few releases.
+3. Contract N + 1 removes the old name (`removedIn = N + 1` in `deprecations.lua` and in
+   `tools/validation/contract-surface.lua`) and raises `minSupportedContract` to N. A consumer
+   that moved to the replacement during step 2 keeps working without another release.
+
+Removing a name without a replacement works the same way, with a `fallback` that older consumers
+can live with. The stub keeps the name answering for them, so the floor doesn't have to rise.
+
+Published `release.json` manifests include `questiedb.version`, `questiedb.contractVersion`,
+`questiedb.minSupportedContract`, and `questiedb.plannedMinSupportedContract`; the release notes
+list deprecated contracts when the planned floor is above the current one. `version` is the actual packaged TOC version, including the
 `-dev.<commit>` suffix for previews. Packaging verifies that all selected flavors agree
 on their version and that their contract matches the shipped runtime configuration.
 Consumers selecting published releases must check the complete supported range, not

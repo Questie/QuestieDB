@@ -166,6 +166,7 @@ end
 function client.reset()
   _G.QuestDB, _G.NpcDB, _G.ItemDB, _G.ObjectDB = nil, nil, nil, nil
   _G.LibQuestieDB = nil
+  _G.GetLibQuestieDB = nil
   _G.QUESTIEDB_EMULATOR_GAME_TYPE = nil
   _G.QuestieLoader = nil
   _G.Questie = nil

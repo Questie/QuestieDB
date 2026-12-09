@@ -1,5 +1,7 @@
 ---@meta _
 
+---Quest entity reads: `LibQuestieDB.Quest` from `GetLibQuestieDB`. The global `QuestDB` is a
+---shorthand for `/dump` in chat; it skips the consumer's contract, so addon code doesn't use it.
 ---@class QuestDB
 ---@field name fun(id: QuestId): string? Quest name.
 ---@field startedBy fun(id: QuestId): QuestieDBStartedBy? Quest starters. Existing quests return a table, even when empty.

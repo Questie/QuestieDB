@@ -125,6 +125,8 @@ for _, file in ipairs({
   "src/read/shared.lua",
   "src/corrections/registry.lua",
   "src/l10n/overlay.lua",
+  "deprecations.lua",
+  "src/deprecation.lua",
   "src/api.lua",
   "src/corrections/compat.lua",
   "src/corrections/register.lua",

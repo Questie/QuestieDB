@@ -1,11 +1,43 @@
 ---@diagnostic disable: unused-local
 
--- Consumers can inspect the complete supported range before checking a requirement.
+-- Consumers ask for the contract they were written against, by name. GetLibQuestieDB returns the
+-- library, or nil and why, and everything below reads through the library it returned.
+local requested, refusal = GetLibQuestieDB(6, "ConsumerTest")
+---@type LibQuestieDB?
+local maybeLibrary = requested
+---@type string?
+local refusalMessage = refusal
+if not requested then return end
+local LibQuestieDB = requested
+
+-- A consumer can show its warnings its own way, from a handler given once.
+local _ = GetLibQuestieDB(6, "ConsumerTest", function(message, reason)
+  ---@type string
+  local line = message
+  ---@type "refused"|"removed"|"contract"|"deprecated"|"global"
+  local kind = reason.kind
+  ---@type integer?
+  local askedContract = reason.contract
+  ---@type string?
+  local deprecatedName = reason.name
+end)
+
+-- Consumers can inspect the complete supported range.
 ---@type integer
 local contractVersion = LibQuestieDB.contractVersion
 ---@type integer
 local minimumContract = LibQuestieDB.minSupportedContract
-local supported, mismatch = LibQuestieDB.RequireContract(minimumContract)
+---@type integer
+local plannedMinimum = LibQuestieDB.plannedMinSupportedContract
+local namedSupported, namedMismatch = LibQuestieDB.RequireContract(minimumContract, "ConsumerTest")
+---@type boolean
+local namedContractSupported = namedSupported
+---@type string?
+local namedContractMessage = namedMismatch
+
+-- Consumers released before contract 6 read the global, which the declarations mark deprecated.
+---@diagnostic disable-next-line: deprecated
+local supported, mismatch = _G.LibQuestieDB.RequireContract(minimumContract)
 ---@type boolean
 local contractSupported = supported
 ---@type string?
@@ -13,38 +45,38 @@ local contractMessage = mismatch
 
 -- Literal arguments must select one concrete GetAllIds result shape.
 ---@type QuestId
-local questId = QuestDB.GetAllIds()[1]
+local questId = LibQuestieDB.Quest.GetAllIds()[1]
 ---@type QuestId
-local questIdFromFalse = QuestDB.GetAllIds(false)[1]
+local questIdFromFalse = LibQuestieDB.Quest.GetAllIds(false)[1]
 ---@type true
-local questPresent = QuestDB.GetAllIds(true)[1]
+local questPresent = LibQuestieDB.Quest.GetAllIds(true)[1]
 
 ---@type NpcId
-local npcId = NpcDB.GetAllIds()[1]
+local npcId = LibQuestieDB.Npc.GetAllIds()[1]
 ---@type NpcId
-local npcIdFromFalse = NpcDB.GetAllIds(false)[1]
+local npcIdFromFalse = LibQuestieDB.Npc.GetAllIds(false)[1]
 ---@type true
-local npcPresent = NpcDB.GetAllIds(true)[1]
+local npcPresent = LibQuestieDB.Npc.GetAllIds(true)[1]
 
 ---@type ItemId
-local itemId = ItemDB.GetAllIds()[1]
+local itemId = LibQuestieDB.Item.GetAllIds()[1]
 ---@type ItemId
-local itemIdFromFalse = ItemDB.GetAllIds(false)[1]
+local itemIdFromFalse = LibQuestieDB.Item.GetAllIds(false)[1]
 ---@type true
-local itemPresent = ItemDB.GetAllIds(true)[1]
+local itemPresent = LibQuestieDB.Item.GetAllIds(true)[1]
 
 ---@type ObjectId
-local objectId = ObjectDB.GetAllIds()[1]
+local objectId = LibQuestieDB.Object.GetAllIds()[1]
 ---@type ObjectId
-local objectIdFromFalse = ObjectDB.GetAllIds(false)[1]
+local objectIdFromFalse = LibQuestieDB.Object.GetAllIds(false)[1]
 ---@type true
-local objectPresent = ObjectDB.GetAllIds(true)[1]
+local objectPresent = LibQuestieDB.Object.GetAllIds(true)[1]
 
 -- Representative reads cover nilability and nested tuple aliases.
 ---@type string?
-local questName = QuestDB.name(2)
+local questName = LibQuestieDB.Quest.name(2)
 ---@type QuestieDBExtraObjective[]?
-local extraObjectives = QuestDB.extraObjectives(2)
+local extraObjectives = LibQuestieDB.Quest.extraObjectives(2)
 ---@type QuestieDBReference
 local itemReference = { "item", 6948 }
 
@@ -71,17 +103,17 @@ LibQuestieDB.Corrections.debug = true
 
 -- The Name index answers in the entity's own ID alias, or nil when no entity has the name.
 ---@type ObjectId[]?
-local objectIdsByName = ObjectDB.IdsByName("Old Lion Statue")
+local objectIdsByName = LibQuestieDB.Object.IdsByName("Old Lion Statue")
 ---@type QuestId[]?
-local questIdsByName = QuestDB.IdsByName("Sharptalon's Claw")
-ObjectDB.BuildNameIndex()
+local questIdsByName = LibQuestieDB.Quest.IdsByName("Sharptalon's Claw")
+LibQuestieDB.Object.BuildNameIndex()
 
 -- Async builders stay sequential inside a caller-owned coroutine; no scheduling is created.
 local indexThread = coroutine.create(function()
-  ObjectDB.BuildNameIndexAsync()
-  QuestDB.BuildNameIndexAsync(100)
-  NpcDB.BuildNameIndexAsync()
-  ItemDB.BuildNameIndexAsync(500)
+  LibQuestieDB.Object.BuildNameIndexAsync()
+  LibQuestieDB.Quest.BuildNameIndexAsync(100)
+  LibQuestieDB.Npc.BuildNameIndexAsync()
+  LibQuestieDB.Item.BuildNameIndexAsync(500)
 end)
 
 -- Data-shaped write-through corrections publish immediately; nil removes the slot.

@@ -15,15 +15,29 @@ config.addonName = "QuestieDB"
 
 --- Bumped when the shape of the public API or the storage format changes in a way a consumer
 --- can observe. Questie checks this at init and fails with a specific message on mismatch.
-config.contractVersion = 5
+config.contractVersion = 6
 
 --- The oldest consumer contract this release still honors. `RequireContract` passes any
 --- required version in [minSupportedContract, contractVersion]; raise this floor only when a
 --- breaking change genuinely abandons older consumers (ADR 0003 D12).
 config.minSupportedContract = 1
 
+--- The minSupportedContract an upcoming release will raise the floor to. `RequireContract`
+--- still passes consumers below it, but QuestieDB tells the player once per session to update
+--- each addon that asks for one. Raise this one release before raising minSupportedContract,
+--- so players and addon authors are warned before anything stops working. Equal to
+--- minSupportedContract when no removal is planned.
+config.plannedMinSupportedContract = 1
+
+--- Consumers get QuestieDB from `GetLibQuestieDB`; the `LibQuestieDB` global is going away. When
+--- true, the global is a proxy that tells the player to update each addon still reading it.
+--- Off in the release that adds GetLibQuestieDB: only Questie moves to it in that release, so the
+--- warning would ask the players of every other addon for an update that doesn't exist yet. Turn
+--- it on once addon authors have had time to move.
+config.deprecateLibQuestieDBGlobal = false
+
 -- Generation and the loaded addon share this gate; invalid ranges must never be published.
-for _, field in ipairs({ "contractVersion", "minSupportedContract" }) do
+for _, field in ipairs({ "contractVersion", "minSupportedContract", "plannedMinSupportedContract" }) do
   local value = config[field]
   if type(value) ~= "number" or value < 1 or value % 1 ~= 0 then
     error("QuestieDB: " .. field .. " must be a positive integer", 0)
@@ -31,6 +45,10 @@ for _, field in ipairs({ "contractVersion", "minSupportedContract" }) do
 end
 if config.minSupportedContract > config.contractVersion then
   error("QuestieDB: minSupportedContract must not exceed contractVersion", 0)
+end
+if config.plannedMinSupportedContract < config.minSupportedContract
+    or config.plannedMinSupportedContract > config.contractVersion then
+  error("QuestieDB: plannedMinSupportedContract must be between minSupportedContract and contractVersion", 0)
 end
 
 --- Values longer than this many bytes are stored as a Chunked metadata value.
@@ -168,6 +186,8 @@ config.runtimeFiles = {
   },
   finalTail = {
     "src/ui/modeIndicator.lua",
+    "deprecations.lua",
+    "src/deprecation.lua",
     "src/api.lua",
     "src/support/eraToForever.lua",
   },

@@ -300,7 +300,8 @@ def package(root: Path, flavors: list[str]) -> None:
             lua,
             "-e",
             'local c = dofile("src/config.lua"); '
-            'io.write(c.contractVersion, "\\n", c.minSupportedContract, "\\n")',
+            'io.write(c.contractVersion, "\\n", c.minSupportedContract, "\\n", '
+            'c.plannedMinSupportedContract, "\\n")',
         ],
         cwd=root,
         capture_output=True,
@@ -310,11 +311,12 @@ def package(root: Path, flavors: list[str]) -> None:
         raise ValueError("Cannot load runtime contract: " + result.stderr.strip())
 
     values = result.stdout.splitlines()
-    if len(values) != 2 or any(not re.fullmatch(r"[1-9][0-9]*", value) for value in values):
+    if len(values) != 3 or any(not re.fullmatch(r"[1-9][0-9]*", value) for value in values):
         raise ValueError(
-            "src/config.lua must provide positive integer contractVersion and minSupportedContract"
+            "src/config.lua must provide positive integer contractVersion, minSupportedContract "
+            "and plannedMinSupportedContract"
         )
-    contract, minimum_contract = map(int, values)
+    contract, minimum_contract, planned_minimum_contract = map(int, values)
     if minimum_contract > contract:
         raise ValueError("minSupportedContract must not exceed contractVersion")
     if any(source.contract_version != contract for source in sources):
@@ -362,6 +364,7 @@ def package(root: Path, flavors: list[str]) -> None:
         "version": version,
         "contractVersion": contract,
         "minSupportedContract": minimum_contract,
+        "plannedMinSupportedContract": planned_minimum_contract,
         "builtAt": built.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "nolib": False,
         "artifacts": artifacts,
@@ -375,6 +378,7 @@ def package(root: Path, flavors: list[str]) -> None:
             commit,
             minimum_contract,
             contract,
+            planned_minimum_contract,
             [artifact["file"] for artifact in artifacts],
             changes.markdown,
             repository_url,
