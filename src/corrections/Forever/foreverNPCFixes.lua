@@ -67,6 +67,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{61.5,53.5}}},
             [npcKeys.waypoints] = {},
         },
+        [1983] = { -- Nightlash
+            [npcKeys.spawns] = {[zoneIDs.SILVERPINE_FOREST] = {{45.34,21.18}}},
+        },
         [2089] = { -- Giant Wetlands Crocolisk
             [npcKeys.spawns_add] = {[zoneIDs.WETLANDS] = {{16.79,59.7},{17.33,57.78},{18.72,60.49},{18.26,59.22},{17.67,60.69},{16.6,61.58}}},
         },
@@ -187,6 +190,9 @@ function ForeverNpcFixes:Load()
         },
         [3685] = { -- Harb Clawhoof <Kodo Mounts>
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- base data adds a wrong innkeeper bit
+        },
+        [3879] = { -- Dark Strand Assassin
+            [npcKeys.spawns] = {},
         },
         [3898] = { -- Aligar the Tormentor
             [npcKeys.spawns] = {},
