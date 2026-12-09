@@ -2609,6 +2609,7 @@ function QuestieQuestFixes:Load()
             [questKeys.requiredSpecialization] = specKeys.ENGINEERING, -- engineering skill, no specializations
         },
         [3639] = { -- Show Your Work
+            [questKeys.reputationReward] = {},
             [questKeys.exclusiveTo] = {3640, 3641, 3642, 3643},
             [questKeys.requiredSpecialization] = specKeys.ENGINEERING, -- engineering skill, no specializations
             [questKeys.nextQuestInChain] = 3644,
@@ -2618,6 +2619,7 @@ function QuestieQuestFixes:Load()
             [questKeys.requiredSpecialization] = specKeys.ENGINEERING, -- engineering skill, no specializations
         },
         [3641] = { -- Show Your Work
+            [questKeys.reputationReward] = {},
             [questKeys.exclusiveTo] = {3638, 3639},
             [questKeys.requiredSpecialization] = specKeys.ENGINEERING, -- engineering skill, no specializations
             [questKeys.nextQuestInChain] = 3647,
@@ -2627,6 +2629,7 @@ function QuestieQuestFixes:Load()
             [questKeys.requiredSpecialization] = specKeys.ENGINEERING, -- engineering skill, no specializations
         },
         [3643] = { -- Show Your Work
+            [questKeys.reputationReward] = {},
             [questKeys.exclusiveTo] = {3638, 3639},
             [questKeys.requiredSpecialization] = specKeys.ENGINEERING, -- engineering skill, no specializations
             [questKeys.nextQuestInChain] = 3645,
@@ -3324,13 +3327,27 @@ function QuestieQuestFixes:Load()
         [5127] = { -- The Demon Forge
             [questKeys.requiredSkill] = {profKeys.BLACKSMITHING, 270},
         },
+        [5141] = { -- Dragonscale Leatherworking
+            [questKeys.reputationReward] = {},
+        },
         [5142] = { -- Little Pamela
             [questKeys.breadcrumbForQuestId] = 5149,
         },
         [5143] = { -- Tribal Leatherworking
+            [questKeys.reputationReward] = {},
             [questKeys.preQuestSingle] = {2853},
         },
+        [5144] = { -- Elemental Leatherworking
+            [questKeys.reputationReward] = {},
+        },
+        [5145] = { -- Dragonscale Leatherworking
+            [questKeys.reputationReward] = {},
+        },
+        [5146] = { -- Elemental Leatherworking
+            [questKeys.reputationReward] = {},
+        },
         [5148] = { -- Tribal Leatherworking
+            [questKeys.reputationReward] = {},
             [questKeys.preQuestSingle] = {2860},
         },
         [5149] = { -- Pamela's Doll
