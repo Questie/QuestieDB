@@ -479,10 +479,15 @@ function ForeverQuestFixes:Load()
         [3631] = { -- Summon Felsteed
             [questKeys.breadcrumbForQuestId] = 4490,
         },
+        [3639] = { -- Show Your Work
+            [questKeys.reputationReward] = {},
+        },
         [3641] = { -- Show Your Work
+            [questKeys.reputationReward] = {},
             [questKeys.exclusiveTo] = {3638,3639,3643},
         },
         [3643] = { -- Show Your Work
+            [questKeys.reputationReward] = {},
             [questKeys.exclusiveTo] = {3638,3639,3641},
         },
         [3842] = { -- A Short Incubation
@@ -528,8 +533,26 @@ function ForeverQuestFixes:Load()
         [4921] = { -- Lost in Battle
             [questKeys.nextQuestInChain] = 95774,
         },
+        [5141] = { -- Dragonscale Leatherworking
+            [questKeys.reputationReward] = {},
+        },
+        [5143] = { -- Tribal Leatherworking
+            [questKeys.reputationReward] = {},
+        },
+        [5144] = { -- Elemental Leatherworking
+            [questKeys.reputationReward] = {},
+        },
+        [5145] = { -- Dragonscale Leatherworking
+            [questKeys.reputationReward] = {},
+        },
+        [5146] = { -- Elemental Leatherworking
+            [questKeys.reputationReward] = {},
+        },
         [5147] = { -- WANTED: Arnak Grimtotem
             [questKeys.name] = "WANTED: Arnak Grimtotem",
+        },
+        [5148] = { -- Tribal Leatherworking
+            [questKeys.reputationReward] = {},
         },
         [5244] = { -- The Ruins of Kel'Theril
             [questKeys.preQuestGroup] = {},
