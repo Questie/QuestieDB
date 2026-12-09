@@ -361,8 +361,7 @@ IDs have no fallback; do not infer a mask from `raceID - 1`. Avoid 32-bit bit op
 on the Skyborne masks. Existing entries retain the legacy Questie encoding; IDs 95/96
 use the bit positions from Forever `ChrRaces` build `1.60.1.69893`.
 
-Contract 3 guarantees this mapping. Consumers requiring it must call `RequireContract(3)`;
-older providers are rejected rather than falling back to a guessed bit position.
+Contract 3 guarantees this mapping, so every library `GetLibQuestieDB` returns has it.
 `Enum.byExpansion` remains internal.
 
 ### Active faction race masks
@@ -384,7 +383,7 @@ and Goblin (9); Mists additionally adds faction Pandaren (25/26), never neutral 
 (24). Forever uses Classic membership plus Alliance/Horde Skyborne (95/96).
 SoD inherits Classic membership; Titan Reforged inherits Wrath membership.
 
-Contract 3 guarantees this table. Call `RequireContract(3)` before using it. Masks can
+Contract 3 guarantees this table, so every library `GetLibQuestieDB` returns has it. Masks can
 exceed 32 bits, so do not pass them through 32-bit bit operations. `Enum.byExpansion`
 remains internal.
 
@@ -392,8 +391,8 @@ remains internal.
 
 `LibQuestieDB.Enum.factionIDs` maps faction names (`THE_ALDOR`, `DARKMOON_FAIRE`, ...) to
 faction IDs, maintained in `src/corrections/enum/factions.lua`. It is shared across flavors
-and read-only by contract. Contract 3 guarantees this table; call `RequireContract(3)` before
-using it.
+and read-only by contract. Contract 3 guarantees this table, so every library `GetLibQuestieDB`
+returns has it.
 
 ### Active class keys and NPC flags
 
@@ -403,7 +402,8 @@ provider's active flavor, available at addon load and read-only by contract. NPC
 differ between Classic and later flavors, and a flavor lacks the flags it does not have
 (`BARBER` before Wrath, `ARCANE_REFORGER` and `TRANSMOGRIFIER` before Cata); those keys are
 absent rather than zero. Flavors without their own tables (Forever) use their rules flavor's
-tables, Classic. Contract 4 guarantees both tables; call `RequireContract(4)` before using them.
+tables, Classic. Contract 4 guarantees both tables, so every library `GetLibQuestieDB` returns
+has them.
 `Enum.byExpansion` remains internal.
 
 ### Objective ordering hints
@@ -900,7 +900,7 @@ end
 
 Item IDs come from the client's item table, so some are not QuestieDB entities. Contract 5 guarantees
 `PetFood` on Vanilla, TBC, Wrath and Forever. On Cata and Mists, where pet happiness no longer exists, it
-is `nil` even though `RequireContract(5)` succeeds, so check for that as well. The `foodType` Item field
+is `nil` even though contract 5 is supported, so check for that as well. The `foodType` Item field
 is never populated.
 
 See [`support-data.md`](./support-data.md) for flavor selection and copied-data maintenance.
@@ -991,6 +991,11 @@ library. It takes the addon name as an optional second argument; without it, Que
 the name from the stack, which fails for code not loaded from one of the addon's files, such as
 an inline XML handler or `loadstring` code.
 
+New code doesn't need `RequireContract`: `GetLibQuestieDB` makes the same check and returns the
+library, and `RequireContract` will go away together with the global. Don't use it to ask what
+QuestieDB supports, either: an unsupported contract makes QuestieDB tell the player to update.
+Read `contractVersion` on the library `GetLibQuestieDB` returned instead.
+
 `LibQuestieDB.contractVersion` and `LibQuestieDB.minSupportedContract` expose the current
 contract and oldest supported consumer contract directly. Both are positive integers;
 the shared runtime/generator configuration rejects invalid or inverted ranges.
@@ -1015,7 +1020,7 @@ supported.
 Contract 6 adds the global `GetLibQuestieDB` and `LibQuestieDB.plannedMinSupportedContract`.
 Contracts 1 to 5 remain supported.
 
-The check is a **range**: `RequireContract(v)` passes for any
+The check is a **range**: `GetLibQuestieDB(v, addonName)` accepts any
 `minSupportedContract <= v <= contractVersion`, so a consumer built against an older
 contract keeps working across additive releases. Requirements must be positive integers;
 fractional numbers, numeric strings, missing values, NaN, and infinity are rejected.

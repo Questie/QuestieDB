@@ -33,7 +33,9 @@ Knowing who asks for what lets QuestieDB warn the right addon and serve it the r
   path that code merely mentions reads as the caller. File paths themselves come back whole; see
   [`docs/debugstack.md`](../debugstack.md).
 
-`RequireContract(required, addonName?)` stays for consumers released before `GetLibQuestieDB`.
+`RequireContract(required, addonName?)` stays for consumers released before `GetLibQuestieDB`,
+and goes away with the global: the release that starts removing the global lists it in
+`deprecations.lua` as well.
 It takes the name optionally and reads the stack without one. A name that isn't a string is
 ignored rather than an error, so an old consumer calling `LibQuestieDB:RequireContract(5)` with a
 colon still gets `false` and a message, as before names existed.
@@ -206,4 +208,5 @@ live with. Its stub keeps the name answering for them, so the floor doesn't have
   more when the reader is an unnamed `loadstring` chunk, whose frame carries its whole source.
   That lasts only until the global goes.
 - The global's own removal follows the same pattern: once consumers use `GetLibQuestieDB`, a
-  later release removes it, and `GetLibQuestieDB` is the only way into QuestieDB.
+  later release removes it, and `GetLibQuestieDB` is the only way into QuestieDB. `RequireContract`
+  goes with it, deprecated in the same release, since `GetLibQuestieDB` makes the same check.

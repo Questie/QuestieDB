@@ -164,7 +164,8 @@ end
 
 --- Check whether this release supports a consumer's contract. Prefer `GetLibQuestieDB`, which
 --- also returns the library. Consumers released before it read the `LibQuestieDB` global and
---- call this without a name; QuestieDB then reads the name from the stack.
+--- call this without a name; QuestieDB then reads the name from the stack. It goes away with the
+--- global: `GetLibQuestieDB` makes the same check and replaces it.
 ---@param required integer The positive contract version the consumer was written against.
 ---@param addonName string? The consumer's addon name.
 ---@return boolean ok
@@ -243,6 +244,8 @@ end
 
 -- Consumers call GetLibQuestieDB. The LibQuestieDB global stays for consumers released before
 -- it, which were all written against contract 5 or older, so it serves the contract 5 view.
+-- When the global starts going away, deprecate RequireContract in the same release: it is how
+-- the global's readers check their contract, and GetLibQuestieDB replaces it.
 local GLOBAL_CONTRACT = 5
 _G.GetLibQuestieDB = getLibQuestieDB
 local globalView = deprecation.ViewFor(GLOBAL_CONTRACT)

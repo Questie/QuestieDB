@@ -35,4 +35,6 @@ LibQuestieDB.deprecations = {
   -- { name = "Quest.disabledByQuest", deprecatedIn = 8, removedIn = 9 },
   -- { name = "Quest.availableUntilCompleted", deprecatedIn = 8, removedIn = 9 },
   -- { name = "Quest.availableStartingWith", deprecatedIn = 8, removedIn = 9 },
+  -- When the LibQuestieDB global starts going away, list RequireContract here in the same
+  -- release, with callable = true: GetLibQuestieDB makes the same check and replaces it.
 }
