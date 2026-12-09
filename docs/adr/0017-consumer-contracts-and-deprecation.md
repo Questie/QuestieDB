@@ -155,10 +155,11 @@ that warns each addon reading it. A shared table carries no name, so the proxy r
   Every other addon that asked `GetLibQuestieDB` is still warned when it reads the global, next
   to any contract warning, since each is a separate thing to fix.
 
-The switch is on from contract 6, because Questie ships with QuestieDB and moves to
-`GetLibQuestieDB` in the same release: the warning reaches only addons that have an update to
-install. Turned on before any consumer had moved, it would tell every player to install an update
-that doesn't exist.
+The switch is off in the release that adds `GetLibQuestieDB`, and the global is the contract 5
+view itself. Questie moves to `GetLibQuestieDB` in that release, but every other consumer reads
+the global and none can have moved yet: turned on now, the warning would tell their players to
+install an update that doesn't exist. It turns on in a later release, once addon authors have had
+time to move.
 
 ## Replacements keep the updated consumers working
 
@@ -203,10 +204,10 @@ live with. Its stub keeps the name answering for them, so the floor doesn't have
 - A removed name that returns its fallback changes behaviour instead of crashing: a removed field
   that hid a quest stops hiding it. The warning makes that visible. Where a wrong answer is worse
   than an error, the entry should not get a fallback, and the floor should rise instead.
-- Every lookup through the global reads the stack, so a consumer that looks up
-  `LibQuestieDB.Quest` in a loop instead of binding it pays a few microseconds each time, and
-  more when the reader is an unnamed `loadstring` chunk, whose frame carries its whole source.
-  That lasts only until the global goes.
+- While the switch is on, every lookup through the global reads the stack, so a consumer that
+  looks up `LibQuestieDB.Quest` in a loop instead of binding it pays a few microseconds each
+  time, and more when the reader is an unnamed `loadstring` chunk, whose frame carries its whole
+  source. That lasts only until the global goes.
 - The global's own removal follows the same pattern: once consumers use `GetLibQuestieDB`, a
   later release removes it, and `GetLibQuestieDB` is the only way into QuestieDB. `RequireContract`
   goes with it, deprecated in the same release, since `GetLibQuestieDB` makes the same check.

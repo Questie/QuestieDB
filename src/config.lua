@@ -31,9 +31,10 @@ config.plannedMinSupportedContract = 1
 
 --- Consumers get QuestieDB from `GetLibQuestieDB`; the `LibQuestieDB` global is going away. When
 --- true, the global is a proxy that tells the player to update each addon still reading it.
---- On from the release that adds GetLibQuestieDB: Questie ships with QuestieDB and moves to it
---- in the same release, so the warning reaches only addons that have an update to install.
-config.deprecateLibQuestieDBGlobal = true
+--- Off in the release that adds GetLibQuestieDB: only Questie moves to it in that release, so the
+--- warning would ask the players of every other addon for an update that doesn't exist yet. Turn
+--- it on once addon authors have had time to move.
+config.deprecateLibQuestieDBGlobal = false
 
 -- Generation and the loaded addon share this gate; invalid ranges must never be published.
 for _, field in ipairs({ "contractVersion", "minSupportedContract", "plannedMinSupportedContract" }) do

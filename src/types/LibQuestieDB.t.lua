@@ -64,8 +64,8 @@ function Support.Get(moduleName) end
 ---@field ModeIndicator table Source-mode indicator API.
 local Library = {}
 
----The library as a global, for consumers released before contract 6. It is going away, and
----QuestieDB tells the player to update any addon that reads it.
+---The library as a global, for consumers released before contract 6. It is going away, and an
+---upcoming release tells the player to update any addon that still reads it.
 ---@deprecated Use `GetLibQuestieDB(contract, addonName)`, which returns the library.
 ---@type LibQuestieDB
 LibQuestieDB = Library

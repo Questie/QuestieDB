@@ -30,8 +30,8 @@ print(LibQuestieDB.Quest.name(2))  --> "Sharptalon's Claw"
 
 Until every player has a QuestieDB with contract 6, an addon that must also work with an older
 one starts its first file like this instead. It never reads the global when `GetLibQuestieDB`
-exists, so QuestieDB doesn't warn about it, and a refused contract stops the addon rather than
-falling back to the global:
+exists, so it is never named when QuestieDB warns about addons that read the global, and a
+refused contract stops the addon rather than falling back to the global:
 
 ```lua
 local addonName, addon = ...
@@ -1130,15 +1130,16 @@ end)
 The `LibQuestieDB` global is going away; `GetLibQuestieDB` replaces it. Consumers that read the
 global were written against contract 5 or older, so the global serves the contract 5 view.
 
-While `config.deprecateLibQuestieDBGlobal` is on, which it is from contract 6, the global is a
-proxy, and QuestieDB tells the player to update each addon that reads it:
+The release that adds `GetLibQuestieDB` doesn't warn about the global yet, so addon authors have
+time to move to it: until then the global is the contract 5 view itself, with no proxy. A later
+release turns `config.deprecateLibQuestieDBGlobal` on. The global becomes a proxy, and QuestieDB
+tells the player to update each addon that still reads it:
 
-> Questie: this version reads QuestieDB through the LibQuestieDB global, which an upcoming
-> QuestieDB release removes. To keep it working, update Questie. If that doesn't help, tell its
+> MyAddon: this version reads QuestieDB through the LibQuestieDB global, which an upcoming
+> QuestieDB release removes. To keep it working, update MyAddon. If that doesn't help, tell its
 > author.
 
-Questie ships with QuestieDB and moved to `GetLibQuestieDB` in the same release, so the warning
-only reaches addons that have an update to install. A later release removes the global.
+A release after that removes the global.
 
 The proxy reads the stack to name the reading addon on every lookup, for the whole session, so an
 addon that first reads the global long after login, such as one loaded on demand, is named too. That

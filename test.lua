@@ -3047,7 +3047,9 @@ local function withDeprecationClient(body)
   local Lib = emulator.loadAddon(config.addonName .. ".toc", config.addonName)
   -- The suites describe the mechanism, so they start from an empty deprecations list rather than
   -- the shipped one, whose entries would change their answers; contract-surface checks that one.
+  -- For the same reason the global's warning is on, whatever the shipped switch says.
   Lib.deprecations = {}
+  Lib.config.deprecateLibQuestieDBGlobal = true
   state.loginFrames = {}
   assert(loadfile("src/deprecation.lua"))(config.addonName, Lib)
   assert(loadfile("src/api.lua"))(config.addonName, Lib)
