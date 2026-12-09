@@ -3336,6 +3336,9 @@ suite("deprecation-views", "shared", function()
     -- The global serves the contract 5 view, which still has the removed field's stub.
     state.calledFrom(state.from("Interface/AddOns/GlobalReader/Init.lua"))
     equal(rawget(_G, "LibQuestieDB").Quest.oldField(questId), 0, "the global's readers get the removed field's fallback")
+    -- Every reader of the global shares its view, so one reader's warning mustn't silence the next.
+    state.calledFrom(state.from("Interface/AddOns/SecondReader/Init.lua"))
+    equal(rawget(_G, "LibQuestieDB").Quest.oldField(questId), 0, "a second reader of the global gets the fallback too")
     state.login()
     state.runTimers()
     equal(state.plain(), {
@@ -3353,6 +3356,10 @@ suite("deprecation-views", "shared", function()
       "that doesn't help, tell its author.",
       "Older: this version uses QuestieDB contract 4, which an upcoming QuestieDB release no longer supports. To " ..
       "keep it working, update Older. If that doesn't help, tell its author.",
+      "SecondReader: this version uses LibQuestieDB.Quest.oldField, which QuestieDB removed. To fix it, update " ..
+      "SecondReader. If that doesn't help, tell its author.",
+      "SecondReader: this version reads QuestieDB through the LibQuestieDB global, which an upcoming QuestieDB " ..
+      "release removes. To keep it working, update SecondReader. If that doesn't help, tell its author.",
     }, "each addon gets a line per reason, removed names first; an addon that used nothing deprecated gets none")
     check(state.messages[1]:find("|cffff2020QuestieDB removed|r", 1, true) ~= nil, "a removal is marked in red")
     Lib.config.plannedMinSupportedContract = plannedFloor

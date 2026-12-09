@@ -110,7 +110,9 @@ after the removal.
 An entry applies to a consumer of contract `c` when this release deprecates it and `c` is below
 its `removedIn`. A name deprecated but not removed therefore wraps the latest contract too: a
 consumer written for the latest contract that still uses it should hear about it. Views are built
-once per contract and addon.
+once per contract and addon. A view built for one addon skips the warning's bookkeeping once it
+has warned about a name, so later uses cost only the wrapper. The global's view serves every
+addon that reads the global, so it reads the stack on each use of a changed name.
 
 Layers rather than metatable proxies keep `pairs` and `rawget` working, since Lua 5.1 has no
 `__pairs`. Wrapping per view rather than hooking the shared tables keeps the cost on the

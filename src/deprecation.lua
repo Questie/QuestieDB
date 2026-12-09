@@ -272,10 +272,15 @@ local function buildView(contract, addonName)
   if #applicable == 0 then return LibQuestieDB end
 
   local current = LibQuestieDB.config.contractVersion
+  local warned = {} -- entry -> true once this view's addon has been warned about it
   local function warnAbout(entry)
+    if warned[entry] then return end
     local name = addonName or deprecation.RequestingAddon()
     if name == "" then return end
     deprecation.WarnName(name, entry.name, entry.removedIn ~= nil and entry.removedIn <= current)
+    -- A named view has one reader, so once it's warned every later use can skip the work. The
+    -- global's view serves every addon that reads the global, so it keeps asking who calls.
+    if addonName then warned[entry] = true end
   end
 
   local view = layer(LibQuestieDB)
@@ -349,16 +354,17 @@ local function buildView(contract, addonName)
     if entityView then
       local keys = LibQuestieDB.Meta[entityName] and LibQuestieDB.Meta[entityName].keys or {}
       local byKey = {}
+      local removed = {} -- entry -> true when the library no longer knows the field
       for fieldName, entry in pairs(byField) do
         byKey[fieldName] = entry
-        if keys[fieldName] then byKey[keys[fieldName]] = entry end
+        if keys[fieldName] then byKey[keys[fieldName]] = entry else removed[entry] = true end
       end
       local function read(original)
         return function(id, key)
           local entry = byKey[key]
           if entry then
             warnAbout(entry)
-            if keys[entry.name:match("[^%.]+$")] == nil then
+            if removed[entry] then
               if not entity.Exists(id) then return nil end
               return copyValue(entry.fallback)
             end
@@ -378,7 +384,7 @@ local function buildView(contract, addonName)
           if entry then
             warnAbout(entry)
             -- The library no longer knows a removed field, so it left the slot empty.
-            if values and keys[entry.name:match("[^%.]+$")] == nil then values[index] = copyValue(entry.fallback) end
+            if values and removed[entry] then values[index] = copyValue(entry.fallback) end
           end
         end
         return values
