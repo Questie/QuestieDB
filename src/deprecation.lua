@@ -145,14 +145,23 @@ local function show(text)
 end
 
 ---Give the line to the addon's own handler, if it has one. Returns whether the handler took it.
----A handler that raises still has its error reported, and its line printed, so a bug in it
----can't hide a warning.
+---A handler that raises hasn't taken it, so the caller prints it. The error goes to the client's
+---error handler from inside the failing call, so its report shows the handler's own stack. When
+---the client can't take it, because it has no error handler or that fails too, the error is
+---printed in chat instead, so it can't be lost.
 local function handOver(addonName, text, reason)
   local handler = warningHandlers[addonName]
   if not handler then return false end
-  local ok, problem = pcall(handler, text, publicReason(reason))
-  if not ok and type(geterrorhandler) == "function" then geterrorhandler()(problem) end
-  return ok
+  local publicView = publicReason(reason)
+  local function report(problem)
+    local errorHandler = type(geterrorhandler) == "function" and geterrorhandler()
+    if not (errorHandler and pcall(errorHandler, problem)) then
+      show(("%s %s's warning handler failed: %s"):format(paint(ADDON_COLOR, "QuestieDB:"), addonName,
+        tostring(problem)))
+    end
+    return problem
+  end
+  return (xpcall(function() return handler(text, publicView) end, report))
 end
 
 local function printWarnings()
@@ -166,8 +175,10 @@ local function printWarnings()
     pendingWarnings[addonName] = nil
     table.sort(lines, byRankThenKey)
     warnedReasons[addonName] = warnedReasons[addonName] or {}
+    -- Marked before any handler runs, so a handler that trips one of its own addon's warnings
+    -- doesn't queue that line again.
+    for _, line in ipairs(lines) do warnedReasons[addonName][line.key] = true end
     for _, line in ipairs(lines) do
-      warnedReasons[addonName][line.key] = true
       local text = message(addonName, line.reason)
       local handled = handOver(addonName, text, line.reason)
       -- What already broke is printed even when the addon handles its warnings: the handler is

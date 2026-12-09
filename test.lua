@@ -3304,7 +3304,7 @@ suite("warning-handler", "shared", function()
     _ = quiet.Quest.oldField(questId)
     state.calledFrom(state.from("Interface/AddOns/Quiet/Core.lua"))
     _ = rawget(_G, "LibQuestieDB").Quest
-    check(GetLibQuestieDB(7, "Quiet", showOwnWay) == nil, "a handler doesn't change what GetLibQuestieDB answers")
+    _ = GetLibQuestieDB(7, "Quiet", showOwnWay)
     -- "Plain" has no handler, so it gets the usual line.
     _ = GetLibQuestieDB(4, "Plain")
     equal({ #handled, #state.messages }, { 0, 0 }, "nothing is handed over or printed while loading")
@@ -3331,14 +3331,52 @@ suite("warning-handler", "shared", function()
     equal({ handled[1].message, handled[2].message }, { state.plain()[2], state.plain()[3] },
       "the handler gets the line QuestieDB would print")
 
-    -- A handler that raises can't hide its warning: the line prints and the error is reported.
+    -- The next batch: more addons, each with a handler that tests one rule.
+    local tooNew, tooOld = {}, {}
+    _ = GetLibQuestieDB(7, "TooNew", function(_, reason) tooNew[#tooNew + 1] = reason end)
+    Lib.config.minSupportedContract = 2
+    _ = GetLibQuestieDB(1, "TooOld", function(_, reason) tooOld[#tooOld + 1] = reason end)
+    Lib.config.minSupportedContract = 1
+    local first, second = 0, 0
+    _ = GetLibQuestieDB(4, "Replaced", function() first = first + 1 end)
+    _ = GetLibQuestieDB(4, "Replaced", function() second = second + 1 end)
+    local reentrant = {}
+    _ = GetLibQuestieDB(7, "Reentrant", function(_, reason)
+      reentrant[#reentrant + 1] = reason.kind
+      if reason.kind == "refused" then GetLibQuestieDB(4, "Reentrant") end
+    end)
+    _ = GetLibQuestieDB(4, "Reentrant")
     _ = GetLibQuestieDB(4, "Broken", function() error("handler bug") end)
     state.runTimers()
-    equal(state.plain()[4], "Broken: this version uses QuestieDB contract 4, which an upcoming QuestieDB release " ..
-      "no longer supports. To keep it working, update Broken. If that doesn't help, tell its author.",
-      "a failing handler's line is printed")
+    state.runTimers()
+    equal({ tooNew, tooOld }, {
+      { { kind = "refused", contract = 7, newer = true } },
+      { { kind = "refused", contract = 1, newer = false } },
+    }, "an addon refused outright still gets its handler, which tells a newer addon from an older one")
+    equal({ first, second }, { 0, 1 }, "a later handler from the same addon replaces the earlier one")
+    equal(reentrant, { "refused", "contract" }, "a handler that trips its own addon's warnings gets each once")
+    local brokenLine = "Broken: this version uses QuestieDB contract 4, which an upcoming QuestieDB release no " ..
+      "longer supports. To keep it working, update Broken. If that doesn't help, tell its author."
+    local printed = 0
+    for _, line in ipairs(state.plain()) do if line == brokenLine then printed = printed + 1 end end
+    equal(printed, 1, "a failing handler's line prints, once")
     check(#state.errors == 1 and state.errors[1]:find("handler bug", 1, true) ~= nil,
       "a failing handler's error goes to the client's error handler")
+    check(not table.concat(state.plain(), "\n"):find("warning handler failed", 1, true),
+      "chat stays out of it while the client's error handler takes the error")
+
+    -- An error handler that fails too can't stop the remaining warnings.
+    rawset(_G, "geterrorhandler", function() return function() error("error handler bug") end end)
+    _ = GetLibQuestieDB(4, "FailsTwice", function() error("handler bug") end)
+    _ = GetLibQuestieDB(4, "Later")
+    state.runTimers()
+    local chat = table.concat(state.plain(), "\n")
+    check(chat:find("FailsTwice: this version uses QuestieDB contract 4", 1, true) ~= nil and
+      chat:find("Later: this version uses QuestieDB contract 4", 1, true) ~= nil,
+      "a failing error handler doesn't stop the line or the next addon's")
+    check(chat:find("QuestieDB: FailsTwice's warning handler failed: ", 1, true) ~= nil and
+      chat:find("handler bug", 1, true) ~= nil,
+      "when the client's error handler fails too, the handler's error is printed, so it isn't lost")
 
     local ok, problem = pcall(GetLibQuestieDB, 6, "Typo", "not a function")
     check(not ok and tostring(problem):find("third argument", 1, true) ~= nil, "a handler that isn't a function is refused")

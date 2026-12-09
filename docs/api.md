@@ -41,8 +41,9 @@ file that forgets reaches the deprecated `LibQuestieDB` global instead, which st
 makes QuestieDB tell players to update your addon.
 
 When QuestieDB refuses the contract, `GetLibQuestieDB` also returns a message saying why, for your
-own logs. QuestieDB tells the player in chat when your addon needs updating; to show that your own
-way, see [Showing the warnings yourself](#showing-the-warnings-yourself).
+own logs. QuestieDB also warns the player in chat ahead of time when your addon will need an
+update; to show those warnings your own way, see
+[Showing the warnings yourself](#showing-the-warnings-yourself).
 [Contract version](#contract-version) explains the number and what happens when your addon and the
 installed QuestieDB disagree. The client's red missing-dependency warning covers a missing
 QuestieDB; `GetLibQuestieDB` covers one that is installed but doesn't fit.
@@ -958,10 +959,11 @@ indicator as a fallback, but a consumer's own settings panel or map is the bette
 Independent release cycles make skew inevitable, so your addon asks for the contract it was
 written against, with its name, as in [Getting started](#getting-started).
 
-`GetLibQuestieDB(contract, addonName)` returns the library, or nil and a message when this
-release doesn't support the contract. QuestieDB also prints the refusal for the player, naming
-what to update, so a consumer only needs to stop loading; printing the message as well shows the
-player both. The name is required, and raises an error when missing;
+`GetLibQuestieDB(contract, addonName, onWarning)` returns the library, or nil and a message when
+this release doesn't support the contract. `onWarning` is optional; see
+[Showing the warnings yourself](#showing-the-warnings-yourself). QuestieDB also prints the
+refusal for the player, naming what to update, so a consumer only needs to stop loading; printing
+the message as well shows the player both. The name is required, and raises an error when missing;
 QuestieDB uses it to tell the player which addon to update (see
 [Deprecated contracts](#deprecated-contracts)). Contract 6 adds it; releases before have no
 `GetLibQuestieDB`, so a missing function means QuestieDB is outdated.
@@ -1096,9 +1098,10 @@ end)
   handler belongs to the addon that is out of date when they come up. A deprecated name, a
   deprecated contract and reading the global are left to the handler.
 - A handler that raises doesn't hide its warning: the line prints, and the error goes to the
-  client's error handler.
-- A later handler from the same addon replaces the earlier one. Addons that read the
-  `LibQuestieDB` global can't give one.
+  client's error handler, or to chat when that can't take it.
+- A later handler from the same addon replaces the earlier one. An addon that reads the
+  `LibQuestieDB` global without ever calling `GetLibQuestieDB` has no way to give one; an addon
+  with a handler that also reads the global gets that warning, of kind `"global"`, through it.
 
 ### The LibQuestieDB global
 
