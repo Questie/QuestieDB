@@ -515,7 +515,21 @@ function ForeverItemFixes:LoadDynamic()
     local itemKeys = QuestieDB.itemKeys
     local itemClasses = QuestieDB.itemClasses
 
-    return {
-        -- [itemId] = { [itemKeys.name] = "Character-specific name" },
+    local itemFixesHorde = {
+        [3713] = { -- Soothing Spices
+            [itemKeys.npcDrops] = {},
+        },
     }
+
+    local itemFixesAlliance = {
+        [3713] = { -- Soothing Spices
+            [itemKeys.npcDrops] = {},
+        },
+    }
+
+    if UnitFactionGroup("Player") == "Horde" then
+        return itemFixesHorde
+    else
+        return itemFixesAlliance
+    end
 end
