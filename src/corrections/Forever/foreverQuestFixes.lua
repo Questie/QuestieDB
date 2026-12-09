@@ -8156,6 +8156,10 @@ function ForeverQuestFixes:Load()
         [98240] = { -- Crimson Crate Delivery
             [questKeys.preQuestSingle] = {98072},
             [questKeys.nextQuestInChain] = 98245,
+            [questKeys.breadcrumbForQuestId] = 98245,
+        },
+        [98245] = { -- Razormaw Needling
+            [questKeys.breadcrumbs] = {98240},
         },
         [98247] = { -- Shipping Label
             [questKeys.exclusiveTo] = {98248},
