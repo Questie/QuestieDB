@@ -286,6 +286,9 @@ function ForeverItemFixes:Load()
         [10690] = { -- Empty Vial Labeled #4
             [itemKeys.class] = itemClasses.QUEST,
         },
+        [11080] = { -- Gor'tesh's Lopped Off Head
+            [itemKeys.npcDrops] = {9176},
+        },
         [13545] = { -- Shellfish
             [itemKeys.npcDrops] = {},
         },
