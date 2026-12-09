@@ -221,6 +221,9 @@ function ForeverNpcFixes:Load()
         [4612] = { -- Boyle
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- Era flags, sells Forever items
         },
+        [4709] = { -- Zamek
+            [npcKeys.waypoints] = {},
+        },
         [4730] = { -- Lelanai <Saber Handler>
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- base data adds a wrong innkeeper bit
         },
@@ -1130,16 +1133,16 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{59.94,56.93}}},
         },
         [256386] = { -- Dokimi
-            [npcKeys.questStarts_add] = {91899,91900,91901,91902,91903,91904,91905,91906,91907},
-            [npcKeys.questEnds_add] = {91899,91900,91901,91902,91903,91904,91905,91906,91907},
+            [npcKeys.questStarts_add] = {91899,91900,91901,91902,91903,91904,91905,91906,91907,100361,100363},
+            [npcKeys.questEnds_add] = {91899,91900,91901,91902,91903,91904,91905,91906,91907,100361,100363},
         },
         [256388] = { -- Jornah
             [npcKeys.questStarts_add] = {95820},
             [npcKeys.questEnds_add] = {95819},
         },
         [256390] = { -- Marcy Baker
-            [npcKeys.questStarts_add] = {91899,91900,91901,91902,91903,91904,91905,91906,91907},
-            [npcKeys.questEnds_add] = {91899,91900,91901,91902,91903,91904,91905,91906,91907},
+            [npcKeys.questStarts_add] = {91899,91900,91901,91902,91903,91904,91905,91906,91907,100360,100362},
+            [npcKeys.questEnds_add] = {91899,91900,91901,91902,91903,91904,91905,91906,91907,100360,100362},
         },
         [256391] = { -- Elaine Compton
             [npcKeys.questStarts_add] = {95817},

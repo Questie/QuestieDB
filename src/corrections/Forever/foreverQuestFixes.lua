@@ -323,6 +323,10 @@ function ForeverQuestFixes:Load()
         [1171] = { -- The Brood of Onyxia
             [questKeys.exclusiveTo] = {}, -- most likely a blizzard spaghetti
         },
+        [1173] = { -- Challenge Overlord Mok'Morokk
+            [questKeys.objectives] = {{{4500}}},
+            [questKeys.triggerEnd] = {},
+        },
         [1203] = { -- Jarl Needs a Blade
             [questKeys.exclusiveTo] = {81570},
         },
@@ -1579,6 +1583,7 @@ function ForeverQuestFixes:Load()
         },
         [83934] = { -- Show Me the Money!
             [questKeys.objectives] = {nil,nil,{{226404}}},
+            [questKeys.zoneOrSort] = 35, -- Booty Bay
         },
         [84135] = { -- Beach Bot
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -4162,6 +4167,7 @@ function ForeverQuestFixes:Load()
         },
         [94004] = { -- Craftsman's Writ: Elixir of Ogre's Strength
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94006] = { -- The Great Ursera Spirit
             [questKeys.requiredClasses] = classIDs.DRUID,
@@ -4187,451 +4193,600 @@ function ForeverQuestFixes:Load()
         },
         [94212] = { -- Craftsman's Writ: Elixir of Wisdom
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94213] = { -- Craftsman's Writ: Lesser Mana Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94214] = { -- Craftsman's Writ: Shadow Protection Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94215] = { -- Craftsman's Writ: Free Action Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94216] = { -- Craftsman's Writ: Elixir of Lesser Agility
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94217] = { -- Craftsman's Writ: Lesser Troll's Blood Elixir
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94218] = { -- Craftsman's Writ: Elixir of Defense
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94219] = { -- Craftsman's Writ: Draught of Water Breathing
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94220] = { -- Craftsman's Writ: Pearl-Handled Dagger
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94221] = { -- Craftsman's Writ: Golden Rod
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94222] = { -- Craftsman's Writ: Iridescent Hammer
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94223] = { -- Craftsman's Writ: Silver Skeleton Key
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94224] = { -- Craftsman's Writ: Heavy Bronze Mace
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94225] = { -- Craftsman's Writ: Rough Bronze Leggings
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94226] = { -- Craftsman's Writ: Green Iron Gauntlets
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94227] = { -- Craftsman's Writ: Big Bronze Knife
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94228] = { -- Craftsman's Writ: Green Iron Boots
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94229] = { -- Craftsman's Writ: Ornate Spyglass
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94230] = { -- Craftsman's Writ: Explosive Sheep
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94231] = { -- Craftsman's Writ: Moonsight Rifle
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94232] = { -- Craftsman's Writ: Minor Recombobulator
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94233] = { -- Craftsman's Writ: Practice Lock
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94234] = { -- Craftsman's Writ: Shadow Goggles
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94235] = { -- Craftsman's Writ: Gnomish Universal Remote
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94236] = { -- Craftsman's Writ: Big Bronze Bomb
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94237] = { -- Craftsman's Writ: Crafted Solid Shot
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94238] = { -- Craftsman's Writ: Heavy Leather Ball
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94239] = { -- Craftsman's Writ: Fine Leather Pants
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94240] = { -- Craftsman's Writ: Herbalist's Gloves
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94241] = { -- Craftsman's Writ: Dark Leather Tunic
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94242] = { -- Craftsman's Writ: Pilferer's Gloves
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94243] = { -- Craftsman's Writ: Heavy Quiver
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94244] = { -- Craftsman's Writ: Dark Leather Shoulders
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94245] = { -- Craftsman's Writ: Barbaric Gloves
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94246] = { -- Craftsman's Writ: Red Whelp Gloves
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94247] = { -- Craftsman's Writ: Lesser Wizard's Robe
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94248] = { -- Craftsman's Writ: Blue Overalls
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94249] = { -- Craftsman's Writ: Azure Silk Hood
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94250] = { -- Craftsman's Writ: Small Silk Pack
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94251] = { -- Craftsman's Writ: Phoenix Pants
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94252] = { -- Craftsman's Writ: Red Woolen Boots
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94253] = { -- Craftsman's Writ: Colorful Kilt
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94254] = { -- Craftsman's Writ: Greater Adept's Robe
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94255] = { -- Craftsman's Writ: Spider Silk Slippers
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 10,
         },
         [94256] = { -- Craftsman's Writ: Frost Protection Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94257] = { -- Craftsman's Writ: Lesser Invisibility Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94258] = { -- Craftsman's Writ: Lesser Stoneshield Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94259] = { -- Craftsman's Writ: Nature Protection Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94260] = { -- Craftsman's Writ: Catseye Draught
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94261] = { -- Craftsman's Writ: Great Rage Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94262] = { -- Craftsman's Writ: Mana Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94263] = { -- Craftsman's Writ: Fire Protection Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94264] = { -- Craftsman's Writ: Shadow Oil
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94265] = { -- Craftsman's Writ: Goblin Rocket Fuel
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94266] = { -- Craftsman's Writ: Elixir of Agility
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94267] = { -- Craftsman's Writ: Wildvine Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94268] = { -- Craftsman's Writ: Steel Plate Helm
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94269] = { -- Craftsman's Writ: Inlaid Mithril Cylinder
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94270] = { -- Craftsman's Writ: Steel Weapon Chain
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94271] = { -- Craftsman's Writ: Ornate Mithril Shoulders
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94272] = { -- Craftsman's Writ: Blue Glittering Axe
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94273] = { -- Craftsman's Writ: Moonsteel Broadsword
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94274] = { -- Craftsman's Writ: Golden Scale Coif
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94275] = { -- Craftsman's Writ: Solid Sharpening Stone
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94276] = { -- Craftsman's Writ: Wicked Mithril Blade
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94277] = { -- Craftsman's Writ: Truesilver Rod
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94278] = { -- Craftsman's Writ: Golden Scale Gauntlets
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94279] = { -- Craftsman's Writ: Heavy Mithril Axe
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94280] = { -- Craftsman's Writ: Mechanical Dragonling
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94281] = { -- Craftsman's Writ: Advanced Target Dummy
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94282] = { -- Craftsman's Writ: Craftsman's Monocle
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94283] = { -- Craftsman's Writ: Goblin Land Mine
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94284] = { -- Craftsman's Writ: Catseye Ultra Goggles
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94285] = { -- Craftsman's Writ: Unstable Trigger
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94286] = { -- Craftsman's Writ: Flash Bomb
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94287] = { -- Craftsman's Writ: Fire Goggles
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94288] = { -- Craftsman's Writ: Mithril Frag Bomb
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94289] = { -- Craftsman's Writ: Gyromatic Micro-Adjuster
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94290] = { -- Craftsman's Writ: Mechanical Repair Kit
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94291] = { -- Craftsman's Writ: Dark Iron Bomb
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94292] = { -- Craftsman's Writ: Comfortable Leather Hat
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94293] = { -- Craftsman's Writ: Guardian Cloak
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94294] = { -- Craftsman's Writ: Dusky Bracers
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94295] = { -- Craftsman's Writ: Wild Leather Helmet
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94296] = { -- Craftsman's Writ: Wild Leather Shoulders
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94297] = { -- Craftsman's Writ: Quickdraw Quiver
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94298] = { -- Craftsman's Writ: Swift Boots
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94299] = { -- Craftsman's Writ: Nightscape Shoulders
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94300] = { -- Craftsman's Writ: Big Voodoo Mask
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94301] = { -- Craftsman's Writ: Big Voodoo Robe
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94302] = { -- Craftsman's Writ: Turtle Scale Breastplate
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94303] = { -- Craftsman's Writ: Thick Leather Ammo Pouch
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94304] = { -- Craftsman's Writ: Mageweave Bag
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94305] = { -- Craftsman's Writ: Shadoweave Gloves
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94306] = { -- Craftsman's Writ: Crimson Silk Robe
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94307] = { -- Craftsman's Writ: Shadoweave Robe
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94308] = { -- Craftsman's Writ: Enchanted Mageweave Pouch
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94309] = { -- Craftsman's Writ: Star Belt
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94310] = { -- Craftsman's Writ: Black Mageweave Vest
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94311] = { -- Craftsman's Writ: Red Mageweave Pants
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94312] = { -- Craftsman's Writ: Orange Martial Shirt
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94313] = { -- Craftsman's Writ: White Bandit Mask
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94314] = { -- Craftsman's Writ: Cindercloth Robe
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94315] = { -- Craftsman's Writ: Earthen Silk Belt
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 20,
         },
         [94316] = { -- Craftsman's Writ: Potion of Demonslaying
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94317] = { -- Craftsman's Writ: Dreamless Sleep Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94318] = { -- Craftsman's Writ: Greater Fire Protection Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94319] = { -- Craftsman's Writ: Draught of Detect Demon
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94320] = { -- Craftsman's Writ: Gift of Arthas
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94321] = { -- Craftsman's Writ: Flask of Chromatic Resistance
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94322] = { -- Craftsman's Writ: Limited Invulnerability Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94323] = { -- Craftsman's Writ: Major Rejuvenation Potion
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94324] = { -- Craftsman's Writ: Distilled Firewater
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94325] = { -- Craftsman's Writ: Radiant Circlet
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94326] = { -- Craftsman's Writ: Radiant Belt
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94327] = { -- Craftsman's Writ: Orcish War Leggings
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94328] = { -- Craftsman's Writ: Mithril Spurs
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94329] = { -- Craftsman's Writ: Imperial Plate Chest
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94330] = { -- Craftsman's Writ: Darkrune Gauntlets
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94331] = { -- Craftsman's Writ: Huge Thorium Battleaxe
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94332] = { -- Craftsman's Writ: Arcanite Skeleton Key
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94333] = { -- Craftsman's Writ: Ebon Shiv
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94334] = { -- Craftsman's Writ: Masterwork Target Dummy
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94335] = { -- Craftsman's Writ: Green Lens
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94336] = { -- Craftsman's Writ: Lifelike Mechanical Toad
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94337] = { -- Craftsman's Writ: Gnomish Alarm-O-Bot
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94338] = { -- Craftsman's Writ: Goblin Jumper Cables XL
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94339] = { -- Craftsman's Writ: Field Repair Bot 74A
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94340] = { -- Craftsman's Writ: Truesilver Transformer
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94341] = { -- Craftsman's Writ: Sniper Scope
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94342] = { -- Craftsman's Writ: Tranquil Mechanical Yeti
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94343] = { -- Craftsman's Writ: Gordok Ogre Suit
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94344] = { -- Craftsman's Writ: Wicked Leather Pants
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94345] = { -- Craftsman's Writ: Volcanic Breastplate
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94346] = { -- Craftsman's Writ: Runic Leather Headband
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94347] = { -- Craftsman's Writ: Wicked Leather Bracers
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94348] = { -- Craftsman's Writ: Chimeric Vest
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94349] = { -- Craftsman's Writ: Heavy Scorpid Helm
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94350] = { -- Craftsman's Writ: Runic Leather Bracers
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94351] = { -- Craftsman's Writ: Frostsaber Boots
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94352] = { -- Craftsman's Writ: Wizardweave Turban
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94353] = { -- Craftsman's Writ: Runecloth Bag
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94354] = { -- Craftsman's Writ: Runecloth Boots
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94355] = { -- Craftsman's Writ: Tuxedo Jacket
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94356] = { -- Craftsman's Writ: Felcloth Boots
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94357] = { -- Craftsman's Writ: Cenarion Herb Bag
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94358] = { -- Craftsman's Writ: Shadoweave Mask
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94359] = { -- Craftsman's Writ: Ghostweave Vest
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94360] = { -- Craftsman's Writ: Soul Pouch
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredLevel] = 35,
         },
         [94369] = { -- The Fate of Zephras
             [questKeys.preQuestSingle] = {93835},
@@ -7971,10 +8126,12 @@ function ForeverQuestFixes:Load()
         },
         [98247] = { -- Shipping Label
             [questKeys.exclusiveTo] = {98248},
+            [questKeys.nextQuestInChain] = 100360,
         },
         [98248] = { -- Shipping Label
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
             [questKeys.exclusiveTo] = {98247},
+            [questKeys.nextQuestInChain] = 100361,
         },
         [98251] = { -- Never Coming Back
             [questKeys.nextQuestInChain] = 98252,
@@ -9059,6 +9216,64 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 60,
             [questKeys.zoneOrSort] = sortKeys.PALADIN,
         },
+        [100360] = { -- You're Hired!
+            [questKeys.name] = "You're Hired!",
+            [questKeys.startedBy] = {{256390}},
+            [questKeys.finishedBy] = {{256390}},
+            [questKeys.requiredLevel] = 1,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.objectivesText] = {"Complete 3 shipments by delivering stocked crates to Marcy Baker at Three Corners in Redridge Mountains."},
+            [questKeys.objectives] = {{{256390,nil,Questie.ICON_TYPE_INTERACT}}},
+            [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY, 3000}},
+            [questKeys.preQuestSingle] = {98247},
+            [questKeys.nextQuestInChain] = 100362,
+        },
+        [100361] = { -- You're Hired!
+            [questKeys.name] = "You're Hired!",
+            [questKeys.startedBy] = {{256386}},
+            [questKeys.finishedBy] = {{256386}},
+            [questKeys.requiredLevel] = 1,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.objectivesText] = {"Complete 3 shipments by delivering stocked crates to Dokimi at the Durotar Supply and Logistics trade hub near the Crossroads in the Barrens."},
+            [questKeys.objectives] = {{{256386,nil,Questie.ICON_TYPE_INTERACT}}},
+            [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS, 3000}},
+            [questKeys.preQuestSingle] = {98248},
+            [questKeys.nextQuestInChain] = 100363,
+        },
+        [100362] = { -- Special Deliveries
+            [questKeys.name] = "Special Deliveries",
+            [questKeys.startedBy] = {{256390}},
+            [questKeys.finishedBy] = {{256390}},
+            [questKeys.requiredLevel] = 1,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.objectivesText] = {"Fulfill 3 Craftsman's Writs for customers across the world, then return to Marcy Baker at Three Corners in Redridge Mountains."},
+            [questKeys.objectives] = {{{256390,nil,Questie.ICON_TYPE_INTERACT}}}, -- not placing 150 NPCs here.
+            [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY, 4000}},
+            [questKeys.preQuestSingle] = {100360},
+        },
+        [100363] = { -- Special Deliveries
+            [questKeys.name] = "Special Deliveries",
+            [questKeys.startedBy] = {{256386}},
+            [questKeys.finishedBy] = {{256386}},
+            [questKeys.requiredLevel] = 1,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.objectivesText] = {"Fulfill 3 Craftsman's Writs for customers across the world, then return to Dokimi at the Durotar Supply and Logistics trade hub near the Crossroads in the Barrens."},
+            [questKeys.objectives] = {{{256386,nil,Questie.ICON_TYPE_INTERACT}}}, -- not placing 150 NPCs here.
+            [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS, 4000}},
+            [questKeys.preQuestSingle] = {100361},
+        },
     }
 end
 
@@ -9421,6 +9636,456 @@ function ForeverQuestFixes:LoadDynamic()
         [93862] = { -- Crate Return
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
         },
+        [94004] = { -- Craftsman's Writ: Elixir of Ogre's Strength
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94212] = { -- Craftsman's Writ: Elixir of Wisdom
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94213] = { -- Craftsman's Writ: Lesser Mana Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94214] = { -- Craftsman's Writ: Shadow Protection Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94215] = { -- Craftsman's Writ: Free Action Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94216] = { -- Craftsman's Writ: Elixir of Lesser Agility
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94217] = { -- Craftsman's Writ: Lesser Troll's Blood Elixir
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94218] = { -- Craftsman's Writ: Elixir of Defense
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94219] = { -- Craftsman's Writ: Draught of Water Breathing
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94220] = { -- Craftsman's Writ: Pearl-Handled Dagger
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94221] = { -- Craftsman's Writ: Golden Rod
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94222] = { -- Craftsman's Writ: Iridescent Hammer
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94223] = { -- Craftsman's Writ: Silver Skeleton Key
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94224] = { -- Craftsman's Writ: Heavy Bronze Mace
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94225] = { -- Craftsman's Writ: Rough Bronze Leggings
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94226] = { -- Craftsman's Writ: Green Iron Gauntlets
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94227] = { -- Craftsman's Writ: Big Bronze Knife
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94228] = { -- Craftsman's Writ: Green Iron Boots
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94229] = { -- Craftsman's Writ: Ornate Spyglass
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94230] = { -- Craftsman's Writ: Explosive Sheep
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94231] = { -- Craftsman's Writ: Moonsight Rifle
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94232] = { -- Craftsman's Writ: Minor Recombobulator
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94233] = { -- Craftsman's Writ: Practice Lock
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94234] = { -- Craftsman's Writ: Shadow Goggles
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94235] = { -- Craftsman's Writ: Gnomish Universal Remote
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94236] = { -- Craftsman's Writ: Big Bronze Bomb
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94237] = { -- Craftsman's Writ: Crafted Solid Shot
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94238] = { -- Craftsman's Writ: Heavy Leather Ball
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94239] = { -- Craftsman's Writ: Fine Leather Pants
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94240] = { -- Craftsman's Writ: Herbalist's Gloves
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94241] = { -- Craftsman's Writ: Dark Leather Tunic
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94242] = { -- Craftsman's Writ: Pilferer's Gloves
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94243] = { -- Craftsman's Writ: Heavy Quiver
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94244] = { -- Craftsman's Writ: Dark Leather Shoulders
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94245] = { -- Craftsman's Writ: Barbaric Gloves
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94246] = { -- Craftsman's Writ: Red Whelp Gloves
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94247] = { -- Craftsman's Writ: Lesser Wizard's Robe
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94248] = { -- Craftsman's Writ: Blue Overalls
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94249] = { -- Craftsman's Writ: Azure Silk Hood
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94250] = { -- Craftsman's Writ: Small Silk Pack
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94251] = { -- Craftsman's Writ: Phoenix Pants
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94252] = { -- Craftsman's Writ: Red Woolen Boots
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94253] = { -- Craftsman's Writ: Colorful Kilt
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94254] = { -- Craftsman's Writ: Greater Adept's Robe
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94255] = { -- Craftsman's Writ: Spider Silk Slippers
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
+        },
+        [94256] = { -- Craftsman's Writ: Frost Protection Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94257] = { -- Craftsman's Writ: Lesser Invisibility Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94258] = { -- Craftsman's Writ: Lesser Stoneshield Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94259] = { -- Craftsman's Writ: Nature Protection Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94260] = { -- Craftsman's Writ: Catseye Draught
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94261] = { -- Craftsman's Writ: Great Rage Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94262] = { -- Craftsman's Writ: Mana Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94263] = { -- Craftsman's Writ: Fire Protection Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94264] = { -- Craftsman's Writ: Shadow Oil
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94265] = { -- Craftsman's Writ: Goblin Rocket Fuel
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94266] = { -- Craftsman's Writ: Elixir of Agility
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94267] = { -- Craftsman's Writ: Wildvine Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94268] = { -- Craftsman's Writ: Steel Plate Helm
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94269] = { -- Craftsman's Writ: Inlaid Mithril Cylinder
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94270] = { -- Craftsman's Writ: Steel Weapon Chain
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94271] = { -- Craftsman's Writ: Ornate Mithril Shoulders
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94272] = { -- Craftsman's Writ: Blue Glittering Axe
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94273] = { -- Craftsman's Writ: Moonsteel Broadsword
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94274] = { -- Craftsman's Writ: Golden Scale Coif
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94275] = { -- Craftsman's Writ: Solid Sharpening Stone
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94276] = { -- Craftsman's Writ: Wicked Mithril Blade
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94277] = { -- Craftsman's Writ: Truesilver Rod
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94278] = { -- Craftsman's Writ: Golden Scale Gauntlets
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94279] = { -- Craftsman's Writ: Heavy Mithril Axe
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94280] = { -- Craftsman's Writ: Mechanical Dragonling
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94281] = { -- Craftsman's Writ: Advanced Target Dummy
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94282] = { -- Craftsman's Writ: Craftsman's Monocle
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94283] = { -- Craftsman's Writ: Goblin Land Mine
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94284] = { -- Craftsman's Writ: Catseye Ultra Goggles
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94285] = { -- Craftsman's Writ: Unstable Trigger
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94286] = { -- Craftsman's Writ: Flash Bomb
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94287] = { -- Craftsman's Writ: Fire Goggles
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94288] = { -- Craftsman's Writ: Mithril Frag Bomb
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94289] = { -- Craftsman's Writ: Gyromatic Micro-Adjuster
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94290] = { -- Craftsman's Writ: Mechanical Repair Kit
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94291] = { -- Craftsman's Writ: Dark Iron Bomb
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94292] = { -- Craftsman's Writ: Comfortable Leather Hat
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94293] = { -- Craftsman's Writ: Guardian Cloak
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94294] = { -- Craftsman's Writ: Dusky Bracers
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94295] = { -- Craftsman's Writ: Wild Leather Helmet
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94296] = { -- Craftsman's Writ: Wild Leather Shoulders
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94297] = { -- Craftsman's Writ: Quickdraw Quiver
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94298] = { -- Craftsman's Writ: Swift Boots
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94299] = { -- Craftsman's Writ: Nightscape Shoulders
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94300] = { -- Craftsman's Writ: Big Voodoo Mask
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94301] = { -- Craftsman's Writ: Big Voodoo Robe
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94302] = { -- Craftsman's Writ: Turtle Scale Breastplate
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94303] = { -- Craftsman's Writ: Thick Leather Ammo Pouch
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94304] = { -- Craftsman's Writ: Mageweave Bag
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94305] = { -- Craftsman's Writ: Shadoweave Gloves
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94306] = { -- Craftsman's Writ: Crimson Silk Robe
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94307] = { -- Craftsman's Writ: Shadoweave Robe
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94308] = { -- Craftsman's Writ: Enchanted Mageweave Pouch
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94309] = { -- Craftsman's Writ: Star Belt
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94310] = { -- Craftsman's Writ: Black Mageweave Vest
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94311] = { -- Craftsman's Writ: Red Mageweave Pants
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94312] = { -- Craftsman's Writ: Orange Martial Shirt
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94313] = { -- Craftsman's Writ: White Bandit Mask
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94314] = { -- Craftsman's Writ: Cindercloth Robe
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94315] = { -- Craftsman's Writ: Earthen Silk Belt
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,225}},
+        },
+        [94316] = { -- Craftsman's Writ: Potion of Demonslaying
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94317] = { -- Craftsman's Writ: Dreamless Sleep Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94318] = { -- Craftsman's Writ: Greater Fire Protection Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94319] = { -- Craftsman's Writ: Draught of Detect Demon
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94320] = { -- Craftsman's Writ: Gift of Arthas
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94321] = { -- Craftsman's Writ: Flask of Chromatic Resistance
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94322] = { -- Craftsman's Writ: Limited Invulnerability Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94323] = { -- Craftsman's Writ: Major Rejuvenation Potion
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94324] = { -- Craftsman's Writ: Distilled Firewater
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94325] = { -- Craftsman's Writ: Radiant Circlet
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94326] = { -- Craftsman's Writ: Radiant Belt
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94327] = { -- Craftsman's Writ: Orcish War Leggings
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94328] = { -- Craftsman's Writ: Mithril Spurs
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94329] = { -- Craftsman's Writ: Imperial Plate Chest
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94330] = { -- Craftsman's Writ: Darkrune Gauntlets
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94331] = { -- Craftsman's Writ: Huge Thorium Battleaxe
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94332] = { -- Craftsman's Writ: Arcanite Skeleton Key
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94333] = { -- Craftsman's Writ: Ebon Shiv
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94334] = { -- Craftsman's Writ: Masterwork Target Dummy
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94335] = { -- Craftsman's Writ: Green Lens
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94336] = { -- Craftsman's Writ: Lifelike Mechanical Toad
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94337] = { -- Craftsman's Writ: Gnomish Alarm-O-Bot
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94338] = { -- Craftsman's Writ: Goblin Jumper Cables XL
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94339] = { -- Craftsman's Writ: Field Repair Bot 74A
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94340] = { -- Craftsman's Writ: Truesilver Transformer
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94341] = { -- Craftsman's Writ: Sniper Scope
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94342] = { -- Craftsman's Writ: Tranquil Mechanical Yeti
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94343] = { -- Craftsman's Writ: Wicked Leather Pants
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94344] = { -- Craftsman's Writ: Gordok Ogre Suit
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94345] = { -- Craftsman's Writ: Volcanic Breastplate
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94346] = { -- Craftsman's Writ: Runic Leather Headband
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94347] = { -- Craftsman's Writ: Wicked Leather Bracers
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94348] = { -- Craftsman's Writ: Chimeric Vest
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94349] = { -- Craftsman's Writ: Heavy Scorpid Helm
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94350] = { -- Craftsman's Writ: Runic Leather Bracers
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94351] = { -- Craftsman's Writ: Frostsaber Boots
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94352] = { -- Craftsman's Writ: Wizardweave Turban
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94353] = { -- Craftsman's Writ: Runecloth Bag
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94354] = { -- Craftsman's Writ: Runecloth Boots
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94355] = { -- Craftsman's Writ: Tuxedo Jacket
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94356] = { -- Craftsman's Writ: Felcloth Boots
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94357] = { -- Craftsman's Writ: Cenarion Herb Bag
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94358] = { -- Craftsman's Writ: Shadoweave Mask
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94359] = { -- Craftsman's Writ: Ghostweave Vest
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [94360] = { -- Craftsman's Writ: Soul Pouch
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
         [96786] = { -- The Syndicate Sting
             [questKeys.childQuests] = {92867},
         },
@@ -9771,6 +10436,456 @@ function ForeverQuestFixes:LoadDynamic()
         },
         [93862] = { -- Crate Return
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
+        },
+        [94004] = { -- Craftsman's Writ: Elixir of Ogre's Strength
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94212] = { -- Craftsman's Writ: Elixir of Wisdom
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94213] = { -- Craftsman's Writ: Lesser Mana Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94214] = { -- Craftsman's Writ: Shadow Protection Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94215] = { -- Craftsman's Writ: Free Action Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94216] = { -- Craftsman's Writ: Elixir of Lesser Agility
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94217] = { -- Craftsman's Writ: Lesser Troll's Blood Elixir
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94218] = { -- Craftsman's Writ: Elixir of Defense
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94219] = { -- Craftsman's Writ: Draught of Water Breathing
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94220] = { -- Craftsman's Writ: Pearl-Handled Dagger
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94221] = { -- Craftsman's Writ: Golden Rod
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94222] = { -- Craftsman's Writ: Iridescent Hammer
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94223] = { -- Craftsman's Writ: Silver Skeleton Key
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94224] = { -- Craftsman's Writ: Heavy Bronze Mace
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94225] = { -- Craftsman's Writ: Rough Bronze Leggings
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94226] = { -- Craftsman's Writ: Green Iron Gauntlets
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94227] = { -- Craftsman's Writ: Big Bronze Knife
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94228] = { -- Craftsman's Writ: Green Iron Boots
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94229] = { -- Craftsman's Writ: Ornate Spyglass
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94230] = { -- Craftsman's Writ: Explosive Sheep
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94231] = { -- Craftsman's Writ: Moonsight Rifle
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94232] = { -- Craftsman's Writ: Minor Recombobulator
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94233] = { -- Craftsman's Writ: Practice Lock
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94234] = { -- Craftsman's Writ: Shadow Goggles
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94235] = { -- Craftsman's Writ: Gnomish Universal Remote
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94236] = { -- Craftsman's Writ: Big Bronze Bomb
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94237] = { -- Craftsman's Writ: Crafted Solid Shot
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94238] = { -- Craftsman's Writ: Heavy Leather Ball
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94239] = { -- Craftsman's Writ: Fine Leather Pants
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94240] = { -- Craftsman's Writ: Herbalist's Gloves
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94241] = { -- Craftsman's Writ: Dark Leather Tunic
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94242] = { -- Craftsman's Writ: Pilferer's Gloves
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94243] = { -- Craftsman's Writ: Heavy Quiver
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94244] = { -- Craftsman's Writ: Dark Leather Shoulders
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94245] = { -- Craftsman's Writ: Barbaric Gloves
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94246] = { -- Craftsman's Writ: Red Whelp Gloves
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94247] = { -- Craftsman's Writ: Lesser Wizard's Robe
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94248] = { -- Craftsman's Writ: Blue Overalls
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94249] = { -- Craftsman's Writ: Azure Silk Hood
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94250] = { -- Craftsman's Writ: Small Silk Pack
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94251] = { -- Craftsman's Writ: Phoenix Pants
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94252] = { -- Craftsman's Writ: Red Woolen Boots
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94253] = { -- Craftsman's Writ: Colorful Kilt
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94254] = { -- Craftsman's Writ: Greater Adept's Robe
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94255] = { -- Craftsman's Writ: Spider Silk Slippers
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
+        },
+        [94256] = { -- Craftsman's Writ: Frost Protection Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94257] = { -- Craftsman's Writ: Lesser Invisibility Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94258] = { -- Craftsman's Writ: Lesser Stoneshield Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94259] = { -- Craftsman's Writ: Nature Protection Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94260] = { -- Craftsman's Writ: Catseye Draught
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94261] = { -- Craftsman's Writ: Great Rage Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94262] = { -- Craftsman's Writ: Mana Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94263] = { -- Craftsman's Writ: Fire Protection Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94264] = { -- Craftsman's Writ: Shadow Oil
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94265] = { -- Craftsman's Writ: Goblin Rocket Fuel
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94266] = { -- Craftsman's Writ: Elixir of Agility
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94267] = { -- Craftsman's Writ: Wildvine Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94268] = { -- Craftsman's Writ: Steel Plate Helm
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94269] = { -- Craftsman's Writ: Inlaid Mithril Cylinder
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94270] = { -- Craftsman's Writ: Steel Weapon Chain
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94271] = { -- Craftsman's Writ: Ornate Mithril Shoulders
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94272] = { -- Craftsman's Writ: Blue Glittering Axe
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94273] = { -- Craftsman's Writ: Moonsteel Broadsword
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94274] = { -- Craftsman's Writ: Golden Scale Coif
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94275] = { -- Craftsman's Writ: Solid Sharpening Stone
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94276] = { -- Craftsman's Writ: Wicked Mithril Blade
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94277] = { -- Craftsman's Writ: Truesilver Rod
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94278] = { -- Craftsman's Writ: Golden Scale Gauntlets
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94279] = { -- Craftsman's Writ: Heavy Mithril Axe
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94280] = { -- Craftsman's Writ: Mechanical Dragonling
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94281] = { -- Craftsman's Writ: Advanced Target Dummy
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94282] = { -- Craftsman's Writ: Craftsman's Monocle
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94283] = { -- Craftsman's Writ: Goblin Land Mine
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94284] = { -- Craftsman's Writ: Catseye Ultra Goggles
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94285] = { -- Craftsman's Writ: Unstable Trigger
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94286] = { -- Craftsman's Writ: Flash Bomb
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94287] = { -- Craftsman's Writ: Fire Goggles
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94288] = { -- Craftsman's Writ: Mithril Frag Bomb
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94289] = { -- Craftsman's Writ: Gyromatic Micro-Adjuster
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94290] = { -- Craftsman's Writ: Mechanical Repair Kit
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94291] = { -- Craftsman's Writ: Dark Iron Bomb
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94292] = { -- Craftsman's Writ: Comfortable Leather Hat
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94293] = { -- Craftsman's Writ: Guardian Cloak
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94294] = { -- Craftsman's Writ: Dusky Bracers
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94295] = { -- Craftsman's Writ: Wild Leather Helmet
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94296] = { -- Craftsman's Writ: Wild Leather Shoulders
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94297] = { -- Craftsman's Writ: Quickdraw Quiver
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94298] = { -- Craftsman's Writ: Swift Boots
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94299] = { -- Craftsman's Writ: Nightscape Shoulders
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94300] = { -- Craftsman's Writ: Big Voodoo Mask
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94301] = { -- Craftsman's Writ: Big Voodoo Robe
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94302] = { -- Craftsman's Writ: Turtle Scale Breastplate
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94303] = { -- Craftsman's Writ: Thick Leather Ammo Pouch
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94304] = { -- Craftsman's Writ: Mageweave Bag
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94305] = { -- Craftsman's Writ: Shadoweave Gloves
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94306] = { -- Craftsman's Writ: Crimson Silk Robe
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94307] = { -- Craftsman's Writ: Shadoweave Robe
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94308] = { -- Craftsman's Writ: Enchanted Mageweave Pouch
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94309] = { -- Craftsman's Writ: Star Belt
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94310] = { -- Craftsman's Writ: Black Mageweave Vest
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94311] = { -- Craftsman's Writ: Red Mageweave Pants
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94312] = { -- Craftsman's Writ: Orange Martial Shirt
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94313] = { -- Craftsman's Writ: White Bandit Mask
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94314] = { -- Craftsman's Writ: Cindercloth Robe
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94315] = { -- Craftsman's Writ: Earthen Silk Belt
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,225}},
+        },
+        [94316] = { -- Craftsman's Writ: Potion of Demonslaying
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94317] = { -- Craftsman's Writ: Dreamless Sleep Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94318] = { -- Craftsman's Writ: Greater Fire Protection Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94319] = { -- Craftsman's Writ: Draught of Detect Demon
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94320] = { -- Craftsman's Writ: Gift of Arthas
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94321] = { -- Craftsman's Writ: Flask of Chromatic Resistance
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94322] = { -- Craftsman's Writ: Limited Invulnerability Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94323] = { -- Craftsman's Writ: Major Rejuvenation Potion
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94324] = { -- Craftsman's Writ: Distilled Firewater
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94325] = { -- Craftsman's Writ: Radiant Circlet
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94326] = { -- Craftsman's Writ: Radiant Belt
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94327] = { -- Craftsman's Writ: Orcish War Leggings
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94328] = { -- Craftsman's Writ: Mithril Spurs
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94329] = { -- Craftsman's Writ: Imperial Plate Chest
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94330] = { -- Craftsman's Writ: Darkrune Gauntlets
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94331] = { -- Craftsman's Writ: Huge Thorium Battleaxe
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94332] = { -- Craftsman's Writ: Arcanite Skeleton Key
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94333] = { -- Craftsman's Writ: Ebon Shiv
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94334] = { -- Craftsman's Writ: Masterwork Target Dummy
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94335] = { -- Craftsman's Writ: Green Lens
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94336] = { -- Craftsman's Writ: Lifelike Mechanical Toad
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94337] = { -- Craftsman's Writ: Gnomish Alarm-O-Bot
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94338] = { -- Craftsman's Writ: Goblin Jumper Cables XL
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94339] = { -- Craftsman's Writ: Field Repair Bot 74A
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94340] = { -- Craftsman's Writ: Truesilver Transformer
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94341] = { -- Craftsman's Writ: Sniper Scope
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94342] = { -- Craftsman's Writ: Tranquil Mechanical Yeti
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94343] = { -- Craftsman's Writ: Wicked Leather Pants
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94344] = { -- Craftsman's Writ: Gordok Ogre Suit
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94345] = { -- Craftsman's Writ: Volcanic Breastplate
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94346] = { -- Craftsman's Writ: Runic Leather Headband
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94347] = { -- Craftsman's Writ: Wicked Leather Bracers
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94348] = { -- Craftsman's Writ: Chimeric Vest
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94349] = { -- Craftsman's Writ: Heavy Scorpid Helm
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94350] = { -- Craftsman's Writ: Runic Leather Bracers
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94351] = { -- Craftsman's Writ: Frostsaber Boots
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94352] = { -- Craftsman's Writ: Wizardweave Turban
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94353] = { -- Craftsman's Writ: Runecloth Bag
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94354] = { -- Craftsman's Writ: Runecloth Boots
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94355] = { -- Craftsman's Writ: Tuxedo Jacket
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94356] = { -- Craftsman's Writ: Felcloth Boots
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94357] = { -- Craftsman's Writ: Cenarion Herb Bag
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94358] = { -- Craftsman's Writ: Shadoweave Mask
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94359] = { -- Craftsman's Writ: Ghostweave Vest
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
+        },
+        [94360] = { -- Craftsman's Writ: Soul Pouch
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,300}},
         },
         [97286] = { -- Research Access
             [questKeys.startedBy] = {{211033}},
