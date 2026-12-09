@@ -28,6 +28,23 @@ addon.LibQuestieDB = LibQuestieDB
 print(LibQuestieDB.Quest.name(2))  --> "Sharptalon's Claw"
 ```
 
+Until every player has a QuestieDB with contract 6, an addon that must also work with an older
+one starts its first file like this instead. It never reads the global when `GetLibQuestieDB`
+exists, so QuestieDB doesn't warn about it, and a refused contract stops the addon rather than
+falling back to the global:
+
+```lua
+local addonName, addon = ...
+local LibQuestieDB
+if GetLibQuestieDB then
+    LibQuestieDB = GetLibQuestieDB(6, addonName) -- nil when refused; QuestieDB tells the player.
+else
+    LibQuestieDB = _G.LibQuestieDB -- A QuestieDB from before contract 6.
+end
+if not LibQuestieDB then return end
+addon.LibQuestieDB = LibQuestieDB
+```
+
 A `return` stops only the file it is in, so each later file checks again before reading:
 
 ```lua

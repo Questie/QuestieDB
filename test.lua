@@ -3131,6 +3131,29 @@ suite("global-deprecation", "shared", function()
     check(outdated == nil and text:find("Outdated: this version reads QuestieDB through the LibQuestieDB global", 1, true),
       "an addon too old for QuestieDB is warned for reading the global")
 
+    -- The transition snippet in docs/api.md, run the way an addon's first file runs it.
+    local transition = lib.readAll("docs/api.md")
+      :match("```lua\n(local addonName, addon = %.%.%.\nlocal LibQuestieDB\nif GetLibQuestieDB then.-)```")
+    check(transition ~= nil, "docs/api.md shows the transition snippet")
+    local function firstFile(name)
+      state.calledFrom(state.from("Interface/AddOns/" .. name .. "/Core.lua"))
+      local addon = {}
+      assert(loadstring(transition or "", "@Interface/AddOns/" .. name .. "/Core.lua"))(name, addon)
+      return addon.LibQuestieDB
+    end
+    check(firstFile("Transition") == Lib, "with GetLibQuestieDB, the transition snippet gets the library")
+    local declaredContract = Lib.config.contractVersion
+    Lib.config.contractVersion = 5
+    check(firstFile("TransitionRefused") == nil, "a refused contract stops it rather than falling back to the global")
+    Lib.config.contractVersion = declaredContract
+    local getter = rawget(_G, "GetLibQuestieDB")
+    rawset(_G, "GetLibQuestieDB", nil)
+    check(firstFile("TransitionOld") == rawget(_G, "LibQuestieDB"), "on a QuestieDB without GetLibQuestieDB, it takes the global")
+    rawset(_G, "GetLibQuestieDB", getter)
+    state.runTimers()
+    check(not table.concat(state.plain(), "\n"):find("Transition: this version reads", 1, true),
+      "with GetLibQuestieDB, it never reads the global, so QuestieDB has nothing to warn about")
+
     -- With the switch off, the global is the library itself (its contract 5 view, which is the
     -- library while nothing is deprecated).
     Lib.config.deprecateLibQuestieDBGlobal = false
