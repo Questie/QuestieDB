@@ -9232,7 +9232,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectivesText] = {"Complete 3 shipments by delivering stocked crates to Marcy Baker at Three Corners in Redridge Mountains."},
-            [questKeys.objectives] = {{{256390,nil,Questie.ICON_TYPE_INTERACT}}},
+            [questKeys.objectives] = {{{256390,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
             [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY, 3000}},
             [questKeys.preQuestSingle] = {98247},
@@ -9247,7 +9247,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectivesText] = {"Complete 3 shipments by delivering stocked crates to Dokimi at the Durotar Supply and Logistics trade hub near the Crossroads in the Barrens."},
-            [questKeys.objectives] = {{{256386,nil,Questie.ICON_TYPE_INTERACT}}},
+            [questKeys.objectives] = {{{256386,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
             [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS, 3000}},
             [questKeys.preQuestSingle] = {98248},
@@ -9262,7 +9262,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectivesText] = {"Fulfill 3 Craftsman's Writs for customers across the world, then return to Marcy Baker at Three Corners in Redridge Mountains."},
-            [questKeys.objectives] = {{{256390,nil,Questie.ICON_TYPE_INTERACT}}}, -- not placing 150 NPCs here.
+            [questKeys.objectives] = {{{256390,nil,Questie.ICON_TYPE_TALK}}}, -- not placing 150 NPCs here.
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
             [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY, 4000}},
             [questKeys.preQuestSingle] = {100360},
@@ -9276,7 +9276,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectivesText] = {"Fulfill 3 Craftsman's Writs for customers across the world, then return to Dokimi at the Durotar Supply and Logistics trade hub near the Crossroads in the Barrens."},
-            [questKeys.objectives] = {{{256386,nil,Questie.ICON_TYPE_INTERACT}}}, -- not placing 150 NPCs here.
+            [questKeys.objectives] = {{{256386,nil,Questie.ICON_TYPE_TALK}}}, -- not placing 150 NPCs here.
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
             [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS, 4000}},
             [questKeys.preQuestSingle] = {100361},
