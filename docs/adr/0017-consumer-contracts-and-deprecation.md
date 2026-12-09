@@ -127,11 +127,12 @@ written before `GetLibQuestieDB`, so for contract 5 or older, and the global ser
 The global is going away, and while `config.deprecateLibQuestieDBGlobal` is on it is a proxy
 that warns each addon reading it. A shared table carries no name, so the proxy reads the stack:
 
-- **Only while addons load and log in,** which is when consumers bind the global, including
-  other addons' `PLAYER_LOGIN` handlers such as AceAddon's `OnEnable`. From the frame after
-  `PLAYER_LOGIN` it only forwards, so a stack read never lands on a hot path. Forwarding costs
-  about twice a plain lookup on the first step only: `LibQuestieDB.Quest` returns the real
-  table, and functions bound from it cost nothing extra.
+- **On every lookup, for the whole session.** Most consumers bind the global while they load,
+  but one loaded on demand, or an integration that waits for another addon to start, first
+  reads it long after login. Each lookup reads the stack, so the global is slower than asking by
+  name, on the first step only: `LibQuestieDB.Quest` returns a plain table, and functions bound
+  from it cost nothing extra. The global is going away, so its readers pay that until they
+  update.
 - **Only the caller's frame names it.** The stack is read one frame at a time, past QuestieDB's
   own frames, C functions such as `pcall`, and frames lost to tail calls. The first frame after
   those is the reader. Frames below it belong to whoever called the reader, so reading on would
@@ -193,6 +194,9 @@ live with. Its stub keeps the name answering for them, so the floor doesn't have
 - A removed name that returns its fallback changes behaviour instead of crashing: a removed field
   that hid a quest stops hiding it. The warning makes that visible. Where a wrong answer is worse
   than an error, the entry should not get a fallback, and the floor should rise instead.
-- The proxy can't name an addon that loads on demand and reads the global after login.
+- Every lookup through the global reads the stack, so a consumer that looks up
+  `LibQuestieDB.Quest` in a loop instead of binding it pays a few microseconds each time, and
+  more when the reader is an unnamed `loadstring` chunk, whose frame carries its whole source.
+  That lasts only until the global goes.
 - The global's own removal follows the same pattern: once consumers use `GetLibQuestieDB`, a
   later release removes it, and `GetLibQuestieDB` is the only way into QuestieDB.

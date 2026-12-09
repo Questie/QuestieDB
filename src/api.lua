@@ -237,23 +237,23 @@ local GLOBAL_CONTRACT = 5
 _G.GetLibQuestieDB = getLibQuestieDB
 local globalView = deprecation.ViewFor(GLOBAL_CONTRACT)
 if config.deprecateLibQuestieDBGlobal and type(CreateFrame) == "function" then
-  -- The global is a proxy that notes which addons read it while addons load and log in, when
-  -- consumers bind it. Reading the stack on every lookup costs too much to keep up, so from
-  -- the frame after PLAYER_LOGIN, once every addon's login handler has run, the proxy only
-  -- forwards: about twice a plain lookup, and only for the first step, since
-  -- `LibQuestieDB.Quest` returns the real table.
+  -- The global is a proxy that notes which addons read it, for the whole session: an addon can
+  -- first read it long after login, as one loaded on demand does. Each lookup reads the stack,
+  -- which makes the global slower than asking by name, but it only lasts until the global goes.
+  -- Only the first step pays, since `LibQuestieDB.Quest` returns a plain table.
+  local warnedAboutGlobal = {} -- addon name -> true once warned, so later lookups skip the queue
   local proxyMeta = { __newindex = globalView }
   proxyMeta.__index = function(_, key)
     -- Only a named addon is warned: Blizzard's own code, such as /dump, names none, and "update
     -- your addons" would give the player nothing to act on. An addon newer than QuestieDB isn't.
     local addonName = deprecation.RequestingAddon()
-    if addonName ~= "" and not newerAddons[addonName] then
+    if addonName ~= "" and not newerAddons[addonName] and not warnedAboutGlobal[addonName] then
+      warnedAboutGlobal[addonName] = true
       deprecation.WarnGlobal(addonName)
     end
     return globalView[key]
   end
   _G.LibQuestieDB = setmetatable({}, proxyMeta)
-  deprecation.WhenLoggedIn(function() C_Timer.After(0, function() proxyMeta.__index = globalView end) end)
 else
   _G.LibQuestieDB = globalView
 end

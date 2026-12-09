@@ -247,8 +247,10 @@ Compared with the scan through the bridge, on `@`-named chunks that mimic Questi
 
 The scan's cost depended on what sat deeper in the stack: here its window reached the bridge's
 3 KB chunk name, while from plain addon files it measured about 5 µs. The walker reads only up
-to the caller. Either is cheap next to how rarely it runs, since the proxy stops reading the stack
-the frame after `PLAYER_LOGIN`.
+to the caller. The proxy runs it on every lookup through the global, for the whole session, so
+this is what each such lookup pays, with one exception: when the reader is an unnamed
+`loadstring` chunk, its frame line carries the chunk's whole source, so each lookup copies it,
+and the walker still names nobody.
 
 The shipped `RequestingAddon`, called from the `ZZSPWalk` probe's own files on Forever:
 

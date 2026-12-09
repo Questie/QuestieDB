@@ -1026,17 +1026,16 @@ proxy, and QuestieDB tells the player to update each addon that reads it:
 Questie ships with QuestieDB and moved to `GetLibQuestieDB` in the same release, so the warning
 only reaches addons that have an update to install. A later release removes the global.
 
-The proxy reads the stack to name the reading addon only while addons load and log in, which is
-when consumers bind the global; that includes other addons' `PLAYER_LOGIN` handlers, such as
-AceAddon's `OnEnable`. From the frame after `PLAYER_LOGIN` it only forwards, so a load-on-demand
-addon that reads the global later isn't named: a lookup such as `LibQuestieDB.Quest` costs about
-twice a plain one, and `LibQuestieDB.Quest.Get` is the real function, so bound functions cost
-nothing extra. Reads that name no addon, such as Blizzard's `/dump`, aren't warned about, and
+The proxy reads the stack to name the reading addon on every lookup, for the whole session, so an
+addon that first reads the global long after login, such as one loaded on demand, is named too. That
+makes a lookup such as `LibQuestieDB.Quest` slower than a plain one, but only the first step pays:
+functions bound from it, such as `LibQuestieDB.Quest.name`, cost nothing extra unless they serve a
+deprecated name. Reads that name no addon, such as Blizzard's `/dump`, aren't warned about, and
 neither are addons `GetLibQuestieDB` refused for asking a contract newer than QuestieDB: such an
-addon may read the global only to finish loading, and its own message says to update QuestieDB.
-An addon that got the library from `GetLibQuestieDB` and still reads the global is warned. Lua 5.1
-has no `__pairs`, so `pairs(LibQuestieDB)` sees nothing through the proxy, and the global doesn't
-equal the table `GetLibQuestieDB` returns.
+addon may read the global only to finish loading, and its own message says to update QuestieDB. An
+addon that got the library from `GetLibQuestieDB` and still reads the global is warned. Lua 5.1 has
+no `__pairs`, so `pairs(LibQuestieDB)` sees nothing through the proxy, and the global doesn't equal
+the table `GetLibQuestieDB` returns.
 
 ### Removing something from the contract
 

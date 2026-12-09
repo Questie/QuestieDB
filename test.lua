@@ -2967,8 +2967,8 @@ suite("contract-config", "shared", function()
 end)
 
 ---Load the Source TOC with the client pieces deprecation warnings use replaced by recorders, run
----`body(Lib, client)`, then restore them. The stubs go in before loading, since the global's
----proxy registers for PLAYER_LOGIN while QuestieDB loads.
+---`body(Lib, client)`, then restore them. The stubs go in before loading, so everything QuestieDB
+---creates while it loads uses them.
 local function withDeprecationClient(body)
   client.reset()
   client.install({ expansion = "Classic" })
@@ -3057,7 +3057,6 @@ suite("global-deprecation", "shared", function()
   withDeprecationClient(function(Lib, state)
     local proxy = rawget(_G, "LibQuestieDB")
     check(proxy ~= Lib and rawget(proxy, "Quest") == nil, "the global is a proxy holding nothing itself")
-    check(state.waitingForLogin() == 1, "the proxy waits for PLAYER_LOGIN")
 
     -- While addons load, each read notes the reading addon.
     state.calledFrom(state.from("Interface/AddOns/Questie/Database/QuestieDB.lua"))
@@ -3081,14 +3080,6 @@ suite("global-deprecation", "shared", function()
     Lib.config.plannedMinSupportedContract = declaredFloor
 
     state.login()
-    equal(state.delays(), { 0, 20 }, "login schedules the proxy's switch for the next frame and the warning for 20 seconds")
-    local readsAtLogin = state.stackReads
-    _ = proxy.Object
-    check(state.stackReads > readsAtLogin, "readers in other addons' login handlers are still named")
-    state.runTimers(0)
-    readsAtLogin = state.stackReads
-    check(proxy.Item == Lib.Item, "after login the proxy still serves the library")
-    equal(state.stackReads, readsAtLogin, "from the next frame on, the proxy no longer reads the stack")
     state.runTimers()
     equal(state.plain(), {
       ("Migrating: this version uses QuestieDB contract %d, which an upcoming QuestieDB release no longer " ..
@@ -3103,6 +3094,13 @@ suite("global-deprecation", "shared", function()
       "upcoming QuestieDB release removes. To keep it working, update |cffff8000Questie|r. If that doesn't help, " ..
       "tell its author.",
       "the addon and what it uses are coloured")
+    -- An addon loaded on demand can first read the global long after login, and is named too.
+    state.calledFrom(state.from("Interface/AddOns/LateReader/Core.lua"))
+    check(proxy.Item == Lib.Item, "after login the proxy still serves the library")
+    state.runTimers()
+    equal(state.plain()[4], "LateReader: this version reads QuestieDB through the LibQuestieDB global, which an " ..
+      "upcoming QuestieDB release removes. To keep it working, update LateReader. If that doesn't help, tell its author.",
+      "an addon that first reads the global after the first warnings is warned 20 seconds later")
     check(rawget(_G, "GetLibQuestieDB")(Lib.contractVersion, "Questie") == Lib,
       "GetLibQuestieDB returns the library, not the proxy")
 
@@ -3163,7 +3161,7 @@ suite("contract-warning", "shared", function()
     local _ = rawget(_G, "LibQuestieDB").Quest -- The same addon reads the global too.
     equal(#state.messages, 0, "nothing is printed while loading")
     state.login()
-    equal(state.delays(), { 0, 20 }, "login starts one 20 second warning timer")
+    equal(state.delays(), { 20 }, "login starts one 20 second warning timer")
     equal(state.waitingForLogin(), 0, "QuestieDB stops listening for PLAYER_LOGIN")
     state.runTimers()
     equal(state.plain(), {
