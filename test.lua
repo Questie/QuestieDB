@@ -2972,13 +2972,17 @@ end)
 local function withDeprecationClient(body)
   client.reset()
   client.install({ expansion = "Classic" })
-  local replaced = { "DEFAULT_CHAT_FRAME", "C_Timer", "IsLoggedIn", "debugstack", "CreateFrame", "LibQuestieDB" }
+  local replaced = { "DEFAULT_CHAT_FRAME", "C_Timer", "IsLoggedIn", "debugstack", "CreateFrame", "LibQuestieDB",
+    "geterrorhandler" }
   local saved = {}
   for _, name in ipairs(replaced) do saved[name] = rawget(_G, name) end
   -- `stack` lists the frames above the code reading it, from its caller (level 2) outward, as
   -- the client prints them (docs/debugstack.md).
-  local state = { messages = {}, timers = {}, loginFrames = {}, stack = {}, stackReads = 0, loggedIn = false }
+  local state = { messages = {}, errors = {}, timers = {}, loginFrames = {}, stack = {}, stackReads = 0, loggedIn = false }
   rawset(_G, "DEFAULT_CHAT_FRAME", { AddMessage = function(_, text) state.messages[#state.messages + 1] = text end })
+  rawset(_G, "geterrorhandler", function()
+    return function(problem) state.errors[#state.errors + 1] = tostring(problem) end
+  end)
   rawset(_G, "C_Timer", { After = function(delay, fn) state.timers[#state.timers + 1] = { delay = delay, fn = fn } end })
   rawset(_G, "IsLoggedIn", function() return state.loggedIn end)
   rawset(_G, "debugstack", function(start, count)
@@ -3274,6 +3278,70 @@ suite("contract-warning", "shared", function()
     equal(#state.timers, 0, "contracts at or above the planned floor are not warned about")
 
     for key, value in pairs(declared) do Lib.config[key] = value end
+  end)
+end)
+
+suite("warning-handler", "shared", function()
+  withDeprecationClient(function(Lib, state)
+    Lib.config.minSupportedContract, Lib.config.plannedMinSupportedContract, Lib.config.contractVersion = 1, 5, 6
+    Lib.deprecations = {
+      { name = "Quest.oldField", deprecatedIn = 4, removedIn = 6, fallback = 0 },
+      { name = "Quest.questLevel", deprecatedIn = 6 },
+    }
+    assert(loadfile("src/deprecation.lua"))(config.addonName, Lib)
+    assert(loadfile("src/api.lua"))(config.addonName, Lib)
+    state.messages, state.timers = {}, {}
+    local GetLibQuestieDB = rawget(_G, "GetLibQuestieDB")
+    local questId = Lib.Quest.GetAllIds()[1]
+
+    -- "Quiet" shows its own warnings: one of each kind, two of them already broken.
+    local handled = {}
+    local function showOwnWay(message, reason)
+      handled[#handled + 1] = { message = (message:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")), reason = reason }
+    end
+    local quiet = GetLibQuestieDB(4, "Quiet", showOwnWay)
+    local _ = quiet.Quest.questLevel(questId)
+    _ = quiet.Quest.oldField(questId)
+    state.calledFrom(state.from("Interface/AddOns/Quiet/Core.lua"))
+    _ = rawget(_G, "LibQuestieDB").Quest
+    check(GetLibQuestieDB(7, "Quiet", showOwnWay) == nil, "a handler doesn't change what GetLibQuestieDB answers")
+    -- "Plain" has no handler, so it gets the usual line.
+    _ = GetLibQuestieDB(4, "Plain")
+    equal({ #handled, #state.messages }, { 0, 0 }, "nothing is handed over or printed while loading")
+
+    state.login()
+    state.runTimers()
+    local kinds = {}
+    for index, call in ipairs(handled) do kinds[index] = call.reason end
+    equal(kinds, {
+      { kind = "refused", contract = 7, newer = true },
+      { kind = "removed", name = "Quest.oldField" },
+      { kind = "contract", contract = 4 },
+      { kind = "deprecated", name = "Quest.questLevel" },
+      { kind = "global" },
+    }, "the handler gets every reason once, when the line would have printed, most urgent first")
+    equal(state.plain(), {
+      "Plain: this version uses QuestieDB contract 4, which an upcoming QuestieDB release no longer supports. " ..
+      "To keep it working, update Plain. If that doesn't help, tell its author.",
+      "QuestieDB: Quiet needs QuestieDB contract 7, which this version doesn't support yet. To use Quiet, update " ..
+      "QuestieDB.",
+      "Quiet: this version uses LibQuestieDB.Quest.oldField, which QuestieDB removed. To fix it, update Quiet. If " ..
+      "that doesn't help, tell its author.",
+    }, "chat keeps what already broke for an addon with a handler, and everything for one without")
+    equal({ handled[1].message, handled[2].message }, { state.plain()[2], state.plain()[3] },
+      "the handler gets the line QuestieDB would print")
+
+    -- A handler that raises can't hide its warning: the line prints and the error is reported.
+    _ = GetLibQuestieDB(4, "Broken", function() error("handler bug") end)
+    state.runTimers()
+    equal(state.plain()[4], "Broken: this version uses QuestieDB contract 4, which an upcoming QuestieDB release " ..
+      "no longer supports. To keep it working, update Broken. If that doesn't help, tell its author.",
+      "a failing handler's line is printed")
+    check(#state.errors == 1 and state.errors[1]:find("handler bug", 1, true) ~= nil,
+      "a failing handler's error goes to the client's error handler")
+
+    local ok, problem = pcall(GetLibQuestieDB, 6, "Typo", "not a function")
+    check(not ok and tostring(problem):find("third argument", 1, true) ~= nil, "a handler that isn't a function is refused")
   end)
 end)
 

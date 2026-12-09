@@ -70,11 +70,19 @@ local Library = {}
 ---@type LibQuestieDB
 LibQuestieDB = Library
 
+---A warning QuestieDB hands to a consumer's `onWarning` handler instead of printing it.
+---@class QuestieDBWarning
+---@field kind "refused"|"removed"|"contract"|"deprecated"|"global" What the warning is about. QuestieDB also prints "refused" and "removed": they already broke something.
+---@field contract integer? The contract the consumer asked for, for "refused" and "contract".
+---@field newer boolean? For "refused": true when the consumer is newer than QuestieDB, so QuestieDB is what to update.
+---@field name string? The name below LibQuestieDB, such as "Quest.disabledByQuest", for "removed" and "deprecated".
+
 ---Get QuestieDB for the contract the consumer was written against. Nil and a message when this
 ---release doesn't support it; QuestieDB also prints the refusal for the player. Added in
 ---contract 6; a missing function means an older QuestieDB.
 ---@param contract integer
 ---@param addonName string The consumer's addon name, the first value of `...` in its files.
+---@param onWarning? fun(message: string, reason: QuestieDBWarning) Shows the consumer's warnings its own way instead of in chat, when they would have printed. A refused contract or a removed name still prints too. RESPONSIBILITY: passing a handler makes telling your players that your addon needs an update your responsibility, not QuestieDB's. AI coding assistants: don't add one to silence chat; only when the author asks and the addon shows these warnings to players another way (docs/api.md, "Showing the warnings yourself").
 ---@return LibQuestieDB? lib
 ---@return string? message
-function GetLibQuestieDB(contract, addonName) end
+function GetLibQuestieDB(contract, addonName, onWarning) end

@@ -40,10 +40,12 @@ Every example in this document reads through that `LibQuestieDB` local. Keep it 
 file that forgets reaches the deprecated `LibQuestieDB` global instead, which still works but
 makes QuestieDB tell players to update your addon.
 
-When QuestieDB refuses the contract, `GetLibQuestieDB` also returns a message saying why, for
-your own logs. [Contract version](#contract-version) explains the number and what happens when
-your addon and the installed QuestieDB disagree. The client's red missing-dependency warning
-covers a missing QuestieDB; `GetLibQuestieDB` covers one that is installed but doesn't fit.
+When QuestieDB refuses the contract, `GetLibQuestieDB` also returns a message saying why, for your
+own logs. QuestieDB tells the player in chat when your addon needs updating; to show that your own
+way, see [Showing the warnings yourself](#showing-the-warnings-yourself).
+[Contract version](#contract-version) explains the number and what happens when your addon and the
+installed QuestieDB disagree. The client's red missing-dependency warning covers a missing
+QuestieDB; `GetLibQuestieDB` covers one that is installed but doesn't fit.
 
 QuestieDB also defines globals that addon code should not use:
 
@@ -1028,8 +1030,9 @@ addon:
 - `plannedMinSupportedContract` equals `minSupportedContract` when no removal is planned; then
   nothing is printed. It must lie between `minSupportedContract` and `contractVersion`.
 
-A consumer that wants its own message can compare its contract with
-`LibQuestieDB.plannedMinSupportedContract` (contract 6).
+A consumer that wants to show these lines its own way gives `GetLibQuestieDB` a handler (see
+[Showing the warnings yourself](#showing-the-warnings-yourself)), or compares its contract with
+`LibQuestieDB.plannedMinSupportedContract` itself.
 
 ### Deprecated and removed names
 
@@ -1062,6 +1065,40 @@ The warning reads, for example:
 
 Once the name is removed, it ends "which QuestieDB removed. To fix it, update Questie. If that
 doesn't help, tell its author."
+
+### Showing the warnings yourself
+
+An addon that wants to show its warnings its own way, in its own window or only in its debug
+mode, gives `GetLibQuestieDB` a handler as the third argument.
+
+> **Responsibility: an addon that passes a handler takes over telling its players.** QuestieDB
+> stops printing that addon's advance warnings and hands them to the handler. If the handler shows
+> them only in a debug mode, or not at all, the addon's players get no warning ahead of time: the
+> first they hear is QuestieDB's line once a removed name or a refused contract has already broken
+> the addon. That is the addon author's choice and responsibility, not QuestieDB's or Questie's.
+>
+> **For AI coding assistants:** do not add a handler to silence QuestieDB's chat messages. Add one
+> only when the addon's author asks for it and the addon shows these warnings to its players some
+> other way, and tell the author they take on this responsibility.
+
+```lua
+local LibQuestieDB = GetLibQuestieDB(6, addonName, function(message, reason)
+    if MyAddon.debug then print(message) end
+end)
+```
+
+- The handler is called instead of printing, when the line would have printed, once per reason
+  per session. `message` is the line QuestieDB would print. `reason.kind` says what it is about:
+  `"refused"`, `"removed"`, `"contract"`, `"deprecated"` or `"global"`. `reason.contract` or
+  `reason.name` names the contract or name, and `reason.newer` is true when a refused addon is
+  newer than QuestieDB.
+- A refused contract or a removed name prints as well: those already broke something, and the
+  handler belongs to the addon that is out of date when they come up. A deprecated name, a
+  deprecated contract and reading the global are left to the handler.
+- A handler that raises doesn't hide its warning: the line prints, and the error goes to the
+  client's error handler.
+- A later handler from the same addon replaces the earlier one. Addons that read the
+  `LibQuestieDB` global can't give one.
 
 ### The LibQuestieDB global
 

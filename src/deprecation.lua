@@ -23,6 +23,7 @@ local WARNING_DELAY = 20
 
 local pendingWarnings = {} -- addon name -> reason key -> reason, until printed
 local warnedReasons = {} -- addon name -> reason key -> true once printed this session
+local warningHandlers = {} -- addon name -> the function it gave GetLibQuestieDB for its warnings
 local warningScheduled = false
 local loggedIn = false -- Set by our own PLAYER_LOGIN handler, so later handlers don't wait again.
 local loginCallbacks
@@ -130,6 +131,30 @@ local function byRankThenKey(a, b)
   return a.key < b.key
 end
 
+---The reason as an addon's warning handler sees it: what kind of warning, and the contract or
+---name it is about.
+local function publicReason(reason)
+  if reason.refused then return { kind = "refused", contract = reason.contract, newer = reason.newer } end
+  if reason.contract then return { kind = "contract", contract = reason.contract } end
+  if reason.global then return { kind = "global" } end
+  return { kind = reason.removed and "removed" or "deprecated", name = reason.name }
+end
+
+local function show(text)
+  if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage(text) else print(text) end
+end
+
+---Give the line to the addon's own handler, if it has one. Returns whether the handler took it.
+---A handler that raises still has its error reported, and its line printed, so a bug in it
+---can't hide a warning.
+local function handOver(addonName, text, reason)
+  local handler = warningHandlers[addonName]
+  if not handler then return false end
+  local ok, problem = pcall(handler, text, publicReason(reason))
+  if not ok and type(geterrorhandler) == "function" then geterrorhandler()(problem) end
+  return ok
+end
+
 local function printWarnings()
   warningScheduled = false
   local addonNames = {}
@@ -144,7 +169,10 @@ local function printWarnings()
     for _, line in ipairs(lines) do
       warnedReasons[addonName][line.key] = true
       local text = message(addonName, line.reason)
-      if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage(text) else print(text) end
+      local handled = handOver(addonName, text, line.reason)
+      -- What already broke is printed even when the addon handles its warnings: the handler is
+      -- the addon's own code, which is the outdated part when these lines matter most.
+      if not handled or line.reason.refused or line.reason.removed then show(text) end
     end
   end
 end
@@ -165,6 +193,15 @@ local function queue(addonName, key, reason)
 end
 
 -- Each addon gets one line per reason per session, so its author sees everything to fix at once.
+
+---Let an addon handle its own warnings: `handler(message, reason)` is called with each line
+---instead of printing it, when it would have printed. A refused contract or a removed name is
+---printed as well. A later handler from the same addon replaces an earlier one.
+---@param addonName string
+---@param handler fun(message: string, reason: table)
+function deprecation.SetWarningHandler(addonName, handler)
+  warningHandlers[addonName] = handler
+end
 
 ---Warn that an addon asked for a contract below the planned floor. One line names the oldest
 ---contract it asked for.

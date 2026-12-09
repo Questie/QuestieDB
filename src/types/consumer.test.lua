@@ -10,6 +10,18 @@ local refusalMessage = refusal
 if not requested then return end
 local LibQuestieDB = requested
 
+-- A consumer can show its warnings its own way, from a handler given once.
+local _ = GetLibQuestieDB(6, "ConsumerTest", function(message, reason)
+  ---@type string
+  local line = message
+  ---@type "refused"|"removed"|"contract"|"deprecated"|"global"
+  local kind = reason.kind
+  ---@type integer?
+  local askedContract = reason.contract
+  ---@type string?
+  local deprecatedName = reason.name
+end)
+
 -- Consumers can inspect the complete supported range.
 ---@type integer
 local contractVersion = LibQuestieDB.contractVersion

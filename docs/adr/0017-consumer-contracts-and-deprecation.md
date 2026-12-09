@@ -79,6 +79,13 @@ itself:
   addon loaded later is warned with the next pending warning, or 20 seconds after its request.
 - **Login is QuestieDB's own flag,** set in its `PLAYER_LOGIN` handler, so a check in another
   addon's handler, where `IsLoggedIn()` may still answer false, doesn't wait for a second login.
+- **An addon may take over its heads-ups, not its breakage.** `GetLibQuestieDB`'s optional third
+  argument is a handler that receives each line, and a structured reason, instead of chat: an
+  author can show them in their own window or only in a debug mode. A refused contract or a
+  removed name prints as well. The handler is the addon's own code, so when these lines matter
+  most, it is the outdated part: an abandoned addon that only shows warnings in debug mode would
+  leave its players with a broken addon and no word of why. A handler that raises still prints its
+  line, so a bug in it can't hide a warning.
 
 ## Older consumers get a view of the library
 

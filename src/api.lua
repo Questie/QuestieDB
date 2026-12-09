@@ -143,10 +143,19 @@ local newerAddons = {}
 --- that warns about them; otherwise the library itself.
 ---@param contract integer The positive contract version the consumer was written against.
 ---@param addonName string The consumer's addon name, the first value of `...` in its files.
+---@param onWarning? fun(message: string, reason: table) Shows the consumer's warnings its own way
+--- instead of in chat; a refused contract or a removed name still prints. A consumer that passes
+--- one takes over telling its players that it needs an update (docs/api.md, "Showing the
+--- warnings yourself").
 ---@return LibQuestieDB? lib Nil when this release doesn't support `contract`.
 ---@return string? message Why, when `lib` is nil.
-local function getLibQuestieDB(contract, addonName)
+local function getLibQuestieDB(contract, addonName, onWarning)
   checkAddonName("GetLibQuestieDB", addonName)
+  if onWarning ~= nil and type(onWarning) ~= "function" then
+    error("GetLibQuestieDB: the third argument, when given, must be a function that shows your " ..
+      "addon's warnings", 2)
+  end
+  if onWarning then deprecation.SetWarningHandler(addonName, onWarning) end
   local ok, message = checkContract(contract, addonName)
   if ok then return deprecation.ViewFor(contract, addonName) end
   if type(contract) == "number" and contract > config.contractVersion then newerAddons[addonName] = true end
