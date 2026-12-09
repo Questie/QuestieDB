@@ -1611,6 +1611,7 @@ function QuestieItemFixes:LoadFactionFixes()
     local itemFixesHorde = {
         [3713] = { -- Soothing Spices
             [itemKeys.relatedQuests] = {7321, 1218},
+            [itemKeys.npcDrops] = {2397, 8307},
             [itemKeys.objectDrops] = {},
         },
         [15882] = { -- Half Pendant of Aquatic Endurance
@@ -1629,7 +1630,9 @@ function QuestieItemFixes:LoadFactionFixes()
 
     local itemFixesAlliance = {
         [3713] = { -- Soothing Spices
+            [itemKeys.name] = "Soothing Spices",
             [itemKeys.relatedQuests] = {555, 1218},
+            [itemKeys.npcDrops] = {2381, 4897},
             [itemKeys.objectDrops] = {},
         },
         [15882] = { -- Half Pendant of Aquatic Endurance
