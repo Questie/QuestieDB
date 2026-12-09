@@ -1,5 +1,7 @@
 ---@meta _
 
+---NPC entity reads: `LibQuestieDB.Npc` from `GetLibQuestieDB`. The global `NpcDB` is a
+---shorthand for `/dump` in chat; it skips the consumer's contract, so addon code doesn't use it.
 ---@class NpcDB
 ---@field name fun(id: NpcId): string? NPC name.
 ---@field minLevelHealth fun(id: NpcId): number? Deprecated. Returns placeholder `0` for a known NPC; health is no longer stored.

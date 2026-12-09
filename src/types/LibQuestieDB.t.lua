@@ -62,7 +62,13 @@ function Support.Get(moduleName) end
 ---@field EraToForever fun(areaId: AreaId, x: number, y: number): number, number Explicit Era-to-Forever zone percentages (0-100), unrounded; other AreaIDs pass through. Preserves (-1,-1), rejects partial sentinels. Never apply to already-Forever points.
 ---@field EraToForeverByUiMapId fun(uiMapId: integer, x: number, y: number): number, number Same projection using the point's Era UiMapID; other UiMapIDs pass through. No automatic flavor selection.
 ---@field ModeIndicator table Source-mode indicator API.
-LibQuestieDB = {}
+local Library = {}
+
+---The library as a global, for consumers released before contract 6. It is going away, and
+---QuestieDB tells the player to update any addon that reads it.
+---@deprecated Use `GetLibQuestieDB(contract, addonName)`, which returns the library.
+---@type LibQuestieDB
+LibQuestieDB = Library
 
 ---Get QuestieDB for the contract the consumer was written against. Nil and a message when this
 ---release doesn't support it; QuestieDB also prints the refusal for the player. Added in

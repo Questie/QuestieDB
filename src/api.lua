@@ -126,10 +126,16 @@ local function checkAddonName(functionName, addonName)
   end
 end
 
+-- Addons that asked GetLibQuestieDB for a contract newer than this release. Such an addon may
+-- read the global only to finish loading, and its own message says to update QuestieDB, so it
+-- isn't told to update itself.
+local newerAddons = {}
+
 --- Get QuestieDB for the contract a consumer was written against. This is how consumers reach
 --- QuestieDB: the failure message is specific rather than an obscure nil index three files
 --- later, and QuestieDB knows each consumer by name, for example to warn the player when a
---- release will stop supporting its contract.
+--- release will stop supporting its contract. Published as the global `GetLibQuestieDB` at the
+--- end of this file, once the library is complete.
 ---
 --- A contract below `plannedMinSupportedContract` is returned, and the player is warned once per
 --- session, 20 seconds after login, to update that addon. When names the consumer may use were
@@ -139,11 +145,6 @@ end
 ---@param addonName string The consumer's addon name, the first value of `...` in its files.
 ---@return LibQuestieDB? lib Nil when this release doesn't support `contract`.
 ---@return string? message Why, when `lib` is nil.
--- Addons that asked GetLibQuestieDB for a contract newer than this release. Such an addon may
--- read the global only to finish loading, and its own message says to update QuestieDB, so it
--- isn't told to update itself.
-local newerAddons = {}
-
 local function getLibQuestieDB(contract, addonName)
   checkAddonName("GetLibQuestieDB", addonName)
   local ok, message = checkContract(contract, addonName)

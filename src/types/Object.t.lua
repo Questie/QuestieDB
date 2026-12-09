@@ -1,5 +1,7 @@
 ---@meta _
 
+---Object entity reads: `LibQuestieDB.Object` from `GetLibQuestieDB`. The global `ObjectDB` is a
+---shorthand for `/dump` in chat; it skips the consumer's contract, so addon code doesn't use it.
 ---@class ObjectDB
 ---@field name fun(id: ObjectId): string? Object name.
 ---@field questStarts fun(id: ObjectId): QuestId[]? Quests started by this object.

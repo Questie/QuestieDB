@@ -44,32 +44,50 @@ consumer's `workspace.library` at that folder for completion and diagnostics.
 Get QuestieDB by asking for the contract your addon was written against, with your addon's name:
 
 ```lua
-local addonName = ...
-local LibQuestieDB, message = GetLibQuestieDB(6, addonName)  -- nil and a message when unsupported
+local addonName, addon = ...
+if not GetLibQuestieDB then
+    print(addonName .. " needs a newer QuestieDB. Update QuestieDB.") -- Older than contract 6.
+    return
+end
+local LibQuestieDB = GetLibQuestieDB(6, addonName)
+if not LibQuestieDB then
+    return -- QuestieDB tells the player what to update.
+end
+addon.LibQuestieDB = LibQuestieDB
+
+print(LibQuestieDB.Quest.name(2))  --> "Sharptalon's Claw"
 ```
+
+Read everything through that `LibQuestieDB` local, as below.
+[Getting started](docs/api.md#getting-started) shows how your addon's other files start, and
+says why the `LibQuestieDB`, `QuestDB`, `NpcDB`, `ItemDB` and `ObjectDB` globals are not for
+addon code.
+
+```lua
+LibQuestieDB.Quest.name(2)                       --> "Sharptalon's Claw"
+LibQuestieDB.Quest.requiredLevel(2)              --> 20
+LibQuestieDB.Npc.spawns(30)                      --> { [12] = { {36.43, 55.89}, ... } }
+
+LibQuestieDB.l10n.SetLocale("deDE")
+LibQuestieDB.Quest.name(2)                       --> "Klaue von Scharfkralle"
+
+-- The Darkmoon Faire is in Mulgore this month: show its ticket redeemer only there. The write
+-- shows immediately, and writing nil to the slot when the faire leaves withdraws it.
+local npcKeys, zoneIDs = LibQuestieDB.Meta.Npc.keys, LibQuestieDB.Enum.zoneIDs
+LibQuestieDB.GetRegistrar("MyAddon").Set("Npc", "DarkmoonFaire", {
+    [14828] = {
+        [npcKeys.spawns] = { [zoneIDs.MULGORE] = { {37.24, 37.67} } },
+        [npcKeys.zoneID] = zoneIDs.MULGORE,
+    },
+})
+```
+
+[Corrections](docs/api.md#corrections) has real examples of the other forms: a provider function
+that depends on the player's faction, adding or removing single list entries, and translations.
 
 Names QuestieDB deprecates or removes are listed in [`deprecations.lua`](deprecations.lua). An
 addon using one keeps working, and the player is told to update it;
 [ADR 0017](docs/adr/0017-consumer-contracts-and-deprecation.md) explains how.
-
-```lua
-QuestDB.name(2)                                  --> "Sharptalon's Claw"
-QuestDB.Get(2, "requiredLevel")                  --> 20
-NpcDB.spawns(30)                                 --> { [12] = { {36.43, 55.89}, ... } }
-
-LibQuestieDB.l10n.SetLocale("deDE")
-QuestDB.name(2)                                  --> "Klaue von Scharfkralle"
-
-LibQuestieDB.GetRegistrar("MyAddon")
-    .Set("Quest", "my-fix", { [2] = { [1] = "A better name" } })  -- data slot; publishes immediately
-
-LibQuestieDB.GetRegistrar("MyAddon")
-    .RegisterRuntimeCorrection("Quest", "fixes", function() ... end, 10)  -- function form, for large sets
-
-LibQuestieDB.l10n.SetCorrection("MyAddon", "deDE", "Quest", "text", {
-    [2] = { [LibQuestieDB.Meta.Quest.keys.name] = "Klaue von Scharfkralle" },
-})
-```
 
 Three behaviours to internalise before writing anything:
 

@@ -3522,6 +3522,16 @@ suite("contract-surface", "shared", function()
   check(#examples > 0, "deprecations.lua has commented examples")
   equal(deprecationProblems(examples, entries, isEntityField), {}, "deprecations.lua's commented examples are valid")
 
+  -- New consumers copy the snippet from the docs, so it must ask for the current contract.
+  for _, path in ipairs({ "README.md", "docs/api.md" }) do
+    local asked = {}
+    for contract in lib.readAll(path):gmatch("GetLibQuestieDB%(%s*(%d+)%s*,") do asked[#asked + 1] = tonumber(contract) end
+    check(#asked > 0, path .. " shows how to call GetLibQuestieDB")
+    for _, contract in ipairs(asked) do
+      equal(contract, loaded.contractVersion, path .. " asks GetLibQuestieDB for the current contract")
+    end
+  end
+
   local surface = {
     { path = "LibQuestieDB.Quest.name", kind = "function", since = 1 },
     { path = "LibQuestieDB.RequireContract", kind = "function", since = 1 },
