@@ -523,6 +523,11 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.GNOMEREGAN] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.GNOMEREGAN,
         },
+        [222530] = { -- Rugged Traveler
+            [npcKeys.spawns] = {[zoneIDs.BLACKROCK_DEPTHS] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKROCK_DEPTHS,
+            [npcKeys.questStarts] = {82062},
+        },
         [227853] = { -- Pix Xizzix
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- traces record no flags
         },

@@ -1596,6 +1596,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.objectives] = {nil,nil,{{220353}}},
         },
+        [82062] = { -- Ever After
+            [questKeys.startedBy] = {{222530}},
+        },
         [82135] = { -- The Price of Hope
             [questKeys.preQuestSingle] = {81885},
         },
