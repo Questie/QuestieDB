@@ -5243,6 +5243,8 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {94817,94821,94822,94823,94824,94825},
         },
         [94829] = { -- What We Lost
+            [questKeys.objectives] = {nil,{{621813}}},
+            [questKeys.requiredSourceItems] = {266148},
             [questKeys.nextQuestInChain] = 94858,
         },
         [94832] = { -- Belle's Ring

@@ -555,6 +555,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{37.3,65.3},{37.4,63.4},{37.5,65.6},{37.7,61.4},{37.9,60.1},{38.2,63.3},{38.2,65.2},{38.3,63.5},{38.4,58.9},{38.7,62.3},{38.7,62.7},{39,59.8},{39.1,64.3},{39.1,64.7},{39.5,60.6},{39.7,62.9}}},
             [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
         },
+        [621813] = { -- Loose Soil
+            [objectKeys.name] = "Loose Soil",
+            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{46.9,44.4},{47.2,44.9},{48.4,43.2},{48.4,44.1},{48.4,44.8},{48.5,43.3},{48.5,44.7},{48.6,43.8}}},
+            [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
+        },
         [623295] = { -- Abandoned Belongings
             [objectKeys.name] = "Abandoned Belongings",
         },
