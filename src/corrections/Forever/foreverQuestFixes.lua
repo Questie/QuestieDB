@@ -365,17 +365,25 @@ function ForeverQuestFixes:Load()
         [1462] = { -- Earth Sapta
             [questKeys.preQuestSingle] = {1517,1520},
         },
+        [1472] = { -- Devourer of Souls
+            [questKeys.questLevel] = 20,
+        },
         [1474] = { -- The Binding
             [questKeys.exclusiveTo] = {},
         },
         [1476] = { -- Hearts of the Pure
             [questKeys.exclusiveTo] = {},
+            [questKeys.questLevel] = 20,
         },
         [1486] = { -- Deviate Hides
             [questKeys.startedBy_remove] = {nil,{659159}},
         },
+        [1507] = { -- Devourer of Souls
+            [questKeys.questLevel] = 20,
+        },
         [1508] = { -- Blind Cazul
             [questKeys.exclusiveTo] = {},
+            [questKeys.questLevel] = 20,
         },
         [1509] = { -- News of Dogran
             [questKeys.exclusiveTo] = {},
@@ -450,6 +458,9 @@ function ForeverQuestFixes:Load()
         },
         [1712] = { -- Cyclonian
             [questKeys.breadcrumbs] = {1791},
+        },
+        [1716] = { -- Devourer of Souls
+            [questKeys.questLevel] = 20,
         },
         [1791] = { -- The Windwatcher
             [questKeys.breadcrumbForQuestId] = 1712,
