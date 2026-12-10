@@ -1435,7 +1435,7 @@ function QuestieNPCFixes:Load()
             [npcKeys.zoneID] = zoneIDs.THE_HINTERLANDS,
         },
         [7848] = { -- Lurking Feral Scar
-            [npcKeys.spawns] = {[zoneIDs.FERALAS] = {{55.29,53.76}}},
+            [npcKeys.spawns] = {},
             [npcKeys.zoneID] = zoneIDs.FERALAS,
         },
         [7899] = { -- Treasure Hunting Pirate

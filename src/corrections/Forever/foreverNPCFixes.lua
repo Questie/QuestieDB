@@ -284,6 +284,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.questStarts_add] = {84395,84396,84397,84398,84399,84400,84401,84402},
             [npcKeys.questEnds_add] = {84395,84396,84397,84398,84399,84400,84401,84402},
         },
+        [7848] = { -- Lurking Feral Scar
+            [npcKeys.spawns] = {},
+        },
         [7952] = { -- Zjolnir <Raptor Handler>
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- base data adds a wrong innkeeper bit
         },
@@ -522,6 +525,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.name] = "STX-99/XD",
             [npcKeys.spawns] = {[zoneIDs.GNOMEREGAN] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.GNOMEREGAN,
+        },
+        [222286] = { -- Namida Grimtotem
+            [npcKeys.spawns] = {[zoneIDs.FERALAS] = {{66.59,38.23}}},
         },
         [222530] = { -- Rugged Traveler
             [npcKeys.spawns] = {[zoneIDs.BLACKROCK_DEPTHS] = {{-1,-1}}},

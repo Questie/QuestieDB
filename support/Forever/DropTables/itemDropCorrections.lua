@@ -390,6 +390,9 @@ QuestieItemDropCorrections.Era = {
         [5278] = 95,
         [7997] = 95,
     },
+    [9371] = { -- Gordunni Orb
+        [5239] = DropKeys.WOWHEAD,
+    },
     [10458] = { -- Prayer to Elune
         [5860] = 20, -- empyrical value
         [5861] = 20, -- empyrical value
