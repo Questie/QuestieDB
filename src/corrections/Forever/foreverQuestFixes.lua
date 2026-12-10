@@ -365,8 +365,35 @@ function ForeverQuestFixes:Load()
         [1462] = { -- Earth Sapta
             [questKeys.preQuestSingle] = {1517,1520},
         },
+        [1474] = { -- The Binding
+            [questKeys.exclusiveTo] = {},
+        },
+        [1476] = { -- Hearts of the Pure
+            [questKeys.exclusiveTo] = {},
+        },
         [1486] = { -- Deviate Hides
             [questKeys.startedBy_remove] = {nil,{659159}},
+        },
+        [1508] = { -- Blind Cazul
+            [questKeys.exclusiveTo] = {},
+        },
+        [1509] = { -- News of Dogran
+            [questKeys.exclusiveTo] = {},
+        },
+        [1510] = { -- News of Dogran
+            [questKeys.exclusiveTo] = {},
+        },
+        [1511] = { -- Ken'zigla's Draught
+            [questKeys.exclusiveTo] = {},
+        },
+        [1512] = { -- Love's Gift
+            [questKeys.exclusiveTo] = {},
+        },
+        [1513] = { -- The Binding
+            [questKeys.exclusiveTo] = {},
+        },
+        [1515] = { -- Dogran's Captivity
+            [questKeys.exclusiveTo] = {},
         },
         [1516] = { -- Call of Earth
             [questKeys.exclusiveTo] = {1519,92466,94373},
@@ -1079,6 +1106,21 @@ function ForeverQuestFixes:Load()
             [questKeys.questLevel] = 60,
             [questKeys.exclusiveTo] = {60860},
             [questKeys.zoneOrSort] = sortKeys.SPECIAL,
+        },
+        [65593] = { -- Hearts of the Lovers
+            [questKeys.exclusiveTo] = {},
+        },
+        [65597] = { -- The Binding
+            [questKeys.exclusiveTo] = {},
+        },
+        [65601] = { -- Love Hurts
+            [questKeys.exclusiveTo] = {},
+        },
+        [65604] = { -- The Binding
+            [questKeys.exclusiveTo] = {},
+        },
+        [65610] = { -- Wish You Were Here
+            [questKeys.exclusiveTo] = {},
         },
         [76156] = { -- Stalk With The Earthmother
             [questKeys.requiredRaces] = raceIDs.TAUREN,
