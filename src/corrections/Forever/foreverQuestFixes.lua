@@ -6382,6 +6382,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 96085,
         },
         [96085] = { -- Upstream Contamination
+            [questKeys.objectives] = {{{263615}}},
             [questKeys.preQuestSingle] = {96084},
         },
         [96088] = { -- In Demand - Titan Relics
