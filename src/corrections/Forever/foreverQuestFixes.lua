@@ -2852,6 +2852,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.MAGE,
             [questKeys.zoneOrSort] = sortKeys.MAGE,
         },
+        [90813] = { -- Pay Dirt!
+            [questKeys.startedBy] = {nil,nil,{243203}},
+        },
         [90854] = { -- Leather for Inclement Weather
             [questKeys.preQuestSingle] = {92449,95026},
             [questKeys.requiredSkill] = {profKeys.LEATHERWORKING, 225},
@@ -2909,6 +2912,9 @@ function ForeverQuestFixes:Load()
         },
         [91569] = { -- Blue Gold
             [questKeys.nextQuestInChain] = 91685,
+        },
+        [91607] = { -- Pay Dirt!
+            [questKeys.startedBy] = {nil,nil,{246888}},
         },
         [91608] = { -- Gettin' Buzzed
             [questKeys.preQuestSingle] = {89001,91488},

@@ -391,6 +391,12 @@ function ForeverItemFixes:Load()
             [itemKeys.name] = "Scourge: Undead Menace or Misunderstood?",
             [itemKeys.objectDrops] = {463212},
         },
+        [243203] = { -- Humongous Crystal
+            [itemKeys.startQuest] = 90813,
+        },
+        [246888] = { -- Humongous Crystal
+            [itemKeys.startQuest] = 91607,
+        },
         [248003] = { -- Geomancy for Curious Young Wizards
             [itemKeys.npcDrops] = {248474},
         },
