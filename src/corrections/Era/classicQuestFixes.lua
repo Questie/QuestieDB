@@ -1394,10 +1394,10 @@ function QuestieQuestFixes:Load()
         [1474] = { -- The Binding
             [questKeys.requiredSourceItems] = {},
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Summon the Succubus"), 0, {{"object", 37097}}}},
-            [questKeys.exclusiveTo] = {1507},
+            [questKeys.exclusiveTo] = {},
         },
         [1476] = { -- Hearts of the Pure
-            [questKeys.exclusiveTo] = {1507},
+            [questKeys.exclusiveTo] = {},
             [questKeys.questLevel] = -1,
         },
         [1477] = { -- Vital Supplies
@@ -1458,28 +1458,28 @@ function QuestieQuestFixes:Load()
             [questKeys.questLevel] = -1,
         },
         [1508] = { -- Blind Cazul
-            [questKeys.exclusiveTo] = {1472},
+            [questKeys.exclusiveTo] = {},
             [questKeys.questLevel] = -1,
         },
         [1509] = { -- News of Dogran
-            [questKeys.exclusiveTo] = {1472},
+            [questKeys.exclusiveTo] = {},
         },
         [1510] = { -- News of Dogran
-            [questKeys.exclusiveTo] = {1472},
+            [questKeys.exclusiveTo] = {},
         },
         [1511] = { -- Ken'zigla's Draught
-            [questKeys.exclusiveTo] = {1472},
+            [questKeys.exclusiveTo] = {},
         },
         [1512] = { -- Love's Gift
-            [questKeys.exclusiveTo] = {1472},
+            [questKeys.exclusiveTo] = {},
         },
         [1513] = { -- The Binding
             [questKeys.requiredSourceItems] = {},
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Summon the Succubus"), 0, {{"object", 105576}}}},
-            [questKeys.exclusiveTo] = {1472},
+            [questKeys.exclusiveTo] = {},
         },
         [1515] = { -- Dogran's Captivity
-            [questKeys.exclusiveTo] = {1472},
+            [questKeys.exclusiveTo] = {},
         },
         [1516] = { -- Call of Earth
             [questKeys.exclusiveTo] = {1519}, -- #6723
@@ -6854,7 +6854,7 @@ function QuestieQuestFixes:Load()
             [questKeys.objectivesText] = {"Bring the hearts of Avelina Lilly and Isaac Pearson to Carendin Halgar in the Temple of the Damned."},
             [questKeys.objectives] = {nil, nil, {{190179}, {190180}}},
             [questKeys.preQuestSingle] = {1472},
-            [questKeys.exclusiveTo] = {1507},
+            [questKeys.exclusiveTo] = {},
             [questKeys.zoneOrSort] = sortKeys.WARLOCK,
         },
         [65597] = { -- The Binding
@@ -6869,7 +6869,7 @@ function QuestieQuestFixes:Load()
             [questKeys.objectives] = {{{185335}}},
             [questKeys.preQuestSingle] = {65593},
             [questKeys.requiredSourceItems] = {190181},
-            [questKeys.exclusiveTo] = {1507},
+            [questKeys.exclusiveTo] = {},
             [questKeys.zoneOrSort] = sortKeys.WARLOCK,
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Summon the Incubus"), 0, {{"object", 37097}}}},
         },
@@ -6884,7 +6884,7 @@ function QuestieQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.WARLOCK,
             [questKeys.objectivesText] = {"Speak with Magar in Orgrimmar."},
             [questKeys.preQuestSingle] = {1507},
-            [questKeys.exclusiveTo] = {1472},
+            [questKeys.exclusiveTo] = {},
             [questKeys.zoneOrSort] = sortKeys.WARLOCK,
         },
         [65602] = { -- What Is Love?
@@ -6932,7 +6932,7 @@ function QuestieQuestFixes:Load()
             [questKeys.objectives] = {{{185335}}},
             [questKeys.preQuestSingle] = {65610},
             [questKeys.requiredSourceItems] = {190187},
-            [questKeys.exclusiveTo] = {1472},
+            [questKeys.exclusiveTo] = {},
             [questKeys.zoneOrSort] = sortKeys.WARLOCK,
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Summon the Incubus"), 0, {{"object", 105576}}}},
         },
@@ -6948,7 +6948,7 @@ function QuestieQuestFixes:Load()
             [questKeys.objectivesText] = {"Investigate Fallen Sky Lake in Ashenvale and report your findings to Gan'rul Bloodeye in Orgrimmar."},
             [questKeys.preQuestSingle] = {65601},
             [questKeys.objectives] = {nil, nil, {{190232}}},
-            [questKeys.exclusiveTo] = {1472},
+            [questKeys.exclusiveTo] = {},
             [questKeys.zoneOrSort] = sortKeys.WARLOCK,
         },
     }
