@@ -86,6 +86,7 @@ LibQuestieDB.l10n.SetCorrection("QuestieDB", "zhCN", "Quest", "Titan:zhCN", {
   [95844] = { [questKeys.name] = "“哥布”的至尊坦克诱惑", [questKeys.objectivesText] = { "从老板“哥布”金痕的限量库存中购买每周黑色其拉宝箱。货源每周重置。如果错过了，那就自认倒霉吧！" } },
   [95845] = { [questKeys.name] = "再次博一把甲虫", [questKeys.objectivesText] = { "从老板“哥布”金痕的限量库存中购买每周黑色其拉宝箱。货源每周重置。如果错过了，那就自认倒霉吧！" } },
   [96211] = { [questKeys.name] = "艾瑞达之心", [questKeys.objectivesText] = { "为艾瑞达之心寻找合适的用途。" } },
+  [96212] = { [questKeys.name] = "纳鲁的试炼：玛瑟里顿", [questKeys.objectivesText] = { "沙塔斯城的阿达尔要求你杀死玛瑟里顿。" } },
   [96312] = { [questKeys.name] = "消灭布鲁塔卢斯！", [questKeys.objectivesText] = { "消灭布鲁塔卢斯。" } },
   [96315] = { [questKeys.name] = "消灭XT-002拆解者！", [questKeys.objectivesText] = { "消灭XT-002拆解者。" } },
   [96318] = { [questKeys.name] = "消灭埃兰之影！", [questKeys.objectivesText] = { "消灭埃兰之影。" } },

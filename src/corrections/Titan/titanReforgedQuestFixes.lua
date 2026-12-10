@@ -634,6 +634,20 @@ function TitanReforgedQuestFixes.LoadQuests()
             [questKeys.specialFlags] = specialFlags.NONE,
             [questKeys.questFlags] = questFlags.NONE,
         },
+        [96212] = { -- Trial of the Naaru: Magtheridon
+            [questKeys.name] = "Trial of the Naaru: Magtheridon",
+            [questKeys.startedBy] = {{18481}},
+            [questKeys.finishedBy] = {{18481}},
+            [questKeys.requiredLevel] = 80,
+            [questKeys.questLevel] = 80,
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.objectivesText] = {"A'dal in Shattrath City wants you to slay Magtheridon."},
+            [questKeys.objectives] = {{{17257}}},
+            [questKeys.zoneOrSort] = zoneIDs.MAGTHERIDONS_LAIR,
+            [questKeys.specialFlags] = specialFlags.NONE,
+            [questKeys.questFlags] = questFlags.NONE,
+            [questKeys.reputationReward] = {{factionIDs.THE_SHATAR,500}},
+        },
         [96312] = { -- Brutallus Must Die!
             [questKeys.name] = "Brutallus Must Die!",
             [questKeys.startedBy] = {{20735}},
@@ -843,6 +857,10 @@ function TitanReforgedQuestFixes.LoadQuestOverrides()
             [questKeys.questLevel] = 80,
             [questKeys.requiredLevel] = 80,
             [questKeys.requiredClasses] = classIDs.SHAMAN + classIDs.MAGE + classIDs.WARLOCK + classIDs.PRIEST + classIDs.DRUID,
+        },
+        [11002] = { -- The Fall of Magtheridon
+            [questKeys.questLevel] = 80,
+            [questKeys.requiredLevel] = 80,
         },
         [11007] = { -- Kael'thas and the Verdant Sphere
             [questKeys.questLevel] = 80,
