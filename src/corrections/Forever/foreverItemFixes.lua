@@ -460,6 +460,12 @@ function ForeverItemFixes:Load()
         [270888] = { -- Advertising License Application
             [itemKeys.startQuest] = 95816,
         },
+        [271612] = { -- Head of Scaldaron
+            [itemKeys.startQuest] = 95935,
+        },
+        [271613] = { -- Head of Scaldaron
+            [itemKeys.startQuest] = 95936,
+        },
         [271629] = { -- Wood Bundle
             [itemKeys.class] = itemClasses.QUEST,
         },

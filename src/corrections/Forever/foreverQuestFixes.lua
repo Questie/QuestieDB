@@ -6162,6 +6162,9 @@ function ForeverQuestFixes:Load()
         [95928] = { -- Crystalline Elements
             [questKeys.zoneOrSort] = zoneIDs.THE_SHAPERS_TERRACE,
         },
+        [95935] = { -- Hail the Dragonslayer
+            [questKeys.startedBy] = {nil,nil,{271612}},
+        },
         [95936] = { -- Hail the Dragonslayer
             [questKeys.startedBy] = {nil,nil,{271613}},
         },
