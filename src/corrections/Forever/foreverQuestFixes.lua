@@ -3189,10 +3189,13 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
         },
         [92067] = { -- Feeding Time!
+            [questKeys.startedBy] = {{249717}},
+            [questKeys.finishedBy] = {{249717}},
             [questKeys.requiredLevel] = 45,
             [questKeys.questLevel] = 55,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [92069] = { -- Claws That Rend, Tusks that Gore
             [questKeys.requiredLevel] = 45,
@@ -6681,6 +6684,7 @@ function ForeverQuestFixes:Load()
         [96602] = { -- More Unstable Magic
             [questKeys.preQuestSingle] = {96603},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.requiredMaxRep] = {factionIDs.KIRIN_TOR_FOREVER, 9000},
         },
         [96603] = { -- Unstable Magic
             [questKeys.nextQuestInChain] = 96602,
@@ -6952,6 +6956,7 @@ function ForeverQuestFixes:Load()
         [96916] = { -- Field of Honor: Week 5
             [questKeys.requiredLevel] = 60,
             [questKeys.zoneOrSort] = zoneIDs.ARATHI_BASIN,
+            [questKeys.preQuestSingle] = {96915},
         },
         [96917] = { -- Field of Honor: Week 6
             [questKeys.requiredLevel] = 60,
@@ -8485,6 +8490,7 @@ function ForeverQuestFixes:Load()
         [98476] = { -- More Unstable Magic
             [questKeys.preQuestSingle] = {98477},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.requiredMaxRep] = {factionIDs.EARTHEN_RING_FOREVER, 9000},
         },
         [98477] = { -- Unstable Magic
             [questKeys.nextQuestInChain] = 98476,
