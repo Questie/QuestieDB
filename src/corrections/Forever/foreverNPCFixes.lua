@@ -728,6 +728,12 @@ function ForeverNpcFixes:Load()
         [249713] = { -- Odd Child
             [npcKeys.spawns] = {[zoneIDs.WESTFALL] = {{42.83,72.76}}},
         },
+        [249717] = { -- Flesh-Eating Lasher
+            [npcKeys.spawns_add] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+            [npcKeys.questStarts] = {92067},
+            [npcKeys.questEnds] = {92067},
+        },
         [250023] = { -- Blackmaw Thrall
             [npcKeys.spawns_add] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
