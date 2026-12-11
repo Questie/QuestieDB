@@ -6950,6 +6950,11 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 60,
             [questKeys.zoneOrSort] = zoneIDs.ARATHI_BASIN,
         },
+        [96917] = { -- Field of Honor: Week 6
+            [questKeys.requiredLevel] = 60,
+            [questKeys.requiredClasses] = raceIDs.NONE,
+            [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
+        },
         [96930] = { -- The Capricious Corvid
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
