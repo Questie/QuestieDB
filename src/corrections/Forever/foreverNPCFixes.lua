@@ -432,6 +432,12 @@ function ForeverNpcFixes:Load()
         [41861] = { -- Fayran Elthas <Flight Master>
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.FLIGHT_MASTER,
         },
+        [176443]= { -- Dummy
+            [npcKeys.name] = "Dummy",
+        },
+        [177469]= { -- Boss Dummy
+            [npcKeys.name] = "Boss Dummy",
+        },
         [185317]= { -- Incubus
             [npcKeys.name] = "Incubus",
         },
