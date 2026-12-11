@@ -3709,6 +3709,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {92847},
             [questKeys.nextQuestInChain] = 92894,
             [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
+            [questKeys.extraObjectives] = {{{[zoneIDs.DESOLACE]={{68.47,84.71}}},Questie.ICON_TYPE_INTERACT,l10n("Use the Rudimentary Necromancy Staff"), 0}},
         },
         [92880] = { -- Return to Valanaar
             [questKeys.preQuestGroup] = {92642,92645},
