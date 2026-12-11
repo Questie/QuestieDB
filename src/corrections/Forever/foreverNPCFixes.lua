@@ -301,6 +301,9 @@ function ForeverNpcFixes:Load()
         [9087] = { -- Bashana Runetotem
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- base data adds a wrong innkeeper bit
         },
+        [9136] = { -- Sha'ni Proudtusk
+            [npcKeys.spawns] = {[zoneIDs.BURNING_STEPPES] = {{80.01,45.38}}},
+        },
         [9619] = { -- Torwa Pathfinder
             [npcKeys.questStarts_remove] = {87494},
         },

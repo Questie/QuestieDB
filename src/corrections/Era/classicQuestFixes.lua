@@ -273,6 +273,7 @@ function QuestieQuestFixes:Load()
         [364] = { -- The Mindless Ones
             [questKeys.preQuestSingle] = {}, -- #882
             [questKeys.breadcrumbs] = {363},
+            [questKeys.nextQuestInChain] = 3901,
         },
         [367] = { -- A New Plague
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE, -- #888
