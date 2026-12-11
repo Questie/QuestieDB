@@ -5354,6 +5354,7 @@ function ForeverQuestFixes:Load()
         },
         [94927] = { -- Dunston Checks Out
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.triggerEnd] = {"Pedestal examined",{[zoneIDs.RIVERGLADES]={{66.96,29.74}}}},
             [questKeys.preQuestSingle] = {96126},
         },
         [94928] = { -- A Few Furs for Friz
