@@ -388,6 +388,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.subName] = "Keyanomir's Minion",
             [npcKeys.spawns] = {},
         },
+        [253360] = { -- Nascent Undead Ravager
+            [npcKeys.spawns] = {[zoneIDs.DESOLACE]={{68.39,84.86},{68.59,84.65}}},
+        },
         [28687] = { -- Amisi Azuregaze
             [npcKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{18.22,66.63}}},
             [npcKeys.npcFlags] = npcFlags.INNKEEPER,
