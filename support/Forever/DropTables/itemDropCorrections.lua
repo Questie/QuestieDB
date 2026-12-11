@@ -393,6 +393,12 @@ QuestieItemDropCorrections.Era = {
     [9371] = { -- Gordunni Orb
         [5239] = DropKeys.WOWHEAD,
     },
+    [9530] = { -- Horn of Hatetalon
+        [5362] = DropKeys.WOWHEAD,
+        [5363] = DropKeys.WOWHEAD,
+        [5364] = DropKeys.WOWHEAD,
+        [5366] = DropKeys.WOWHEAD,
+    },
     [10458] = { -- Prayer to Elune
         [5860] = 20, -- empyrical value
         [5861] = 20, -- empyrical value

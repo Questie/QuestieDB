@@ -1617,7 +1617,7 @@ function QuestieNPCFixes:Load()
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- base data adds a wrong innkeeper bit
         },
         [9136] = { -- Sha'ni Proudtusk
-            [npcKeys.spawns] = {[zoneIDs.BURNING_STEPPES] = {{79.95,45.4}}},
+            [npcKeys.spawns] = {[zoneIDs.BURNING_STEPPES] = {{80.01,45.38}}},
             [npcKeys.zoneID] = zoneIDs.BURNING_STEPPES,
         },
         [9166] = { -- Pterrordax

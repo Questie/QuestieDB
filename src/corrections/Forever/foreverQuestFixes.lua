@@ -126,6 +126,9 @@ function ForeverQuestFixes:Load()
         [356] = { -- Rear Guard Patrol
             [questKeys.nextQuestInChain] = 99156,
         },
+        [364] = { -- The Mindless Ones
+            [questKeys.nextQuestInChain] = 3901,
+        },
         [376] = { -- The Damned
             [questKeys.nextQuestInChain] = 0,
         },
@@ -1581,6 +1584,7 @@ function ForeverQuestFixes:Load()
         },
         [81917] = { -- Chains That Bind
             [questKeys.preQuestSingle] = {81900},
+            [questKeys.nextQuestInChain] = 81919,
         },
         [81919] = { -- Brought to Heel
             [questKeys.preQuestSingle] = {81917},
@@ -4204,7 +4208,13 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {92833},
         },
         [93862] = { -- Crate Return
-            --[questKeys.zoneOrSort] = zoneIDs.FELWOOD, -- TODO
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredLevel] = 1,
+            [questKeys.startedBy] = {{256386,256390}},
+            [questKeys.finishedBy] = {{256386,256390}},
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [93925] = { -- Beads for Brerufa
             [questKeys.requiredLevel] = 54,
@@ -9366,7 +9376,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.objectivesText] = {"Fulfill 3 Craftsman's Writs for customers across the world, then return to Dokimi at the Durotar Supply and Logistics trade hub near the Crossroads in the Barrens."},
             [questKeys.objectives] = {{{256386,nil,Questie.ICON_TYPE_TALK}}}, -- not placing 150 NPCs here.
-            [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
+            [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS, -- blizzard most likely forgot to place this one in The Barrens
             [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS, 4000}},
             [questKeys.preQuestSingle] = {100361},
         },
@@ -9731,6 +9741,7 @@ function ForeverQuestFixes:LoadDynamic()
         },
         [93862] = { -- Crate Return
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
+            [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,50}},
         },
         [94004] = { -- Craftsman's Writ: Elixir of Ogre's Strength
             [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,175}},
@@ -10532,6 +10543,7 @@ function ForeverQuestFixes:LoadDynamic()
         },
         [93862] = { -- Crate Return
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
+            [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,50}},
         },
         [94004] = { -- Craftsman's Writ: Elixir of Ogre's Strength
             [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,175}},
