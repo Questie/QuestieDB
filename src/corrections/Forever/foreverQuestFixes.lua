@@ -3977,6 +3977,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {93394},
             [questKeys.nextQuestInChain] = 93546,
             [questKeys.requiredSourceItems] = {258734},
+            [questKeys.extraObjectives] = {{{[zoneIDs.SHEN_DRALAS]={{41.4,78.62}}},Questie.ICON_TYPE_EVENT,l10n("With the Unfinished Master Sword in your inventory, jump down"), 0}},
         },
         [93459] = { -- More Al'Aketh Ears
             [questKeys.preQuestSingle] = {93165},

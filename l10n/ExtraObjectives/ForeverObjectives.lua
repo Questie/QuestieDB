@@ -134,6 +134,18 @@ local foreverObjectiveLocals = {
         ["zhCN"] = false,
         ["zhTW"] = false,
     },
+    ["With the Unfinished Master Sword in your inventory, jump down"] = {
+        ["enUS"] = true,
+        ["deDE"] = false,
+        ["esES"] = false,
+        ["esMX"] = false,
+        ["frFR"] = false,
+        ["koKR"] = false,
+        ["ptBR"] = false,
+        ["ruRU"] = false,
+        ["zhCN"] = false,
+        ["zhTW"] = false,
+    },
 }
 
 for k, v in pairs(foreverObjectiveLocals) do
