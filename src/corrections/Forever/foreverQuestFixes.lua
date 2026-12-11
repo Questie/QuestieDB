@@ -3894,7 +3894,7 @@ function ForeverQuestFixes:Load()
         [93196] = { -- Khan Jehn
             [questKeys.preQuestSingle] = {93188},
             [questKeys.requiredMinRep] = {factionIDs.MAGRAM_CLAN_CENTAUR, 3000},
-            [questKeys.objectives] = {{{254357,nil,Questie.ICON_TYPE_INTERACT}}},
+            [questKeys.objectives] = {{{254357,nil,Questie.ICON_TYPE_INTERACT}},nil,nil,{93,9000}},
         },
         [93197] = { -- Mending Communications
             [questKeys.requiredLevel] = 56,
