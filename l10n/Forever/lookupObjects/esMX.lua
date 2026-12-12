@@ -1183,6 +1183,7 @@ l10n.objectLookup["esMX"] = loadstring([[return {
 [19033] = "Los Baldíos",
 [19283] = "Compendio de los Caídos",
 [19284] = "Mitología de los titanes",
+[19464] = "Estanque de la Cima Calígine",
 [19534] = "Carta de recomendación de Anton",
 [19538] = "Brizna pequeña",
 [19539] = "Medium Wisp",
