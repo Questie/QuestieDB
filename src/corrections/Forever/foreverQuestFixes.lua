@@ -725,6 +725,14 @@ function ForeverQuestFixes:Load()
         [6621] = { -- King of the Foulweald
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_SLAY, l10n("Kill Chief Murgut"), 0, {{"monster", 12918}}}},
         },
+        [6622] = { -- Triage
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {nil,nil,nil,nil,{{{12923,12924,12925},12923,nil,Questie.ICON_TYPE_INTERACT}}},
+        },
+        [6624] = { -- Triage
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {nil,nil,nil,nil,{{{12936,12937,12938},12936,nil,Questie.ICON_TYPE_INTERACT}}},
+        },
         [6627] = { -- Test of Lore
             [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{4489,nil,Questie.ICON_TYPE_TALK}}},
@@ -5674,9 +5682,11 @@ function ForeverQuestFixes:Load()
         },
         [95213] = { -- Stolen Blasting Powder
             [questKeys.nextQuestInChain] = 95214,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [95214] = { -- Stolen Blasting Powder
             [questKeys.preQuestSingle] = {95213},
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [95216] = { -- The New Plague
             [questKeys.requiredLevel] = 15,
