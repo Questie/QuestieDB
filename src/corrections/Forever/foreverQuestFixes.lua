@@ -3375,9 +3375,11 @@ function ForeverQuestFixes:Load()
         [92462] = { -- Infestation Investigation
             [questKeys.preQuestSingle] = {92460},
             [questKeys.nextQuestInChain] = 92463,
+            [questKeys.requiredLevel] = 1,
         },
         [92463] = { -- The Cirrusfly Queen
             [questKeys.preQuestSingle] = {92462},
+            -- [questKeys.requiredLevel] = 1, -- this should also be level 1
         },
         [92464] = { -- Elemental Unrest
             [questKeys.availableUntilCompleted] = 92465,
@@ -6438,6 +6440,16 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {96063},
             [questKeys.objectives] = {{{263369}}},
         },
+        [96075] = { -- In Demand - Blackrock Legal Records
+            [questKeys.exclusiveTo] = {96076,96088},
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.questFlags] = questFlags.WEEKLY,
+        },
+        [96076] = { -- In Demand - Ancient Elven Curiosities
+            [questKeys.exclusiveTo] = {96075,96088},
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.questFlags] = questFlags.WEEKLY,
+        },
         [96077] = { -- Belle's Ring
             [questKeys.preQuestSingle] = {94832},
         },
@@ -6469,6 +6481,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.STRANGLETHORN_VALE,
+            [questKeys.exclusiveTo] = {96075,96076},
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.questFlags] = questFlags.WEEKLY,
         },
         [96101] = { -- The Great Outdoors
             [questKeys.breadcrumbs] = {96638},
