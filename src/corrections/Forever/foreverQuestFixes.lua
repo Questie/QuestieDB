@@ -7009,12 +7009,15 @@ function ForeverQuestFixes:Load()
         },
         [96916] = { -- Field of Honor: Week 5
             [questKeys.requiredLevel] = 60,
+            [questKeys.questLevel] = 60,
             [questKeys.zoneOrSort] = zoneIDs.ARATHI_BASIN,
             [questKeys.preQuestSingle] = {96915},
             [questKeys.nextQuestInChain] = 96917,
         },
         [96917] = { -- Field of Honor: Week 6
+            [questKeys.name] = "Field of Honor: Week 6",
             [questKeys.requiredLevel] = 60,
+            [questKeys.questLevel] = 60,
             [questKeys.requiredClasses] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
             [questKeys.preQuestSingle] = {96916},
