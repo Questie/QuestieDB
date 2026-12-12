@@ -804,6 +804,9 @@ function ForeverQuestFixes:Load()
         [7670] = { -- Lord Grayson Shadowbreaker
             [questKeys.exclusiveTo] = {7638,97174},
         },
+        [7741] = { -- Praise from the Emerald Circle <NYI> <TXT>
+            [questKeys.requiredRaces] = raceIDs.NONE, -- Remove once blacklisting was moved
+        },
         [7790] = { -- River Ends
             [questKeys.name] = "River Ends",
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -5324,6 +5327,7 @@ function ForeverQuestFixes:Load()
         },
         [94888] = { -- No Soldier Left Behind
             [questKeys.preQuestSingle] = {94886},
+            [questKeys.requiredSourceItems] = {265821},
         },
         [94889] = { -- Carving a Path
             [questKeys.preQuestSingle] = {94886},
