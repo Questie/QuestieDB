@@ -4183,14 +4183,16 @@ function QuestieQuestFixes:Load()
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_SLAY, l10n("Kill Chief Murgut"), 0, {{"monster", 12918}}}},
         },
         [6622] = { -- Triage
-            [questKeys.triggerEnd] = {"15 Patients Saved!", {[zoneIDs.DUSTWALLOW_MARSH] = {{67.79, 49.06}}}},
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {nil,nil,nil,nil,{{{12923,12924,12925},12923,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.breadcrumbs] = {6623},
         },
         [6623] = { -- Horde Trauma
             [questKeys.breadcrumbForQuestId] = 6622,
         },
         [6624] = { -- Triage
-            [questKeys.triggerEnd] = {"15 Patients Saved!", {[zoneIDs.DUSTWALLOW_MARSH] = {{67.79, 49.06}}}},
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {nil,nil,nil,nil,{{{12936,12937,12938},12936,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.breadcrumbs] = {6625}, -- #1723
         },
         [6625] = { -- Alliance Trauma
