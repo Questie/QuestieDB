@@ -862,6 +862,10 @@ function TitanReforgedQuestFixes.LoadQuestOverrides()
             [questKeys.questLevel] = 80,
             [questKeys.requiredLevel] = 80,
         },
+        [11003] = { -- The Fall of Magtheridon
+            [questKeys.questLevel] = 80,
+            [questKeys.requiredLevel] = 80,
+        },
         [11007] = { -- Kael'thas and the Verdant Sphere
             [questKeys.questLevel] = 80,
             [questKeys.requiredLevel] = 80,
