@@ -49,7 +49,7 @@ local function witness(db)
   assert(crownRep and #crownRep == 2 and crownRep[1][1] == 93 and crownRep[1][2] == 1000
     and crownRep[2][1] == 92 and crownRep[2][2] == -5000, "both reported rewards survive")
   local pvpRep = db.Quest.reputationReward(8368)
-  assert(pvpRep and #pvpRep == 1 and pvpRep[1][1] == 889 and pvpRep[1][2] == 100,
+  assert(pvpRep and #pvpRep == 1 and pvpRep[1][1] == 889 and pvpRep[1][2] == 150,
     "changed reward replaces the old amount without leaving a duplicate")
   local tribalRep = db.Quest.reputationReward(6562)
   assert(tribalRep and #tribalRep == 2 and tribalRep[1][1] == 530 and tribalRep[1][2] == 25

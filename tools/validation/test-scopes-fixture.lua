@@ -23,7 +23,7 @@ fixture.write(path, {
       [quest.reputationReward] = {{47, 100}, {54, 25}, {69, 25}, {72, 25}, {469, 25}},
     },
     [8368] = {
-      [quest.reputationReward] = {{889, 100}},
+      [quest.reputationReward] = {{889, 150}},
     },
     [6562] = {
       [quest.reputationReward] = {{530, 25}, {2787, 100}},
