@@ -3907,6 +3907,9 @@ function QuestieQuestFixes:Load()
                 {nil, Questie.ICON_TYPE_SLAY, l10n("Defeat Lunaclaw"), 0, {{"monster", 12138}}},
             },
         },
+        [6022] = { -- To Kill With Purpose
+            [questKeys.disabledByQuest] = 5961,
+        },
         [6027] = { -- Book of the Ancients
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Summon Lord Kragaru"), 0, {{"object", 177673}}}},
         },
@@ -3915,6 +3918,9 @@ function QuestieQuestFixes:Load()
         },
         [6041] = { -- When Smokey Sings, I Get Violent
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Plant the bomb!"), 0, {{"object", 177668}}}},
+        },
+        [6042] = { -- Un-Life's Little Annoyances
+            [questKeys.disabledByQuest] = 5961,
         },
         [6061] = { -- Taming the Beast
             [questKeys.objectives] = {{{2956, nil, Questie.ICON_TYPE_INTERACT}}},
@@ -4043,6 +4049,9 @@ function QuestieQuestFixes:Load()
         },
         [6132] = { -- Get Me Out of Here!
             [questKeys.triggerEnd] = {"Melizza Brimbuzzle escorted to safety", {[zoneIDs.DESOLACE] = {{40.15, 61.58}}}},
+        },
+        [6133] = { -- The Ranger Lord's Behest
+            [questKeys.disabledByQuest] = 5961,
         },
         [6134] = { -- Ghost-o-plasm Round Up
             [questKeys.extraObjectives] = {{{[zoneIDs.DESOLACE] = {{63.71, 91.9}}}, Questie.ICON_TYPE_EVENT, l10n("Place the Crate of Ghost Magnets"),}},
@@ -4678,14 +4687,14 @@ function QuestieQuestFixes:Load()
             [questKeys.finishedBy] = {{14733}},
         },
         [7905] = { -- The Darkmoon Faire
-            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [7921] = { -- Talismans of Merit (#1435)
             [questKeys.startedBy] = {{14733}},
             [questKeys.finishedBy] = {{14733}},
         },
         [7926] = { -- The Darkmoon Faire
-            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [7937] = { -- Your Fortune Awaits You...
             [questKeys.specialFlags] = specialFlags.REPEATABLE,

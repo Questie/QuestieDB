@@ -14,6 +14,7 @@ function ForeverItemFixes:Load()
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
             [itemKeys.vendors_add] = {255704},
+            [itemKeys.vendors_remove] = {14624},
         },
         [414] = { -- Dalaran Sharp
             [itemKeys.npcDrops] = {},
@@ -41,11 +42,13 @@ function ForeverItemFixes:Load()
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
             [itemKeys.vendors_add] = {255704},
+            [itemKeys.vendors_remove] = {14624},
         },
         [1205] = { -- Melon Juice
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
             [itemKeys.vendors_add] = {255704},
+            [itemKeys.vendors_remove] = {14624},
         },
         [1645] = { -- Moonberry Juice
             [itemKeys.npcDrops] = {},
@@ -62,6 +65,7 @@ function ForeverItemFixes:Load()
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
             [itemKeys.vendors_add] = {255704},
+            [itemKeys.vendors_remove] = {14624},
         },
         [2070] = { -- Darnassian Bleu
             [itemKeys.npcDrops] = {},
