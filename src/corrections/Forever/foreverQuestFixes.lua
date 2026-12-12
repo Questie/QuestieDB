@@ -661,11 +661,20 @@ function ForeverQuestFixes:Load()
         [5640] = { -- Desperate Prayer
             [questKeys.requiredRaces] = raceIDs.DWARF,
         },
+        [5641] = { -- Chastise
+            [questKeys.name] = "Chastise",
+        },
         [5644] = { -- Dark Sacrifice
             [questKeys.name] = "Dark Sacrifice",
         },
+        [5645] = { -- Chastise
+            [questKeys.name] = "Chastise",
+        },
         [5646] = { -- Dark Sacrifice
             [questKeys.name] = "Dark Sacrifice",
+        },
+        [5647] = { -- Chastise
+            [questKeys.name] = "Chastise",
         },
         [5679] = { -- Dark Sacrifice
             [questKeys.name] = "Dark Sacrifice",
@@ -676,17 +685,26 @@ function ForeverQuestFixes:Load()
         [5725] = { -- The Power to Destroy...
             [questKeys.startedBy_remove] = {nil,{658924}},
         },
+        [6022] = { -- To Kill With Purpose
+            [questKeys.disabledByQuest] = 5961,
+        },
         [6031] = { -- Runecloth
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD_AZSHARA,
         },
         [6032] = { -- Sacred Cloth
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD_AZSHARA,
         },
+        [6042] = { -- Un-Life's Little Annoyances
+            [questKeys.disabledByQuest] = 5961,
+        },
         [6063] = { -- Taming the Beast
             [questKeys.exclusiveTo] = {94013},
         },
         [6126] = { -- Lessons Anew
             [questKeys.startedBy_add] = {{262560}},
+        },
+        [6133] = { -- The Ranger Lord's Behest
+            [questKeys.disabledByQuest] = 5961,
         },
         [6403] = { -- The Great Masquerade
             [questKeys.exclusiveTo] = {99435},
@@ -811,6 +829,12 @@ function ForeverQuestFixes:Load()
         },
         [7840] = { -- Lard Lost His Lunch
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the basket"), 0, {{"object", 179910},}}},
+        },
+        [7905] = { -- The Darkmoon Faire
+            [questKeys.requiredRaces] = raceIDs.NONE,
+        },
+        [7926] = { -- The Darkmoon Faire
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [8105] = { -- The Battle for Arathi Basin!
             [questKeys.exclusiveTo] = {8120,8166,8167,8168,8169,8170,8171},
@@ -5183,27 +5207,34 @@ function ForeverQuestFixes:Load()
         },
         [94773] = { -- Divine Grace
             [questKeys.exclusiveTo] = {94774,94775,94776,94777,94778,94779},
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
         [94774] = { -- Divine Grace
             [questKeys.exclusiveTo] = {94773,94775,94776,94777,94778,94779},
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
         [94775] = { -- Divine Grace
             [questKeys.exclusiveTo] = {94773,94774,94776,94777,94778,94779},
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
         [94776] = { -- Divine Grace
             [questKeys.exclusiveTo] = {94773,94774,94775,94777,94778,94779},
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
         [94777] = { -- Divine Grace
             [questKeys.exclusiveTo] = {94773,94774,94775,94776,94778,94779},
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
         [94778] = { -- Divine Grace
             [questKeys.startedBy] = {{11406}},
             [questKeys.finishedBy] = {{376}},
             [questKeys.exclusiveTo] = {94773,94774,94775,94776,94777,94779},
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
         [94779] = { -- Divine Grace
             -- [questKeys.startedBy] = {{11406}}, -- TODO who the F starts this
             [questKeys.exclusiveTo] = {94773,94774,94775,94776,94777,94778},
+            [questKeys.requiredRaces] = raceIDs.HUMAN,
         },
         [94782] = { -- The Western Post
             [questKeys.preQuestSingle] = {95316},
@@ -5221,37 +5252,47 @@ function ForeverQuestFixes:Load()
         },
         [94817] = { -- Confounding Flash
             [questKeys.exclusiveTo] = {94821,94822,94823,94824,94825,94826},
+            [questKeys.requiredRaces] = raceIDs.GNOME,
         },
         [94818] = { -- Contingency Plan
             [questKeys.exclusiveTo] = {94819,94820},
+            [questKeys.requiredRaces] = raceIDs.GNOME,
         },
         [94819] = { -- Contingency Plan
             [questKeys.exclusiveTo] = {94818,94820},
+            [questKeys.requiredRaces] = raceIDs.GNOME,
         },
         [94820] = { -- Contingency Plan
             [questKeys.exclusiveTo] = {94818,94819},
+            [questKeys.requiredRaces] = raceIDs.GNOME,
         },
         [94821] = { -- Confounding Flash
             [questKeys.exclusiveTo] = {94817,94822,94823,94824,94825,94826},
+            [questKeys.requiredRaces] = raceIDs.GNOME,
         },
         [94822] = { -- Confounding Flash
             [questKeys.exclusiveTo] = {94817,94821,94823,94824,94825,94826},
+            [questKeys.requiredRaces] = raceIDs.GNOME,
         },
         [94823] = { -- Confounding Flash
             [questKeys.exclusiveTo] = {94817,94821,94822,94824,94825,94826},
+            [questKeys.requiredRaces] = raceIDs.GNOME,
         },
         [94824] = { -- Confounding Flash
             [questKeys.exclusiveTo] = {94817,94821,94822,94823,94825,94826},
+            [questKeys.requiredRaces] = raceIDs.GNOME,
         },
         [94825] = { -- Confounding Flash
             -- [questKeys.startedBy] = {{11406}}, -- TODO who the F starts this
             -- [questKeys.finishedBy] = {{11406}}, -- TODO who the F ends this
             [questKeys.exclusiveTo] = {94817,94821,94822,94823,94824,94826},
+            [questKeys.requiredRaces] = raceIDs.GNOME,
         },
         [94826] = { -- Confounding Flash
             -- [questKeys.startedBy] = {{11406}}, -- TODO who the F starts this
             -- [questKeys.finishedBy] = {{11406}}, -- TODO who the F ends this
             [questKeys.exclusiveTo] = {94817,94821,94822,94823,94824,94825},
+            [questKeys.requiredRaces] = raceIDs.GNOME,
         },
         [94829] = { -- What We Lost
             [questKeys.objectives] = {nil,{{621813}}},
@@ -6967,11 +7008,13 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 60,
             [questKeys.zoneOrSort] = zoneIDs.ARATHI_BASIN,
             [questKeys.preQuestSingle] = {96915},
+            [questKeys.nextQuestInChain] = 96917,
         },
         [96917] = { -- Field of Honor: Week 6
             [questKeys.requiredLevel] = 60,
             [questKeys.requiredClasses] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
+            [questKeys.preQuestSingle] = {96916},
         },
         [96930] = { -- The Capricious Corvid
             [questKeys.requiredLevel] = 54,
@@ -7522,6 +7565,9 @@ function ForeverQuestFixes:Load()
         },
         [97539] = { -- Silky Sutures
             [questKeys.nextQuestInChain] = 92519, -- TODO probably also needs First Aid
+        },
+        [97540] = { -- Oasis
+            [questKeys.availableStartingWith] = 1560,
         },
         [97583] = { -- WRIGGLE.
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
