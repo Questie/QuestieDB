@@ -4864,4 +4864,8 @@ l10n.questLookup["frFR"] = loadstring([[return {
 [99411] = {"Kyle a disparu !", {"Ahab Sabot-de-Blé, à Sabot-de-Sang en Mulgore, veut que vous nourrissiez son précieux chiot, Kyle le Frénétique.","","Donnez de la Viande de trotteur tendre à Kyle puis retournez voir Ahab Sabot-de-Blé."}},
 [99435] = {"La grande mascarade", {"Suivez Reginald Windsor dans Hurlevent. Protégez-le de tout danger !","","Parlez à l’écuyer Rowe si vous avez de nouveau besoin de contacter Reginald Windsor."}},
 [99670] = {"Retournez voir Jereman", {"Retournez voir Jereman au Berceau de la tranquillité."}},
+[100360] = {"On vous engage !", {"Effectuez 3 livraisons de caisses pleines à Marcy Fournier aux Trois chemins, dans les Carmines."}},
+[100361] = {"On vous engage !", {"Effectuez 3 livraisons de caisses pleines à Dokimi au poste des Transports logistiques Durotar, près de la Croisée, dans les Tarides."}},
+[100362] = {"Livraisons spéciales", {"Traitez 3 commissions d’artisan à travers le monde, puis retournez voir Marcy Fournier aux Trois chemins, dans les Carmines."}},
+[100363] = {"Livraisons spéciales", {"Traitez 3 commissions d’artisan à travers le monde, puis retournez voir Dokimi au poste des Transports logistiques Durotar, près de la Croisée, dans les Tarides."}},
 }]])
