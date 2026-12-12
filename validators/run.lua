@@ -296,6 +296,7 @@ local CHECKS = {
   { name = "objectQuestEnds", run = function(db) return Validators.checkObjectQuestEnds(db.object, db.objectKeys, db.quest, db.questKeys) end },
   { name = "requiredRaces", run = function(db) return Validators.checkRequiredRaces(db.quest, db.questKeys, db.raceKeys) end },
   { name = "requiredSourceItems", run = function(db) return Validators.checkRequiredSourceItems(db.quest, db.questKeys) end },
+  { name = "frequencyQuestsRepeatable", run = function(db) return Validators.checkFrequencyQuestsRepeatable(db.quest, db.questKeys) end },
   { name = "preQuestExclusiveness", run = function(db) return Validators.checkPreQuestExclusiveness(db.quest, db.questKeys) end },
   { name = "parentChildQuestRelations", run = function(db) return Validators.checkParentChildQuestRelations(db.quest, db.questKeys) end },
   { name = "questStarters", run = function(db) return Validators.checkQuestStarters(db.quest, db.questKeys, db.npc, db.npcKeys, db.object, db.item) end },
