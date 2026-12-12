@@ -2117,9 +2117,13 @@ function CataNpcFixes.Load()
         },
         [14842] = { -- Melnan Darkstone
             [npcKeys.questStarts] = {},
+            [npcKeys.spawns] = {},
+            [npcKeys.waypoints] = {},
         },
         [14843] = { -- Kruban Darkblade
             [npcKeys.questStarts] = {},
+            [npcKeys.spawns] = {},
+            [npcKeys.waypoints] = {},
         },
         [14844] = { -- Sylannia
             [npcKeys.spawns] = {[zoneIDs.DARKMOON_FAIRE_ISLAND] = {{50.54,69.56},{-1,-1}}},
