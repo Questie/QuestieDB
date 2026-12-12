@@ -545,6 +545,9 @@ function ForeverQuestFixes:Load()
         [4001] = { -- What Is Going On?
             [questKeys.preQuestSingle] = {3982},
         },
+        [4182] = { -- Dragonkin Menace
+            [questKeys.objectives] = {{{7047},{7040},{7041},{7044}}},
+        },
         [4485] = { -- The Tome of Nobility
             [questKeys.nextQuestInChain] = 1661,
             [questKeys.breadcrumbForQuestId] = 1661,
