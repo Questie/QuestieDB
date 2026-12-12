@@ -427,6 +427,9 @@ function ForeverItemFixes:Load()
         [257945] = { -- Pilfered Windstone
             [itemKeys.npcDrops] = {251918,255534},
         },
+        [258323] = { -- Missing Mail
+            [itemKeys.npcDrops] = {7458},
+        },
         [259461] = { -- Partially Digested Collar
             [itemKeys.startQuest] = 93568,
         },
