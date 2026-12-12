@@ -287,6 +287,9 @@ function QuestieQuestFixes:Load()
         [374] = { -- Proof of Demise
             [questKeys.preQuestSingle] = {427}, -- proof of demise requires at war with the scarlet crusade
         },
+        [379] = { -- Tanaris Field Sampling
+            [questKeys.nextQuestInChain] = 654,
+        },
         [384] = { -- Beer Basted Boar Ribs
             [questKeys.zoneOrSort] = sortKeys.COOKING,
         },
@@ -711,7 +714,8 @@ function QuestieQuestFixes:Load()
         },
         [841] = { -- Another Power Source?
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
-            [questKeys.exclusiveTo] = {654},
+            [questKeys.exclusiveTo] = {},
+            [questKeys.availableUntilCompleted] = 654,
         },
         [844] = { -- Plainstrider Menace
             [questKeys.breadcrumbs] = {860},
@@ -1501,7 +1505,7 @@ function QuestieQuestFixes:Load()
             [questKeys.childQuests] = {}, -- #6723
         },
         [1521] = { -- Call of Earth
-            [questKeys.childQuests] = {1462}, -- #6723
+            [questKeys.childQuests] = {},
             [questKeys.requiredSourceItems] = {6635},
         },
         [1522] = { -- Call of Fire
