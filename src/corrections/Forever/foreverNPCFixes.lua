@@ -971,6 +971,9 @@ function ForeverNpcFixes:Load()
         [253096] = { -- Halea
             [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{35.46,92.23}}},
         },
+        [253136] = { -- Orgrul
+            [npcKeys.friendlyToFaction] = "AH",
+        },
         [253195] = { -- Al'Aketh Preacher
             [npcKeys.friendlyToFaction] = {}, -- Clear incorrect trace data. These are hostile
         },
