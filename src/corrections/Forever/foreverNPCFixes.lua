@@ -547,8 +547,8 @@ function ForeverNpcFixes:Load()
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- traces record no flags
         },
         [228956] = { -- Sebastian Jurgens
-            [npcKeys.spawns] = {[zoneIDs.TANARIS] = {{59.2,99.6}}},
-            [npcKeys.zoneID] = zoneIDs.TANARIS,
+            [npcKeys.spawns] = {[zoneIDs.AZEROTH] = {{29.833,88.417}}},
+            [npcKeys.zoneID] = zoneIDs.AZEROTH,
         },
         [230317] = { -- Mokvar
             [npcKeys.questStarts] = {

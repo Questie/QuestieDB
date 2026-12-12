@@ -133,7 +133,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 0,
         },
         [379] = { -- Slake That Thirst
-            [questKeys.nextQuestInChain] = 0,
+            [questKeys.nextQuestInChain] = 654,
         },
         [398] = { -- WANTED: Maggot Eye
             [questKeys.name] = "WANTED: Maggot Eye",
@@ -260,6 +260,10 @@ function ForeverQuestFixes:Load()
         },
         [826] = { -- Zalazane
             [questKeys.disabledByQuest] = 805,
+        },
+        [841] = { -- Another Power Source?
+            [questKeys.exclusiveTo] = {},
+            [questKeys.availableUntilCompleted] = 654,
         },
         [932] = { -- Twisted Hatred
             [questKeys.nextQuestInChain] = 98403,
@@ -427,6 +431,7 @@ function ForeverQuestFixes:Load()
         [1521] = { -- Call of Earth
             [questKeys.preQuestSingle] = {1517,1520,92467,94374},
             [questKeys.exclusiveTo] = {1518,92468,94375},
+            [questKeys.childQuests] = {},
         },
         [1524] = { -- Call of Fire
             [questKeys.exclusiveTo] = {97243},
@@ -822,6 +827,7 @@ function ForeverQuestFixes:Load()
         [8152] = { -- Rapid Escape
             [questKeys.name] = "Rapid Escape",
             [questKeys.requiredLevel] = 53,
+            [questKeys.questLevel] = 57,
             [questKeys.preQuestSingle] = {7790},
             [questKeys.nextQuestInChain] = 97986,
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -6925,14 +6931,17 @@ function ForeverQuestFixes:Load()
         [96912] = { -- Field of Honor: Week 1
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.GADGETZAN,
+            [questKeys.nextQuestInChain] = 96913,
         },
         [96913] = { -- Field of Honor: Week 2
             [questKeys.requiredLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.WARSONG_GULCH,
+            [questKeys.nextQuestInChain] = 96914,
         },
         [96914] = { -- Field of Honor: Week 3
             [questKeys.zoneOrSort] = zoneIDs.WARSONG_GULCH,
+            [questKeys.nextQuestInChain] = 96915,
         },
         [96915] = { -- Field of Honor: Week 4
             [questKeys.name] = "Field of Honor: Week 4",
@@ -6943,6 +6952,7 @@ function ForeverQuestFixes:Load()
             [questKeys.finishedBy] = {{267525}},
             [questKeys.objectivesText] = {"Complete 3 Arathi Basin battles."},
             [questKeys.zoneOrSort] = zoneIDs.ARATHI_BASIN,
+            [questKeys.nextQuestInChain] = 96916,
         },
         [96916] = { -- Field of Honor: Week 5
             [questKeys.requiredLevel] = 60,

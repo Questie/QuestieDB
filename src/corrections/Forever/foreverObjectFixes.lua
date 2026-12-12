@@ -361,6 +361,9 @@ function ForeverObjectFixes:Load()
             [objectKeys.questStarts] = {93162},
             [objectKeys.questEnds] = {93162},
         },
+        [456682] = { -- Half-Buried Mech
+            [objectKeys.spawns] = {[zoneIDs.TANARIS] = {{59.27,91.55}}},
+        },
         [456685] = { -- Access Hatch
             [objectKeys.questStarts] = {},
         },

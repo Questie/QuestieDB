@@ -2242,7 +2242,7 @@ function SeasonOfDiscovery:LoadBaseObjects()
             [objectKeys.name] = "Half-Buried Mech",
             [objectKeys.zoneID] = 440,
             [objectKeys.spawns] = {
-                [440] = {{59.2,91.5},{59.3,91.4}},
+                [440] = {{59.27,91.55}},
             },
             [objectKeys.questStarts] = {84135},
             [objectKeys.questEnds] = nil,
