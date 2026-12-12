@@ -950,10 +950,12 @@ function QuestieNPCFixes:Load()
             [npcKeys.questStarts] = {1718,1818,1823},
         },
         [4606] = { -- Aelthalyste
+            [npcKeys.spawns] = {[zoneIDs.UNDERCITY] = {{49,18.31}}},
             [npcKeys.questStarts] = {5643,5657,5658,5679},
         },
         [4607] = { -- Father Lankester
             [npcKeys.questStarts] = {},
+            [npcKeys.spawns] = {[zoneIDs.UNDERCITY] = {{49.37,15.88}}},
         },
         [4608] = { -- Father Lazarus
             [npcKeys.questStarts] = {},
