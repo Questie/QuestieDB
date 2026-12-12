@@ -1306,6 +1306,7 @@ l10n.objectLookup["frFR"] = loadstring([[return {
 [19260] = "Puits de lune",
 [19283] = "Compendium des Déchus",
 [19284] = "Mythologie des titans",
+[19464] = "Étang du Pic de Brume-funeste",
 [19534] = "Lettre de recommandation d'Anton",
 [19535] = "Fleur de serpent",
 [19538] = "Petit Feu follet",
