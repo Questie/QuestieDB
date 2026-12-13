@@ -4459,16 +4459,18 @@ function QuestieQuestFixes:Load()
         [7483] = { -- Libram of Rapidity
             [questKeys.requiredLevel] = 54,
             [questKeys.preQuestSingle] = {7481, 7482},
-            [questKeys.reputationReward] = {{factionIDs.SHEN_DRALAR, 200}},
+            [questKeys.reputationReward] = {{factionIDs.SHEN_DRALAR,200}},
         },
         [7484] = { -- Libram of Focus
             [questKeys.requiredLevel] = 54,
             [questKeys.preQuestSingle] = {7481, 7482},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.reputationReward] = {{factionIDs.SHEN_DRALAR,200}},
         },
         [7485] = { -- Libram of Protection
             [questKeys.requiredLevel] = 54,
             [questKeys.preQuestSingle] = {7481, 7482},
+            [questKeys.reputationReward] = {{factionIDs.SHEN_DRALAR,200}},
         },
         [7488] = { -- Lethtendris's Web
             [questKeys.preQuestSingle] = {},
