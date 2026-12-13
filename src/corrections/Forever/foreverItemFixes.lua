@@ -400,6 +400,9 @@ function ForeverItemFixes:Load()
         [243203] = { -- Humongous Crystal
             [itemKeys.startQuest] = 90813,
         },
+        [246680] = { -- Mana-Siphoning Wand
+            [itemKeys.npcDrops] = {246920},
+        },
         [246888] = { -- Humongous Crystal
             [itemKeys.startQuest] = 91607,
         },
@@ -459,6 +462,21 @@ function ForeverItemFixes:Load()
         },
         [260883] = { -- Enchanted Gyrozephyr
             [itemKeys.objectDrops_remove] = {618329},
+        },
+        [264011] = { -- Craftsman's Writ: Elixir of Ogre's Strength
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264013] = { -- Craftsman's Writ: Lesser Mana Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264044] = { -- Craftsman's Writ: Dark Leather Shoulders
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
         },
         [268535] = { -- Bloodied Insignia
             [itemKeys.npcDrops_add] = {250618,250622,250623,250624,250626,250627,250630,250656,250689,255109,255964},

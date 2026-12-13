@@ -256,8 +256,8 @@ function ForeverNpcFixes:Load()
             [npcKeys.questEnds_add] = {93739},
         },
         [5497] = { -- Jennea Cannon
-            [npcKeys.questStarts_add] = {84395,84396,84397,84398,84399,84400,84401,84402},
-            [npcKeys.questEnds_add] = {84395,84396,84397,84398,84399,84400,84401,84402},
+            [npcKeys.questStarts_add] = {84394,84395,84396,84397,84398,84399,84400,84401,84402},
+            [npcKeys.questEnds_add] = {84394,84395,84396,84397,84398,84399,84400,84401,84402},
         },
         [5600] = { -- Khan Dez'hepah
             [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{74.71,48.84},{73.34,41.63},{72.94,46.68}}},
@@ -292,7 +292,7 @@ function ForeverNpcFixes:Load()
         },
         [7825] = { -- Oran Snakewrithe
             [npcKeys.questStarts_add] = {84394,84395,84396,84397,84398,84399,84400,84401,84402},
-            [npcKeys.questEnds_add] = {84395,84396,84397,84398,84399,84400,84401,84402},
+            [npcKeys.questEnds_add] = {84394,84395,84396,84397,84398,84399,84400,84401,84402},
         },
         [7848] = { -- Lurking Feral Scar
             [npcKeys.spawns] = {},
@@ -354,6 +354,10 @@ function ForeverNpcFixes:Load()
             [npcKeys.name] = "Sulhasa",
             [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{47.93,77.62}}},
             [npcKeys.zoneID] = zoneIDs.THE_BARRENS,
+        },
+        [14368] = { -- Lorekeeper Lydros
+            [npcKeys.questEnds_add] = {98685},
+            [npcKeys.questStarts_add] = {98685},
         },
         [14624] = { -- Master Smith Burninate <The Thorium Brotherhood>
             [npcKeys.npcFlags] = npcFlags.REPAIR + npcFlags.VENDOR, -- base data adds a wrong auctioneer bit
