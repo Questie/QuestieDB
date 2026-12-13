@@ -798,12 +798,15 @@ function ForeverQuestFixes:Load()
         },
         [7483] = { -- Libram of Rapidity
             [questKeys.requiredLevel] = 54,
+            [questKeys.reputationReward] = {{factionIDs.SHEN_DRALAR,200}},
         },
         [7484] = { -- Libram of Focus
             [questKeys.requiredLevel] = 54,
+            [questKeys.reputationReward] = {{factionIDs.SHEN_DRALAR,200}},
         },
         [7485] = { -- Libram of Protection
             [questKeys.requiredLevel] = 54,
+            [questKeys.reputationReward] = {{factionIDs.SHEN_DRALAR,200}},
         },
         [7581] = { -- The Prison's Bindings
             [questKeys.nextQuestInChain] = 0,
