@@ -5902,5 +5902,6 @@ l10n.objectLookup["esMX"] = loadstring([[return {
 [400010] = "Poza de la Luna",
 [460001] = "Convergencia elemental",
 [460002] = "Línea ley",
+[403105] = "Bellota Viento Furioso",
 [665373] = "Quemador de incienso",
 }]])
