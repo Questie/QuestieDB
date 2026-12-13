@@ -824,6 +824,9 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.WESTFALL] = {{43.37,67.83}}}, -- wowhead, adjust
             [objectKeys.zoneID] = zoneIDs.WESTFALL,
         },
+        [665289] = { -- Discarded Fishing Toolbox
+            [objectKeys.spawns] = {[zoneIDs.LOCH_MODAN] = {{45.68,43.29},{48.1,39.4},{48.9,54.1},{50.5,53.5}}},
+        },
         [694895] = { -- Glowing Crystal Fragment
             [objectKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{9.74,69.43}}},
         },
