@@ -585,6 +585,10 @@ function ForeverQuestFixes:Load()
         [4921] = { -- Lost in Battle
             [questKeys.nextQuestInChain] = 95774,
         },
+        [4941] = { -- Eitrigg's Wisdom
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{3144,nil,Questie.ICON_TYPE_TALK}}},
+        },
         [5141] = { -- Dragonscale Leatherworking
             [questKeys.reputationReward] = {},
         },
@@ -792,6 +796,15 @@ function ForeverQuestFixes:Load()
         [7383] = { -- Crown of the Earth
             [questKeys.exclusiveTo] = {934},
         },
+        [7483] = { -- Libram of Rapidity
+            [questKeys.requiredLevel] = 54,
+        },
+        [7484] = { -- Libram of Focus
+            [questKeys.requiredLevel] = 54,
+        },
+        [7485] = { -- Libram of Protection
+            [questKeys.requiredLevel] = 54,
+        },
         [7581] = { -- The Prison's Bindings
             [questKeys.nextQuestInChain] = 0,
         },
@@ -894,6 +907,9 @@ function ForeverQuestFixes:Load()
         },
         [8171] = { -- The Battle for Arathi Basin!
             [questKeys.exclusiveTo] = {8105,8120,8166,8167,8168,8169,8170},
+        },
+        [8181] = { -- Confront Yeh'kinya
+            [questKeys.zoneOrSort] = 19,
         },
         [8234] = { -- Sealed Azure Bag
             [questKeys.preQuestSingle] = {},
@@ -8812,10 +8828,15 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {364},
         },
         [98685] = { -- Libram of Binding
+            [questKeys.startedBy] = {{14368}},
+            [questKeys.finishedBy] = {{14368}},
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.DIRE_MAUL,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.preQuestSingle] = {7481,7482},
+            [questKeys.reputationReward] = {{factionIDs.SHEN_DRALAR,200}},
         },
         [98731] = { -- Blessings of the Great Cat Spirit
             [questKeys.preQuestSingle] = {98396},

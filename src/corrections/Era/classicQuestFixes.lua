@@ -3184,7 +3184,7 @@ function QuestieQuestFixes:Load()
             [questKeys.objectives] = {{{10668, nil, Questie.ICON_TYPE_TALK}}},
         },
         [4941] = { -- Eitrigg's Wisdom
-            [questKeys.triggerEnd] = {"Council with Eitrigg.", {[zoneIDs.ORGRIMMAR] = {{34.14, 39.26}}}},
+            [questKeys.objectives] = {{{3144,nil,Questie.ICON_TYPE_TALK}}},
         },
         [4961] = { -- Cleansing of the Orb of Orahil
             [questKeys.preQuestSingle] = {},
@@ -4457,14 +4457,17 @@ function QuestieQuestFixes:Load()
             [questKeys.objectivesText] = {"Search Dire Maul for Telmius Dreamseeker. Report back to Scholar Runethorn at Feathermoon with whatever information that you may find."},
         },
         [7483] = { -- Libram of Rapidity
+            [questKeys.requiredLevel] = 54,
             [questKeys.preQuestSingle] = {7481, 7482},
             [questKeys.reputationReward] = {{factionIDs.SHEN_DRALAR, 200}},
         },
         [7484] = { -- Libram of Focus
+            [questKeys.requiredLevel] = 54,
             [questKeys.preQuestSingle] = {7481, 7482},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [7485] = { -- Libram of Protection
+            [questKeys.requiredLevel] = 54,
             [questKeys.preQuestSingle] = {7481, 7482},
         },
         [7488] = { -- Lethtendris's Web
@@ -4952,7 +4955,6 @@ function QuestieQuestFixes:Load()
             [questKeys.requiredMaxLevel] = 29,
         },
         [8181] = { -- Confront Yeh'kinya
-            [questKeys.zoneOrSort] = zoneIDs.ZUL_GURUB,
             [questKeys.nextQuestInChain] = 8182,
         },
         [8183] = { -- The Heart of Hakkar
