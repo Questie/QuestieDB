@@ -1547,6 +1547,7 @@ l10n.objectLookup["deDE"] = loadstring([[return {
 [375544] = "Holzstatuette",
 [400001] = "Nicht angezündete Fackel",
 [400010] = "Mondbrunnen",
+[403041] = "Sprengvorräte",
 [403105] = "Windzornzapfen",
 [460001] = "Elementarkonvergenz",
 [460002] = "Leylinie",
