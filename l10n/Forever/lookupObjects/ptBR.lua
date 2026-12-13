@@ -1494,4 +1494,5 @@ l10n.objectLookup["ptBR"] = loadstring([[return {
 [400010] = "Poço lunar",
 [460001] = "Convergência Elemental",
 [460002] = "Meridiano",
+[403041] = "Suprimentos de Demolição",
 }]])
