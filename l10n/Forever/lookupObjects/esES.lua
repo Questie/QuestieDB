@@ -1523,4 +1523,5 @@ l10n.objectLookup["esES"] = loadstring([[return {
 [400010] = "Poza de la Luna",
 [460001] = "Convergencia elemental",
 [460002] = "Línea Ley",
+[665373] = "Quemador de incienso",
 }]])
