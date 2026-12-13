@@ -1521,7 +1521,7 @@ l10n.objectLookup["esES"] = loadstring([[return {
 [375544] = "Figurilla de madera",
 [400001] = "Antorcha apagada",
 [400010] = "Poza de la Luna",
+[403041] = "Suministros explosivos",
 [460001] = "Convergencia elemental",
 [460002] = "Línea Ley",
-[403041] = "Suministros explosivos",
 }]])
