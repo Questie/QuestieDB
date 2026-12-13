@@ -3639,6 +3639,7 @@ function ForeverQuestFixes:Load()
         [92745] = { -- The State of the Mines
             [questKeys.preQuestGroup] = {92742,92744},
             [questKeys.nextQuestInChain] = 92747,
+            [questKeys.objectives] = {{{1236},{1426}}},
         },
         [92747] = { -- Moonbrook Espionage
             [questKeys.preQuestSingle] = {92745},
