@@ -1303,6 +1303,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 1,
             [questKeys.questLevel] = 20,
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.objectivesText] = {"You will need to hand in 10 books to complete this quest, however you can hand 1 in at any time."},
         },
         [78261] = { -- The Horn of Xelthos
             [questKeys.requiredLevel] = 1,
@@ -1484,6 +1485,8 @@ function ForeverQuestFixes:Load()
         [79536] = { -- Greater Friend of the Library
             [questKeys.startedBy] = {{211022,211033}},
             [questKeys.preQuestSingle] = {78150},
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.objectivesText] = {"You will need to hand in 20 books to complete this quest, however you can hand 1 in at any time."},
         },
         [79624] = { -- Anyone Can Cook
             [questKeys.nextQuestInChain] = 79677,
@@ -2676,6 +2679,9 @@ function ForeverQuestFixes:Load()
         },
         [84394] = { -- Greater Friend of the Library
             [questKeys.startedBy] = {{5497,7825}},
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.objectivesText] = {"You will need to hand in 35 books to complete this quest, however you can hand 1 in at any time."},
+            [questKeys.preQuestSingle] = {82208},
         },
         [84395] = { -- Undead Potatoes
             [questKeys.name] = "Undead Potatoes",
@@ -9841,7 +9847,6 @@ function ForeverQuestFixes:LoadDynamic()
         [78150] = { -- Friend of the Library
             [questKeys.startedBy] = {{211022}},
             [questKeys.finishedBy] = {{211022}},
-            [questKeys.objectivesText] = {"You will need to hand in 10 books to complete this quest, however you can hand 1 in at any time."},
             [questKeys.zoneOrSort] = zoneIDs.UNDERCITY,
         },
         [79091] = { -- Archmage Antonidas: The Unabridged Autobiography
@@ -9895,7 +9900,6 @@ function ForeverQuestFixes:LoadDynamic()
         [79536] = { -- Greater Friend of the Library
             [questKeys.startedBy] = {{211022}},
             [questKeys.finishedBy] = {{211022}},
-            [questKeys.objectivesText] = {"You will need to hand in 20 books to complete this quest, however you can hand 1 in at any time."},
             [questKeys.zoneOrSort] = zoneIDs.UNDERCITY,
         },
         [79947] = { -- Geomancy: The Stone-Cold Truth
@@ -9991,6 +9995,11 @@ function ForeverQuestFixes:LoadDynamic()
         [82208] = { -- Greater Friend of the Library
             [questKeys.startedBy] = {{211022}},
             [questKeys.finishedBy] = {{211022}},
+            [questKeys.zoneOrSort] = zoneIDs.UNDERCITY,
+        },
+        [84394] = { -- Greater Friend of the Library
+            [questKeys.startedBy] = {{7825}},
+            [questKeys.finishedBy] = {{7825}},
             [questKeys.zoneOrSort] = zoneIDs.UNDERCITY,
         },
         [84395] = { -- Undead Potatoes
@@ -10654,7 +10663,6 @@ function ForeverQuestFixes:LoadDynamic()
         [78150] = { -- Friend of the Library
             [questKeys.startedBy] = {{211033}},
             [questKeys.finishedBy] = {{211033}},
-            [questKeys.objectivesText] = {"You will need to hand in 10 books to complete this quest, however you can hand 1 in at any time."},
             [questKeys.zoneOrSort] = zoneIDs.STORMWIND_CITY,
         },
         [79091] = { -- Archmage Antonidas: The Unabridged Autobiography
@@ -10708,7 +10716,6 @@ function ForeverQuestFixes:LoadDynamic()
         [79536] = { -- Greater Friend of the Library
             [questKeys.startedBy] = {{211033}},
             [questKeys.finishedBy] = {{211033}},
-            [questKeys.objectivesText] = {"You will need to hand in 20 books to complete this quest, however you can hand 1 in at any time."},
             [questKeys.zoneOrSort] = zoneIDs.STORMWIND_CITY,
         },
         [79947] = { -- Geomancy: The Stone-Cold Truth
@@ -10804,6 +10811,11 @@ function ForeverQuestFixes:LoadDynamic()
         [82208] = { -- Greater Friend of the Library
             [questKeys.startedBy] = {{211033}},
             [questKeys.finishedBy] = {{211033}},
+            [questKeys.zoneOrSort] = zoneIDs.STORMWIND_CITY,
+        },
+        [84394] = { -- Greater Friend of the Library
+            [questKeys.startedBy] = {{5497}},
+            [questKeys.finishedBy] = {{5497}},
             [questKeys.zoneOrSort] = zoneIDs.STORMWIND_CITY,
         },
         [84395] = { -- Undead Potatoes
