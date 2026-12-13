@@ -2671,6 +2671,9 @@ function ForeverQuestFixes:Load()
         [84332] = { -- A Thane's Gratitude
             [questKeys.requiredRaces] = raceIDs.NONE,
         },
+        [84394] = { -- Greater Friend of the Library
+            [questKeys.startedBy] = {{5497,7825}},
+        },
         [84395] = { -- Undead Potatoes
             [questKeys.name] = "Undead Potatoes",
             [questKeys.startedBy] = {{5497,7825},{463213}},
