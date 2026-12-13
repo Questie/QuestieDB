@@ -2182,6 +2182,9 @@ function QuestieQuestFixes:Load()
         [2746] = { -- Items of Some Consequence
             [questKeys.nextQuestInChain] = 434,
         },
+        [2750] = { -- A Bad Egg
+            [questKeys.questLevel] = 60,
+        },
         [2751] = { -- Barbaric Battlements
             [questKeys.nextQuestInChain] = 2752,
         },

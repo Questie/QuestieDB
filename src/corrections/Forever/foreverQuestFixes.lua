@@ -492,6 +492,9 @@ function ForeverQuestFixes:Load()
         [2519] = { -- The Temple of the Moon
             [questKeys.breadcrumbs] = {98391},
         },
+        [2750] = { -- A Bad Egg
+            [questKeys.questLevel] = 60,
+        },
         [2758] = { -- The Origins of Smithing
             [questKeys.exclusiveTo] = {80241},
         },
@@ -10368,6 +10371,9 @@ function ForeverQuestFixes:LoadDynamic()
         },
         [94360] = { -- Craftsman's Writ: Soul Pouch
             [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,300}},
+        },
+        [95144] = { -- Overseas Delivery
+            [questKeys.reputationReward] = {},
         },
         [96786] = { -- The Syndicate Sting
             [questKeys.childQuests] = {92867},
