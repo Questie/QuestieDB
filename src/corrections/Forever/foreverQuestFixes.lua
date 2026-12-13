@@ -4275,6 +4275,7 @@ function ForeverQuestFixes:Load()
         },
         [93925] = { -- Beads for Brerufa
             [questKeys.requiredLevel] = 54,
+            [questKeys.questLevel] = 57,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {93952},
             [questKeys.zoneOrSort] = zoneIDs.FELWOOD,
@@ -6776,6 +6777,7 @@ function ForeverQuestFixes:Load()
         [96246] = { -- Blackmaw Pouches
             [questKeys.preQuestSingle] = {97327},
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [96255] = { -- Amalgamated Marrow
             [questKeys.preQuestSingle] = {96435},
@@ -7631,6 +7633,7 @@ function ForeverQuestFixes:Load()
         },
         [97327] = { -- Blackmaw Pouches
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
+            [questKeys.nextQuestInChain] = 96246,
         },
         [97329] = { -- Where's the Key?
             [questKeys.nextQuestInChain] = 97331,
@@ -9618,6 +9621,8 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.ELWYNN_FOREST,
         },
         [99367] = { -- An Epic Ride
+            [questKeys.startedBy] = {{2357}},
+            [questKeys.finishedBy] = {{2357}},
             [questKeys.requiredLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.HUMAN,
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -10534,6 +10539,9 @@ function ForeverQuestFixes:LoadDynamic()
         },
         [97287] = { -- Shrewd Negotiations
             [questKeys.finishedBy] = {{269127}},
+        },
+        [97490] = { -- Halt the Hail
+            [questKeys.reputationReward] = {},
         },
     }
 

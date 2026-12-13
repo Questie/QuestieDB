@@ -90,6 +90,10 @@ function ForeverNpcFixes:Load()
         [2332] = { -- Valdred Moray
             [npcKeys.spawns] = {[zoneIDs.SILVERPINE_FOREST] = {{45.05,84.86}}},
         },
+        [2357] = { -- Merideth Carlson
+            [npcKeys.questEnds_add] = {99367},
+            [npcKeys.questStarts_add] = {99367},
+        },
         [2358] = { -- Dalaran Summoner
             [npcKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{22.8,57.2},{23.2,58.4},{23.2,58.5},{23.8,57.2},{23.8,59.6},{23.9,59.2},{24.0,53.9},{24.0,54.6},{24.4,56.0},{24.5,56.0},{24.7,61.3},{24.8,61.6},{24.9,54.8},{25.1,57.5},{25.2,57.4},{25.7,54.8},{26.0,59.2},{26.0,59.6},{26.2,61.0},{26.8,61.0}}},
         },
