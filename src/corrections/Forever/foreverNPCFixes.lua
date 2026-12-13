@@ -335,6 +335,12 @@ function ForeverNpcFixes:Load()
         [11406] = { -- High Priest Rohan
             [npcKeys.questStarts_add] = {94778},
         },
+        [11701] = { -- Mor'vek
+            [npcKeys.spawns] = {[zoneIDs.UN_GORO_CRATER] = {{71.57,73.87}}},
+            [npcKeys.zoneID] = zoneIDs.UN_GORO_CRATER,
+            [npcKeys.questEnds] = {94399,94400,94401},
+            [npcKeys.questStarts] = {94399,94400,94401},
+        },
         [13155] = { -- Deathstalker Agent
             [npcKeys.spawns] = {[zoneIDs.WETLANDS] = {{51.48,59.3}}},
             [npcKeys.zoneID] = zoneIDs.WETLANDS,
