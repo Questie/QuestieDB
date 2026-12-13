@@ -287,7 +287,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{58.93,76.81}}},
         },
         [7825] = { -- Oran Snakewrithe
-            [npcKeys.questStarts_add] = {84395,84396,84397,84398,84399,84400,84401,84402},
+            [npcKeys.questStarts_add] = {84394,84395,84396,84397,84398,84399,84400,84401,84402},
             [npcKeys.questEnds_add] = {84395,84396,84397,84398,84399,84400,84401,84402},
         },
         [7848] = { -- Lurking Feral Scar
@@ -400,6 +400,12 @@ function ForeverNpcFixes:Load()
             [npcKeys.name] = "Nimrida",
             [npcKeys.subName] = "Keyanomir's Minion",
             [npcKeys.spawns] = {},
+        },
+        [249052] = { -- Witherbeard
+            [npcKeys.friendlyToFaction] = "AH",
+        },
+        [253140] = { -- Molkar
+            [npcKeys.friendlyToFaction] = "AH",
         },
         [253360] = { -- Nascent Undead Ravager
             [npcKeys.spawns] = {[zoneIDs.DESOLACE]={{68.39,84.86},{68.59,84.65}}},
@@ -971,6 +977,9 @@ function ForeverNpcFixes:Load()
         [253096] = { -- Halea
             [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{35.46,92.23}}},
         },
+        [253136] = { -- Orgrul
+            [npcKeys.friendlyToFaction] = "AH",
+        },
         [253195] = { -- Al'Aketh Preacher
             [npcKeys.friendlyToFaction] = {}, -- Clear incorrect trace data. These are hostile
         },
@@ -1073,6 +1082,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.RUINS_OF_LORDAERON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.RUINS_OF_LORDAERON,
         },
+        [255151] = { -- Rhylin Stonethorn
+            [npcKeys.friendlyToFaction] = "AH",
+        },
         [255247] = { -- Swarming Imp
             [npcKeys.spawns_add] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
@@ -1172,6 +1184,9 @@ function ForeverNpcFixes:Load()
         [255997] = { -- Tidemistress Ca'zass
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+        },
+        [256222] = { -- Ketharas
+            [npcKeys.friendlyToFaction] = "AH",
         },
         [256236] = { -- The Questioner
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},

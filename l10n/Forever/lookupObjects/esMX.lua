@@ -1183,6 +1183,7 @@ l10n.objectLookup["esMX"] = loadstring([[return {
 [19033] = "Los Baldíos",
 [19283] = "Compendio de los Caídos",
 [19284] = "Mitología de los titanes",
+[19464] = "Estanque de la Cima Calígine",
 [19534] = "Carta de recomendación de Anton",
 [19538] = "Brizna pequeña",
 [19539] = "Medium Wisp",
@@ -5900,6 +5901,8 @@ l10n.objectLookup["esMX"] = loadstring([[return {
 [400001] = "Antorcha apagada",
 [400010] = "Poza de la Luna",
 [403041] = "Suministros explosivos",
+[403105] = "Cono de viento furioso",
 [460001] = "Convergencia elemental",
 [460002] = "Línea ley",
+[665373] = "Quemador de incienso",
 }]])
