@@ -4325,6 +4325,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE + raceIDs.SKYBORNE_HORDE,
         },
         [94004] = { -- Craftsman's Writ: Elixir of Ogre's Strength
+            [questKeys.startedBy] = {nil,nil,{264011}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
@@ -4351,599 +4352,748 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_ALLIANCE + raceIDs.SKYBORNE_HORDE,
         },
         [94212] = { -- Craftsman's Writ: Elixir of Wisdom
+            [questKeys.startedBy] = {nil,nil,{264012}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94213] = { -- Craftsman's Writ: Lesser Mana Potion
+            [questKeys.startedBy] = {nil,nil,{264013}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94214] = { -- Craftsman's Writ: Shadow Protection Potion
+            [questKeys.startedBy] = {nil,nil,{264014}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94215] = { -- Craftsman's Writ: Free Action Potion
+            [questKeys.startedBy] = {nil,nil,{264015}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94216] = { -- Craftsman's Writ: Elixir of Lesser Agility
+            [questKeys.startedBy] = {nil,nil,{264016}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94217] = { -- Craftsman's Writ: Lesser Troll's Blood Elixir
+            [questKeys.startedBy] = {nil,nil,{264017}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94218] = { -- Craftsman's Writ: Elixir of Defense
+            [questKeys.startedBy] = {nil,nil,{264018}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94219] = { -- Craftsman's Writ: Draught of Water Breathing
+            [questKeys.startedBy] = {nil,nil,{264019}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94220] = { -- Craftsman's Writ: Pearl-Handled Dagger
+            [questKeys.startedBy] = {nil,nil,{264020}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94221] = { -- Craftsman's Writ: Golden Rod
+            [questKeys.startedBy] = {nil,nil,{264021}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94222] = { -- Craftsman's Writ: Iridescent Hammer
+            [questKeys.startedBy] = {nil,nil,{264022}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94223] = { -- Craftsman's Writ: Silver Skeleton Key
+            [questKeys.startedBy] = {nil,nil,{264023}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94224] = { -- Craftsman's Writ: Heavy Bronze Mace
+            [questKeys.startedBy] = {nil,nil,{264024}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94225] = { -- Craftsman's Writ: Rough Bronze Leggings
+            [questKeys.startedBy] = {nil,nil,{264025}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94226] = { -- Craftsman's Writ: Green Iron Gauntlets
+            [questKeys.startedBy] = {nil,nil,{264026}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94227] = { -- Craftsman's Writ: Big Bronze Knife
+            [questKeys.startedBy] = {nil,nil,{264027}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94228] = { -- Craftsman's Writ: Green Iron Boots
+            [questKeys.startedBy] = {nil,nil,{264028}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94229] = { -- Craftsman's Writ: Ornate Spyglass
+            [questKeys.startedBy] = {nil,nil,{264029}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94230] = { -- Craftsman's Writ: Explosive Sheep
+            [questKeys.startedBy] = {nil,nil,{264030}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94231] = { -- Craftsman's Writ: Moonsight Rifle
+            [questKeys.startedBy] = {nil,nil,{264031}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94232] = { -- Craftsman's Writ: Minor Recombobulator
+            [questKeys.startedBy] = {nil,nil,{264032}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94233] = { -- Craftsman's Writ: Practice Lock
+            [questKeys.startedBy] = {nil,nil,{264033}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94234] = { -- Craftsman's Writ: Shadow Goggles
+            [questKeys.startedBy] = {nil,nil,{264034}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94235] = { -- Craftsman's Writ: Gnomish Universal Remote
+            [questKeys.startedBy] = {nil,nil,{264035}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94236] = { -- Craftsman's Writ: Big Bronze Bomb
+            [questKeys.startedBy] = {nil,nil,{264036}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94237] = { -- Craftsman's Writ: Crafted Solid Shot
+            [questKeys.startedBy] = {nil,nil,{264037}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94238] = { -- Craftsman's Writ: Heavy Leather Ball
+            [questKeys.startedBy] = {nil,nil,{264038}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94239] = { -- Craftsman's Writ: Fine Leather Pants
+            [questKeys.startedBy] = {nil,nil,{264039}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94240] = { -- Craftsman's Writ: Herbalist's Gloves
+            [questKeys.startedBy] = {nil,nil,{264040}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94241] = { -- Craftsman's Writ: Dark Leather Tunic
+            [questKeys.startedBy] = {nil,nil,{264041}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94242] = { -- Craftsman's Writ: Pilferer's Gloves
+            [questKeys.startedBy] = {nil,nil,{264042}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94243] = { -- Craftsman's Writ: Heavy Quiver
+            [questKeys.startedBy] = {nil,nil,{264043}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94244] = { -- Craftsman's Writ: Dark Leather Shoulders
+            [questKeys.startedBy] = {nil,nil,{264044}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94245] = { -- Craftsman's Writ: Barbaric Gloves
+            [questKeys.startedBy] = {nil,nil,{264045}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94246] = { -- Craftsman's Writ: Red Whelp Gloves
+            [questKeys.startedBy] = {nil,nil,{264046}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94247] = { -- Craftsman's Writ: Lesser Wizard's Robe
+            [questKeys.startedBy] = {nil,nil,{264047}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94248] = { -- Craftsman's Writ: Blue Overalls
+            [questKeys.startedBy] = {nil,nil,{264048}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94249] = { -- Craftsman's Writ: Azure Silk Hood
+            [questKeys.startedBy] = {nil,nil,{264049}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94250] = { -- Craftsman's Writ: Small Silk Pack
+            [questKeys.startedBy] = {nil,nil,{264050}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94251] = { -- Craftsman's Writ: Phoenix Pants
+            [questKeys.startedBy] = {nil,nil,{264051}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94252] = { -- Craftsman's Writ: Red Woolen Boots
+            [questKeys.startedBy] = {nil,nil,{264052}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94253] = { -- Craftsman's Writ: Colorful Kilt
+            [questKeys.startedBy] = {nil,nil,{264053}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94254] = { -- Craftsman's Writ: Greater Adept's Robe
+            [questKeys.startedBy] = {nil,nil,{264054}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94255] = { -- Craftsman's Writ: Spider Silk Slippers
+            [questKeys.startedBy] = {nil,nil,{264055}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 10,
         },
         [94256] = { -- Craftsman's Writ: Frost Protection Potion
+            [questKeys.startedBy] = {nil,nil,{264056}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94257] = { -- Craftsman's Writ: Lesser Invisibility Potion
+            [questKeys.startedBy] = {nil,nil,{264057}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94258] = { -- Craftsman's Writ: Lesser Stoneshield Potion
+            [questKeys.startedBy] = {nil,nil,{264058}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94259] = { -- Craftsman's Writ: Nature Protection Potion
+            [questKeys.startedBy] = {nil,nil,{264059}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94260] = { -- Craftsman's Writ: Catseye Draught
+            [questKeys.startedBy] = {nil,nil,{264060}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94261] = { -- Craftsman's Writ: Great Rage Potion
+            [questKeys.startedBy] = {nil,nil,{264061}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94262] = { -- Craftsman's Writ: Mana Potion
+            [questKeys.startedBy] = {nil,nil,{264062}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94263] = { -- Craftsman's Writ: Fire Protection Potion
+            [questKeys.startedBy] = {nil,nil,{264063}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94264] = { -- Craftsman's Writ: Shadow Oil
+            [questKeys.startedBy] = {nil,nil,{264064}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94265] = { -- Craftsman's Writ: Goblin Rocket Fuel
+            [questKeys.startedBy] = {nil,nil,{264065}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94266] = { -- Craftsman's Writ: Elixir of Agility
+            [questKeys.startedBy] = {nil,nil,{264066}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94267] = { -- Craftsman's Writ: Wildvine Potion
+            [questKeys.startedBy] = {nil,nil,{264067}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94268] = { -- Craftsman's Writ: Steel Plate Helm
+            [questKeys.startedBy] = {nil,nil,{264068}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94269] = { -- Craftsman's Writ: Inlaid Mithril Cylinder
+            [questKeys.startedBy] = {nil,nil,{264069}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94270] = { -- Craftsman's Writ: Steel Weapon Chain
+            [questKeys.startedBy] = {nil,nil,{264070}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94271] = { -- Craftsman's Writ: Ornate Mithril Shoulders
+            [questKeys.startedBy] = {nil,nil,{264071}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94272] = { -- Craftsman's Writ: Blue Glittering Axe
+            [questKeys.startedBy] = {nil,nil,{264072}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94273] = { -- Craftsman's Writ: Moonsteel Broadsword
+            [questKeys.startedBy] = {nil,nil,{264073}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94274] = { -- Craftsman's Writ: Golden Scale Coif
+            [questKeys.startedBy] = {nil,nil,{264074}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94275] = { -- Craftsman's Writ: Solid Sharpening Stone
+            [questKeys.startedBy] = {nil,nil,{264075}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94276] = { -- Craftsman's Writ: Wicked Mithril Blade
+            [questKeys.startedBy] = {nil,nil,{264076}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94277] = { -- Craftsman's Writ: Truesilver Rod
+            [questKeys.startedBy] = {nil,nil,{264077}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94278] = { -- Craftsman's Writ: Golden Scale Gauntlets
+            [questKeys.startedBy] = {nil,nil,{264078}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94279] = { -- Craftsman's Writ: Heavy Mithril Axe
+            [questKeys.startedBy] = {nil,nil,{264079}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94280] = { -- Craftsman's Writ: Mechanical Dragonling
+            [questKeys.startedBy] = {nil,nil,{264080}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94281] = { -- Craftsman's Writ: Advanced Target Dummy
+            [questKeys.startedBy] = {nil,nil,{264081}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94282] = { -- Craftsman's Writ: Craftsman's Monocle
+            [questKeys.startedBy] = {nil,nil,{264082}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94283] = { -- Craftsman's Writ: Goblin Land Mine
+            [questKeys.startedBy] = {nil,nil,{264083}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94284] = { -- Craftsman's Writ: Catseye Ultra Goggles
+            [questKeys.startedBy] = {nil,nil,{264084}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94285] = { -- Craftsman's Writ: Unstable Trigger
+            [questKeys.startedBy] = {nil,nil,{264085}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94286] = { -- Craftsman's Writ: Flash Bomb
+            [questKeys.startedBy] = {nil,nil,{264086}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94287] = { -- Craftsman's Writ: Fire Goggles
+            [questKeys.startedBy] = {nil,nil,{264087}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94288] = { -- Craftsman's Writ: Mithril Frag Bomb
+            [questKeys.startedBy] = {nil,nil,{264088}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94289] = { -- Craftsman's Writ: Gyromatic Micro-Adjuster
+            [questKeys.startedBy] = {nil,nil,{264089}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94290] = { -- Craftsman's Writ: Mechanical Repair Kit
+            [questKeys.startedBy] = {nil,nil,{264090}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94291] = { -- Craftsman's Writ: Dark Iron Bomb
+            [questKeys.startedBy] = {nil,nil,{264091}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94292] = { -- Craftsman's Writ: Comfortable Leather Hat
+            [questKeys.startedBy] = {nil,nil,{264092}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94293] = { -- Craftsman's Writ: Guardian Cloak
+            [questKeys.startedBy] = {nil,nil,{264093}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94294] = { -- Craftsman's Writ: Dusky Bracers
+            [questKeys.startedBy] = {nil,nil,{264094}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94295] = { -- Craftsman's Writ: Wild Leather Helmet
+            [questKeys.startedBy] = {nil,nil,{264095}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94296] = { -- Craftsman's Writ: Wild Leather Shoulders
+            [questKeys.startedBy] = {nil,nil,{264096}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94297] = { -- Craftsman's Writ: Quickdraw Quiver
+            [questKeys.startedBy] = {nil,nil,{264097}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94298] = { -- Craftsman's Writ: Swift Boots
+            [questKeys.startedBy] = {nil,nil,{264098}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94299] = { -- Craftsman's Writ: Nightscape Shoulders
+            [questKeys.startedBy] = {nil,nil,{264099}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94300] = { -- Craftsman's Writ: Big Voodoo Mask
+            [questKeys.startedBy] = {nil,nil,{264100}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94301] = { -- Craftsman's Writ: Big Voodoo Robe
+            [questKeys.startedBy] = {nil,nil,{264101}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94302] = { -- Craftsman's Writ: Turtle Scale Breastplate
+            [questKeys.startedBy] = {nil,nil,{264102}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94303] = { -- Craftsman's Writ: Thick Leather Ammo Pouch
+            [questKeys.startedBy] = {nil,nil,{264103}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94304] = { -- Craftsman's Writ: Mageweave Bag
+            [questKeys.startedBy] = {nil,nil,{264104}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94305] = { -- Craftsman's Writ: Shadoweave Gloves
+            [questKeys.startedBy] = {nil,nil,{264105}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94306] = { -- Craftsman's Writ: Crimson Silk Robe
+            [questKeys.startedBy] = {nil,nil,{264106}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94307] = { -- Craftsman's Writ: Shadoweave Robe
+            [questKeys.startedBy] = {nil,nil,{264107}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94308] = { -- Craftsman's Writ: Enchanted Mageweave Pouch
+            [questKeys.startedBy] = {nil,nil,{264108}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94309] = { -- Craftsman's Writ: Star Belt
+            [questKeys.startedBy] = {nil,nil,{264109}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94310] = { -- Craftsman's Writ: Black Mageweave Vest
+            [questKeys.startedBy] = {nil,nil,{264110}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94311] = { -- Craftsman's Writ: Red Mageweave Pants
+            [questKeys.startedBy] = {nil,nil,{264111}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94312] = { -- Craftsman's Writ: Orange Martial Shirt
+            [questKeys.startedBy] = {nil,nil,{264112}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94313] = { -- Craftsman's Writ: White Bandit Mask
+            [questKeys.startedBy] = {nil,nil,{264113}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94314] = { -- Craftsman's Writ: Cindercloth Robe
+            [questKeys.startedBy] = {nil,nil,{264114}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94315] = { -- Craftsman's Writ: Earthen Silk Belt
+            [questKeys.startedBy] = {nil,nil,{264115}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 20,
         },
         [94316] = { -- Craftsman's Writ: Potion of Demonslaying
+            [questKeys.startedBy] = {nil,nil,{264116}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94317] = { -- Craftsman's Writ: Dreamless Sleep Potion
+            [questKeys.startedBy] = {nil,nil,{264117}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94318] = { -- Craftsman's Writ: Greater Fire Protection Potion
+            [questKeys.startedBy] = {nil,nil,{264118}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94319] = { -- Craftsman's Writ: Draught of Detect Demon
+            [questKeys.startedBy] = {nil,nil,{264119}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94320] = { -- Craftsman's Writ: Gift of Arthas
+            [questKeys.startedBy] = {nil,nil,{264120}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94321] = { -- Craftsman's Writ: Flask of Chromatic Resistance
+            [questKeys.startedBy] = {nil,nil,{264121}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94322] = { -- Craftsman's Writ: Limited Invulnerability Potion
+            [questKeys.startedBy] = {nil,nil,{264122}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94323] = { -- Craftsman's Writ: Major Rejuvenation Potion
+            [questKeys.startedBy] = {nil,nil,{264123}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94324] = { -- Craftsman's Writ: Distilled Firewater
+            [questKeys.startedBy] = {nil,nil,{264124}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94325] = { -- Craftsman's Writ: Radiant Circlet
+            [questKeys.startedBy] = {nil,nil,{264125}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94326] = { -- Craftsman's Writ: Radiant Belt
+            [questKeys.startedBy] = {nil,nil,{264126}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94327] = { -- Craftsman's Writ: Orcish War Leggings
+            [questKeys.startedBy] = {nil,nil,{264127}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94328] = { -- Craftsman's Writ: Mithril Spurs
+            [questKeys.startedBy] = {nil,nil,{264128}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94329] = { -- Craftsman's Writ: Imperial Plate Chest
+            [questKeys.startedBy] = {nil,nil,{264129}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94330] = { -- Craftsman's Writ: Darkrune Gauntlets
+            [questKeys.startedBy] = {nil,nil,{264130}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94331] = { -- Craftsman's Writ: Huge Thorium Battleaxe
+            [questKeys.startedBy] = {nil,nil,{264131}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94332] = { -- Craftsman's Writ: Arcanite Skeleton Key
+            [questKeys.startedBy] = {nil,nil,{264132}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94333] = { -- Craftsman's Writ: Ebon Shiv
+            [questKeys.startedBy] = {nil,nil,{264133}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94334] = { -- Craftsman's Writ: Masterwork Target Dummy
+            [questKeys.startedBy] = {nil,nil,{264134}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94335] = { -- Craftsman's Writ: Green Lens
+            [questKeys.startedBy] = {nil,nil,{264135}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94336] = { -- Craftsman's Writ: Lifelike Mechanical Toad
+            [questKeys.startedBy] = {nil,nil,{264136}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94337] = { -- Craftsman's Writ: Gnomish Alarm-O-Bot
+            [questKeys.startedBy] = {nil,nil,{264137}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94338] = { -- Craftsman's Writ: Goblin Jumper Cables XL
+            [questKeys.startedBy] = {nil,nil,{264138}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94339] = { -- Craftsman's Writ: Field Repair Bot 74A
+            [questKeys.startedBy] = {nil,nil,{264139}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94340] = { -- Craftsman's Writ: Truesilver Transformer
+            [questKeys.startedBy] = {nil,nil,{264140}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94341] = { -- Craftsman's Writ: Sniper Scope
+            [questKeys.startedBy] = {nil,nil,{264141}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94342] = { -- Craftsman's Writ: Tranquil Mechanical Yeti
+            [questKeys.startedBy] = {nil,nil,{264142}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
-        [94343] = { -- Craftsman's Writ: Gordok Ogre Suit
+        [94343] = { -- Craftsman's Writ: Wicked Leather Pants
+            [questKeys.startedBy] = {nil,nil,{264143}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
-        [94344] = { -- Craftsman's Writ: Wicked Leather Pants
+        [94344] = { -- Craftsman's Writ: Gordok Ogre Suit
+            [questKeys.startedBy] = {nil,nil,{264144}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94345] = { -- Craftsman's Writ: Volcanic Breastplate
+            [questKeys.startedBy] = {nil,nil,{264145}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94346] = { -- Craftsman's Writ: Runic Leather Headband
+            [questKeys.startedBy] = {nil,nil,{264146}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94347] = { -- Craftsman's Writ: Wicked Leather Bracers
+            [questKeys.startedBy] = {nil,nil,{264147}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94348] = { -- Craftsman's Writ: Chimeric Vest
+            [questKeys.startedBy] = {nil,nil,{264148}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94349] = { -- Craftsman's Writ: Heavy Scorpid Helm
+            [questKeys.startedBy] = {nil,nil,{264149}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94350] = { -- Craftsman's Writ: Runic Leather Bracers
+            [questKeys.startedBy] = {nil,nil,{264150}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94351] = { -- Craftsman's Writ: Frostsaber Boots
+            [questKeys.startedBy] = {nil,nil,{264151}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94352] = { -- Craftsman's Writ: Wizardweave Turban
+            [questKeys.startedBy] = {nil,nil,{264152}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94353] = { -- Craftsman's Writ: Runecloth Bag
+            [questKeys.startedBy] = {nil,nil,{264153}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94354] = { -- Craftsman's Writ: Runecloth Boots
+            [questKeys.startedBy] = {nil,nil,{264154}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94355] = { -- Craftsman's Writ: Tuxedo Jacket
+            [questKeys.startedBy] = {nil,nil,{264155}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94356] = { -- Craftsman's Writ: Felcloth Boots
+            [questKeys.startedBy] = {nil,nil,{264156}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94357] = { -- Craftsman's Writ: Cenarion Herb Bag
+            [questKeys.startedBy] = {nil,nil,{264157}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94358] = { -- Craftsman's Writ: Shadoweave Mask
+            [questKeys.startedBy] = {nil,nil,{264158}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94359] = { -- Craftsman's Writ: Ghostweave Vest
+            [questKeys.startedBy] = {nil,nil,{264159}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
         [94360] = { -- Craftsman's Writ: Soul Pouch
+            [questKeys.startedBy] = {nil,nil,{264160}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
