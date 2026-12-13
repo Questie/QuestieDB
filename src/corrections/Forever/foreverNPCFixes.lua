@@ -307,6 +307,7 @@ function ForeverNpcFixes:Load()
         },
         [8379] = { -- Archmage Xylem
             [npcKeys.waypoints] = {},
+            [npcKeys.questStarts_remove] = {94316},
         },
         [9087] = { -- Bashana Runetotem
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- base data adds a wrong innkeeper bit
