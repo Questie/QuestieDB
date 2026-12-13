@@ -2056,12 +2056,12 @@ function ForeverNpcFixes:Load()
             [npcKeys.npcFlags] = npcFlags.NONE,
         },
         [275273] = { -- Brelinda McFarry
-            [npcKeys.questStarts_add] = {98903,98904,98905},
-            [npcKeys.questEnds_add] = {98903,98904,98905},
+            [npcKeys.questStarts_add] = {98903,98904,98905,98917,98918},
+            [npcKeys.questEnds_add] = {98903,98904,98905,98917,98918},
         },
         [275276] = { -- Nizook Boof
-            [npcKeys.questStarts_add] = {98906,98907,98908},
-            [npcKeys.questEnds_add] = {98906,98907,98908},
+            [npcKeys.questStarts_add] = {98906,98907,98908,98916,98919},
+            [npcKeys.questEnds_add] = {98906,98907,98908,98916,98919},
         },
         [275491] = { -- Randal Emerson
             [npcKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{78.98,45}}},

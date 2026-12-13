@@ -9061,19 +9061,53 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {98913,98914}, -- mirroring the behavior for the other Care Package quests
             [questKeys.requiredMinRep] = {factionIDs.THERAMORE_EXPEDITIONARY_FORCE, 3000}, -- big assumption here. update when confirmed/disproved
         },
+        [98916] = { -- Take Full Control
+            [questKeys.name] = "Take Full Control",
+            [questKeys.startedBy] = {{275276}},
+            [questKeys.finishedBy] = {{275276}},
+            [questKeys.requiredLevel] = 50,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.objectivesText] = {"Win in Darkspear Islands while holding all four bases at the same time, then return to Nizook Boof at The Merchant Coast."},
+            [questKeys.objectives] = {{{275188}}},
+            [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
+            [questKeys.requiredMinRep] = {factionIDs.DARKSPEAR_RAIDERS, 42000}, -- big assumption here. update when confirmed/disproved
+            [questKeys.reputationReward] = {{factionIDs.DARKSPEAR_RAIDERS, 200}},
+        },
+        [98917] = { -- Darkspear Island Domination
+            [questKeys.name] = "Darkspear Island Domination",
+            [questKeys.startedBy] = {{275273}},
+            [questKeys.finishedBy] = {{275273}},
+            [questKeys.requiredLevel] = 50,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.objectivesText] = {"Win in Darkspear Islands while holding all four bases at the same time, then return to Brelinda McFarry at Northwatch Hold."},
+            [questKeys.objectives] = {{{275188}}},
+            [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
+            [questKeys.requiredMinRep] = {factionIDs.THERAMORE_EXPEDITIONARY_FORCE, 42000}, -- big assumption here. update when confirmed/disproved
+            [questKeys.reputationReward] = {{factionIDs.THERAMORE_EXPEDITIONARY_FORCE, 200}},
+        },
         [98918] = { -- Conquering the Isles
-            [questKeys.name] = "Conquering the Isles",
+            [questKeys.startedBy] = {{275273}},
+            [questKeys.finishedBy] = {{275273}},
             [questKeys.requiredLevel] = 50,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.requiredClasses] = classIDs.NONE,
-            [questKeys.objectivesText] = {"Win in Darkspear Islands while holding at least three bases at the same time, then return to Brelinda McFarry at Northwatch Hold."},
             [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
+            [questKeys.requiredMinRep] = {factionIDs.THERAMORE_EXPEDITIONARY_FORCE, 3000}, -- big assumption here. update when confirmed/disproved
+            [questKeys.reputationReward] = {{factionIDs.THERAMORE_EXPEDITIONARY_FORCE, 200}},
         },
         [98919] = { -- Conquering the Island
+            [questKeys.startedBy] = {{275276}},
+            [questKeys.finishedBy] = {{275276}},
             [questKeys.requiredLevel] = 50,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.DARKSPEAR_ISLANDS,
+            [questKeys.requiredMinRep] = {factionIDs.DARKSPEAR_RAIDERS, 3000}, -- big assumption here. update when confirmed/disproved
+            [questKeys.reputationReward] = {{factionIDs.DARKSPEAR_RAIDERS, 200}},
         },
         [99046] = { -- The Lost Runner
             [questKeys.breadcrumbForQuestId] = 99047,
