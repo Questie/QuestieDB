@@ -303,9 +303,6 @@ function QuestieQuestFixes:Load()
         [409] = { -- Proving Allegiance
             [questKeys.requiredSourceItems] = {3080},
         },
-        [410] = { -- The Dormant Shade
-            [questKeys.preQuestSingle] = {366}, -- #638
-        },
         [413] = { -- Shimmer Stout
             [questKeys.breadcrumbs] = {415}, -- #567
         },
@@ -325,9 +322,6 @@ function QuestieQuestFixes:Load()
         },
         [430] = { -- Return to Quinn
             [questKeys.nextQuestInChain] = 425,
-        },
-        [431] = { -- Candles Of Beckoning
-            [questKeys.preQuestSingle] = {366}, -- #638
         },
         [434] = { -- The Attack!
             [questKeys.triggerEnd] = {"Overhear Lescovar and Marzon's Conversation", {[zoneIDs.STORMWIND_CITY] = {{68.66, 14.44}}}},
