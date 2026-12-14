@@ -1672,6 +1672,18 @@ function ForeverQuestFixes:Load()
         [81924] = { -- Wisdom of the Guardians
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.DRUID,
+            [questKeys.objectives] = {{{221935},{221933},{221928}}},
+            [questKeys.extraObjectives] = {
+                {nil, Questie.ICON_TYPE_OBJECT, l10n("Part 1: Read the message of the shrine"), 1, {{"object", 441948}}},
+                {nil, Questie.ICON_TYPE_INTERACT, l10n("Part 2: Get shrunk and decurse it"), 1, {{"monster", 5240}}},
+                {nil, Questie.ICON_TYPE_INTERACT, l10n("Part 3: Get poisoned and abolish it"), 1, {{"monster", 5245}}},
+                {nil, Questie.ICON_TYPE_EVENT, l10n("Part 4: When buffed with the Mark of the Warden summon and defeat the Treant Avatar"), 1, {{"object", 441948}}},
+                {nil, Questie.ICON_TYPE_OBJECT, l10n("Part 1: Read the message of the shrine"), 2, {{"object", 441946}}},
+                {nil, Questie.ICON_TYPE_INTERACT, l10n("Part 2: Cast Tranquility followed by Hurricane to summon the Moonkin Avatar and defeat him"), 2, {{"object", 441946}}},
+                {nil, Questie.ICON_TYPE_OBJECT, l10n("Part 1: Read the message of the shrine"), 3, {{"object", 441947}}},
+                {nil, Questie.ICON_TYPE_INTERACT, l10n("Part 2: Kill the Child of Apa'ro to receive a Sacred Stag Heart"), 3, {{"monster", 222580}}},
+                {nil, Questie.ICON_TYPE_EVENT, l10n("Part 3: Offer the Sacred Stag Heart and defeat the Hippogryph Avatar"), 3, {{"object", 441947}}},
+            },
         },
         [81947] = { -- Sanguine Sorcery
             [questKeys.startedBy] = {{211022,211033},{441247}},
