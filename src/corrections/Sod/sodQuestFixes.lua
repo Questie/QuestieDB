@@ -1924,12 +1924,15 @@ function SeasonOfDiscovery:LoadQuests()
         [81924] = { -- Wisdom of the Guardians
             [questKeys.zoneOrSort] = sortKeys.DRUID,
             [questKeys.extraObjectives] = {
-                {nil, Questie.ICON_TYPE_INTERACT, l10n("Part 1: Get shrunk and decurse it"), 0, {{"monster", 5240}}},
-                {nil, Questie.ICON_TYPE_INTERACT, l10n("Part 2: Get poisoned and abolish it"), 0, {{"monster", 5245}}},
-                {nil, Questie.ICON_TYPE_EVENT, l10n("Part 3: When buffed with the Mark of the Warden summon and defeat the Treant Avatar"), 0, {{"object", 441948}}},
-                {nil, Questie.ICON_TYPE_INTERACT, l10n("Part 1: Kill the Child of Apa'ro to receive a Sacred Stag Heart"), 0, {{"monster", 222580}}},
-                {nil, Questie.ICON_TYPE_EVENT, l10n("Part 2: Offer the Sacred Stag Heart and defeat the Hippogryph Avatar"), 0, {{"object", 441947}}},
-                {nil, Questie.ICON_TYPE_INTERACT, l10n("Cast Tranquility followed by Hurricane to summon the Moonkin Avatar and defeat him"), 0, {{"object", 441946}}},
+                {nil, Questie.ICON_TYPE_OBJECT, l10n("Part 1: Read the message of the shrine"), 1, {{"object", 441948}}},
+                {nil, Questie.ICON_TYPE_INTERACT, l10n("Part 2: Get shrunk and decurse it"), 1, {{"monster", 5240}}},
+                {nil, Questie.ICON_TYPE_INTERACT, l10n("Part 3: Get poisoned and abolish it"), 1, {{"monster", 5245}}},
+                {nil, Questie.ICON_TYPE_EVENT, l10n("Part 4: When buffed with the Mark of the Warden summon and defeat the Treant Avatar"), 1, {{"object", 441948}}},
+                {nil, Questie.ICON_TYPE_OBJECT, l10n("Part 1: Read the message of the shrine"), 2, {{"object", 441946}}},
+                {nil, Questie.ICON_TYPE_INTERACT, l10n("Part 2: Cast Tranquility followed by Hurricane to summon the Moonkin Avatar and defeat him"), 2, {{"object", 441946}}},
+                {nil, Questie.ICON_TYPE_OBJECT, l10n("Part 1: Read the message of the shrine"), 3, {{"object", 441947}}},
+                {nil, Questie.ICON_TYPE_INTERACT, l10n("Part 2: Kill the Child of Apa'ro to receive a Sacred Stag Heart"), 3, {{"monster", 222580}}},
+                {nil, Questie.ICON_TYPE_EVENT, l10n("Part 3: Offer the Sacred Stag Heart and defeat the Hippogryph Avatar"), 3, {{"object", 441947}}},
             },
         },
         [81944] = { -- A Newly Discovered Purpose...
