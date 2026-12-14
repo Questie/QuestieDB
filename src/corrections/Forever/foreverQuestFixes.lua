@@ -140,6 +140,7 @@ function ForeverQuestFixes:Load()
         },
         [410] = { -- The Dormant Shade
             [questKeys.exclusiveTo] = {},
+            [questKeys.preQuestSingle] = {},
         },
         [420] = { -- Senir's Observations
             [questKeys.finishedBy_remove] = {{265813}},
@@ -152,6 +153,7 @@ function ForeverQuestFixes:Load()
         },
         [431] = { -- Candles of Beckoning
             [questKeys.exclusiveTo] = {},
+            [questKeys.preQuestSingle] = {},
         },
         [465] = { -- Nek'rosh's Gambit
             [questKeys.nextQuestInChain] = 0,
