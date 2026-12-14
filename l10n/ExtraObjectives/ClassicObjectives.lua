@@ -1107,6 +1107,30 @@ local classicObjectiveLocales = {
         ["zhCN"] = false,
         ["zhTW"] = false,
     },
+    ["Teleport to either Westfall (Alliance) or Tirisfal Glades (Horde)"] = {
+        ["enUS"] = true,
+        ["deDE"] = "Teleportiere entweder nach Westfall (Allianz) oder Tirisfal Glades (Horde)",
+        ["esES"] = false,
+        ["esMX"] = false,
+        ["frFR"] = false,
+        ["koKR"] = false,
+        ["ptBR"] = false,
+        ["ruRU"] = false,
+        ["zhCN"] = false,
+        ["zhTW"] = false,
+    },
+    ["Form a proper group and click on the Console to summon Harvest Golem V000-A"] = {
+        ["enUS"] = true,
+        ["deDE"] = "Bilde eine geeignete Gruppe und klicke auf die Konsole, um Erntegolem V000-A zu beschwören",
+        ["esES"] = false,
+        ["esMX"] = false,
+        ["frFR"] = false,
+        ["koKR"] = false,
+        ["ptBR"] = false,
+        ["ruRU"] = false,
+        ["zhCN"] = false,
+        ["zhTW"] = false,
+    },
 }
 
 for k, v in pairs(classicObjectiveLocales) do
