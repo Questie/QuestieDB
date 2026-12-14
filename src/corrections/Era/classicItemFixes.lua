@@ -1283,6 +1283,12 @@ function QuestieItemFixes:Load()
             [itemKeys.npcDrops] = {},
             [itemKeys.class] = itemClasses.QUEST,
         },
+        [16673] = { -- Cord of Elements
+            [itemKeys.npcDrops_remove] = {9046},
+        },
+        [16713] = { -- Shadowcraft Belt
+            [itemKeys.npcDrops_remove] = {9046},
+        },
         [16742] = { -- Warsong Saw Blades
             [itemKeys.npcDrops] = {12724},
         },

@@ -304,6 +304,12 @@ function ForeverItemFixes:Load()
         [14396] = { -- Incantations from the Nether
             [itemKeys.npcDrops_remove] = {238461},
         },
+        [16673] = { -- Cord of Elements
+            [itemKeys.npcDrops_remove] = {9046},
+        },
+        [16713] = { -- Shadowcraft Belt
+            [itemKeys.npcDrops_remove] = {9046},
+        },
         [16976] = { -- Murgut's Totem
             [itemKeys.npcDrops] = {},
         },
