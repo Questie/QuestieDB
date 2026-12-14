@@ -370,6 +370,11 @@ function ForeverObjectFixes:Load()
         [457056] = { -- Red Bag
             [objectKeys.questEnds] = {},
         },
+        [461155] = { -- Console
+            [objectKeys.name] = "Console",
+            [objectKeys.spawns] = {[zoneIDs.AZEROTH] = {{29.904,88.457}}},
+            [objectKeys.zoneID] = zoneIDs.AZEROTH,
+        },
         [463206] = { -- Book
             [objectKeys.name] = "Book",
             [objectKeys.spawns] = {[zoneIDs.BURNING_STEPPES] = {{26.4,24.45}}},

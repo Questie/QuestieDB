@@ -544,6 +544,9 @@ function ForeverQuestFixes:Load()
         [3842] = { -- A Short Incubation
             [questKeys.objectivesText] = {"Bring 2 Elixirs of Lesser Fortitude to Quentin in Thousand Needles."},
         },
+        [3912] = { -- Meet at the Grave
+            [questKeys.triggerEnd] = {"Videre Elixir Used at Gravestone",{[zoneIDs.TANARIS] = {{53.82,29.07}}}},
+        },
         [3982] = { -- What Is Going On?
             [questKeys.specialFlags] = specialFlags.NONE,
         },
@@ -2681,6 +2684,10 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {84212},
             [questKeys.zoneOrSort] = 2317, -- South Seas
+            [questKeys.extraObjectives] = {
+                {nil, Questie.ICON_TYPE_OBJECT, l10n("Teleport to either Westfall (Alliance) or Tirisfal Glades (Horde)"),0,{{"object", 461155}}},
+            },
+            [questKeys.objectives] = {{{212252}}},
         },
         [84318] = { -- Oi!
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -5145,6 +5152,9 @@ function ForeverQuestFixes:Load()
             [questKeys.startedBy_add] = {{257446}},
             [questKeys.exclusiveTo] = {1518,1521,92468},
         },
+        [94399] = { -- Ravasaur Provisions
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
+        },
         [94400] = { -- Silithid Intrusion
             [questKeys.name] = "Silithid Intrusion",
             [questKeys.startedBy] = {{11701}},
@@ -5158,6 +5168,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.UN_GORO_CRATER,
             [questKeys.reputationReward] = {{factionIDs.RAVASAUR_TRAINERS, 50}},
             [questKeys.requiredMinRep] = {factionIDs.RAVASAUR_TRAINERS, 1500},
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [94401] = { -- Stomping Giants
             [questKeys.name] = "Stomping Giants",
@@ -5172,6 +5183,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.UN_GORO_CRATER,
             [questKeys.reputationReward] = {{factionIDs.RAVASAUR_TRAINERS, 50}},
             [questKeys.requiredMinRep] = {factionIDs.RAVASAUR_TRAINERS, 9000},
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [94411] = { -- Meddlesome Mages
             [questKeys.preQuestSingle] = {92595},
