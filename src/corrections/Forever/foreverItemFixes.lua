@@ -305,13 +305,30 @@ function ForeverItemFixes:Load()
             [itemKeys.npcDrops_remove] = {238461},
         },
         [16673] = { -- Cord of Elements
+            [itemKeys.npcDrops_add] = {9736},
             [itemKeys.npcDrops_remove] = {9046},
         },
+        [16680] = { -- Beaststalker's Belt
+            [itemKeys.npcDrops_add] = {9736},
+        },
+        [16683] = { -- Magister's Bindings
+            [itemKeys.npcDrops_add] = {9736},
+        },
+        [16703] = { -- Dreadmist Bracers
+            [itemKeys.npcDrops_add] = {9736},
+        },
         [16713] = { -- Shadowcraft Belt
+            [itemKeys.npcDrops_add] = {9736},
             [itemKeys.npcDrops_remove] = {9046},
+        },
+        [16716] = { -- Wildheart Belt
+            [itemKeys.npcDrops_add] = {9736},
         },
         [16723] = { -- Lightforge Belt
             [itemKeys.npcDrops_remove] = {12128},
+        },
+        [16735] = { -- Bracers of Valor
+            [itemKeys.npcDrops_add] = {9736},
         },
         [16976] = { -- Murgut's Totem
             [itemKeys.npcDrops] = {},
