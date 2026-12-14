@@ -1289,6 +1289,9 @@ function QuestieItemFixes:Load()
         [16713] = { -- Shadowcraft Belt
             [itemKeys.npcDrops_remove] = {9046},
         },
+        [16723] = { -- Lightforge Belt
+            [itemKeys.npcDrops_remove] = {12128},
+        },
         [16742] = { -- Warsong Saw Blades
             [itemKeys.npcDrops] = {12724},
         },
