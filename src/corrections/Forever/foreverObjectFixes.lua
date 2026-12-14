@@ -589,6 +589,9 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{65.2,25},{66.4,25.5},{67.1,29},{68.4,29.2},{68.5,29.1},{74.8,39.6}}},
             [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
         },
+        [650234] = { -- Loose Cog
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{19.4,62.7},{58.28,84.19},{66.2,78.97},{66.17,83.28},{66.18,85.41},{75.26,77.39}}},
+        },
         [650929] = { -- The Lost Magic of the Runemasters
             [objectKeys.spawns] = {[zoneIDs.SCARLET_MONASTERY] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.SCARLET_MONASTERY,
@@ -618,6 +621,9 @@ function ForeverObjectFixes:Load()
         [656681] = { -- Dalaran Tome
             [objectKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
+        },
+        [656786] = { -- Troll Remains
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{61.64,41.5}}},
         },
         [656809] = { -- Pile of Nails
             [objectKeys.name] = "Pile of Nails",

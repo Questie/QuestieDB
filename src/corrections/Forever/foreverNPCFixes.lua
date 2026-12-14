@@ -467,6 +467,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.friendlyToFaction] = "A",
         },
         [41861] = { -- Fayran Elthas <Flight Master>
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{68.6,44.08}}},
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.FLIGHT_MASTER,
         },
         [176443]= { -- Dummy
@@ -627,6 +628,9 @@ function ForeverNpcFixes:Load()
         [242498] = { -- Reagent Bot
             [npcKeys.spawns] = {},
         },
+        [243855] = { -- Toron Rockhoof
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{68.9,47.31}}},
+        },
         [246016] = { -- Arcanic Enigma
             [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
@@ -767,6 +771,9 @@ function ForeverNpcFixes:Load()
         },
         [248840] = { -- Trevan Rol
             [npcKeys.spawns] = {[zoneIDs.SILVERPINE_FOREST] = {{43.4,41.1}}}, -- Traces show incorrect spawn in Tarrens Mill/Hillsbrad
+        },
+        [249235] = { -- Kaylaena Springwhisper
+            [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.TRAINER,
         },
         [249713] = { -- Odd Child
             [npcKeys.spawns] = {[zoneIDs.WESTFALL] = {{42.83,72.76}}},
@@ -1506,6 +1513,9 @@ function ForeverNpcFixes:Load()
         [260429] = { -- Venture Co. Agent
             [npcKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{43.36,20.43}}},
         },
+        [260626] = { -- Bluebell
+            [npcKeys.npcFlags] = npcFlags.FLIGHT_MASTER,
+        },
         [260800] = { -- Thicket Lurker
             [npcKeys.spawns] = {[zoneIDs.EXCAVATION_SITE_WETLANDS] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.EXCAVATION_SITE_WETLANDS,
@@ -1731,6 +1741,10 @@ function ForeverNpcFixes:Load()
         },
         [267065] = { -- Syndicate Smuggler
             [npcKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{15.44,42.81},{15.56,42.96}}},
+        },
+        [267097] = { -- Maerion Thaelemaches
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{63.32,25.82}}},
+            [npcKeys.friendlyToFaction] = "AH",
         },
         [267307] = { -- Chol'aruk
             [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{57.53,27.06}}},
@@ -2176,6 +2190,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{43.03,49.62}}},
             [npcKeys.zoneID] = zoneIDs.DUN_MOROGH,
             [npcKeys.friendlyToFaction] = "A",
+        },
+        [278305] = { -- Velician
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{36.73,78.34}}},
         },
         [280423] = { -- Blackmaw Thrall
             [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
