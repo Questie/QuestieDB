@@ -506,6 +506,8 @@ function ForeverQuestFixes:Load()
         [2856] = { -- Wild Leather Vest
             [questKeys.exclusiveTo] = {82656},
         },
+        --[[[2861] = { -- Tabetha's Task -- Tauren Hunter on discord wasn't able to take the breadcrumb in WoWF. No followup done or ZF quests.
+        },]]
         [2932] = { -- Grim Message
             [questKeys.requiredSourceItems] = {9319,9320},
         },
@@ -733,6 +735,10 @@ function ForeverQuestFixes:Load()
         [6564] = { -- Allegiance to the Old Gods
             [questKeys.preQuestSingle] = {},
             [questKeys.availableStartingWith] = 6563,
+        },
+        [6566] = { -- What the Wind Carries
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{4949,nil,Questie.ICON_TYPE_TALK}}},
         },
         [6621] = { -- King of the Foulweald
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_SLAY, l10n("Kill Chief Murgut"), 0, {{"monster", 12918}}}},
@@ -6206,6 +6212,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+        },
+        [95599] = { -- The Old Key
+            [questKeys.startedBy] = {nil,nil,{221497}},
         },
         [95601] = { -- The Purple Ones
             [questKeys.preQuestSingle] = {95417},
