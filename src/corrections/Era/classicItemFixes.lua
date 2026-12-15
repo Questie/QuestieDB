@@ -36,6 +36,14 @@ function QuestieItemFixes:Load()
         [1081] = { -- Crisp Spider Meat
             [itemKeys.npcDrops] = {217,442,505,539,569,574,616,930,949,1111,1112,1184,1185,1195,2348,2349,2350,2563,2565,3819,3820,3821,4005,4006,4007,4040,4263,4264,11921,14266,14279},
         },
+        [1179] = { -- Ice Cold Milk
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
+        [1205] = { -- Melon Juice
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
         [1206] = { -- Moss Agate
             [itemKeys.npcDrops] = {},
         },
@@ -57,9 +65,17 @@ function QuestieItemFixes:Load()
         [1529] = { -- Jade
             [itemKeys.npcDrops] = {},
         },
+        [1645] = { -- Moonberry Juice
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
+        [1707] = { -- Stormwind Brie
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
         [1708] = { -- Sweet Nectar
             [itemKeys.npcDrops] = {},
-            [itemKeys.objectDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
             [itemKeys.vendors] = {258, 274, 295, 465, 734, 955, 982, 1149, 1237, 1247, 1285, 1328, 1464, 1697, 2084, 2303, 2352, 2364, 2366, 2388, 2401, 2803, 2806, 2808, 2820, 2832, 2908, 3086, 3298, 3313, 3350, 3411, 3541, 3546, 3577, 3621, 3625, 3689, 3708, 3881, 3882, 3883, 3884, 3934, 3937, 3959, 3961, 4167, 4169, 4170, 4181, 4190, 4191, 4192, 4195, 4241, 4255, 4266, 4554, 4555, 4571, 4782, 4875, 4879, 4893, 4896, 4963, 4981, 5101, 5111, 5112, 5134, 5140, 5611, 5620, 5688, 5814, 5871, 6091, 6272, 6495, 6727, 6734, 6735, 6736, 6737, 6738, 6739, 6740, 6741, 6746, 6747, 6790, 6791, 6807, 6928, 6929, 6930, 7485, 7714, 7731, 7733, 7736, 7737, 7744, 7941, 7942, 7943, 8125, 8137, 8139, 8143, 8150, 8152, 8362, 8931, 9356, 9501, 10367, 11038, 11103, 11106, 11116, 11118, 11187, 11287, 11555, 12019, 12021, 12026, 12027, 12196, 12246, 12794, 12959, 12960, 14371, 14624, 14731, 14963, 14964, 15124, 15125, 15174, 16256, 16458},
         },
         [1939] = { -- Skin of Sweet Rum
@@ -71,6 +87,10 @@ function QuestieItemFixes:Load()
         [1942] = { -- Bottle of Moonshine
             [itemKeys.relatedQuests] = {116},
         },
+        [2070] = { -- Darnassian Bleu
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
         [2318] = { -- Light Leather
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {},
@@ -80,6 +100,14 @@ function QuestieItemFixes:Load()
             [itemKeys.objectDrops] = {},
         },
         [2320] = { -- Coarse Thread
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
+        [2321] = { -- Fine Thread
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
+        [2325] = { -- Black Dye
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
         },
@@ -102,12 +130,20 @@ function QuestieItemFixes:Load()
             [itemKeys.vendors] = {12794, 2832, 12785, 5140, 5611, 277, 1301, 258, 5570, 1311, 5111, 1305, 1328, 5848, 955, 1697, 465, 1464, 5112},
             [itemKeys.relatedQuests] = {288},
         },
+        [2604] = { -- Red Dye
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
         [2633] = { -- Jungle Remedy
             [itemKeys.npcDrops] = {940, 941, 942}, -- #2433
         },
         [2686] = { -- Thunder Ale
             [itemKeys.relatedQuests] = {308},
             [itemKeys.npcDrops] = {1247, 1682, 7744},
+        },
+        [2692] = { -- Hot Spices
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
         },
         [2798] = { --Rethban Ore
             [itemKeys.objectDrops] = {2054, 2055},
@@ -186,10 +222,14 @@ function QuestieItemFixes:Load()
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {2041},
         },
-        [3372] = { -- Leaded Vial (#1476)
+        [3371] = { -- Empty Vial
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
+        [3372] = { -- Leaded Vial
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
             [itemKeys.relatedQuests] = {2609},
-            [itemKeys.npcDrops] = {1286, 1313, 1326, 1257, 1325, 5503},
-            [itemKeys.objectDrops] = {},
         },
         [3388] = { -- Strong Troll's Blood Potion
             [itemKeys.relatedQuests] = {515},
@@ -218,6 +258,10 @@ function QuestieItemFixes:Load()
         },
         [3692] = { -- Hillsbrad Human Skull
             [itemKeys.npcDrops] = {232, 2244, 2260, 2261, 2264, 2265, 2266, 2267, 2268, 2269, 2270, 2305, 2335, 2360, 2387, 2403, 2404, 2427, 2428, 2448, 2449, 2450, 2451, 2503},
+        },
+        [3713] = { -- Soothing Spices
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
         },
         [3820] = { -- Stranglekelp
             [itemKeys.npcDrops] = {},
@@ -253,6 +297,10 @@ function QuestieItemFixes:Load()
         [3917] = { -- Singing Blue Crystal
             [itemKeys.npcDrops] = {674, 675, 676, 677},
         },
+        [3927] = { -- Fine Aged Cheddar
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
         [4016] = { -- Zanzil's Mixture
             [itemKeys.npcDrops] = {1488, 1489, 1490, 1491, 2530, 2534, 2535, 2536, 2537},
         },
@@ -263,6 +311,14 @@ function QuestieItemFixes:Load()
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {},
         },
+        [4289] = { -- Salt
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
+        [4291] = { -- Silken Thread
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
         [4304] = { -- Thick Leather
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {},
@@ -272,6 +328,18 @@ function QuestieItemFixes:Load()
         },
         [4338] = { -- Mageweave Cloth
             [itemKeys.npcDrops] = {},
+        },
+        [4340] = { -- Gray Dye
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
+        [4341] = { -- Yellow Dye
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
+        [4342] = { -- Purple Dye
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
         },
         [4371] = { -- Bronze Tube
             [itemKeys.npcDrops] = {},
@@ -284,13 +352,37 @@ function QuestieItemFixes:Load()
             [itemKeys.vendors] = {5175, 2687, 8679, 5519, 9544, 3495, 2684, 4587, 8678, 6777, 3133, 1694, 6730, 2682, 2685, 3413, 1448, 2683, 11185, 14637},
             [itemKeys.relatedQuests] = {714},
         },
+        [4400] = { -- Heavy Stock
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
         [4502] = { -- Sample Elven Gem
             [itemKeys.relatedQuests] = {669},
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {},
         },
+        [4536] = { -- Shiny Red Apple
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
+        [4537] = { -- Tel'Abim Banana
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
+        [4538] = { -- Snapvine Watermelon
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
+        [4539] = { -- Goldenbark Apple
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
+        },
         [4589] = { -- Long Elegant Feather
             [itemKeys.npcDrops] = {2347, 2473, 2474, 2651, 2657, 2658, 2659, 5300, 6375},
+        },
+        [4602] = { -- Moon Harvest Pumpkin
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {}, -- only show vendors
         },
         [4611] = { -- Blue Pearl
             [itemKeys.npcDrops] = {},
