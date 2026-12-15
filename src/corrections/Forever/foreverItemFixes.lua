@@ -336,6 +336,9 @@ function ForeverItemFixes:Load()
         [19034] = { -- Lard's Lunch
             [itemKeys.objectDrops] = {},
         },
+        [21211] = { -- Pouch of Reindeer Dust
+            [itemKeys.npcDrops] = {},
+        },
         [206157] = { -- Seaforium Mining Charge
             [itemKeys.name] = "Seaforium Mining Charge",
             [itemKeys.objectDrops] = {403041},

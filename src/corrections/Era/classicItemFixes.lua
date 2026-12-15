@@ -1569,6 +1569,9 @@ function QuestieItemFixes:Load()
             [itemKeys.npcDrops] = {15611},
             [itemKeys.objectDrops] = {},
         },
+        [21211] = { -- Pouch of Reindeer Dust
+            [itemKeys.npcDrops] = {},
+        },
         [21228] = { -- Mithril Bound Trunk
             [itemKeys.objectDrops] = {},
         },
