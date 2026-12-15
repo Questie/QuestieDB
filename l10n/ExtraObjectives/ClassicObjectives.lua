@@ -1119,9 +1119,21 @@ local classicObjectiveLocales = {
         ["zhCN"] = false,
         ["zhTW"] = false,
     },
-    ["Form a proper group and click on the Console to summon Harvest Golem V000-A"] = {
+    ["Form a proper group and click on the Console"] = {
         ["enUS"] = true,
-        ["deDE"] = "Bilde eine geeignete Gruppe und klicke auf die Konsole, um Erntegolem V000-A zu beschwören",
+        ["deDE"] = "Bilde eine geeignete Gruppe und klicke auf die Konsole",
+        ["esES"] = false,
+        ["esMX"] = false,
+        ["frFR"] = false,
+        ["koKR"] = false,
+        ["ptBR"] = false,
+        ["ruRU"] = false,
+        ["zhCN"] = false,
+        ["zhTW"] = false,
+    },
+    ["Summon Harvest Golem V000-A"] = {
+        ["enUS"] = true,
+        ["deDE"] = "Beschwöre Erntegolem V000-A",
         ["esES"] = false,
         ["esMX"] = false,
         ["frFR"] = false,

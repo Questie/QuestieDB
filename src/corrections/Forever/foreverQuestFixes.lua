@@ -983,10 +983,10 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {618},
         },
         [8746] = { -- Metzen the Reindeer
-            [questKeys.objectives] = {{{15664,nil,Questie.ICON_TYPE_TALK}},nil,{{21211}}}
+            [questKeys.objectives] = {{{15664,nil,Questie.ICON_TYPE_TALK}},nil,{{21211}}},
         },
         [8762] = { -- Metzen the Reindeer
-            [questKeys.objectives] = {{{15664,nil,Questie.ICON_TYPE_TALK}},nil,{{21211}}}
+            [questKeys.objectives] = {{{15664,nil,Questie.ICON_TYPE_TALK}},nil,{{21211}}},
         },
         [8905] = { -- An Earnest Proposition
             [questKeys.exclusiveTo] = {8906,8907,8908,8909,8910,8911,8912,84147,84148,84149,84150,84151,84152,84153,84154,97447},
@@ -2716,6 +2716,8 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = 2317, -- South Seas
             [questKeys.extraObjectives] = {
                 {nil, Questie.ICON_TYPE_OBJECT, l10n("Teleport to either Westfall (Alliance) or Tirisfal Glades (Horde)"),0,{{"object", 461155}}},
+                {nil, Questie.ICON_TYPE_OBJECT, l10n("Form a proper group and click on the Console"),0,{{"object", 456918}}},
+                {nil, Questie.ICON_TYPE_INTERACT, l10n("Summon Harvest Golem V000-A"),0,{{"monster", 228771},{"monster", 228944}}},
             },
             [questKeys.objectives] = {{{212252}}},
         },
@@ -3245,6 +3247,9 @@ function ForeverQuestFixes:Load()
             [questKeys.finishedBy] = {{256386,256390}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+        },
+        [91908] = { -- ??????????????????????????
+            [questKeys.requiredLevel] = 1,
         },
         [91920] = { -- Wild Eyes
             [questKeys.preQuestSingle] = {430},
@@ -4046,6 +4051,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 56,
             [questKeys.preQuestSingle] = {93406},
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+        },
+        [93314] = { -- The Gods of the Summit
+            [questKeys.requiredLevel] = 60,
         },
         [93318] = { -- WANTED: Vulgara the Insatiable
             [questKeys.preQuestSingle] = {92514,93461},
@@ -6869,6 +6877,12 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {94789},
             [questKeys.nextQuestInChain] = 79358,
         },
+        [96265] = { -- Secret of the Barrow Deeps
+            [questKeys.requiredLevel] = 60,
+        },
+        [96266] = { -- Secret of the Barrow Deeps
+            [questKeys.requiredLevel] = 60,
+        },
         [96296] = { -- Fetid Corruption
             [questKeys.requiredLevel] = 55,
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -6925,6 +6939,12 @@ function ForeverQuestFixes:Load()
         [96339] = { -- Legacy Reward: Replica Ironforge Air Rifle
             [questKeys.requiredLevel] = 1,
         },
+        [96344] = { -- Friendly Advice
+            [questKeys.requiredLevel] = 60,
+        },
+        [96351] = { -- Skill Issue
+            [questKeys.requiredLevel] = 60,
+        },
         [96369] = { -- Bad News for Folkar
             [questKeys.startedBy] = {nil,{630604}},
             [questKeys.finishedBy] = {{260386}},
@@ -6979,9 +6999,18 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{261306}}},
             [questKeys.zoneOrSort] = zoneIDs.THE_HALL_OF_THANES,
         },
+        [96404] = { -- A Useful Concoction
+            [questKeys.requiredLevel] = 60,
+        },
         [96408] = { -- A Visitor to Dun Morogh
             [questKeys.breadcrumbForQuestId] = 96392,
             [questKeys.nextQuestInChain] = 96392,
+        },
+        [96414] = { -- Choice Ammunition
+            [questKeys.requiredLevel] = 60,
+        },
+        [96422] = { -- Dust to Dust
+            [questKeys.requiredLevel] = 60,
         },
         [96435] = { -- A Fitting End
             [questKeys.triggerEnd] = {},
@@ -7598,6 +7627,9 @@ function ForeverQuestFixes:Load()
         [97234] = { -- Reading Room
             [questKeys.nextQuestInChain] = 97237,
         },
+        [97235] = { -- A Ring of Gems
+            [questKeys.requiredLevel] = 60,
+        },
         [97237] = { -- Shelf Picked
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.preQuestSingle] = {97234},
@@ -7638,6 +7670,9 @@ function ForeverQuestFixes:Load()
         },
         [97263] = { -- Your Package Has Arrived
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+        },
+        [97267] = { -- Unsullied Owl Statuette
+            [questKeys.requiredLevel] = 60,
         },
         [97270] = { -- Brawl at the Maul
             [questKeys.requiredLevel] = 55,
@@ -9343,6 +9378,15 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredMinRep] = {factionIDs.DARKSPEAR_RAIDERS, 3000}, -- big assumption here. update when confirmed/disproved
             [questKeys.reputationReward] = {{factionIDs.DARKSPEAR_RAIDERS, 200}},
         },
+        [98969] = { -- The Eyes of the Spire
+            [questKeys.requiredLevel] = 60,
+        },
+        [98970] = { -- The Eyes of the Spire
+            [questKeys.requiredLevel] = 60,
+        },
+        [98974] = { -- The Eyes of the Spire
+            [questKeys.requiredLevel] = 60,
+        },
         [99046] = { -- The Lost Runner
             [questKeys.breadcrumbForQuestId] = 99047,
             [questKeys.nextQuestInChain] = 99047,
@@ -9729,6 +9773,12 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {6402},
             [questKeys.exclusiveTo] = {6403},
             [questKeys.zoneOrSort] = zoneIDs.STORMWIND_CITY,
+        },
+        [99600] = { -- The Darkness Below
+            [questKeys.requiredLevel] = 60,
+        },
+        [99602] = { -- The Wild King Must Die
+            [questKeys.requiredLevel] = 60,
         },
         [100282] = { -- Again Into the Great Ossuary
             [questKeys.requiredLevel] = 60,

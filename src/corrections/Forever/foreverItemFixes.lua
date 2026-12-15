@@ -330,6 +330,9 @@ function ForeverItemFixes:Load()
         [16735] = { -- Bracers of Valor
             [itemKeys.npcDrops_add] = {9736},
         },
+        [16786] = { -- Black Dragonspawn Eye
+            [itemKeys.npcDrops_remove] = {12463,12464,12465,12467,12468,12739,230775},
+        },
         [16976] = { -- Murgut's Totem
             [itemKeys.npcDrops] = {},
         },
@@ -536,6 +539,9 @@ function ForeverItemFixes:Load()
         },
         [274289] = { -- Dwarven Heirloom
             [itemKeys.objectDrops_remove] = {457387},
+        },
+        [277154] = { -- Corrupted Gemstone
+            [itemKeys.startQuest] = 96265,
         },
         [277194] = { -- Trollbane Conquests
             [itemKeys.objectDrops] = {660730},

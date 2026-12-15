@@ -5852,7 +5852,7 @@ function QuestieQuestFixes:Load()
         [8746] = { -- Metzen the Reindeer
             [questKeys.requiredSourceItems] = {21314},
             [questKeys.nextQuestInChain] = 8799,
-            [questKeys.objectives] = {{{15664,nil,Questie.ICON_TYPE_TALK}},nil,{{21211}}}
+            [questKeys.objectives] = {{{15664,nil,Questie.ICON_TYPE_TALK}},nil,{{21211}}},
         },
         [8747] = { -- The Path of the Protector
             [questKeys.exclusiveTo] = {8752, 8757}, -- protector neutral
@@ -5917,7 +5917,7 @@ function QuestieQuestFixes:Load()
         [8762] = { -- Metzen the Reindeer
             [questKeys.requiredSourceItems] = {21314},
             [questKeys.nextQuestInChain] = 8763,
-            [questKeys.objectives] = {{{15664,nil,Questie.ICON_TYPE_TALK}},nil,{{21211}}}
+            [questKeys.objectives] = {{{15664,nil,Questie.ICON_TYPE_TALK}},nil,{{21211}}},
         },
         [8764] = { -- The Changing of Paths - Protector No More
             [questKeys.preQuestSingle] = {8751},

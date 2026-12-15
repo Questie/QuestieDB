@@ -539,6 +539,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.questStarts_add] = {78150,79536,82208,78124,78127,78142,78143,78145,78146,78147,78148,78149,79091,79092,79093,79094,79095,79096,79097,79535,79947,79948,79949,79950,79951,79952,79953,81947,81949,81951,81952,81953,81954,81955,81956,97286},
             [npcKeys.questEnds_add] = {78124,78127,78142,78143,78145,78146,78147,78148,78149,79091,79092,79093,79094,79095,79096,79097,79535,79947,79948,79949,79950,79951,79952,79953,81947,81949,81951,81952,81953,81954,81955,81956,97286},
         },
+        [212252] = { -- Harvest Golem V000-A
+            [npcKeys.spawns] = {[zoneIDs.WESTFALL] = {{53.45,39.9}},[zoneIDs.TIRISFAL_GLADES] = {{53.56,57.24}}},
+        },
         [212753] = { -- Tortured Soul
             [npcKeys.spawns] = {[zoneIDs.SILVERPINE_FOREST] = {{58.19,69.83}}},
         },
@@ -621,9 +624,15 @@ function ForeverNpcFixes:Load()
         [228216] = { -- Nami
             [npcKeys.spawns] = {[zoneIDs.WINTERSPRING] = {{61.32,36.9}}},
         },
+        [228771] = { -- Electromantic Resonance Transducer
+            [npcKeys.spawns] = {[zoneIDs.WESTFALL] = {{53.42,40.04}}},
+        },
+        [228944] = { -- Electromantic Resonance Transducer
+            [npcKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{53.56,57.22}}},
+        },
         [228956] = { -- Sebastian Jurgens
-            [npcKeys.spawns] = {[zoneIDs.AZEROTH] = {{29.833,88.417}}},
-            [npcKeys.zoneID] = zoneIDs.AZEROTH,
+            [npcKeys.spawns] = {[zoneIDs.KALIMDOR] = {{59.155,99.64}}},
+            [npcKeys.zoneID] = zoneIDs.KALIMDOR,
         },
         [230317] = { -- Mokvar
             [npcKeys.questStarts] = {
