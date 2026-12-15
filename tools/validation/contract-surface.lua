@@ -134,4 +134,6 @@ add(5, "table", {
 add(6, "function", { "GetLibQuestieDB" })
 add(6, "number", { "LibQuestieDB.plannedMinSupportedContract" })
 
+add(7, "function", { "LibQuestieDB.RegisterCorrectionsChangedCallback" })
+
 return entries

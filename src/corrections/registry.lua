@@ -122,6 +122,57 @@ local function warn(message)
 end
 
 --------------------------------------------------------------------------------------------
+-- Correction subscribers
+--------------------------------------------------------------------------------------------
+
+---@type table<string, QuestieDBCorrectionsChangedCallback>
+local subscribers = {}
+local notifying = false
+
+---Keep one callback per addon until replaced or cleared. It runs synchronously after a
+---successful publication, once all affected entity types are readable. Set and Apply reject
+---nested writes. Errors are reported to the client without interrupting other subscribers.
+---@param addonName string Non-empty addon name.
+---@param callback QuestieDBCorrectionsChangedCallback? Pass nil to stop listening.
+function LibQuestieDB.RegisterCorrectionsChangedCallback(addonName, callback)
+  if type(addonName) ~= "string" or addonName == "" then
+    error("RegisterCorrectionsChangedCallback: expected a non-empty addon name", 2)
+  end
+  if callback ~= nil and type(callback) ~= "function" then
+    error("RegisterCorrectionsChangedCallback: expected a function or nil", 2)
+  end
+
+  -- Changes during delivery take effect on the next publication.
+  ---@type table<string, QuestieDBCorrectionsChangedCallback>
+  local updated = {}
+  for name, listener in pairs(subscribers) do updated[name] = listener end
+  updated[addonName] = callback
+  subscribers = updated
+end
+
+---Run outside the publisher's rollback path, after owner and dirty state are settled.
+---@param datatypes QuestieDBChangedDatatypes? Nil when there was nothing to publish.
+local function notifySubscribers(datatypes)
+  if not datatypes or not next(subscribers) then return end
+  notifying = true
+  for name, callback in pairs(subscribers) do
+    -- Addons can retain or modify their own set without affecting another reader.
+    ---@type QuestieDBChangedDatatypes
+    local changed = {}
+    for datatype in pairs(datatypes) do changed[datatype] = true end
+    ---@param problem unknown
+    local function report(problem)
+      local handler = type(geterrorhandler) == "function" and geterrorhandler()
+      if not (handler and pcall(handler, problem)) then
+        warn(format("%s's correction callback failed: %s", name, tostring(problem)))
+      end
+    end
+    xpcall(function() callback(changed) end, report)
+  end
+  notifying = false
+end
+
+--------------------------------------------------------------------------------------------
 -- Registration
 --------------------------------------------------------------------------------------------
 
@@ -543,6 +594,7 @@ end
 --- Recompose dirty datatypes. Set scopes the flush so unrelated failed providers cannot
 --- block its write; Apply retries all dirty work as one staged publication.
 ---@param datatype string? Restrict the flush to a Set's written datatype.
+---@return QuestieDBChangedDatatypes? published Nil when idle.
 local function flushDirty(datatype)
   if next(registry.dirty) == nil then return end
   local datatypes = datatype and { [datatype] = true } or registry.dirty
@@ -564,7 +616,12 @@ local function flushDirty(datatype)
     error(err, 0)
   end
   publish(datatypes)
-  for changed in pairs(datatypes) do registry.dirty[changed] = nil end
+  if datatype then
+    registry.dirty[datatype] = nil
+  else
+    registry.dirty = {}
+  end
+  return datatypes
 end
 
 --- Apply pending Corrections.
@@ -579,6 +636,7 @@ end
 --- and discards their memos, so a no-argument retry can use corrected captured state.
 ---@param owner string? One owner, or every pending owner when omitted
 function registry.ApplyRegisteredCorrections(owner)
+  if notifying then error("Cannot apply corrections inside a correction callback", 2) end
   local owners
   if owner then
     if not registry.owners[owner] then return 0 end
@@ -603,8 +661,9 @@ function registry.ApplyRegisteredCorrections(owner)
     end
   end
 
-  flushDirty()
+  local published = flushDirty()
   for _, name in ipairs(owners) do registry.owners[name].pending = false end
+  notifySubscribers(published)
   return #owners
 end
 
@@ -629,6 +688,7 @@ end
 ---@param rows table? id -> fieldIndex -> value; nil removes the slot
 ---@return boolean changed False only when removing a slot that does not exist
 function registry.Set(owner, datatype, name, rows)
+  if notifying then error("Cannot set corrections inside a correction callback", 2) end
   if type(owner) ~= "string" or owner == "" then
     error("Set: owner must be a non-empty string", 2)
   end
@@ -697,7 +757,7 @@ function registry.Set(owner, datatype, name, rows)
   end
 
   rankOwner(owner)
-  local ok, err = pcall(flushDirty, canonical)
+  local ok, publishedOrError = pcall(flushDirty, canonical)
   if not ok then
     if entry then
       -- The caller may have mutated the retained rows in place. Restore an independent
@@ -713,7 +773,7 @@ function registry.Set(owner, datatype, name, rows)
       table.remove(registry.ownerOrder)
     end
     registry.dirty[canonical] = previousDirty
-    error(err, 0)
+    error(publishedOrError, 0)
   end
   -- A successful Set must not consume this owner's retry for a different failed datatype.
   -- Set-only owners with no remaining dirty work still need no explicit Apply.
@@ -724,6 +784,7 @@ function registry.Set(owner, datatype, name, rows)
       break
     end
   end
+  notifySubscribers(publishedOrError)
   return true
 end
 
@@ -750,6 +811,7 @@ function registry.GetOwners()
 end
 
 function registry.Reset()
+  subscribers = {}
   registry.owners = {}
   registry.ownerOrder = {}
   registry.appliedOrder = {}

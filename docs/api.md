@@ -19,7 +19,7 @@ if not GetLibQuestieDB then
     print(addonName .. " needs a newer QuestieDB. Update QuestieDB.") -- Older than contract 6.
     return
 end
-local LibQuestieDB = GetLibQuestieDB(6, addonName)
+local LibQuestieDB = GetLibQuestieDB(7, addonName)
 if not LibQuestieDB then
     return -- QuestieDB tells the player what to update.
 end
@@ -28,16 +28,17 @@ addon.LibQuestieDB = LibQuestieDB
 print(LibQuestieDB.Quest.name(2))  --> "Sharptalon's Claw"
 ```
 
-Until every player has a QuestieDB with contract 6, an addon that must also work with an older
-one starts its first file like this instead. It never reads the global when `GetLibQuestieDB`
-exists, so it is never named when QuestieDB warns about addons that read the global, and a
-refused contract stops the addon rather than falling back to the global:
+Ask for the contract your addon needs. For example, an addon that works with contract 6 and
+uses [correction callbacks](#watching-for-corrections) only when available can keep asking for
+6. If it also supports releases from before the getter existed, it can read the legacy global
+only when the getter is missing. A refusal still stops the addon.
 
 ```lua
 local addonName, addon = ...
 local LibQuestieDB
 if GetLibQuestieDB then
-    LibQuestieDB = GetLibQuestieDB(6, addonName) -- nil when refused; QuestieDB tells the player.
+    local requiredContract = 6 -- This addon can work without correction notifications.
+    LibQuestieDB = GetLibQuestieDB(requiredContract, addonName)
 else
     LibQuestieDB = _G.LibQuestieDB -- A QuestieDB from before contract 6.
 end
@@ -655,6 +656,46 @@ reuses its memoized materialization. Recomposition and cache invalidation are sc
 datatypes the refreshed entries touch — an Item-only apply leaves Quest, Npc, and Object read
 caches, shared ID maps, and Name indexes untouched (ADR 0009).
 
+### Watching for corrections
+
+If you build an index from QuestieDB, another addon can publish corrections after your
+initial read. Contract 7 adds `RegisterCorrectionsChangedCallback` so you can refresh the
+index without hooking functions on a compatibility view.
+
+```lua
+-- QueueRebuild schedules one rebuild even if several updates arrive together.
+if LibQuestieDB.RegisterCorrectionsChangedCallback then
+    LibQuestieDB.RegisterCorrectionsChangedCallback(addonName, function(changed)
+        if changed.Quest or changed.Item then QueueRebuild() end
+    end)
+end
+QueueRebuild() -- Build the initial index. Registration does not replay earlier updates.
+```
+
+The check lets an addon that supports older contracts skip the subscription there. If
+your addon requires notifications to work, request contract 7.
+
+QuestieDB calls your listener once per successful publication, **before `Set` or `Apply`
+returns**. You can read all affected entity types from QuestieDB immediately. The addon
+that published the corrections may still have work to do. For example, Questie refreshes
+its own caches after `Set` returns. If your rebuild also reads those caches, queue it for
+the next frame.
+
+You get your own table with `true` for each republished type
+(`Quest`, `Npc`, `Item`, `Object`) and other keys absent. Reapplying a provider can
+republish the same values. A `Set` write or withdrawal publishes just its own type.
+Failed writes, idle applies, cache clears, locale changes and Translation Corrections
+do not trigger the callback.
+
+Registering again under the same addon name replaces your listener. Pass
+`LibQuestieDB.RegisterCorrectionsChangedCallback(addonName, nil)` to stop listening.
+Every listener registered when delivery begins receives the current update. Adding,
+replacing or removing a listener during delivery takes effect on the next publication.
+
+QuestieDB reports callback errors and continues with the other listeners. To keep every
+listener reading the same publication, `Set` and `Apply` reject calls during delivery.
+Schedule any writes for later.
+
 ### Data-shaped corrections: `Set`
 
 For a correction that is a small state-driven table, skip the provider function and the
@@ -1020,6 +1061,9 @@ supported.
 Contract 6 adds the global `GetLibQuestieDB` and `LibQuestieDB.plannedMinSupportedContract`.
 Contracts 1 to 5 remain supported.
 
+Contract 7 adds [`LibQuestieDB.RegisterCorrectionsChangedCallback`](#watching-for-corrections).
+Contracts 1 to 6 remain supported.
+
 The check is a **range**: `GetLibQuestieDB(v, addonName)` accepts any
 `minSupportedContract <= v <= contractVersion`, so a consumer built against an older
 contract keeps working across additive releases. Requirements must be positive integers;
@@ -1106,7 +1150,7 @@ mode, gives `GetLibQuestieDB` a handler as the third argument.
 > other way, and tell the author they take on this responsibility.
 
 ```lua
-local LibQuestieDB = GetLibQuestieDB(6, addonName, function(message, reason)
+local LibQuestieDB = GetLibQuestieDB(7, addonName, function(message, reason)
     if MyAddon.debug then print(message) end
 end)
 ```
