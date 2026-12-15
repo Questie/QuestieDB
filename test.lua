@@ -1929,6 +1929,7 @@ suite("correction-callbacks", "shared", function()
 
     -- A broken subscriber cannot change another subscriber's payload or roll back a write.
     local reported, nestedSet, nestedApply
+    local brokenCalls = 0
     local previous = _G.geterrorhandler
     _G.geterrorhandler = function()
       ---@param problem string
@@ -1936,6 +1937,7 @@ suite("correction-callbacks", "shared", function()
     end
     ---@param changed QuestieDBChangedDatatypes
     local function brokenSubscriber(changed)
+      brokenCalls = brokenCalls + 1
       changed.Item = nil
       reader.RegisterCorrectionsChangedCallback("Broken", nil)
       nestedSet = pcall(writer.Set, "Quest", "nested", {})
@@ -1952,6 +1954,7 @@ suite("correction-callbacks", "shared", function()
     writer.Set("Item", "rename", nil)
     writer.Set("Item", "rename", nil)
     equal(calls[3], { { Item = true }, "New quest", "New item" }, "withdrawal reveals the previous value")
+    equal(brokenCalls, 1, "a listener stays unsubscribed even if it raises after removing itself")
     equal(#calls, 3, "removing an absent slot is silent")
 
     local fail = true
@@ -1969,6 +1972,24 @@ suite("correction-callbacks", "shared", function()
     reader.RegisterCorrectionsChangedCallback("Index", nil)
     writer.Apply()
     equal(#calls, 4, "unsubscribed addons receive no more calls")
+
+    -- Whichever listener runs first removes both. The other must still see this publication.
+    local originalCalls, newCalls = 0, 0
+    local function switchListeners()
+      originalCalls = originalCalls + 1
+      if originalCalls > 1 then return end
+      reader.RegisterCorrectionsChangedCallback("First", nil)
+      reader.RegisterCorrectionsChangedCallback("Second", nil)
+      reader.RegisterCorrectionsChangedCallback("Late", function() newCalls = newCalls + 1 end)
+    end
+    reader.RegisterCorrectionsChangedCallback("First", switchListeners)
+    reader.RegisterCorrectionsChangedCallback("Second", switchListeners)
+    writer.Apply()
+    equal({ originalCalls, newCalls }, { 2, 0 },
+      mode .. " finishes delivery to the original listeners before Apply returns")
+    writer.Set("Item", "rename", { [6948] = { "Updated" } })
+    equal({ originalCalls, newCalls }, { 2, 1 },
+      mode .. " delivers only to the new listener before Set returns")
   end
   client.reset()
 end)

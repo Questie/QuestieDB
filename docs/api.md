@@ -675,8 +675,13 @@ QueueRebuild() -- Build the initial index. Registration does not replay earlier 
 The check lets an addon that supports older contracts skip the subscription there. If
 your addon requires notifications to work, request contract 7.
 
-Each successful publication calls your listener once, synchronously, with all affected
-entity types ready to read. You get your own table with `true` for each republished type
+QuestieDB calls your listener once per successful publication, **before `Set` or `Apply`
+returns**. You can read all affected entity types from QuestieDB immediately. The addon
+that published the corrections may still have work to do. For example, Questie refreshes
+its own caches after `Set` returns. If your rebuild also reads those caches, queue it for
+the next frame.
+
+You get your own table with `true` for each republished type
 (`Quest`, `Npc`, `Item`, `Object`) and other keys absent. Reapplying a provider can
 republish the same values. A `Set` write or withdrawal publishes just its own type.
 Failed writes, idle applies, cache clears, locale changes and Translation Corrections
@@ -684,9 +689,12 @@ do not trigger the callback.
 
 Registering again under the same addon name replaces your listener. Pass
 `LibQuestieDB.RegisterCorrectionsChangedCallback(addonName, nil)` to stop listening.
-Changes to subscriptions take effect on the next publication. QuestieDB reports callback
-errors and continues with the other listeners. To keep every listener reading the same
-publication, `Set` and `Apply` reject calls during delivery. Schedule any writes for later.
+Every listener registered when delivery begins receives the current update. Adding,
+replacing or removing a listener during delivery takes effect on the next publication.
+
+QuestieDB reports callback errors and continues with the other listeners. To keep every
+listener reading the same publication, `Set` and `Apply` reject calls during delivery.
+Schedule any writes for later.
 
 ### Data-shaped corrections: `Set`
 
