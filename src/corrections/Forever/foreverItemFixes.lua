@@ -389,6 +389,9 @@ function ForeverItemFixes:Load()
             [itemKeys.name] = "The Liminal and the Arcane",
             [itemKeys.objectDrops] = {441249},
         },
+        [221497] = { -- Old Key
+            [itemKeys.startQuest] = 95599,
+        },
         [228138] = { -- The Knight and the Lady
             [itemKeys.name] = "The Knight and the Lady",
             [itemKeys.objectDrops] = {463208},
