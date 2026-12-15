@@ -4143,7 +4143,8 @@ function QuestieQuestFixes:Load()
             [questKeys.availableStartingWith] = 6563,
         },
         [6566] = { -- What the Wind Carries
-            [questKeys.triggerEnd] = {"Thrall's Tale", {[zoneIDs.ORGRIMMAR] = {{31.78, 37.81}}}},
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{4949,nil,Questie.ICON_TYPE_TALK}}},
         },
         [6603] = { -- Trouble in Winterspring!
             [questKeys.breadcrumbForQuestId] = 5082, -- #1824

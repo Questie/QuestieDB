@@ -361,6 +361,9 @@ function ForeverObjectFixes:Load()
             [objectKeys.questStarts] = {93162},
             [objectKeys.questEnds] = {93162},
         },
+        [442688] = { -- Old Crate
+            [objectKeys.spawns] = {[zoneIDs.FERALAS] = {{76.61,47.97}}},
+        },
         [456682] = { -- Half-Buried Mech
             [objectKeys.spawns] = {[zoneIDs.TANARIS] = {{59.27,91.55}}},
         },
