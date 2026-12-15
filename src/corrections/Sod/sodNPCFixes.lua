@@ -2503,12 +2503,18 @@ function SeasonOfDiscovery:LoadNPCs()
         [228620] = { -- Slack-Jawed Ghoul
             [npcKeys.questStarts] = {84318},
         },
+        [228771] = { -- Electromantic Resonance Transducer
+            [npcKeys.spawns] = {[zoneIDs.WESTFALL] = {{53.42,40.04}}},
+        },
         [228814] = { -- Arcterris
             [npcKeys.questStarts] = {90308},
         },
         [228818] = { -- Shrine of Cooperation
             [npcKeys.zoneID] = zoneIDs.EASTERN_PLAGUELANDS,
             [npcKeys.spawns] = {[zoneIDs.EASTERN_PLAGUELANDS] = {{47,58}}},
+        },
+        [228944] = { -- Electromantic Resonance Transducer
+            [npcKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{53.56,57.22}}},
         },
         [229897] = { -- Wild Windtwister
             [npcKeys.zoneID] = zoneIDs.MOONGLADE,

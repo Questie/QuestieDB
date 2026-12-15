@@ -370,13 +370,28 @@ function ForeverObjectFixes:Load()
         [456685] = { -- Access Hatch
             [objectKeys.questStarts] = {},
         },
+        [456918] = { -- Console
+            [objectKeys.name] = "Console",
+            [objectKeys.zoneID] = zoneIDs.WESTFALL,
+            [objectKeys.spawns] = {
+                [zoneIDs.WESTFALL] = {{53.45,40.01}},
+                [zoneIDs.TIRISFAL_GLADES] = {{53.56,57.21}},
+            },
+        },
         [457056] = { -- Red Bag
             [objectKeys.questEnds] = {},
         },
+        [459259] = { -- Mech Arm
+            [objectKeys.spawns] = {
+                [zoneIDs.WESTFALL] = {{53.45,40.01}},
+                [zoneIDs.TIRISFAL_GLADES] = {{53.63,57.21}},
+            },
+            [objectKeys.questEnds_add] = {84213},
+        },
         [461155] = { -- Console
             [objectKeys.name] = "Console",
-            [objectKeys.spawns] = {[zoneIDs.AZEROTH] = {{29.904,88.457}}},
-            [objectKeys.zoneID] = zoneIDs.AZEROTH,
+            [objectKeys.spawns] = {[zoneIDs.KALIMDOR] = {{59.145,99.66}}},
+            [objectKeys.zoneID] = zoneIDs.KALIMDOR,
         },
         [463206] = { -- Book
             [objectKeys.name] = "Book",
