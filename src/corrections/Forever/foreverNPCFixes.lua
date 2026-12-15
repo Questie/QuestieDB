@@ -350,6 +350,12 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.WETLANDS] = {{51.48,59.3}}},
             [npcKeys.zoneID] = zoneIDs.WETLANDS,
         },
+        [13431] = { -- Whulwert Copperpinch
+            [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{43.79,58.83}}},
+        },
+        [13432] = { -- Seersa Copperpinch
+            [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{43.69,59.19}}},
+        },
         [14242] = { -- Sulhasa
             [npcKeys.name] = "Sulhasa",
             [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{47.93,77.62}}},

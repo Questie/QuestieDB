@@ -2502,8 +2502,12 @@ function QuestieNPCFixes:Load()
             [npcKeys.questStarts] = {7024},
             [npcKeys.npcFlags] = npcFlags.NONE,
         },
-        [13431] = { -- Whulwert Copperpinch <Smokywood Pastures>
-            [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{42.46,55.28}}},
+        [13431] = { -- Whulwert Copperpinch
+            [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{43.79,58.83}}},
+            [npcKeys.zoneID] = zoneIDs.THUNDER_BLUFF,
+        },
+        [13432] = { -- Seersa Copperpinch
+            [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{43.69,59.19}}},
             [npcKeys.zoneID] = zoneIDs.THUNDER_BLUFF,
         },
         [13433] = { -- Wulmort Jinglepocket
