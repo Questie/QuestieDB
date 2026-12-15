@@ -112,6 +112,10 @@
 ---@alias QuestieDBCorrections table<number, QuestieDBCorrectionFields>
 ---@alias QuestieDBCorrectionProvider fun(): QuestieDBCorrections
 
+---Each subscriber receives its own set of republished entity types. Other keys are absent.
+---@alias QuestieDBChangedDatatypes table<QuestieDBCanonicalDatatype, true?>
+---@alias QuestieDBCorrectionsChangedCallback fun(changed: QuestieDBChangedDatatypes)
+
 ---@class QuestieDBCorrectionEntry
 ---@field owner string
 ---@field datatype QuestieDBCanonicalDatatype

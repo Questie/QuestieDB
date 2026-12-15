@@ -2,7 +2,7 @@
 
 -- Consumers ask for the contract they were written against, by name. GetLibQuestieDB returns the
 -- library, or nil and why, and everything below reads through the library it returned.
-local requested, refusal = GetLibQuestieDB(6, "ConsumerTest")
+local requested, refusal = GetLibQuestieDB(7, "ConsumerTest")
 ---@type LibQuestieDB?
 local maybeLibrary = requested
 ---@type string?
@@ -11,7 +11,7 @@ if not requested then return end
 local LibQuestieDB = requested
 
 -- A consumer can show its warnings its own way, from a handler given once.
-local _ = GetLibQuestieDB(6, "ConsumerTest", function(message, reason)
+local _ = GetLibQuestieDB(7, "ConsumerTest", function(message, reason)
   ---@type string
   local line = message
   ---@type "refused"|"removed"|"contract"|"deprecated"|"global"
@@ -21,6 +21,13 @@ local _ = GetLibQuestieDB(6, "ConsumerTest", function(message, reason)
   ---@type string?
   local deprecatedName = reason.name
 end)
+
+-- A consumer can watch only the entity types its index uses.
+LibQuestieDB.RegisterCorrectionsChangedCallback("ConsumerTest", function(changed)
+  ---@type true?
+  local refresh = changed.Quest or changed.Item
+end)
+LibQuestieDB.RegisterCorrectionsChangedCallback("ConsumerTest", nil)
 
 -- Consumers can inspect the complete supported range.
 ---@type integer

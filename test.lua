@@ -1026,14 +1026,15 @@ suite("correction-enums", "shared", function()
   client.install({ expansion = "Forever" })
   local source = emulator.loadAddon(config.addonName .. ".toc", config.addonName)
   equal(source.Enum.raceMaskById, expectedMasks, "actual Source TOC exposes race encoding")
-  equal(source.contractVersion, 6, "GetLibQuestieDB is available under contract 6")
+  equal(source.contractVersion, 7, "correction callbacks are available under contract 7")
+  equal(source.RequireContract(7), true, "contract 7 consumers are supported")
   equal(source.RequireContract(6), true, "contract 6 consumers are supported")
   equal(source.RequireContract(5), true, "contract 5 consumers remain supported")
   equal(source.RequireContract(4), true, "contract 4 consumers remain supported")
   equal(source.RequireContract(3), true, "contract 3 consumers remain supported")
   equal(source.RequireContract(1), true, "contract 1 consumers remain supported")
   equal(source.RequireContract(2), true, "contract 2 consumers remain supported")
-  equal(source.RequireContract(7), false, "future consumer contracts are rejected")
+  equal(source.RequireContract(8), false, "future consumer contracts are rejected")
 
   -- Controlled rows exercise both real backends; no generated artifact or authored eligibility changes.
   local fixture = dofile("tools/validation/storage-fixture.lua")
@@ -1874,19 +1875,108 @@ suite("overlay", "Vanilla", function()
 end)
 
 --------------------------------------------------------------------------------------------
--- Data-shaped corrections: Set
+-- Publishing corrections
 --------------------------------------------------------------------------------------------
 
-suite("set-corrections", "shared", function()
-  client.reset()
-  client.install({ expansion = "Classic" })
+local function correctionFixture()
   -- Earlier suites can leave a LibStub mock that cannot register LibDeflate.
-  -- Isolate the fixture import, including its nested codec loads, and restore on failure.
   local savedLibStub = rawget(_G, "LibStub")
   _G.LibStub = nil
   local loaded, fixture = pcall(dofile, "tools/validation/storage-fixture.lua")
   _G.LibStub = savedLibStub
   assert(loaded, fixture)
+  return fixture
+end
+
+suite("correction-callbacks", "shared", function()
+  client.reset()
+  client.install({ expansion = "Classic" })
+  local fixture = correctionFixture()
+  local entities = {
+    Quest = { [2] = { "Base quest" } }, Item = { [6948] = { "Base item" } }, Npc = {}, Object = {},
+  }
+  local root = testFiles.temporaryDirectory()
+  local metadata = fixture.write(root .. "/callbacks.toc", entities, {})
+  testFiles.removeTree(root)
+  for _, mode in ipairs({ "source", "baked" }) do
+    local db = fixture.load(mode, entities, metadata)
+    -- A deprecated Quest field gives the reader its own library and Quest tables.
+    db.deprecations = { { name = "Quest.questLevel", deprecatedIn = 7 } }
+    assert(loadfile("src/deprecation.lua"))(config.addonName, db)
+    assert(loadfile("src/api.lua"))(config.addonName, db)
+    local reader = assert(GetLibQuestieDB(6, "Index"))
+    check(reader ~= db and reader.Quest ~= db.Quest, mode .. " exercises a compatibility view")
+    local writer = assert(GetLibQuestieDB(7, "Publisher")).GetRegistrar("Publisher")
+    ---@type table[]
+    local calls = {}
+    reader.RegisterCorrectionsChangedCallback("Index", function()
+      calls[#calls + 1] = { "replaced" }
+    end)
+    ---@param changed QuestieDBChangedDatatypes
+    local function refreshIndex(changed)
+      calls[#calls + 1] = { changed, reader.Quest.name(2), reader.Item.name(6948) }
+    end
+    reader.RegisterCorrectionsChangedCallback("Index", refreshIndex)
+
+    writer.RegisterRuntimeCorrection("Quest", "quest", function() return { [2] = { "New quest" } } end)
+    writer.RegisterRuntimeCorrection("Item", "item", function() return { [6948] = { "New item" } } end)
+    db.InvalidateCache()
+    equal(#calls, 0, "registration and cache clears are silent")
+    writer.Apply()
+    db.ApplyRegisteredCorrections()
+    equal(calls, { { { Quest = true, Item = true }, "New quest", "New item" } },
+      mode .. " sends one notification with both overlays readable and no replay on an idle apply")
+
+    -- A broken subscriber cannot change another subscriber's payload or roll back a write.
+    local reported, nestedSet, nestedApply
+    local previous = _G.geterrorhandler
+    _G.geterrorhandler = function()
+      ---@param problem string
+      return function(problem) reported = tostring(problem) end
+    end
+    ---@param changed QuestieDBChangedDatatypes
+    local function brokenSubscriber(changed)
+      changed.Item = nil
+      reader.RegisterCorrectionsChangedCallback("Broken", nil)
+      nestedSet = pcall(writer.Set, "Quest", "nested", {})
+      nestedApply = pcall(writer.Apply)
+      error("index failed")
+    end
+    reader.RegisterCorrectionsChangedCallback("Broken", brokenSubscriber)
+    local ok, problem = pcall(writer.Set, "item", "rename", { [6948] = { "Renamed" } })
+    _G.geterrorhandler = previous
+    assert(ok, problem)
+    equal({ nestedSet, nestedApply }, { false, false }, "listeners cannot publish over the current update")
+    check(reported and reported:find("index failed", 1, true), "subscriber error reaches the client")
+    equal(calls[2], { { Item = true }, "New quest", "Renamed" }, "Set publishes a private canonical set")
+    writer.Set("Item", "rename", nil)
+    writer.Set("Item", "rename", nil)
+    equal(calls[3], { { Item = true }, "New quest", "New item" }, "withdrawal reveals the previous value")
+    equal(#calls, 3, "removing an absent slot is silent")
+
+    local fail = true
+    writer.RegisterRuntimeCorrection("Quest", "retry", function()
+      if fail then error("provider failed") end
+      return { [2] = { "Retry" } }
+    end)
+    check(not pcall(writer.Apply), "a failed provider rejects the publication")
+    check(not pcall(writer.Set, "Quest", "rollback", { [2] = { "Rejected" } }),
+      "writing the same type retries the failed provider")
+    equal(#calls, 3, "a failed apply and a rolled back Set are silent")
+    fail = false
+    db.ApplyRegisteredCorrections()
+    equal(calls[4], { { Quest = true, Item = true }, "Retry", "New item" }, "retry notifies once")
+    reader.RegisterCorrectionsChangedCallback("Index", nil)
+    writer.Apply()
+    equal(#calls, 4, "unsubscribed addons receive no more calls")
+  end
+  client.reset()
+end)
+
+suite("set-corrections", "shared", function()
+  client.reset()
+  client.install({ expansion = "Classic" })
+  local fixture = correctionFixture()
   local Lib = fixture.load("source", {
     Quest = { [2] = { "Fixture quest" } }, Npc = {},
     Item = { [6948] = { "Hearthstone" } }, Object = {},
@@ -3145,6 +3235,8 @@ suite("global-deprecation", "shared", function()
     end
     check(firstFile("Transition") == Lib, "with GetLibQuestieDB, the transition snippet gets the library")
     local declaredContract = Lib.config.contractVersion
+    Lib.config.contractVersion = 6
+    check(firstFile("TransitionSix") == Lib, "the transition snippet still accepts a contract 6 provider")
     Lib.config.contractVersion = 5
     check(firstFile("TransitionRefused") == nil, "a refused contract stops it rather than falling back to the global")
     Lib.config.contractVersion = declaredContract
