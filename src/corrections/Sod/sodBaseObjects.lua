@@ -2505,8 +2505,8 @@ function SeasonOfDiscovery:LoadBaseObjects()
             [objectKeys.name] = "Mech Arm",
             [objectKeys.zoneID] = 40,
             [objectKeys.spawns] = {
-                [zoneIDs.WESTFALL] = {{53.45,40.01}},
-                [zoneIDs.TIRISFAL_GLADES] = {{53.63,57.21}},
+                [40] = {{53.45,40.01}},
+                [85] = {{53.63,57.21}},
             },
             [objectKeys.questStarts] = nil,
             [objectKeys.questEnds] = {84213},
