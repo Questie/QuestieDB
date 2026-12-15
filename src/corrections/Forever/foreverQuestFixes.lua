@@ -767,11 +767,17 @@ function ForeverQuestFixes:Load()
         [6922] = { -- Baron Aquanis
             [questKeys.availableStartingWith] = 6921,
         },
+        [6983] = { -- You're a Mean One...
+            [questKeys.questLevel] = 60,
+        },
         [7029] = { -- Vyletongue Corruption
             [questKeys.exclusiveTo] = {7041},
         },
         [7041] = { -- Vyletongue Corruption
             [questKeys.exclusiveTo] = {7029},
+        },
+        [7043] = { -- You're a Mean One...
+            [questKeys.questLevel] = 60,
         },
         [7064] = { -- Corruption of Earth and Seed
             [questKeys.exclusiveTo] = {7065},
@@ -975,6 +981,12 @@ function ForeverQuestFixes:Load()
         [8554] = { -- Facing Negolash
             [questKeys.preQuestSingle] = {615,8553},
             [questKeys.exclusiveTo] = {618},
+        },
+        [8746] = { -- Metzen the Reindeer
+            [questKeys.objectives] = {{{15664,nil,Questie.ICON_TYPE_TALK}},nil,{{21211}}}
+        },
+        [8762] = { -- Metzen the Reindeer
+            [questKeys.objectives] = {{{15664,nil,Questie.ICON_TYPE_TALK}},nil,{{21211}}}
         },
         [8905] = { -- An Earnest Proposition
             [questKeys.exclusiveTo] = {8906,8907,8908,8909,8910,8911,8912,84147,84148,84149,84150,84151,84152,84153,84154,97447},
@@ -9793,8 +9805,26 @@ function ForeverQuestFixes:LoadDynamic()
         [687] = { -- Theldurin the Lost
             [questKeys.preQuestSingle] = {688},
         },
+        [1198] = { -- In Search of Thaelrid
+            [questKeys.reputationReward] = {{factionIDs.ARGENT_DAWN,150}},
+        },
         [2278] = { -- The Platinum Discs
             [questKeys.nextQuestInChain] = 2280,
+        },
+        [2741] = { -- The Super Egg-O-Matic
+            [questKeys.reputationReward] = {{factionIDs.THUNDER_BLUFF, 100}},
+        },
+        [2747] = { -- An Extraordinary Egg
+            [questKeys.reputationReward] = {{factionIDs.THUNDER_BLUFF, 10}},
+        },
+        [2748] = { -- A Fine Egg
+            [questKeys.reputationReward] = {{factionIDs.THUNDER_BLUFF, 10}},
+        },
+        [2749] = { -- An Ordinary Egg
+            [questKeys.reputationReward] = {{factionIDs.THUNDER_BLUFF, 10}},
+        },
+        [2750] = { -- A Bad Egg
+            [questKeys.reputationReward] = {{factionIDs.THUNDER_BLUFF, 10}},
         },
         [2945] = { -- Grime-Encrusted Ring
             [questKeys.nextQuestInChain] = 2949,
@@ -10611,6 +10641,21 @@ function ForeverQuestFixes:LoadDynamic()
         },
         [2278] = { -- The Platinum Discs
             [questKeys.nextQuestInChain] = 2279,
+        },
+        [2741] = { -- The Super Egg-O-Matic
+            [questKeys.reputationReward] = {{factionIDs.DARNASSUS, 100}},
+        },
+        [2747] = { -- An Extraordinary Egg
+            [questKeys.reputationReward] = {{factionIDs.DARNASSUS, 10}},
+        },
+        [2748] = { -- A Fine Egg
+            [questKeys.reputationReward] = {{factionIDs.DARNASSUS, 10}},
+        },
+        [2749] = { -- An Ordinary Egg
+            [questKeys.reputationReward] = {{factionIDs.DARNASSUS, 10}},
+        },
+        [2750] = { -- A Bad Egg
+            [questKeys.reputationReward] = {{factionIDs.DARNASSUS, 10}},
         },
         [2945] = { -- Grime-Encrusted Ring
             [questKeys.nextQuestInChain] = 2947,

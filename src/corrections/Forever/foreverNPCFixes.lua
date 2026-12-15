@@ -67,6 +67,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{61.5,53.5}}},
             [npcKeys.waypoints] = {},
         },
+        [1756] = { -- Stormwind Royal Guard
+            [npcKeys.name] = "Stormwind Royal Guard",
+        },
         [1983] = { -- Nightlash
             [npcKeys.spawns] = {[zoneIDs.SILVERPINE_FOREST] = {{45.34,21.18}}},
         },
@@ -309,6 +312,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.waypoints] = {},
             [npcKeys.questStarts_remove] = {94316},
         },
+        [8856] = { -- Tyrion's Spybot
+            [npcKeys.name] = "Tyrion's Spybot",
+        },
         [9087] = { -- Bashana Runetotem
             [npcKeys.npcFlags] = npcFlags.VENDOR, -- base data adds a wrong innkeeper bit
         },
@@ -328,6 +334,9 @@ function ForeverNpcFixes:Load()
         },
         [10360] = { -- Kergul Bloodaxe
             [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{56.67,76.49}}},
+        },
+        [10658] = { -- Winna's Kitten
+            [npcKeys.name] = "Winna's Kitten",
         },
         [10667] = { -- Chromie
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.VENDOR, -- Era flags, sells Forever items
@@ -349,6 +358,24 @@ function ForeverNpcFixes:Load()
             [npcKeys.zoneID] = zoneIDs.UN_GORO_CRATER,
             [npcKeys.questEnds] = {94399,94400,94401},
             [npcKeys.questStarts] = {94399,94400,94401},
+        },
+        [12239] = { -- Spirit of Gelk
+            [npcKeys.name] = "Spirit of Gelk",
+        },
+        [12240] = { -- Spirit of Kolk
+            [npcKeys.name] = "Spirit of Kolk",
+        },
+        [12241] = { -- Spirit of Magra
+            [npcKeys.name] = "Spirit of Magra",
+        },
+        [12242] = { -- Spirit of Maraudos
+            [npcKeys.name] = "Spirit of Maraudos",
+        },
+        [12243] = { -- Spirit of Veng
+            [npcKeys.name] = "Spirit of Veng",
+        },
+        [13016] = { -- Deeprun Rat
+            [npcKeys.name] = "Deeprun Rat",
         },
         [13155] = { -- Deathstalker Agent
             [npcKeys.spawns] = {[zoneIDs.WETLANDS] = {{51.48,59.3}}},
