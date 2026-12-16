@@ -494,11 +494,17 @@ function ForeverQuestFixes:Load()
         [2519] = { -- The Temple of the Moon
             [questKeys.breadcrumbs] = {98391},
         },
+        [2623] = { -- The Swamp Talker
+            [questKeys.nextQuestInChain] = 2801,
+        },
         [2750] = { -- A Bad Egg
             [questKeys.questLevel] = 60,
         },
         [2758] = { -- The Origins of Smithing
             [questKeys.exclusiveTo] = {80241},
+        },
+        [2783] = { -- Petty Squabbles
+            [questKeys.nextQuestInChain] = 2801,
         },
         [2849] = { -- Wild Leather Vest
             [questKeys.exclusiveTo] = {82657},
