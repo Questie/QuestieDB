@@ -610,6 +610,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.GNOMEREGAN] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.GNOMEREGAN,
         },
+        [221740] = { -- Calefactus the Unleashed
+            [npcKeys.spawns] = {[zoneIDs.BLASTED_LANDS] = {{46.85,34.87}}},
+        },
         [222286] = { -- Namida Grimtotem
             [npcKeys.spawns] = {[zoneIDs.FERALAS] = {{66.59,38.23}}},
         },
