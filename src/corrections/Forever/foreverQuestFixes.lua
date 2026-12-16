@@ -2937,6 +2937,7 @@ function ForeverQuestFixes:Load()
         },
         [89015] = { -- Deadliest Catch
             [questKeys.preQuestSingle] = {89228,91610},
+            [questKeys.requiredSkill] = {profKeys.FISHING, 1},
         },
         [89037] = { -- Murloc Thieves
             [questKeys.preQuestSingle] = {88884},
@@ -2953,6 +2954,8 @@ function ForeverQuestFixes:Load()
         [89228] = { -- Winter Frontier Fishery
             [questKeys.preQuestSingle] = {89001,91488},
             [questKeys.exclusiveTo] = {91610},
+            [questKeys.requiredSkill] = {profKeys.FISHING, 1},
+            [questKeys.nextQuestInChain] = 89015,
         },
         [89470] = { -- Ill Tidings
             [questKeys.preQuestSingle] = {89053},
@@ -3045,10 +3048,13 @@ function ForeverQuestFixes:Load()
         [91608] = { -- Gettin' Buzzed
             [questKeys.preQuestSingle] = {89001,91488},
             [questKeys.exclusiveTo] = {89013},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Shoot the Wasp Nest"),0,{{"object", 460008}}}},
         },
         [91610] = { -- Winter Frontier Fishery
             [questKeys.preQuestSingle] = {89001,91488},
             [questKeys.exclusiveTo] = {89228},
+            [questKeys.requiredSkill] = {profKeys.FISHING, 1},
+            [questKeys.nextQuestInChain] = 91611,
         },
         [91685] = { -- Ley of the Land
             [questKeys.preQuestSingle] = {91569},
@@ -4952,7 +4958,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 20,
         },
         [94316] = { -- Craftsman's Writ: Potion of Demonslaying
-            [questKeys.startedBy] = {nil,nil,{264116}},
+            [questKeys.startedBy] = {{8379},nil,{264116}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
@@ -9391,6 +9397,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 60,
         },
         [98974] = { -- The Eyes of the Spire
+            [questKeys.requiredLevel] = 60,
+        },
+        [99039] = { -- The Path of Frost
             [questKeys.requiredLevel] = 60,
         },
         [99046] = { -- The Lost Runner
