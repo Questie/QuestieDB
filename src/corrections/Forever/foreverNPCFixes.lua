@@ -310,7 +310,6 @@ function ForeverNpcFixes:Load()
         },
         [8379] = { -- Archmage Xylem
             [npcKeys.waypoints] = {},
-            [npcKeys.questStarts_remove] = {94316},
         },
         [8856] = { -- Tyrion's Spybot
             [npcKeys.name] = "Tyrion's Spybot",
@@ -741,7 +740,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
         },
         [247207] = { -- Blackmaw Behemoth
-            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}}, -- TODO recheck in a while, wowhead has no zone for this
+            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
         },
         [247209] = { -- Elder Shaman Bloodmane
@@ -834,7 +833,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.questEnds] = {92067},
         },
         [250023] = { -- Blackmaw Thrall
-            [npcKeys.spawns_add] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{34.2,25.4},{34.7,24.3},{35.5,23.3},{37,30.4},{37.4,30.6},{37.9,30.5},{38,30.4},{38.4,32.6},{38.8,33.4},{38.8,33.6}},[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
         },
         [250027] = { -- Blackmaw Headhunter
@@ -1197,8 +1196,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
         },
         [255394] = { -- Blackmaw Champion
-            [npcKeys.spawns_add] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
-            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{36.2,28},{36.4,29.3},{36.6,29.4},{36.6,29.5},{38.2,32},{38.3,32.6},{38.4,30.7},{38.5,31.2}},[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
         },
         [255534] = { -- "Badwind" Bennic
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{50.62,34.27}}},
@@ -1847,6 +1845,30 @@ function ForeverNpcFixes:Load()
             [npcKeys.questStarts_add] = {96915},
             [npcKeys.questEnds_add] = {96915},
         },
+        [267527] = { -- Blackmaw Totemic
+            [npcKeys.name] = "Blackmaw Totemic",
+        },
+        [267528] = { -- Blackmaw Avenger
+            [npcKeys.name] = "Blackmaw Avenger",
+        },
+        [267530] = { -- Blackmaw Augur
+            [npcKeys.name] = "Blackmaw Augur",
+        },
+        [267531] = { -- Blackmaw Defender
+            [npcKeys.name] = "Blackmaw Defender",
+        },
+        [267532] = { -- Blackmaw Shaman
+            [npcKeys.name] = "Blackmaw Shaman",
+        },
+        [267533] = { -- Blackmaw Warrior
+            [npcKeys.name] = "Blackmaw Warrior",
+        },
+        [267535] = { -- Blackmaw Ursa
+            [npcKeys.name] = "Blackmaw Ursa",
+        },
+        [267799] = { -- Blackmaw Hunter
+            [npcKeys.name] = "Blackmaw Hunter",
+        },
         [267806] = { -- "Flipfin"
             [npcKeys.questEnds_add] = {97065,97066,97067},
         },
@@ -2075,6 +2097,9 @@ function ForeverNpcFixes:Load()
         [272173] = { -- Venture Co. Clearclutter
             [npcKeys.spawns] = {[zoneIDs.MULGORE] = {{56.76,42.75}}},
         },
+        [272307] = { -- Legashi Satyr
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{34.9,23.4},{35,24.2},{35.4,24.7},{35.8,26.4},{35.8,26.5},{35.9,25.4},{36.1,27.5}}},
+        },
         [272526] = { -- Glix Xizzix
             [npcKeys.spawns] = {[zoneIDs.UNDERCITY] = {{70.03,47.31}}},
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.BARBER,
@@ -2243,13 +2268,13 @@ function ForeverNpcFixes:Load()
         [278305] = { -- Velician
             [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{36.73,78.34}}},
         },
-        [280423] = { -- Blackmaw Thrall
-            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
-            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        [280422] = { -- Blackmaw Champion
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{36.4,28.2},{36.4,29.2},{36.6,29.4},{36.6,29.6},{38,30.4},{38.4,31.4},{38.4,31.6},{38.4,32.6},{38.6,31.2},{38.6,33},{38.8,33.6}}},
+            [npcKeys.zoneID] = zoneIDs.AZSHARA,
         },
-        [280426] = { -- Legashi Slayer
-            [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
-            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        [280423] = { -- Blackmaw Thrall
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{34.8,24.2},{37.4,30.6},{37.8,30.6},{38,30.4},{38.8,33.4},{38.8,33.6}}},
+            [npcKeys.zoneID] = zoneIDs.AZSHARA,
         },
         -- fake NPC IDs
         [400001] = { -- Barber
