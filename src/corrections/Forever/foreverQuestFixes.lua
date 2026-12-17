@@ -2861,8 +2861,20 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.requiredSkill] = {profKeys.MINING, 1},
         },
+        [86777] = { -- Master Feardred
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
+        },
         [86784] = { -- Sticks and Bones
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+        },
+        [86792] = { -- Thinning Their Forces
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
+        },
+        [86796] = { -- Later, Satyr
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
+        },
+        [86797] = { -- Return to Rageroar
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
         },
         [86798] = { -- Timbermaw Reinforcements
             [questKeys.requiredLevel] = 47,
@@ -9400,6 +9412,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 60,
         },
         [99039] = { -- The Path of Frost
+            [questKeys.name] = "The Path of Frost",
             [questKeys.requiredLevel] = 60,
         },
         [99046] = { -- The Lost Runner
