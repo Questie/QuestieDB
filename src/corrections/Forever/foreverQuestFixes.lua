@@ -3333,6 +3333,7 @@ function ForeverQuestFixes:Load()
         },
         [91908] = { -- ??????????????????????????
             [questKeys.requiredLevel] = 1,
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [91920] = { -- Wild Eyes
             [questKeys.preQuestSingle] = {430},
