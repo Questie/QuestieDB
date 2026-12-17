@@ -65,6 +65,9 @@ function ForeverObjectFixes:Load()
         [142714] = { -- Venom Bottle
             [objectKeys.questStarts] = {2933},
         },
+        [151286] = { -- Kaldorei Tome of Summoning
+            [objectKeys.questEnds_remove] = {3505},
+        },
         [164690] = { -- Krom'zar's Banner
             [objectKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{44.53,28.15}}},
             [objectKeys.zoneID] = zoneIDs.THE_BARRENS,

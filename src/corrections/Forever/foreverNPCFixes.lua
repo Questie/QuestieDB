@@ -685,6 +685,9 @@ function ForeverNpcFixes:Load()
         [235892] = { -- Prince Halanox
             [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{66.75,18.8}}},
         },
+        [235903] = { -- Ekkal
+            [npcKeys.questStarts_add] = {86747},
+        },
         [236496] = { -- Master Feardred
             [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{61.72,25.42}}},
         },
@@ -810,9 +813,6 @@ function ForeverNpcFixes:Load()
         [247412] = { -- Mopes
             [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
-        },
-        [247449] = { -- Sin'dorei Tome of Summoning
-            [npcKeys.questEnds_remove] = {3505},
         },
         [247972] = { -- Celegosa
             [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{40.54,79.87}}},
