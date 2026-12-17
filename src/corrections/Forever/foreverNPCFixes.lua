@@ -284,6 +284,15 @@ function ForeverNpcFixes:Load()
             [npcKeys.questStarts_remove] = {79362,79363,96137},
             [npcKeys.questEnds_remove] = {79362,79363},
         },
+        [6200] = { -- Legashi Satyr
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{57.96,21.13},{59.23,20.6},{58.46,20.9},{59.32,23.4}}},
+        },
+        [6201] = { -- Legashi Rogue
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{57.07,21.35},{57.63,22.17},{57.79,21.17}}},
+        },
+        [6202] = { -- Legashi Hellcaller
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{59.59,23.6},{57.96,19.76},{56.95,19.95},{57.21,21.36},{57.44,22.07},{58.35,20.75},{59,21.8}}},
+        },
         [6868] = { -- Jarkal Mossmeld
             [npcKeys.waypoints] = {},
         },
@@ -673,6 +682,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.BLACKFATHOM_DEEPS] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.BLACKFATHOM_DEEPS,
         },
+        [236496] = { -- Master Feardred
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{61.72,25.42}}},
+        },
         [242498] = { -- Reagent Bot
             [npcKeys.spawns] = {},
         },
@@ -715,6 +727,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
         },
+        [246991] = { -- Magister Hawkhelm
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{56.72,27.25}}},
+        },
         [247001] = { -- Saturated Remnant
             [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
@@ -722,6 +737,12 @@ function ForeverNpcFixes:Load()
         [247003] = { -- Seeking Remnant
             [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
+        },
+        [247006] = { -- Lieutenant Suncrest
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{66.85,28.94}}},
+        },
+        [247013] = { -- Ranger Lydrea
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{69.85,30.27}}},
         },
         [247126] = { -- Atrexis the Grave Knight
             [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
@@ -789,6 +810,12 @@ function ForeverNpcFixes:Load()
         },
         [247449] = { -- Sin'dorei Tome of Summoning
             [npcKeys.questEnds_remove] = {3505},
+        },
+        [247972] = { -- Celegosa
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{40.54,79.87}}},
+        },
+        [247984] = { -- Leyline Rift
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{40.6,80.06}}},
         },
         [248242] = { -- Hamish Bergwort
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{65.1,69.84}}},
@@ -1155,10 +1182,6 @@ function ForeverNpcFixes:Load()
         [255151] = { -- Rhylin Stonethorn
             [npcKeys.friendlyToFaction] = "AH",
         },
-        [255247] = { -- Swarming Imp
-            [npcKeys.spawns_add] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
-            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
-        },
         [255262] = { -- Alcaz Chaplain
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
@@ -1176,8 +1199,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
         },
         [255347] = { -- Legashi Slayer
-            [npcKeys.spawns_add] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
-            [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{34.27,25.54},{34.52,24.76},{34.82,23.83},{35.15,24.4},{35.73,25.09},{35.88,26.71},{36.06,25.81},{36.14,27.55},{36.45,28.14},{36.55,29.37},{36.93,30.03},{37.44,30.63},{37.97,30.51}},[zoneIDs.BLACKMAW_HOLD]={{-1,-1}}},
         },
         [255364] = { -- Renegade Conjurer
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},

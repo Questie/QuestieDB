@@ -3048,7 +3048,7 @@ function QuestieQuestFixes:Load()
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_INTERACT, l10n("Use the Draco-Incarcinatrix 900 and defeat the dragonkin."), 0, {{"monster", 7047}, {"monster", 7048}, {"monster", 7049}}}},
         },
         [4729] = { -- Kibler's Exotic Pets
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Use the Empty Worg Pup Cage to capture it."), 0, {{"monster", 10221}}}},
+            [questKeys.objectives] = {nil,nil,{{12263,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [4734] = { -- Egg Freezing
             [questKeys.objectives] = {nil, {{175124}}},
