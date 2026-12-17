@@ -2908,12 +2908,14 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0}, -- TODO might also need First Aid
         },
         [86813] = { -- Potential Panacea
+            [questKeys.objectives] = {{{235909,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
         },
         [86814] = { -- Blackmaw Counter-Offensive
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.nextQuestInChain] = 92065,
             [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Summon Prince Halanox"),0,{{"object", 507825}}}},
         },
         [86925] = { -- Toil and Trouble
             [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
@@ -3387,6 +3389,7 @@ function ForeverQuestFixes:Load()
         [92070] = { -- A Lost Memento
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0}, -- TODO could be a prequestsingle. dropped while on quests 92066 92065
         },
         [92094] = { -- Rocket Gnomes
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,

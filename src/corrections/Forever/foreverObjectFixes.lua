@@ -441,6 +441,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.zoneID] = zoneIDs.WINTERSPRING,
             [objectKeys.questStarts] = {84399},
         },
+        [507825] = { -- Sacrificial Bone Pile
+            [objectKeys.name] = "Sacrificial Bone Pile",
+            [objectKeys.spawns] = {[zoneIDs.AZSHARA] = {{66.75,18.8}}},
+            [objectKeys.zoneID] = zoneIDs.AZSHARA,
+        },
         [553757] = { -- Fel Plant
             [objectKeys.name] = "Fel Plant",
             [objectKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
@@ -589,15 +594,74 @@ function ForeverObjectFixes:Load()
         [623295] = { -- Abandoned Belongings
             [objectKeys.name] = "Abandoned Belongings",
         },
+        [629065] = { -- Enchanted Silver Ingot
+            [objectKeys.spawns] = {[zoneIDs.SHADOWFANG_KEEP] = {{-1,-1}}},
+        },
+        [629425] = { -- Cannon Ammunition
+            [objectKeys.name] = "Cannon Ammunition",
+            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{88.27,25.77}}},
+            [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
+        },
+        [629426] = { -- Cannon Ammunition
+            [objectKeys.name] = "Cannon Ammunition",
+            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{90.63,29.45}}},
+            [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
+        },
+        [629427] = { -- Cannon Ammunition
+            [objectKeys.name] = "Cannon Ammunition",
+            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{90.87,39.35}}},
+            [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
+        },
+        [630533] = { -- Fresh Wreckage
+            [objectKeys.name] = "Fresh Wreckage",
+            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{74.4,72.4}}},
+            [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
+        },
+        [630604] = { -- Perfumed Note
+            [objectKeys.name] = "Perfumed Note",
+            [objectKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
+            [objectKeys.questStarts] = {95263,96369},
+            [objectKeys.questEnds] = {95262,95454},
+        },
+        [630887] = { -- Venture Co. Ledger
+            [objectKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{42.77,18.54}}},
+        },
         [631299] = { -- Skyborne Portal to Stormwind
             [objectKeys.name] = "Skyborne Portal to Stormwind",
             [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{12.04,56.21}}},
             [objectKeys.zoneID] = zoneIDs.ALTERAC_MOUNTAINS,
         },
+        [639870] = { -- Bloodsail Trunk
+            [objectKeys.name] = "Bloodsail Trunk",
+            [objectKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{29.85,71}}},
+            [objectKeys.zoneID] = zoneIDs.STRANGLETHORN_VALE,
+        },
         [642517] = { -- Burned Memorial Candle
             [objectKeys.name] = "Burned Memorial Candle",
             [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{61.7,83.65},{61.89,83.9},{61.95,83.79},{62.02,83.7},{62.09,83.61},{62.02,83.49},{61.95,83.6},{61.89,83.69}}},
             [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
+        },
+        [642943] = { -- The First Tablet of I'lalai
+            [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [642944] = { -- The Second Tablet of I'lalai
+            [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [642945] = { -- The Third Tablet of I'lalai
+            [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [642946] = { -- The Fourth Tablet of I'lalai
+            [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
+        },
+        [648579] = { -- Drained Crystal Fragment
+            [objectKeys.name] = "Drained Crystal Fragment",
+            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
         },
         [649051] = { -- Wanted: Incinerator Gar'im
             [objectKeys.spawns] = {[zoneIDs.REDRIDGE_MOUNTAINS] = {{24.29,46.18}}},
@@ -605,6 +669,27 @@ function ForeverObjectFixes:Load()
         [649094] = { -- Rock Pile
             [objectKeys.name] = "Rock Pile",
             [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{65.2,25},{66.4,25.5},{67.1,29},{68.4,29.2},{68.5,29.1},{74.8,39.6}}},
+            [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
+        },
+        [649097] = { -- Charged Crystal Fragment
+            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [649099] = { -- Fiery Crystal Fragment
+            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [649100] = { -- Noxious Crystal Fragment
+            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [649103] = { -- Moist Crystal Fragment
+            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
+            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [649370] = { -- Freshwater Spout
+            [objectKeys.name] = "Freshwater Spout",
+            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{61.97,56.26}}},
             [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
         },
         [650234] = { -- Loose Cog
@@ -623,6 +708,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.name] = "Dwarven Heirloom",
             [objectKeys.spawns] = {[zoneIDs.THE_HALL_OF_THANES] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.THE_HALL_OF_THANES,
+        },
+        [653847] = { -- Loose Floorboard
+            [objectKeys.name] = "Loose Floorboard",
+            [objectKeys.spawns] = {[zoneIDs.WESTFALL] = {{43.37,67.83}}}, -- wowhead, adjust
+            [objectKeys.zoneID] = zoneIDs.WESTFALL,
         },
         [654846] = { -- Lost Journal
             [objectKeys.spawns] = {[zoneIDs.TELDRASSIL] = {{59.07,39.55}}},
@@ -690,6 +780,9 @@ function ForeverObjectFixes:Load()
         },
         [664122] = { -- Gozwin's Mechanic's Log
             [objectKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{27.27,62.86}}},
+        },
+        [665289] = { -- Discarded Fishing Toolbox
+            [objectKeys.spawns] = {[zoneIDs.LOCH_MODAN] = {{45.68,43.29},{48.1,39.4},{48.9,54.1},{50.5,53.5}}},
         },
         [665373] = { -- Incense Burner
             [objectKeys.name] = "Incense Burner",
@@ -767,94 +860,6 @@ function ForeverObjectFixes:Load()
         },
         [693674] = { -- Abandoned Dagger
             [objectKeys.spawns] = {[zoneIDs.DUROTAR] = {{58.85,44.35}}},
-        },
-        [629065] = { -- Enchanted Silver Ingot
-            [objectKeys.spawns] = {[zoneIDs.SHADOWFANG_KEEP]={{-1,-1}}},
-        },
-        [629425] = { -- Cannon Ammunition
-            [objectKeys.name] = "Cannon Ammunition",
-            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{88.27,25.77}}},
-            [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
-        },
-        [629426] = { -- Cannon Ammunition
-            [objectKeys.name] = "Cannon Ammunition",
-            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{90.63,29.45}}},
-            [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
-        },
-        [629427] = { -- Cannon Ammunition
-            [objectKeys.name] = "Cannon Ammunition",
-            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{90.87,39.35}}},
-            [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
-        },
-        [630533] = { -- Fresh Wreckage
-            [objectKeys.name] = "Fresh Wreckage",
-            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{74.4,72.4}}},
-            [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
-        },
-        [630604] = { -- Perfumed Note
-            [objectKeys.name] = "Perfumed Note",
-            [objectKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
-            [objectKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
-            [objectKeys.questStarts] = {95263,96369},
-            [objectKeys.questEnds] = {95262,95454},
-        },
-        [630887] = { -- Venture Co. Ledger
-            [objectKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{42.77,18.54}}},
-        },
-        [639870] = { -- Bloodsail Trunk
-            [objectKeys.name] = "Bloodsail Trunk",
-            [objectKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{29.85,71}}},
-            [objectKeys.zoneID] = zoneIDs.STRANGLETHORN_VALE,
-        },
-        [642943] = { -- The First Tablet of I'lalai
-            [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
-            [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
-        },
-        [642944] = { -- The Second Tablet of I'lalai
-            [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
-            [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
-        },
-        [642945] = { -- The Third Tablet of I'lalai
-            [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
-            [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
-        },
-        [642946] = { -- The Fourth Tablet of I'lalai
-            [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
-            [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
-        },
-        [648579] = { -- Drained Crystal Fragment
-            [objectKeys.name] = "Drained Crystal Fragment",
-            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
-            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
-        },
-        [649097] = { -- Charged Crystal Fragment
-            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
-            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
-        },
-        [649099] = { -- Fiery Crystal Fragment
-            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
-            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
-        },
-        [649100] = { -- Noxious Crystal Fragment
-            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
-            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
-        },
-        [649103] = { -- Moist Crystal Fragment
-            [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
-            [objectKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
-        },
-        [649370] = { -- Freshwater Spout
-            [objectKeys.name] = "Freshwater Spout",
-            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{61.97,56.26}}},
-            [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
-        },
-        [653847] = { -- Loose Floorboard
-            [objectKeys.name] = "Loose Floorboard",
-            [objectKeys.spawns] = {[zoneIDs.WESTFALL] = {{43.37,67.83}}}, -- wowhead, adjust
-            [objectKeys.zoneID] = zoneIDs.WESTFALL,
-        },
-        [665289] = { -- Discarded Fishing Toolbox
-            [objectKeys.spawns] = {[zoneIDs.LOCH_MODAN] = {{45.68,43.29},{48.1,39.4},{48.9,54.1},{50.5,53.5}}},
         },
         [694895] = { -- Glowing Crystal Fragment
             [objectKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{9.74,69.43}}},

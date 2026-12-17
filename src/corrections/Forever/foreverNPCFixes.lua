@@ -682,6 +682,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.BLACKFATHOM_DEEPS] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.BLACKFATHOM_DEEPS,
         },
+        [235892] = { -- Prince Halanox
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{66.75,18.8}}},
+        },
         [236496] = { -- Master Feardred
             [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{61.72,25.42}}},
         },
