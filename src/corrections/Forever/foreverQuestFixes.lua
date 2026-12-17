@@ -9456,6 +9456,7 @@ function ForeverQuestFixes:Load()
         [99039] = { -- The Path of Frost
             [questKeys.name] = "The Path of Frost",
             [questKeys.requiredLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.NONE, -- TODO temp fix
         },
         [99046] = { -- The Lost Runner
             [questKeys.breadcrumbForQuestId] = 99047,
@@ -9796,9 +9797,6 @@ function ForeverQuestFixes:Load()
         [99267] = { -- An Unfortunate End
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.zoneOrSort] = zoneIDs.DUSKWOOD,
-        },
-        [99309] = { -- The Path of Frost
-            [questKeys.requiredRaces] = raceIDs.NONE, -- TODO temp fix
         },
         [99326] = { -- Your First Horse
             [questKeys.exclusiveTo] = {95511,96982,96989,96994,96996,96997,97017,97045,97046,97171,97446,98166},
