@@ -528,7 +528,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {},
         },
         [3505] = { -- Betrayed
-            [questKeys.finishedBy_remove] = {{247449}},
+            [questKeys.finishedBy] = {{247449}},
             [questKeys.preQuestSingle] = {},
             [questKeys.nextQuestInChain] = 91497,
         },
@@ -585,6 +585,9 @@ function ForeverQuestFixes:Load()
         },
         [4490] = { -- Summon Felsteed
             [questKeys.breadcrumbs] = {3631,4487,4488,4489},
+        },
+        [4729] = { -- Kibler's Exotic Pets
+            [questKeys.extraObjectives] = {},
         },
         [4763] = { -- The Blackwood Corrupted
             [questKeys.extraObjectives] = {
@@ -2847,12 +2850,18 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.AZSHARA,
         },
         [86747] = { -- Legashi Horns
+            [questKeys.startedBy] = {{235903}},
             [questKeys.requiredLevel] = 47,
             [questKeys.questLevel] = 53,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {86746},
             [questKeys.zoneOrSort] = zoneIDs.AZSHARA,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+        },
+        [86752] = { -- Report to Rageroar
+            [questKeys.preQuestSingle] = {86746},
+            [questKeys.nextQuestInChain] = 86791,
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
         },
         [86758] = { -- Twisting the Knife
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
@@ -2867,11 +2876,15 @@ function ForeverQuestFixes:Load()
         [86784] = { -- Sticks and Bones
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
+        [86791] = { -- Missing Blackmaw Scouts
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
+        },
         [86792] = { -- Thinning Their Forces
             [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
         },
         [86796] = { -- Later, Satyr
             [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
+            [questKeys.triggerEnd] = {"Help Graal break out of Legashi Stronghold", {[zoneIDs.AZSHARA] = {{62.67,17.89}}}},
         },
         [86797] = { -- Return to Rageroar
             [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
@@ -2880,15 +2893,36 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 47,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD_AZSHARA,
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
+        },
+        [86799] = { -- Encroaching Corruption
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
         },
         [86804] = { -- An Unlikely Source
             [questKeys.requiredLevel] = 47,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.AZSHARA,
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
+        },
+        [86812] = { -- Transmuted Tincture
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0}, -- TODO might also need First Aid
+        },
+        [86813] = { -- Potential Panacea
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
         },
         [86814] = { -- Blackmaw Counter-Offensive
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.nextQuestInChain] = 92065,
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
+        },
+        [86925] = { -- Toil and Trouble
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
+        },
+        [86926] = { -- Felfire Burn, Cauldron Bubble
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
+        },
+        [86927] = { -- Running Firewater
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
         },
         [87288] = { -- Soft Saber Pelts
             [questKeys.reputationReward] = {{factionIDs.DARNASSUS, 100},{factionIDs.GNOMEREGAN_EXILES, 25},{factionIDs.ALLIANCE, 25},{factionIDs.IRONFORGE, 25},{factionIDs.STORMWIND, 25}},
@@ -2903,6 +2937,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 47,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.AZSHARA,
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
         },
         [87494] = { -- Microcrystal Contamination
             [questKeys.startedBy] = {nil,nil,{280459}},
@@ -3041,8 +3076,9 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {91500},
         },
         [91538] = { -- Sin'dorei Tome of Summoning
-            [questKeys.preQuestSingle] = {91497},
+            [questKeys.preQuestSingle] = {},
             [questKeys.nextQuestInChain] = 91547,
+            [questKeys.availableStartingWith] = 91500,
         },
         [91547] = { -- Sin'dorei Tome of Summoning
             [questKeys.preQuestSingle] = {91538},
@@ -3070,6 +3106,7 @@ function ForeverQuestFixes:Load()
         },
         [91685] = { -- Ley of the Land
             [questKeys.preQuestSingle] = {91569},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_INTERACT, l10n("Summon Celegosa"),0,{{"monster", 247984}}}},
         },
         [91688] = { -- To the Summit of Eternity
             [questKeys.preQuestGroup] = {92449,92591},
@@ -3327,9 +3364,11 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
             [questKeys.preQuestSingle] = {86814},
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
         },
         [92066] = { -- The Twin Bears
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD,
+            [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
         },
         [92067] = { -- Feeding Time!
             [questKeys.startedBy] = {{249717}},

@@ -1046,6 +1046,9 @@ function QuestieItemFixes:Load()
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {175265},
         },
+        [12263] = { -- Caged Worg Pup
+            [itemKeys.npcDrops] = {10221},
+        },
         [12291] = { -- Merged Ooze Sample
             [itemKeys.npcDrops] = {6557, 9621},
         },

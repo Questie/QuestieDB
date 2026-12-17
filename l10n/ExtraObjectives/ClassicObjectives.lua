@@ -542,18 +542,6 @@ local classicObjectiveLocales = {
         ["zhCN"] = "安放炸弹！",
         ["zhTW"] = "安置炸彈!",
     },
-    ["Use the Empty Worg Pup Cage to capture it."] = { -- 4729
-        ["enUS"] = true,
-        ["deDE"] = "Benutze den leeren Worg-Welpen-Käfig, um ihn zu fangen",
-        ["esES"] = "Usa la Jaula de Mascolupo vacía para capturarlo",
-        ["esMX"] = "Usa la Jaula de cachorro de huargo vacía para capturarlo",
-        ["frFR"] = "Utilisez la Cage de Jeune Worg Vide pour le capturer",
-        ["koKR"] = "빈 검은늑대 우리 아이템을 사용하여 사로잡으세요",
-        ["ptBR"] = "Use a Jaula Vazia de Filhote de Worg para capturá-lo",
-        ["ruRU"] = "Используйте Пустую клетку для щенка ворга, чтобы поймать его",
-        ["zhCN"] = "使用空的座狼幼崽笼来捕捉它",
-        ["zhTW"] = "使用空的小座狼籠來捕捉它",
-    },
     ["Combine Omokk's Head with the Roughshod Pike."] = { -- 4867
         ["enUS"] = true,
         ["deDE"] = "Kombiniere Omokks Kopf mit der beschlagenen Pike",

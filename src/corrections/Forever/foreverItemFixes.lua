@@ -295,6 +295,9 @@ function ForeverItemFixes:Load()
         [11080] = { -- Gor'tesh's Lopped Off Head
             [itemKeys.npcDrops] = {9176},
         },
+        [12263] = { -- Caged Worg Pup
+            [itemKeys.npcDrops] = {10221},
+        },
         [13545] = { -- Shellfish
             [itemKeys.npcDrops] = {},
         },
@@ -531,6 +534,15 @@ function ForeverItemFixes:Load()
         [271629] = { -- Wood Bundle
             [itemKeys.class] = itemClasses.QUEST,
         },
+        [249695] = { -- Fel-Tainted Flesh
+            [itemKeys.npcDrops_remove] = {247249,255247,277474},
+        },
+        [249698] = { -- Feathered Charm Necklace
+            [itemKeys.npcDrops_remove] = {247249,255247},
+        },
+        [273050] = { -- Blackmaw Pouch
+            [itemKeys.npcDrops_remove] = {247249,255247,268865,277474},
+        },
         [274151] = { -- Tender Nightsaber Haunch
             [itemKeys.class] = itemClasses.QUEST,
         },
@@ -561,6 +573,9 @@ function ForeverItemFixes:Load()
         [280459] = { -- Crystal Infused Scale
             [itemKeys.startQuest] = 87494,
         },
+        [281018] = { -- Scroll: RARE SERVICHI RADAR
+            [itemKeys.npcDrops_remove] = {255247},
+        },
         [281030] = { -- Treaty of Understanding
             [itemKeys.objectDrops] = {673474},
         },
@@ -583,6 +598,27 @@ function ForeverItemFixes:Load()
         },
         [286202] = { -- Gordo's Report
             [itemKeys.npcDrops] = {10666},
+        },
+        [287028] = { -- Tormented Cuffs
+            [itemKeys.npcDrops_remove] = {255247,277474},
+        },
+        [287030] = { -- Blackmaw Bindings
+            [itemKeys.npcDrops_remove] = {277474},
+        },
+        [287031] = { -- Spearfisher's Waders
+            [itemKeys.npcDrops_remove] = {255247,277474},
+        },
+        [287033] = { -- Furbolg Berserker's Boots
+            [itemKeys.npcDrops_remove] = {255247},
+        },
+        [287034] = { -- Grove Subjugator's Blade
+            [itemKeys.npcDrops_remove] = {255247},
+        },
+        [287035] = { -- Demon Worshipper's Necklace
+            [itemKeys.npcDrops_remove] = {255247,277474},
+        },
+        [287036] = { -- Satyr's Touch
+            [itemKeys.npcDrops_remove] = {255247},
         },
         [287505] = { -- Tender Strider Meat
             [itemKeys.name] = "Tender Strider Meat",
