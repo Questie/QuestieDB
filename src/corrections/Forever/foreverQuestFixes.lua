@@ -3497,12 +3497,18 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {92345},
         },
         [92401] = { -- A Frightened Request
+            [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
             [questKeys.triggerEnd] = {"Investigate the disappearance of Edward Heartweaver in the Ruins of Lordaeron.",{[zoneIDs.RUINS_OF_LORDAERON] = {{-1,-1}}}},
         },
         [92415] = { -- Remember That I Love You
+            [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
             [questKeys.nextQuestInChain] = 95161,
         },
+        [92421] = { -- Light's Justice
+            [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
+        },
         [92422] = { -- The Wrath of Rath'mael
+            [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
             [questKeys.preQuestSingle] = {99156},
         },
         [92432] = { -- An Alarming Request
@@ -6017,6 +6023,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {95156},
         },
         [95189] = { -- Crest of Lordaeron
+            [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
             [questKeys.requiredLevel] = 15,
             [questKeys.exclusiveTo] = {95204},
         },
@@ -6025,6 +6032,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 95196,
         },
         [95195] = { -- Bloodied Insignia
+            [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
             [questKeys.requiredLevel] = 15,
         },
         [95196] = { -- Watch Yer Back
@@ -6036,6 +6044,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 95262,
         },
         [95204] = { -- Crest of Lordaeron
+            [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
             [questKeys.requiredLevel] = 15,
             [questKeys.exclusiveTo] = {95189},
         },
@@ -6051,6 +6060,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [95216] = { -- The New Plague
+            [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
             [questKeys.requiredLevel] = 15,
             [questKeys.preQuestSingle] = {451},
         },
@@ -6067,6 +6077,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {91688},
         },
         [95250] = { -- Abominable Creatures
+            [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
             [questKeys.requiredLevel] = 15,
         },
         [95260] = { -- Terrors From the Deep
@@ -7805,10 +7816,12 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {92458,96984},
         },
         [97288] = { -- Unending Torment
+            [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
             [questKeys.requiredLevel] = 15,
             [questKeys.nextQuestInChain] = 97289,
         },
         [97289] = { -- Unending Torment
+            [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
             [questKeys.requiredLevel] = 15,
             [questKeys.preQuestSingle] = {97288},
             [questKeys.nextQuestInChain] = 97290,
@@ -7819,11 +7832,13 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 97291,
         },
         [97291] = { -- Unending Torment
+            [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
             [questKeys.requiredLevel] = 15,
             [questKeys.preQuestSingle] = {97290},
             [questKeys.nextQuestInChain] = 97292,
         },
         [97292] = { -- Unending Torment
+            [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
             [questKeys.requiredLevel] = 15,
             [questKeys.preQuestSingle] = {97291},
             [questKeys.triggerEnd] = {},
