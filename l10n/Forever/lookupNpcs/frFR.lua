@@ -9194,4 +9194,6 @@ l10n.npcNameLookup["frFR"] = loadstring([[return {
 [19280] = {"Durotar, Nord de Durotar",nil},
 [19282] = {"Terres foudroyées, Bastion Cognepeur",nil},
 [19283] = {"Marécage d'Âprefange, Ile de Theramore",nil},
+[250660] = {"Le baron",nil},
+[265002] = {"Domestique fantomatique",nil},
 }]])
