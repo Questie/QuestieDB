@@ -2384,8 +2384,8 @@ function ForeverNpcFixes:Load()
         [278025] = { -- Jereman
             [npcKeys.spawns] = {[zoneIDs.HYJAL_SUMMIT_FOREVER] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.HYJAL_SUMMIT_FOREVER,
-            [npcKeys.questStarts] = {99314,99600,99602},
-            [npcKeys.questEnds] = {99314,99600,99602},
+            [npcKeys.questStarts] = {93314,99600,99602},
+            [npcKeys.questEnds] = {93314,99600,99602},
             [npcKeys.friendlyToFaction] = "AH",
         },
         [278166] = { -- Mountaineer Cornelius
