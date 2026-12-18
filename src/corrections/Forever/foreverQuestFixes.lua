@@ -155,6 +155,9 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {},
             [questKeys.preQuestSingle] = {},
         },
+        [451] = { -- A Recipe For Death
+            [questKeys.nextQuestInChain] = 95216,
+        },
         [465] = { -- Nek'rosh's Gambit
             [questKeys.nextQuestInChain] = 0,
             [questKeys.preQuestSingle] = {},
