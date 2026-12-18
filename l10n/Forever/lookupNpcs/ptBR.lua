@@ -9195,5 +9195,7 @@ l10n.npcNameLookup["ptBR"] = loadstring([[return {
 [19282] = {"Barreira do Inferno, Domínio de Malhorrendo",nil},
 [19283] = {"Pântano Vadeoso, Ilha Theramore",nil},
 [250660] = {"O Barão",nil},
+[260326] = {"Guardião da Relíquia",nil},
 [265002] = {"Atendente Fantasmagórica",nil},
+[268743] = {"Rexxie Caçacobre",nil},
 }]])
