@@ -605,6 +605,10 @@ function ForeverQuestFixes:Load()
             [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{3144,nil,Questie.ICON_TYPE_TALK}}},
         },
+        [5096] = { -- Scarlet Diversions
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {nil,{{176210}}},
+        },
         [5141] = { -- Dragonscale Leatherworking
             [questKeys.reputationReward] = {},
         },
@@ -4119,7 +4123,13 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [93314] = { -- The Gods of the Summit
+            [questKeys.startedBy] = {{278025}},
+            [questKeys.finishedBy] = {{278025}},
             [questKeys.requiredLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.nextQuestInChain] = 99600,
+            [questKeys.objectives] = {{{257638},{250077},{250074}}},
         },
         [93318] = { -- WANTED: Vulgara the Insatiable
             [questKeys.preQuestSingle] = {92514,93461},
@@ -9846,10 +9856,23 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.STORMWIND_CITY,
         },
         [99600] = { -- The Darkness Below
+            [questKeys.startedBy] = {{278025}},
+            [questKeys.finishedBy] = {{278025}},
             [questKeys.requiredLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.preQuestSingle] = {93314},
+            [questKeys.nextQuestInChain] = 99602,
+            [questKeys.objectives] = {{{250078}}},
         },
         [99602] = { -- The Wild King Must Die
+            [questKeys.startedBy] = {{278025}},
+            [questKeys.finishedBy] = {{278025}},
             [questKeys.requiredLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.preQuestSingle] = {99600},
+            [questKeys.objectives] = {{{250079}}},
         },
         [100282] = { -- Again Into the Great Ossuary
             [questKeys.requiredLevel] = 60,
