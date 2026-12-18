@@ -67,6 +67,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{61.5,53.5}}},
             [npcKeys.waypoints] = {},
         },
+        [1749] = { -- Lady Katrana Prestor
+            [npcKeys.name] = "Lady Katrana Prestor",
+        },
         [1756] = { -- Stormwind Royal Guard
             [npcKeys.name] = "Stormwind Royal Guard",
         },
@@ -862,6 +865,15 @@ function ForeverNpcFixes:Load()
             [npcKeys.questStarts] = {92067},
             [npcKeys.questEnds] = {92067},
         },
+        [249787] = { -- Anara Chillwind
+            [npcKeys.name] = "Anara Chillwind",
+            [npcKeys.subName] = "Priestess of the Eclipse",
+            [npcKeys.rank] = 3,
+        },
+        [249790] = { -- Bandalar, Summit Guardian
+            [npcKeys.name] = "Bandalar, Summit Guardian",
+            [npcKeys.rank] = 3,
+        },
         [250023] = { -- Blackmaw Thrall
             [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{34.2,25.4},{34.7,24.3},{35.5,23.3},{37,30.4},{37.4,30.6},{37.9,30.5},{38,30.4},{38.4,32.6},{38.8,33.4},{38.8,33.6}},[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
@@ -873,6 +885,89 @@ function ForeverNpcFixes:Load()
         [250034] = { -- Tunnelweb Matriarch
             [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [250070] = { -- Old Gloomlurker
+            [npcKeys.name] = "Old Gloomlurker",
+            [npcKeys.rank] = 3,
+        },
+        [250071] = { -- Stormwraith
+            [npcKeys.name] = "Stormwraith",
+            [npcKeys.spawns] = {[zoneIDs.HYJAL_SUMMIT_FOREVER] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.HYJAL_SUMMIT_FOREVER,
+            [npcKeys.rank] = 3,
+        },
+        [250073] = { -- Ala'ro
+            [npcKeys.name] = "Ala'ro",
+            [npcKeys.spawns] = {[zoneIDs.HYJAL_SUMMIT_FOREVER] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.HYJAL_SUMMIT_FOREVER,
+            [npcKeys.rank] = 3,
+        },
+        [250074] = { -- Tracker Stillwind
+            [npcKeys.name] = "Tracker Stillwind",
+            [npcKeys.rank] = 3,
+        },
+        [250075] = { -- Gharalis the Abyssal
+            [npcKeys.name] = "Gharalis the Abyssal",
+            [npcKeys.rank] = 3,
+        },
+        [250076] = { -- Ancient of Decay
+            [npcKeys.name] = "Ancient of Decay",
+            [npcKeys.rank] = 3,
+        },
+        [250077] = { -- Kathris
+            [npcKeys.name] = "Kathris",
+            [npcKeys.rank] = 3,
+        },
+        [250078] = { -- Nythus the Dreambound
+            [npcKeys.name] = "Nythus the Dreambound",
+            [npcKeys.spawns] = {[zoneIDs.HYJAL_SUMMIT_FOREVER] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.HYJAL_SUMMIT_FOREVER,
+            [npcKeys.rank] = 3,
+        },
+        [250079] = { -- Valdrus Blackthorne
+            [npcKeys.name] = "Valdrus Blackthorne",
+            [npcKeys.subName] = "The Wild King",
+            [npcKeys.spawns] = {[zoneIDs.HYJAL_SUMMIT_FOREVER] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.HYJAL_SUMMIT_FOREVER,
+            [npcKeys.rank] = 3,
+        },
+        [250080] = { -- Basaltus
+            [npcKeys.name] = "Basaltus",
+            [npcKeys.subName] = "The Colossus",
+            [npcKeys.spawns] = {[zoneIDs.HYJAL_SUMMIT_FOREVER] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.HYJAL_SUMMIT_FOREVER,
+            [npcKeys.rank] = 3,
+        },
+        [250081] = { -- Vaelorian
+            [npcKeys.name] = "Vaelorian",
+            [npcKeys.subName] = "The Sightless",
+            [npcKeys.rank] = 3,
+        },
+        [250082] = { -- Elder Sendariel
+            [npcKeys.name] = "Elder Sendariel",
+            [npcKeys.subName] = "Druid of Thorns",
+            [npcKeys.spawns] = {[zoneIDs.HYJAL_SUMMIT_FOREVER] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.HYJAL_SUMMIT_FOREVER,
+            [npcKeys.rank] = 3,
+        },
+        [250083] = { -- Lady Starsong
+            [npcKeys.name] = "Lady Starsong",
+            [npcKeys.subName] = "Augur of Thorns",
+            [npcKeys.spawns] = {[zoneIDs.HYJAL_SUMMIT_FOREVER] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.HYJAL_SUMMIT_FOREVER,
+            [npcKeys.rank] = 3,
+        },
+        [250084] = { -- Baelin Ashleaf
+            [npcKeys.name] = "Baelin Ashleaf",
+            [npcKeys.subName] = "Naturalist of Thorns",
+            [npcKeys.spawns] = {[zoneIDs.HYJAL_SUMMIT_FOREVER] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.HYJAL_SUMMIT_FOREVER,
+            [npcKeys.rank] = 3,
+        },
+        [250085] = { -- Mave Whisperwind
+            [npcKeys.name] = "Mave Whisperwind",
+            [npcKeys.subName] = "Priestess of Thorns",
+            [npcKeys.rank] = 3,
         },
         [250483] = { -- Witherfang
             [npcKeys.spawns] = {[zoneIDs.RUINS_OF_LORDAERON] = {{-1,-1}}},
@@ -1383,6 +1478,10 @@ function ForeverNpcFixes:Load()
         },
         [257597] = { -- Bruegs Kindleborn
             [npcKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{87.94,44.8}}},
+        },
+        [257638] = { -- Sylvestris Dusksong
+            [npcKeys.name] = "Sylvestris Dusksong",
+            [npcKeys.rank] = 3,
         },
         [257648] = { -- Tanis Alderwood
             [npcKeys.spawns] = {[zoneIDs.UNDERCITY] = {{65.48,37.49}}},
@@ -2281,6 +2380,13 @@ function ForeverNpcFixes:Load()
         },
         [277849] = { -- Portable Repair Bot
             [npcKeys.spawns] = {},
+        },
+        [278025] = { -- Jereman
+            [npcKeys.spawns] = {[zoneIDs.HYJAL_SUMMIT_FOREVER] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.HYJAL_SUMMIT_FOREVER,
+            [npcKeys.questStarts] = {99314,99600,99602},
+            [npcKeys.questEnds] = {99314,99600,99602},
+            [npcKeys.friendlyToFaction] = "AH",
         },
         [278166] = { -- Mountaineer Cornelius
             [npcKeys.name] = "Mountaineer Cornelius",

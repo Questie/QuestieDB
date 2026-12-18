@@ -72,6 +72,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{44.53,28.15}}},
             [objectKeys.zoneID] = zoneIDs.THE_BARRENS,
         },
+        [176210] = { -- Command Tent
+            [objectKeys.name] = "Command Tent",
+            [objectKeys.spawns] = {[zoneIDs.WESTERN_PLAGUELANDS] = {{40.71,52.73}}},
+            [objectKeys.zoneID] = zoneIDs.WESTERN_PLAGUELANDS,
+        },
         [177272] = { -- Moonwell
             [objectKeys.spawns] = {
                 [zoneIDs.STORMWIND_CITY] = {{35.49,65.7}},

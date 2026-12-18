@@ -271,6 +271,11 @@ function ForeverItemFixes:Load()
             [itemKeys.objectDrops] = {}, -- only show vendors
             [itemKeys.vendors_add] = {255703},
         },
+        [9224] = { -- Potion of Demon Slaying
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
         [9299] = { -- Thermaplugg's Safe Combination
             [itemKeys.npcDrops] = {7800},
         },
@@ -506,12 +511,747 @@ function ForeverItemFixes:Load()
             [itemKeys.objectDrops] = {},
             [itemKeys.itemDrops] = {},
         },
+        [264012] = { -- Craftsman's Writ: Elixir of Wisdom
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
         [264013] = { -- Craftsman's Writ: Lesser Mana Potion
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {},
             [itemKeys.itemDrops] = {},
         },
+        [264014] = { -- Craftsman's Writ: Shadow Protection Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264015] = { -- Craftsman's Writ: Free Action Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264016] = { -- Craftsman's Writ: Elixir of Lesser Agility
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264017] = { -- Craftsman's Writ: Lesser Troll's Blood Elixir
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264018] = { -- Craftsman's Writ: Elixir of Defense
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264019] = { -- Craftsman's Writ: Draught of Water Breathing
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264020] = { -- Craftsman's Writ: Pearl-Handled Dagger
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264021] = { -- Craftsman's Writ: Golden Rod
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264022] = { -- Craftsman's Writ: Iridescent Hammer
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264023] = { -- Craftsman's Writ: Silver Skeleton Key
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264024] = { -- Craftsman's Writ: Heavy Bronze Mace
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264025] = { -- Craftsman's Writ: Rough Bronze Leggings
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264026] = { -- Craftsman's Writ: Green Iron Gauntlets
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264027] = { -- Craftsman's Writ: Big Bronze Knife
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264028] = { -- Craftsman's Writ: Green Iron Boots
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264029] = { -- Craftsman's Writ: Ornate Spyglass
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264030] = { -- Craftsman's Writ: Explosive Sheep
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264031] = { -- Craftsman's Writ: Moonsight Rifle
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264032] = { -- Craftsman's Writ: Minor Recombobulator
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264033] = { -- Craftsman's Writ: Practice Lock
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264034] = { -- Craftsman's Writ: Shadow Goggles
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264035] = { -- Craftsman's Writ: Gnomish Universal Remote
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264036] = { -- Craftsman's Writ: Big Bronze Bomb
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264037] = { -- Craftsman's Writ: Crafted Solid Shot
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264038] = { -- Craftsman's Writ: Heavy Leather Ball
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264039] = { -- Craftsman's Writ: Fine Leather Pants
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264040] = { -- Craftsman's Writ: Herbalist's Gloves
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264041] = { -- Craftsman's Writ: Dark Leather Tunic
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264042] = { -- Craftsman's Writ: Pilferer's Gloves
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264043] = { -- Craftsman's Writ: Heavy Quiver
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
         [264044] = { -- Craftsman's Writ: Dark Leather Shoulders
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264045] = { -- Craftsman's Writ: Barbaric Gloves
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264046] = { -- Craftsman's Writ: Red Whelp Gloves
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264047] = { -- Craftsman's Writ: Lesser Wizard's Robe
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264048] = { -- Craftsman's Writ: Blue Overalls
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264049] = { -- Craftsman's Writ: Azure Silk Hood
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264050] = { -- Craftsman's Writ: Small Silk Pack
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264051] = { -- Craftsman's Writ: Phoenix Pants
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264052] = { -- Craftsman's Writ: Red Woolen Boots
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264053] = { -- Craftsman's Writ: Colorful Kilt
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264054] = { -- Craftsman's Writ: Greater Adept's Robe
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264055] = { -- Craftsman's Writ: Spider Silk Slippers
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264056] = { -- Craftsman's Writ: Frost Protection Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264057] = { -- Craftsman's Writ: Lesser Invisibility Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264058] = { -- Craftsman's Writ: Lesser Stoneshield Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264059] = { -- Craftsman's Writ: Nature Protection Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264060] = { -- Craftsman's Writ: Catseye Draught
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264061] = { -- Craftsman's Writ: Great Rage Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264062] = { -- Craftsman's Writ: Mana Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264063] = { -- Craftsman's Writ: Fire Protection Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264064] = { -- Craftsman's Writ: Shadow Oil
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264065] = { -- Craftsman's Writ: Goblin Rocket Fuel
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264066] = { -- Craftsman's Writ: Elixir of Agility
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264067] = { -- Craftsman's Writ: Wildvine Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264068] = { -- Craftsman's Writ: Steel Plate Helm
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264069] = { -- Craftsman's Writ: Inlaid Mithril Cylinder
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264070] = { -- Craftsman's Writ: Steel Weapon Chain
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264071] = { -- Craftsman's Writ: Ornate Mithril Shoulders
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264072] = { -- Craftsman's Writ: Blue Glittering Axe
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264073] = { -- Craftsman's Writ: Moonsteel Broadsword
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264074] = { -- Craftsman's Writ: Golden Scale Coif
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264075] = { -- Craftsman's Writ: Solid Sharpening Stone
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264076] = { -- Craftsman's Writ: Wicked Mithril Blade
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264077] = { -- Craftsman's Writ: Truesilver Rod
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264078] = { -- Craftsman's Writ: Golden Scale Gauntlets
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264079] = { -- Craftsman's Writ: Heavy Mithril Axe
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264080] = { -- Craftsman's Writ: Mechanical Dragonling
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264081] = { -- Craftsman's Writ: Advanced Target Dummy
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264082] = { -- Craftsman's Writ: Craftsman's Monocle
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264083] = { -- Craftsman's Writ: Goblin Land Mine
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264084] = { -- Craftsman's Writ: Catseye Ultra Goggles
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264085] = { -- Craftsman's Writ: Unstable Trigger
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264086] = { -- Craftsman's Writ: Flash Bomb
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264087] = { -- Craftsman's Writ: Fire Goggles
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264088] = { -- Craftsman's Writ: Mithril Frag Bomb
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264089] = { -- Craftsman's Writ: Gyromatic Micro-Adjuster
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264090] = { -- Craftsman's Writ: Mechanical Repair Kit
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264091] = { -- Craftsman's Writ: Dark Iron Bomb
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264092] = { -- Craftsman's Writ: Comfortable Leather Hat
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264093] = { -- Craftsman's Writ: Guardian Cloak
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264094] = { -- Craftsman's Writ: Dusky Bracers
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264095] = { -- Craftsman's Writ: Wild Leather Helmet
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264096] = { -- Craftsman's Writ: Wild Leather Shoulders
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264097] = { -- Craftsman's Writ: Quickdraw Quiver
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264098] = { -- Craftsman's Writ: Swift Boots
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264099] = { -- Craftsman's Writ: Nightscape Shoulders
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264100] = { -- Craftsman's Writ: Big Voodoo Mask
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264101] = { -- Craftsman's Writ: Big Voodoo Robe
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264102] = { -- Craftsman's Writ: Turtle Scale Breastplate
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264103] = { -- Craftsman's Writ: Thick Leather Ammo Pouch
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264104] = { -- Craftsman's Writ: Mageweave Bag
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264105] = { -- Craftsman's Writ: Shadoweave Gloves
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264106] = { -- Craftsman's Writ: Crimson Silk Robe
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264107] = { -- Craftsman's Writ: Shadoweave Robe
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264108] = { -- Craftsman's Writ: Enchanted Mageweave Pouch
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264109] = { -- Craftsman's Writ: Star Belt
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264110] = { -- Craftsman's Writ: Black Mageweave Vest
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264111] = { -- Craftsman's Writ: Red Mageweave Pants
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264112] = { -- Craftsman's Writ: Orange Martial Shirt
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264113] = { -- Craftsman's Writ: White Bandit Mask
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264114] = { -- Craftsman's Writ: Cindercloth Robe
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264115] = { -- Craftsman's Writ: Earthen Silk Belt
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264116] = { -- Craftsman's Writ: Potion of Demonslaying
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264117] = { -- Craftsman's Writ: Dreamless Sleep Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264118] = { -- Craftsman's Writ: Greater Fire Protection Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264119] = { -- Craftsman's Writ: Draught of Detect Demon
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264120] = { -- Craftsman's Writ: Gift of Arthas
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264121] = { -- Craftsman's Writ: Flask of Chromatic Resistance
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264122] = { -- Craftsman's Writ: Limited Invulnerability Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264123] = { -- Craftsman's Writ: Major Rejuvenation Potion
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264124] = { -- Craftsman's Writ: Distilled Firewater
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264125] = { -- Craftsman's Writ: Radiant Circlet
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264126] = { -- Craftsman's Writ: Radiant Belt
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264127] = { -- Craftsman's Writ: Orcish War Leggings
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264128] = { -- Craftsman's Writ: Mithril Spurs
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264129] = { -- Craftsman's Writ: Imperial Plate Chest
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264130] = { -- Craftsman's Writ: Darkrune Gauntlets
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264131] = { -- Craftsman's Writ: Huge Thorium Battleaxe
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264132] = { -- Craftsman's Writ: Arcanite Skeleton Key
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264133] = { -- Craftsman's Writ: Ebon Shiv
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264134] = { -- Craftsman's Writ: Masterwork Target Dummy
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264135] = { -- Craftsman's Writ: Green Lens
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264136] = { -- Craftsman's Writ: Lifelike Mechanical Toad
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264137] = { -- Craftsman's Writ: Gnomish Alarm-O-Bot
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264138] = { -- Craftsman's Writ: Goblin Jumper Cables XL
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264139] = { -- Craftsman's Writ: Field Repair Bot 74A
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264140] = { -- Craftsman's Writ: Truesilver Transformer
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264141] = { -- Craftsman's Writ: Sniper Scope
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264142] = { -- Craftsman's Writ: Tranquil Mechanical Yeti
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264143] = { -- Craftsman's Writ: Wicked Leather Pants
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264144] = { -- Craftsman's Writ: Gordok Ogre Suit
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264145] = { -- Craftsman's Writ: Volcanic Breastplate
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264146] = { -- Craftsman's Writ: Runic Leather Headband
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264147] = { -- Craftsman's Writ: Wicked Leather Bracers
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264148] = { -- Craftsman's Writ: Chimeric Vest
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264149] = { -- Craftsman's Writ: Heavy Scorpid Helm
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264150] = { -- Craftsman's Writ: Runic Leather Bracers
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264151] = { -- Craftsman's Writ: Frostsaber Boots
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264152] = { -- Craftsman's Writ: Wizardweave Turban
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264153] = { -- Craftsman's Writ: Runecloth Bag
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264154] = { -- Craftsman's Writ: Runecloth Boots
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264155] = { -- Craftsman's Writ: Tuxedo Jacket
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264156] = { -- Craftsman's Writ: Felcloth Boots
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264157] = { -- Craftsman's Writ: Cenarion Herb Bag
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264158] = { -- Craftsman's Writ: Shadoweave Mask
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264159] = { -- Craftsman's Writ: Ghostweave Vest
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
+        [264160] = { -- Craftsman's Writ: Soul Pouch
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {},
             [itemKeys.itemDrops] = {},

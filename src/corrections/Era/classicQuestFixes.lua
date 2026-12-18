@@ -3291,7 +3291,8 @@ function QuestieQuestFixes:Load()
             [questKeys.breadcrumbForQuestId] = 5096,
         },
         [5096] = { -- Scarlet Diversions
-            [questKeys.triggerEnd] = {"Destroy the command tent and plant the Scourge banner in the camp", {[zoneIDs.WESTERN_PLAGUELANDS] = {{40.72, 52.04}}}},
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {nil,{{176210}}},
             [questKeys.preQuestSingle] = {},
             [questKeys.breadcrumbs] = {5093, 5094, 5095},
             [questKeys.nextQuestInChain] = 5098, -- chose the more important quest branch

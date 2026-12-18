@@ -784,6 +784,11 @@ function QuestieItemFixes:Load()
         [8846] = { -- Gromsblood
             [itemKeys.npcDrops] = {},
         },
+        [9224] = { -- Elixir of Demonslaying
+            [itemKeys.npcDrops] = {},
+            [itemKeys.objectDrops] = {},
+            [itemKeys.itemDrops] = {},
+        },
         [9254] = { -- Cuergo's Treasure Map
             [itemKeys.relatedQuests] = {2882},
             [itemKeys.npcDrops] = {},
