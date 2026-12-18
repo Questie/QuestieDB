@@ -133,6 +133,7 @@ ZoneDB.instanceIdToAreaId = {
     [2959] = 16544, -- City of Dalaran
     [2970] = 16550, -- The Drowned City
     [2974] = 16554, -- Blackmaw Hold
+    [2981] = 16597, -- Hyjal Summit
     [2994] = 16620, -- Alcaz Prison
     [2997] = 16606, -- Darkspear Islands
     [2998] = 16732, -- Excavation Site: Wetlands
@@ -140,6 +141,7 @@ ZoneDB.instanceIdToAreaId = {
     [3001] = 16667, -- The Shaper's Terrace
     [3005] = 16653, -- Battle for Gilneas
     [3039] = 16842, -- Krol'dok Stronghold
+    [3052] = 16871, -- The Barrow Deeps
     [3065] = 16919, -- The Hall of Thanes
     [3109] = 17191, -- Manor Mistmantle
 }
