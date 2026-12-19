@@ -377,6 +377,9 @@ function ForeverQuestFixes:Load()
         [1462] = { -- Earth Sapta
             [questKeys.preQuestSingle] = {1517,1520},
         },
+        [1463] = { -- Earth Sapta
+            [questKeys.preQuestSingle] = {1517,1520},
+        },
         [1472] = { -- Devourer of Souls
             [questKeys.questLevel] = 20,
         },
@@ -633,6 +636,12 @@ function ForeverQuestFixes:Load()
         [5148] = { -- Tribal Leatherworking
             [questKeys.reputationReward] = {},
         },
+        [5226] = { -- Return to Chillwind Point
+            [questKeys.nextQuestInChain] = 5237,
+        },
+        [5236] = { -- Return to the Bulwark
+            [questKeys.nextQuestInChain] = 5238,
+        },
         [5244] = { -- The Ruins of Kel'Theril
             [questKeys.preQuestGroup] = {},
         },
@@ -666,6 +675,10 @@ function ForeverQuestFixes:Load()
         },
         [5482] = { -- Doom Weed
             [questKeys.nextQuestInChain] = 99142,
+        },
+        [5511] = { -- The Key to Scholomance
+            [questKeys.startedBy] = {{11057}},
+            [questKeys.finishedBy] = {{11057}},
         },
         [5542] = { -- Demon Dogs
             [questKeys.nextQuestInChain] = 0,

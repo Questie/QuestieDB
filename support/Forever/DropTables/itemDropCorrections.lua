@@ -475,6 +475,14 @@ QuestieItemDropCorrections.Era = {
         [7433] = 10,
         [7434] = 10,
     },
+    [14619] = { -- Skeletal Fragments
+        [1783] = DropKeys.WOWHEAD,
+        [1784] = DropKeys.WOWHEAD,
+        [1785] = DropKeys.WOWHEAD,
+        [1787] = DropKeys.WOWHEAD,
+        [1788] = DropKeys.WOWHEAD,
+        [1789] = DropKeys.WOWHEAD,
+    },
     [15849] = { -- Ghost-o-plasm
         [11560] = 100,
     },
