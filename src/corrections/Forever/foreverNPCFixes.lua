@@ -2007,6 +2007,10 @@ function ForeverNpcFixes:Load()
         [267806] = { -- "Flipfin"
             [npcKeys.questEnds_add] = {97065,97066,97067},
         },
+        [268044] = { -- Loren Ravenlock
+            [npcKeys.questStarts_add] = {98969,98970,98974,98979,98981,99004,99008,99010,99015,99019,99020,99025,99027,99030,99033,99036,99039,99042},
+            [npcKeys.questEnds_add] = {98969,98970,98974,98979,98981,99004,99008,99010,99015,99019,99020,99025,99027,99030,99033,99036,99039,99042},
+        },
         [268238] = { -- Nordun Steadysight
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{42.01,66.39}}},
         },
