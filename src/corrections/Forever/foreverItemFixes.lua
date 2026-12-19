@@ -13,17 +13,20 @@ function ForeverItemFixes:Load()
         [159] = { -- Refreshing Spring Water
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255704},
             [itemKeys.vendors_remove] = {14624},
         },
         [414] = { -- Dalaran Sharp
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255703},
         },
         [422] = { -- Dwarven Mild
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255703},
         },
         [750] = { -- Tough Wolf Meat
@@ -41,55 +44,65 @@ function ForeverItemFixes:Load()
         [1179] = { -- Ice Cold Milk
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255704},
             [itemKeys.vendors_remove] = {14624},
         },
         [1205] = { -- Melon Juice
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255704},
             [itemKeys.vendors_remove] = {14624},
         },
         [1645] = { -- Moonberry Juice
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255704},
             [itemKeys.vendors_remove] = {14624},
         },
         [1707] = { -- Stormwind Brie
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255703},
         },
         [1708] = { -- Sweet Nectar
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255704},
             [itemKeys.vendors_remove] = {14624},
         },
         [2070] = { -- Darnassian Bleu
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255703},
         },
         [2320] = { -- Coarse Thread
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [2321] = { -- Fine Thread
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [2325] = { -- Black Dye
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [2604] = { -- Red Dye
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [2678] = { -- Mild Spices
@@ -98,6 +111,7 @@ function ForeverItemFixes:Load()
         [2692] = { -- Hot Spices
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [2880] = { -- Weak Flux
@@ -109,16 +123,19 @@ function ForeverItemFixes:Load()
         [2928] = { -- Dust of Decay
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [3371] = { -- Empty Vial
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [3372] = { -- Leaded Vial
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [3466] = { -- Strong Flux
@@ -127,6 +144,7 @@ function ForeverItemFixes:Load()
         [3713] = { -- Soothing Spices
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [3825] = { -- Elixir of Lesser Fortitude
@@ -141,31 +159,37 @@ function ForeverItemFixes:Load()
         [3927] = { -- Fine Aged Cheddar
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255703},
         },
         [4289] = { -- Salt
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [4291] = { -- Silken Thread
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [4340] = { -- Gray Dye
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [4341] = { -- Yellow Dye
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [4342] = { -- Purple Dye
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [4399] = { -- Wooden Stock
@@ -174,31 +198,37 @@ function ForeverItemFixes:Load()
         [4400] = { -- Heavy Stock
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [4536] = { -- Shiny Red Apple
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255703},
         },
         [4537] = { -- Tel'Abim Banana
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255703},
         },
         [4538] = { -- Snapvine Watermelon
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255703},
         },
         [4539] = { -- Goldenbark Apple
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255703},
         },
         [4602] = { -- Moon Harvest Pumpkin
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255703},
         },
         [4871] = { -- Searing Collar
@@ -228,15 +258,18 @@ function ForeverItemFixes:Load()
         [6529] = { -- Shiny Bauble
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
         },
         [6530] = { -- Nightcrawlers
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [6532] = { -- Bright Baubles
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [6889] = { -- Small Egg
@@ -248,27 +281,32 @@ function ForeverItemFixes:Load()
         [8343] = { -- Heavy Silken Thread
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [8766] = { -- Morning Glory Dew
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255704},
             [itemKeys.vendors_remove] = {14624},
         },
         [8925] = { -- Crystal Vial
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255701},
         },
         [8932] = { -- Alterac Swiss
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255703},
         },
         [8953] = { -- Deep Fried Plantains
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {}, -- only show vendors
+            [itemKeys.itemDrops] = {},
             [itemKeys.vendors_add] = {255703},
         },
         [9224] = { -- Potion of Demon Slaying

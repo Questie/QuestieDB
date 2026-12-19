@@ -906,6 +906,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.nextQuestInChain] = 8152,
         },
+        [7834] = { -- A Donation of Silk
+            [questKeys.name] = "A Donation of Silk",
+        },
         [7840] = { -- Lard Lost His Lunch
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the basket"), 0, {{"object", 179910},}}},
         },
@@ -3331,10 +3334,6 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
-        [91908] = { -- ??????????????????????????
-            [questKeys.requiredLevel] = 1,
-            [questKeys.requiredRaces] = raceIDs.NONE,
-        },
         [91920] = { -- Wild Eyes
             [questKeys.preQuestSingle] = {430},
             [questKeys.nextQuestInChain] = 91921,
@@ -3684,9 +3683,11 @@ function ForeverQuestFixes:Load()
         [92597] = { -- Reading the Ley Lines
             [questKeys.preQuestSingle] = {92461},
             [questKeys.objectives] = {nil,{{460002}}},
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [92598] = { -- The Gift of Skysight
             [questKeys.objectives] = {nil,{{460001}}},
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [92609] = { -- Feathers in Flight
             [questKeys.exclusiveTo] = {95027},
@@ -4257,6 +4258,7 @@ function ForeverQuestFixes:Load()
         [93572] = { -- To Serve The Draenei
             [questKeys.requiredLevel] = 45,
             [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {93685},
             [questKeys.zoneOrSort] = zoneIDs.BLASTED_LANDS,
         },

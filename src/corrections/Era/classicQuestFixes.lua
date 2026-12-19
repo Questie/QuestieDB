@@ -5378,7 +5378,7 @@ function QuestieQuestFixes:Load()
         },
         [8414] = { -- Dispelling Evil
             [questKeys.preQuestSingle] = {},
-            [questKeys.breadcrumbs] = {8414},
+            [questKeys.breadcrumbs] = {8415},
             [questKeys.nextQuestInChain] = 8416,
         },
         [8415] = { -- Chillwind Camp
