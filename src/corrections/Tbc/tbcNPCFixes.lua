@@ -324,7 +324,7 @@ function QuestieTBCNpcFixes:Load()
             [npcKeys.waypoints] = {},
         },
         [10837] = { -- High Executor Derrington
-            [npcKeys.questEnds] = {105,5093,5094,5095,5096,5098,5238,5511,10374},
+            [npcKeys.questEnds] = {105,5093,5094,5095,5096,5098,5238,10374},
         },
         [10838] = { -- Commander Ashlam Valorfist
             [npcKeys.questEnds] = {211,5066,5090,5091,5092,5097,5237,8415,8416,8418,10373},
