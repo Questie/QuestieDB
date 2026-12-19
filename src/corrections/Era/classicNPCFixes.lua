@@ -448,7 +448,7 @@ function QuestieNPCFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{19.8,88.8},{20.2,82.4},{20.6,83.4},{20.8,84},{21.2,84.6},{21.2,89.2},{21.2,89.6},{21.6,82.8},{21.6,86},{21.6,89},{21.8,83.6},{21.8,84.8},{22.4,89.6},{22.8,84.4},{23,84.8},{23,86.2},{23,88},{23.2,82.2},{23.2,83.2},{23.4,89},{23.6,83.8},{23.6,89.4},{23.6,89.8},{24,88.4}}},
         },
         [2783] = { -- Marez Cowl
-            [npcKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{29.62,62.97},{29.47,64.14}}},
+            [npcKeys.spawns] = {[zoneIDs.ARATHI_HIGHLANDS] = {{29.42,61.3},{29.62,62.97},{29.47,64.14}}},
         },
         [2790] = { -- Grand Mason Marblesten
             [npcKeys.waypoints] = {},
@@ -1893,8 +1893,8 @@ function QuestieNPCFixes:Load()
             [npcKeys.zoneID] = zoneIDs.WESTERN_PLAGUELANDS,
         },
         [10837] = { -- High Executor Derrington
-            [npcKeys.questStarts] = {105,838,5096,5098,5228,5238,5511},
-            [npcKeys.questEnds] = {105,5093,5094,5095,5096,5098,5238,5511},
+            [npcKeys.questStarts] = {105,838,5096,5098,5228,5238},
+            [npcKeys.questEnds] = {105,5093,5094,5095,5096,5098,5238},
         },
         [10838] = { -- Commander Ashlam Valorfist
             [npcKeys.questStarts] = {211,5092,5097,5215,5237,5533,8414,8418},
@@ -1952,6 +1952,10 @@ function QuestieNPCFixes:Load()
         [11049] = { -- Rhiannon Davis
             [npcKeys.questStarts] = {1962},
             [npcKeys.questEnds] = {1962},
+        },
+        [11057] = { -- Apothecary Dithers
+            [npcKeys.questStarts_add] = {5511},
+            [npcKeys.questEnds_add] = {5511},
         },
         [11058] = { -- Ezra Grimm
             [npcKeys.name] = "Ezra Grimm",

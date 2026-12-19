@@ -3401,7 +3401,7 @@ function QuestieQuestFixes:Load()
         },
         [5226] = { -- Return to Chillwind Camp
             [questKeys.name] = "Return to Chillwind Camp",
-            [questKeys.nextQuestInChain] = 5238,
+            [questKeys.nextQuestInChain] = 5237,
         },
         [5227] = { -- Gahrron's Withering Cauldron
             [questKeys.preQuestSingle] = {5226, 5236},
@@ -3410,7 +3410,7 @@ function QuestieQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [5236] = { -- Return to the Bulwark
-            [questKeys.nextQuestInChain] = 5237,
+            [questKeys.nextQuestInChain] = 5238,
         },
         [5237] = { -- Mission Accomplished!
             [questKeys.startedBy] = {{10838}},
@@ -3516,6 +3516,10 @@ function QuestieQuestFixes:Load()
         },
         [5510] = { -- Minion's Scourgestones
             [questKeys.preQuestSingle] = {5401, 5503, 5405},
+        },
+        [5511] = { -- The Key to Scholomance
+            [questKeys.startedBy] = {{11057}},
+            [questKeys.finishedBy] = {{11057}},
         },
         [5518] = { -- The Gordok Ogre Suit
             [questKeys.nextQuestInChain] = 5519,
