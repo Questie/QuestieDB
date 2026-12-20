@@ -2998,7 +2998,8 @@ function QuestieQuestFixes:Load()
         },
         [4506] = { -- Corrupted Sabers
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Release the kitten near the Jadefire Satyrs' corrupted moonwell."), 0, {{"object", 148501}}}},
-            [questKeys.triggerEnd] = {"Return the corrupted cat to Winna Hazzard", {[zoneIDs.FELWOOD] = {{34.26, 52.32}}}},
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{9937,nil,Questie.ICON_TYPE_TALK}}},
         },
         [4507] = { -- Pawn Captures Queen
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Gorishi Queen Lure."), 0, {{"object", 174792}}}},
