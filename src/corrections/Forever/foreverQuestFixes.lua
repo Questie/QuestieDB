@@ -89,7 +89,7 @@ function ForeverQuestFixes:Load()
         },
         [287] = { -- Frostmane Hold
             [questKeys.triggerEnd] = {"Fully explore Frostmane Hold",{[zoneIDs.DUN_MOROGH]={{21.2,54}}}},
-            [questKeys.disabledByQuest] = 420,
+            [questKeys.disabledByQuest] = {420},
             [questKeys.nextQuestInChain] = 0,
         },
         [291] = { -- The Reports
@@ -109,7 +109,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {526},
         },
         [334] = { -- Package for Thurman
-            [questKeys.disabledByQuest] = 333,
+            [questKeys.disabledByQuest] = {333},
         },
         [339] = { -- Chapter I
             [questKeys.preQuestSingle] = {},
@@ -258,13 +258,13 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 98435,
         },
         [808] = { -- Minshina's Skull
-            [questKeys.disabledByQuest] = 805,
+            [questKeys.disabledByQuest] = {805},
         },
         [823] = { -- Report to Orgnil
-            [questKeys.disabledByQuest] = 805,
+            [questKeys.disabledByQuest] = {805},
         },
         [826] = { -- Zalazane
-            [questKeys.disabledByQuest] = 805,
+            [questKeys.disabledByQuest] = {805},
         },
         [841] = { -- Another Power Source?
             [questKeys.exclusiveTo] = {},
@@ -290,7 +290,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.DARKSHORE,
         },
         [971] = { -- Knowledge in the Deeps
-            [questKeys.disabledByQuest] = 968,
+            [questKeys.disabledByQuest] = {968},
             [questKeys.requiredLevel] = 18,
         },
         [976] = { -- Supplies to Auberdine
@@ -749,7 +749,7 @@ function ForeverQuestFixes:Load()
             [questKeys.startedBy_remove] = {nil,{658924}},
         },
         [6022] = { -- To Kill With Purpose
-            [questKeys.disabledByQuest] = 5961,
+            [questKeys.disabledByQuest] = {5961},
         },
         [6031] = { -- Runecloth
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD_AZSHARA,
@@ -758,7 +758,7 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD_AZSHARA,
         },
         [6042] = { -- Un-Life's Little Annoyances
-            [questKeys.disabledByQuest] = 5961,
+            [questKeys.disabledByQuest] = {5961},
         },
         [6063] = { -- Taming the Beast
             [questKeys.exclusiveTo] = {94013},
@@ -767,7 +767,7 @@ function ForeverQuestFixes:Load()
             [questKeys.startedBy_add] = {{262560}},
         },
         [6133] = { -- The Ranger Lord's Behest
-            [questKeys.disabledByQuest] = 5961,
+            [questKeys.disabledByQuest] = {5961},
         },
         [6382] = { -- The Ashenvale Hunt
             [questKeys.availableUntilCompleted] = 0,
@@ -7822,7 +7822,7 @@ function ForeverQuestFixes:Load()
         },
         [97225] = { -- Forgotten Loa Idols
             [questKeys.startedBy] = {{3304}},
-            [questKeys.disabledByQuest] = 805,
+            [questKeys.disabledByQuest] = {805},
         },
         [97234] = { -- Reading Room
             [questKeys.nextQuestInChain] = 97237,
