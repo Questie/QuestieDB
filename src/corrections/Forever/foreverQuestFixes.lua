@@ -512,6 +512,9 @@ function ForeverQuestFixes:Load()
         [2783] = { -- Petty Squabbles
             [questKeys.nextQuestInChain] = 2801,
         },
+        [2841] = { -- Rig Wars
+            [questKeys.disabledByQuest] = 0,
+        },
         [2849] = { -- Wild Leather Vest
             [questKeys.exclusiveTo] = {82657},
         },
@@ -3267,14 +3270,18 @@ function ForeverQuestFixes:Load()
             [questKeys.startedBy] = {{256386,256390}},
             [questKeys.finishedBy] = {{256386,256390}},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.objectives] = {nil,nil,{{248765}}},
         },
         [91900] = { -- A Sealed Crate
             [questKeys.questLevel] = 60,
             [questKeys.startedBy] = {{256386,256390}},
             [questKeys.finishedBy] = {{256386,256390}},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.objectives] = {nil,nil,{{248766}}},
         },
         [91901] = { -- A Sealed Crate
             [questKeys.questLevel] = 60,
@@ -3282,7 +3289,9 @@ function ForeverQuestFixes:Load()
             [questKeys.startedBy] = {{256386,256390}},
             [questKeys.finishedBy] = {{256386,256390}},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.objectives] = {nil,nil,{{248767}}},
         },
         [91902] = { -- A Sealed Crate
             [questKeys.questLevel] = 60,
@@ -3290,7 +3299,9 @@ function ForeverQuestFixes:Load()
             [questKeys.startedBy] = {{256386,256390}},
             [questKeys.finishedBy] = {{256386,256390}},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.objectives] = {nil,nil,{{248768}}},
         },
         [91903] = { -- A Sealed Crate
             [questKeys.questLevel] = 60,
@@ -3300,6 +3311,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.objectives] = {nil,nil,{{248769}}},
         },
         [91904] = { -- A Sealed Crate
             [questKeys.questLevel] = 60,
@@ -3307,7 +3319,9 @@ function ForeverQuestFixes:Load()
             [questKeys.startedBy] = {{256386,256390}},
             [questKeys.finishedBy] = {{256386,256390}},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.objectives] = {nil,nil,{{248770}}},
         },
         [91905] = { -- A Sealed Crate
             [questKeys.questLevel] = 60,
@@ -3315,7 +3329,9 @@ function ForeverQuestFixes:Load()
             [questKeys.startedBy] = {{256386,256390}},
             [questKeys.finishedBy] = {{256386,256390}},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.objectives] = {nil,nil,{{248771}}},
         },
         [91906] = { -- A Sealed Crate
             [questKeys.questLevel] = 60,
@@ -3323,7 +3339,9 @@ function ForeverQuestFixes:Load()
             [questKeys.startedBy] = {{256386,256390}},
             [questKeys.finishedBy] = {{256386,256390}},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.objectives] = {nil,nil,{{248772}}},
         },
         [91907] = { -- A Sealed Crate
             [questKeys.name] = "A Sealed Crate",
@@ -3332,7 +3350,9 @@ function ForeverQuestFixes:Load()
             [questKeys.startedBy] = {{256386,256390}},
             [questKeys.finishedBy] = {{256386,256390}},
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.objectives] = {nil,nil,{{248773}}},
         },
         [91920] = { -- Wild Eyes
             [questKeys.preQuestSingle] = {430},
@@ -10542,30 +10562,48 @@ function ForeverQuestFixes:LoadDynamic()
             [questKeys.zoneOrSort] = zoneIDs.UNDERCITY,
         },
         [91899] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256386}},
+            [questKeys.finishedBy] = {{256386}},
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
         },
         [91900] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256386}},
+            [questKeys.finishedBy] = {{256386}},
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
         },
         [91901] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256386}},
+            [questKeys.finishedBy] = {{256386}},
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
         },
         [91902] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256386}},
+            [questKeys.finishedBy] = {{256386}},
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
         },
         [91903] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256386}},
+            [questKeys.finishedBy] = {{256386}},
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
         },
         [91904] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256386}},
+            [questKeys.finishedBy] = {{256386}},
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
         },
         [91905] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256386}},
+            [questKeys.finishedBy] = {{256386}},
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
         },
         [91906] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256386}},
+            [questKeys.finishedBy] = {{256386}},
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
         },
         [91907] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256386}},
+            [questKeys.finishedBy] = {{256386}},
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
         },
         [92867] = { -- Ground to Keep
@@ -10574,6 +10612,8 @@ function ForeverQuestFixes:LoadDynamic()
             [questKeys.parentQuest] = 96786,
         },
         [93862] = { -- Crate Return
+            [questKeys.startedBy] = {{256386}},
+            [questKeys.finishedBy] = {{256386}},
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
             [questKeys.reputationReward] = {{factionIDs.DUROTAR_SUPPLY_AND_LOGISTICS,50}},
         },
@@ -11373,33 +11413,53 @@ function ForeverQuestFixes:LoadDynamic()
             [questKeys.zoneOrSort] = zoneIDs.STORMWIND_CITY,
         },
         [91899] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256390}},
+            [questKeys.finishedBy] = {{256390}},
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
         },
         [91900] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256390}},
+            [questKeys.finishedBy] = {{256390}},
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
         },
         [91901] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256390}},
+            [questKeys.finishedBy] = {{256390}},
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
         },
         [91902] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256390}},
+            [questKeys.finishedBy] = {{256390}},
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
         },
         [91903] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256390}},
+            [questKeys.finishedBy] = {{256390}},
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
         },
         [91904] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256390}},
+            [questKeys.finishedBy] = {{256390}},
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
         },
         [91905] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256390}},
+            [questKeys.finishedBy] = {{256390}},
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
         },
         [91906] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256390}},
+            [questKeys.finishedBy] = {{256390}},
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
         },
         [91907] = { -- A Sealed Crate
+            [questKeys.startedBy] = {{256390}},
+            [questKeys.finishedBy] = {{256390}},
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
         },
         [93862] = { -- Crate Return
+            [questKeys.startedBy] = {{256390}},
+            [questKeys.finishedBy] = {{256390}},
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
             [questKeys.reputationReward] = {{factionIDs.AZEROTH_COMMERCE_AUTHORITY,50}},
         },

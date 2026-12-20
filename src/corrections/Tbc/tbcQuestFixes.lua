@@ -120,6 +120,7 @@ function QuestieTBCQuestFixes:Load()
         },
         [403] = { -- Guarded Thunderbrew Barrel
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
+            [questKeys.parentQuest] = 0,
         },
         [415] = { -- Rejold's New Brew
             [questKeys.startedBy] = {{1378,1872}},
@@ -294,7 +295,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.objectivesText] = {"Bring 20 Unpopped Darkmist Eyes to \"Swamp Eye\" Jarl at the Swamplight Manor.",},
         },
         [1218] = { -- Marsh Frog Legs
-            [questKeys.breadcrumbs] = {11177},
+            [questKeys.breadcrumbs] = {11177,11225},
         },
         [1220] = { -- Captain Vimes
             [questKeys.startedBy] = {{23951}},
@@ -5702,6 +5703,8 @@ function QuestieTBCQuestFixes:Load()
         },
         [11225] = { -- The Hermit of Witch Hill
             [questKeys.requiredLevel] = 32,
+            [questKeys.nextQuestInChain] = 1218,
+            [questKeys.breadcrumbForQuestId] = 1218,
         },
         [11242] = { -- Free at Last!
             [questKeys.startedBy] = {{23904}},
@@ -6903,7 +6906,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.requiredLevel] = 16,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.objectives] = {nil,nil,{{35277}}},
-            [questKeys.requiredSourceItems] = {35828},
+            [questKeys.sourceItemId] = 35828,
         },
         [11891] = { -- An Innocent Disguise
             [questKeys.startedBy] = {{25324}},

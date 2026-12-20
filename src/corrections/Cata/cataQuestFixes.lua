@@ -4215,6 +4215,7 @@ function CataQuestFixes.Load()
         },
         [24632] = { -- Tauren Vengeance
             [questKeys.nextQuestInChain] = 24684,
+            [questKeys.breadcrumbForQuestId] = 24684,
         },
         [24633] = { -- Mahka's Plea
             [questKeys.preQuestSingle] = {24653},
@@ -4321,6 +4322,7 @@ function CataQuestFixes.Load()
         },
         [24684] = { -- A Weezil in the Henhouse
             [questKeys.preQuestSingle] = {},
+            [questKeys.breadcrumbs] = {24632},
         },
         [24687] = { -- Bouquets of Death
             [questKeys.objectives] = {{{38213}}},
@@ -7095,6 +7097,7 @@ function CataQuestFixes.Load()
         },
         [26176] = { -- Onward to Thelsamar
             [questKeys.nextQuestInChain] = 26842,
+            [questKeys.breadcrumbForQuestId] = 26842,
         },
         [26179] = { -- The Venture Co.
             [questKeys.preQuestSingle] = {751},
@@ -8503,6 +8506,7 @@ function CataQuestFixes.Load()
         },
         [26842] = { -- Out of Gnoll-where
             [questKeys.preQuestSingle] = {},
+            [questKeys.breadcrumbs] = {26176},
         },
         [26843] = { -- A Tiny, Clever Commander
             [questKeys.preQuestSingle] = {},
@@ -15393,6 +15397,7 @@ function CataQuestFixes.Load()
             [questKeys.requiredLevel] = 85,
             [questKeys.questLevel] = 85,
             [questKeys.requiredClasses] = classIDs.DEATH_KNIGHT,
+            [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.objectivesText] = {"Meet with a Death Knight trainer in Acherus: The Ebon Hold."},
             [questKeys.zoneOrSort] = 4281,
         },
@@ -15435,6 +15440,7 @@ function CataQuestFixes.Load()
             [questKeys.requiredLevel] = 85,
             [questKeys.questLevel] = 85,
             [questKeys.requiredClasses] = classIDs.DEATH_KNIGHT,
+            [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.objectivesText] = {"Open the survival kit and equip a weapon."},
             [questKeys.objectives] = {nil,{{420045}, {420046}}},
             [questKeys.zoneOrSort] = 4281,
@@ -15468,6 +15474,7 @@ function CataQuestFixes.Load()
             [questKeys.requiredLevel] = 85,
             [questKeys.questLevel] = 85,
             [questKeys.requiredClasses] = classIDs.DEATH_KNIGHT,
+            [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.objectivesText] = {"Train a spell by speaking to a class trainer."},
             [questKeys.objectives] = {{{29196,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.zoneOrSort] = 4281,
