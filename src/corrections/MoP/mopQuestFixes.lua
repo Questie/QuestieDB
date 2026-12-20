@@ -1112,7 +1112,8 @@ function MopQuestFixes.Load()
         },
         [29611] = { -- The Art of War
             [questKeys.objectives] = {{{54870,nil,Questie.ICON_TYPE_EVENT}}},
-            [questKeys.exclusiveTo] = {25951,29612},
+            [questKeys.exclusiveTo] = {29612},
+            [questKeys.availableUntilCompleted] = 25951,
         },
         [29612] = { -- The Art of War
             [questKeys.objectives] = {{{54870,nil,Questie.ICON_TYPE_EVENT}}},

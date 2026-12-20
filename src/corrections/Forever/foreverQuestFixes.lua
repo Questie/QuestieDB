@@ -595,6 +595,10 @@ function ForeverQuestFixes:Load()
         [4490] = { -- Summon Felsteed
             [questKeys.breadcrumbs] = {3631,4487,4488,4489},
         },
+        [4506] = { -- Corrupted Sabers
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{9937,nil,Questie.ICON_TYPE_TALK}}},
+        },
         [4729] = { -- Kibler's Exotic Pets
             [questKeys.extraObjectives] = {},
         },

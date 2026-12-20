@@ -1732,6 +1732,10 @@ function QuestieNPCFixes:Load()
         [9916] = { -- Jarquia
             [npcKeys.spawns] = {[zoneIDs.SWAMP_OF_SORROWS] = {{91.2,65.4},{91.2,68.8},{91.4,67},{91.6,64.4},{91.8,67.6},{92,65.2},{92.4,62},{93,53.2},{93,61.8},{93.4,51.6},{93.6,63.8},{93.8,51.4},{94.2,59.6},{94.4,51.8},{95,52.6},{95.2,51.2}}},
         },
+        [9937] = { -- Common Kitten
+            [npcKeys.spawns] = {[zoneIDs.FELWOOD] = {{34.31,52.02}}},
+            [npcKeys.zoneID] = zoneIDs.FELWOOD,
+        },
         [10040] = { -- Gorishi Hive Guard
             [npcKeys.spawns] = {[zoneIDs.UN_GORO_CRATER] = {{43.89,81.33}}},
             [npcKeys.zoneID] = zoneIDs.UN_GORO_CRATER,
