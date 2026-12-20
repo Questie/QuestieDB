@@ -3162,7 +3162,8 @@ function QuestieQuestFixes:Load()
             },
         },
         [4882] = { -- Guarding Secrets
-            [questKeys.preQuestSingle] = {4741},
+            [questKeys.availableStartingWith] = 4721,
+            [questKeys.preQuestSingle] = {},
         },
         [4901] = { -- Guardians of the Altar
             [questKeys.triggerEnd] = {"Discover the secret of the Altar of Elune", {[zoneIDs.WINTERSPRING] = {{64.85, 63.73}}}},

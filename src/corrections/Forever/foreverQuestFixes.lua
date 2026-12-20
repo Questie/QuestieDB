@@ -608,6 +608,10 @@ function ForeverQuestFixes:Load()
                 {nil, Questie.ICON_TYPE_SLAY, l10n("Kill Xabraxxis"), 0, {{"monster", 10373}}},
             },
         },
+        [4882] = { -- Guarding Secrets
+            [questKeys.preQuestSingle] = {},
+            [questKeys.availableStartingWith] = 4721,
+        },
         [4903] = { -- Warlord's Command
             [questKeys.availableStartingWith] = 98325,
         },
