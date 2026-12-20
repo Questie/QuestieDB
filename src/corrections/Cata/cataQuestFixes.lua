@@ -8008,7 +8008,7 @@ function CataQuestFixes.Load()
             [questKeys.extraObjectives] = {{{[zoneIDs.THE_BARRENS] = {{71.1,7.9}}}, Questie.ICON_TYPE_NODE_FISH, l10n("Fish for Giant Furious Pike")}},
         },
         [26589] = { -- The Wilds of Feralas [Horde]
-            [questKeys.preQuestGroup] = {14381,14394},
+            [questKeys.preQuestGroup] = {14346,14394},
             [questKeys.exclusiveTo] = {25210,28510},
         },
         [26590] = { -- The Holy Water of Clarity
