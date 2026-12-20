@@ -223,7 +223,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{6784}}},
         },
         [611] = { -- The Curse of the Tides
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Destroy the Altar"), 0, {{"object", 2576}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Destroy the Altar of the Tides"), 0, {{"object", 2576}}}},
         },
         [614] = { -- The Captain's Chest
             [questKeys.exclusiveTo] = {8551},
@@ -306,10 +306,10 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE - raceIDs.UNDEAD,
         },
         [1079] = { -- Covert Ops - Alpha
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the NG-5 Explosives (Blue)"), 0, {{"object", 19591}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the NG-5 Explosives (Blue) in the Venture Co. Wagon (Blue)"), 0, {{"object", 19591}}}},
         },
         [1080] = { -- Covert Ops - Beta
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the NG-5 Explosives (Red)"), 0, {{"object", 19600}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the NG-5 Explosives (Red) in the Venture Co. Wagon (Red)"), 0, {{"object", 19600}}}},
         },
         [1085] = { -- On Guard in Stonetalon
             [questKeys.preQuestSingle] = {},
@@ -670,7 +670,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 0,
         },
         [5581] = { -- Portals of the Legion
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the portal"), 0, {{"object", 177243},{"object", 177365},{"object", 177366},{"object", 177367},{"object", 177368},{"object", 177369},{"object", 177397},{"object", 177398},{"object", 177399},{"object", 177400}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the Demon Portal"), 0, {{"object", 177243},{"object", 177365},{"object", 177366},{"object", 177367},{"object", 177368},{"object", 177369},{"object", 177397},{"object", 177398},{"object", 177399},{"object", 177400}}}},
         },
         [5635] = { -- Desperate Prayer
             [questKeys.requiredRaces] = raceIDs.DWARF,
@@ -736,7 +736,7 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {99435},
         },
         [6481] = { -- Earthen Arise
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Summon Goggeroc"), 0, {{"object", 178145}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Resonite Cask to summon Goggeroc"), 0, {{"object", 178145}}}},
         },
         [6501] = { -- The Dragon's Eye
             [questKeys.preQuestSingle] = {6403,99435},
@@ -769,7 +769,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{4488,nil,Questie.ICON_TYPE_TALK}}},
         },
         [6641] = { -- Vorsha the Lasher
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Put the fire out"), 0, {{"object", 178247}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Put out the Naga Brazier"), 0, {{"object", 178247}}}},
             [questKeys.objectives] = {{{12940}}},
             [questKeys.triggerEnd] = {},
         },
@@ -1393,7 +1393,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {78823},
             [questKeys.requiredSourceItems] = {211273},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the Trapped Critter"), 0, {{"object", 413699}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the Trapped Critter in the Large Nest"), 0, {{"object", 413699}}}},
         },
         [79007] = { -- ... and that note you found
             [questKeys.startedBy] = {nil,{415106}},
@@ -2915,7 +2915,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.nextQuestInChain] = 92065,
             [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Summon Prince Halanox"),0,{{"object", 507825}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Summon Prince Halanox at the Sacrificial Bone Pile"),0,{{"object", 507825}}}},
         },
         [86925] = { -- Toil and Trouble
             [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
@@ -3108,7 +3108,7 @@ function ForeverQuestFixes:Load()
         },
         [91685] = { -- Ley of the Land
             [questKeys.preQuestSingle] = {91569},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_INTERACT, l10n("Summon Celegosa"),0,{{"monster", 247984}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_INTERACT, l10n("Summon Celegosa at the Leyline Rift"),0,{{"monster", 247984}}}},
         },
         [91688] = { -- To the Summit of Eternity
             [questKeys.preQuestGroup] = {92449,92591},
@@ -3696,8 +3696,8 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {},
             [questKeys.triggerEnd] = {"Confront Lorthuna", {[zoneIDs.ZEPHRAS_ISLE] = {{74.87,53.02}}}},
             [questKeys.extraObjectives] = {
-                {nil, Questie.ICON_TYPE_OBJECT, l10n("Take the portal"), 0, {{"object", 586726}}},
-                {nil, Questie.ICON_TYPE_TALK, l10n("Start the fight"), 0, {{"monster", 253849}}},
+                {nil, Questie.ICON_TYPE_OBJECT, l10n("Take the Portal To Rohashi Spires"), 0, {{"object", 586726}}},
+                {nil, Questie.ICON_TYPE_TALK, l10n("Start the fight with Ayessa Dawnsinger"), 0, {{"monster", 253849}}},
             },
             [questKeys.exclusiveTo] = {93835},
         },
@@ -4190,7 +4190,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {93464},
             [questKeys.nextQuestInChain] = 93678,
             [questKeys.requiredSourceItems] = {259357},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Burning Keystone"), 0, {{"object", 613843}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Burning Keystone on the Wall of Fire"), 0, {{"object", 613843}}}},
         },
         [93510] = { -- Wake Memories
             [questKeys.preQuestSingle] = {96550},
@@ -4250,7 +4250,7 @@ function ForeverQuestFixes:Load()
         [93604] = { -- Agamaggan's Blood
             [questKeys.preQuestSingle] = {93601},
             [questKeys.nextQuestInChain] = 93606,
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Cauldron"), 0, {{"object", 614524}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Cauldron of Agamaggan's Blood"), 0, {{"object", 614524}}}},
         },
         [93606] = { -- Not on Squealing Terms
             [questKeys.preQuestSingle] = {93604},
@@ -4389,8 +4389,8 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {},
             [questKeys.triggerEnd] = {"Confront Lorthuna", {[zoneIDs.ZEPHRAS_ISLE] = {{74.87,53.02}}}},
             [questKeys.extraObjectives] = {
-                {nil, Questie.ICON_TYPE_OBJECT, l10n("Take the portal"), 0, {{"object", 586726}}},
-                {nil, Questie.ICON_TYPE_TALK, l10n("Start the fight"), 0, {{"monster", 253847}}},
+                {nil, Questie.ICON_TYPE_OBJECT, l10n("Take the Portal To Rohashi Spires"), 0, {{"object", 586726}}},
+                {nil, Questie.ICON_TYPE_TALK, l10n("Start the fight with Elaadrin Evengale"), 0, {{"monster", 253847}}},
             },
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.exclusiveTo] = {92646},
@@ -5545,7 +5545,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {94744},
             [questKeys.requiredSourceItems] = {265821},
             [questKeys.objectives] = {{{257450,nil,Questie.ICON_TYPE_EVENT}}},
-            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Open the cage"),0,{{"object",620625}}}},
+            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Open the Twilight Cage"),0,{{"object",620625}}}},
         },
         [94768] = { -- Bring Me His Head
             [questKeys.preQuestGroup] = {94745,94748},
@@ -6070,7 +6070,7 @@ function ForeverQuestFixes:Load()
         [95267] = { -- The Monster Surfaces
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {95261},
-            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Use the Big Ball o' Bait"),0,{{"object",630533}}}},
+            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Use the Big Ball o' Bait at the Fresh Wreckage"),0,{{"object",630533}}}},
         },
         [95278] = { -- It Is Time, Brother...
             [questKeys.preQuestSingle] = {94768},
@@ -6341,7 +6341,7 @@ function ForeverQuestFixes:Load()
         },
         [95642] = { -- Abominable Magics
             [questKeys.objectives] = {nil,nil,nil,nil,{{{261711,262006,262169},261711,nil,Questie.ICON_TYPE_INTERACT}}},
-            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_SLAY,l10n("Kill Twilight's Hammer cultists"),0,{{"monster",261711},{"monster",262169}}}},
+            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_SLAY,l10n("Kill the Empowered Brutes and Twilight Ritualists"),0,{{"monster",261711},{"monster",262169}}}},
         },
         [95646] = { -- Horrors in the Highland
             [questKeys.preQuestSingle] = {275},
@@ -6653,7 +6653,7 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 93016,
             [questKeys.objectives] = {nil,{{577959},{577960}},{{255662}}},
             [questKeys.requiredSourceItems] = {255667},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Gather Coalesced Mana Crystals by standing near it"), 0, {{"monster", 264149}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Gather Coalesced Mana Crystals by standing near the Unstable Mana Rift"), 0, {{"monster", 264149}}}},
         },
         [96025] = { -- As the Crow Flies
             [questKeys.requiredLevel] = 54,
@@ -9788,7 +9788,7 @@ function ForeverQuestFixes:Load()
         },
         [99258] = { -- Mana Mania
             [questKeys.preQuestSingle] = {99257},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Throw the Depleted Crystal Heart into it"), 0, {{"monster", 264149}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Throw the Depleted Crystal Heart into the Unstable Mana Rift"), 0, {{"monster", 264149}}}},
         },
         [99260] = { -- Fillion's Mission
             [questKeys.preQuestSingle] = {92850},

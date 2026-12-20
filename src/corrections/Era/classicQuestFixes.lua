@@ -477,7 +477,7 @@ function QuestieQuestFixes:Load()
             [questKeys.nextQuestInChain] = 613,
         },
         [611] = { -- The Curse of the Tides
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Destroy the Altar"), 0, {{"object", 2576}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Destroy the Altar of the Tides"), 0, {{"object", 2576}}}},
         },
         [617] = { -- Akiris by the Bundle
             [questKeys.nextQuestInChain] = 623,
@@ -525,7 +525,7 @@ function QuestieQuestFixes:Load()
         },
         [667] = { -- Death From Below
             [questKeys.triggerEnd] = {"Defend Shakes O'Breen", {[zoneIDs.ARATHI_HIGHLANDS] = {{31.93, 81.82}}}},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the cannon"), 0, {{"object", 113531}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Cannon"), 0, {{"object", 113531}}}},
         },
         [670] = { -- Sunken Treasure
             [questKeys.nextQuestInChain] = 667,
@@ -572,7 +572,7 @@ function QuestieQuestFixes:Load()
         },
         [696] = { -- Attack on the Tower
             [questKeys.requiredSourceItems] = {4529},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use it"), 0, {{"object", 2715}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Runed Pedestal"), 0, {{"object", 2715}}}},
         },
         [702] = { -- Guile of the Raptor
             [questKeys.nextQuestInChain] = 847,
@@ -939,7 +939,7 @@ function QuestieQuestFixes:Load()
             [questKeys.requiredSourceItems] = {5475},
         },
         [1027] = { -- Raene's Cleansing
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_SLAY, l10n("Slay slimes until they leave behind a Rusty Chest"), 0, {{"monster", 3928}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_SLAY, l10n("Slay Rotting Slimes until they leave behind a Rusty Chest"), 0, {{"monster", 3928}}}},
         },
         [1031] = { -- The Branch of Cenarius
             [questKeys.nextQuestInChain] = 1032,
@@ -1000,13 +1000,13 @@ function QuestieQuestFixes:Load()
             [questKeys.preQuestSingle] = {},
             [questKeys.preQuestGroup] = {1077, 1074},
             [questKeys.requiredSourceItems] = {5692, 5693, 5694, 5695, 5737},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the NG-5 Explosives (Blue)"), 0, {{"object", 19591}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the NG-5 Explosives (Blue) in the Venture Co. Wagon (Blue)"), 0, {{"object", 19591}}}},
         },
         [1080] = { -- Covert Ops - Beta
             [questKeys.preQuestSingle] = {},
             [questKeys.preQuestGroup] = {1077, 1074},
             [questKeys.requiredSourceItems] = {5692, 5693, 5694, 5695, 5737},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the NG-5 Explosives (Red)"), 0, {{"object", 19600}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the NG-5 Explosives (Red) in the Venture Co. Wagon (Red)"), 0, {{"object", 19600}}}},
         },
         [1085] = { -- On Guard in Stonetalon
             [questKeys.breadcrumbs] = {1070},
@@ -2312,7 +2312,7 @@ function QuestieQuestFixes:Load()
         },
         [2882] = { -- Cuergo's Gold
             [questKeys.zoneOrSort] = 440, -- #1780
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use it"), 0, {{"object", 142189}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Inconspicuous Landmark"), 0, {{"object", 142189}}}},
         },
         [2904] = { -- A Fine Mess
             [questKeys.triggerEnd] = {"Kernobee Rescue", {[zoneIDs.GNOMEREGAN] = {{-1, -1}}}},
@@ -2394,7 +2394,7 @@ function QuestieQuestFixes:Load()
         },
         [2969] = { -- Freedom for All Creatures
             [questKeys.triggerEnd] = {"Save at least 6 Sprite Darters from capture", {[zoneIDs.FERALAS] = {{67.27, 46.67}}}},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the cage"), 0, {{"object", 143979}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the Cage Door"), 0, {{"object", 143979}}}},
             [questKeys.nextQuestInChain] = 2970,
         },
         [2970] = { -- Doling Justice
@@ -2928,8 +2928,8 @@ function QuestieQuestFixes:Load()
         [4292] = { -- The Bait for Lar'korwi
             [questKeys.requiredSourceItems] = {11569, 11570},
             [questKeys.extraObjectives] = {
-                {nil, Questie.ICON_TYPE_OBJECT, l10n("Place the meat"), 0, {{"object", 172619}}},
-                {nil, Questie.ICON_TYPE_OBJECT, l10n("Apply the pheromones"), 0, {{"object", 169216}}},
+                {nil, Questie.ICON_TYPE_OBJECT, l10n("Place the meat at Un'Goro Flat Rock"), 0, {{"object", 172619}}},
+                {nil, Questie.ICON_TYPE_OBJECT, l10n("Apply the pheromones to the Preserved Threshadon Carcass"), 0, {{"object", 169216}}},
             },
         },
         [4295] = { -- Rocknot's Ale
@@ -3157,7 +3157,7 @@ function QuestieQuestFixes:Load()
         [4867] = { -- Urok Doomhowl
             [questKeys.requiredSourceItems] = {12533, 12534},
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Combine Omokk's Head with the Roughshod Pike."), 0, {{"object", 175621}}},
-                {nil, Questie.ICON_TYPE_OBJECT, l10n("Use it to instantly kill one nearby ogre."), 0, {{"object", 175584}}},
+                {nil, Questie.ICON_TYPE_OBJECT, l10n("Use Challenge to Urok to instantly kill one nearby ogre."), 0, {{"object", 175584}}},
             },
         },
         [4882] = { -- Guarding Secrets
@@ -3166,7 +3166,7 @@ function QuestieQuestFixes:Load()
         [4901] = { -- Guardians of the Altar
             [questKeys.triggerEnd] = {"Discover the secret of the Altar of Elune", {[zoneIDs.WINTERSPRING] = {{64.85, 63.73}}}},
             [questKeys.nextQuestInChain] = 4902,
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use it when Ranshalla tells you to"), 0, {{"object", 177404}, {"object", 177417}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Altar of Elune or Fire of Elune when Ranshalla tells you to"), 0, {{"object", 177404}, {"object", 177417}}}},
         },
         [4904] = { -- Free at Last
             [questKeys.triggerEnd] = {"Escort Lakota Windsong from the Darkcloud Pinnacle.", {[zoneIDs.THOUSAND_NEEDLES] = {{30.93, 37.12}}}},
@@ -3357,7 +3357,7 @@ function QuestieQuestFixes:Load()
             [questKeys.breadcrumbs] = {5142, 5601},
         },
         [5151] = { -- Hypercapacitor Gizmo
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the cage"), 0, {{"object", 176195}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the Panther Cage"), 0, {{"object", 176195}}}},
         },
         [5156] = { -- Verifying the Corruption
             [questKeys.triggerEnd] = {"Explore the craters in Shatter Scar Vale", {[zoneIDs.FELWOOD] = {{41.03, 41.96}}}},
@@ -3387,7 +3387,7 @@ function QuestieQuestFixes:Load()
         [5214] = { -- The Great Ezra Grimm
             [questKeys.name] = "The Great Ezra Grimm",
             [questKeys.objectivesText] = {"Find Ezra Grimm's smoke shop in Stratholme and recover a box of Grimm's Premium Tobacco. Return to Smokey LaRue when the job is done."},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the box"), 0, {{"object", 176248}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the Premium Grimm Tobacco box"), 0, {{"object", 176248}}}},
         },
         [5218] = { -- Felstone Field Cauldron
             [questKeys.preQuestSingle] = {5217, 5230},
@@ -3464,7 +3464,7 @@ function QuestieQuestFixes:Load()
         },
         [5384] = { -- Kirtonos the Herald
             [questKeys.nextQuestInChain] = 5461,
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Summon Kirtonos"), 0, {{"object", 175564}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Brazier of the Herald to summon Kirtonos"), 0, {{"object", 175564}}}},
         },
         [5386] = { -- Catch of the Day
             [questKeys.childQuests] = {},
@@ -3546,7 +3546,7 @@ function QuestieQuestFixes:Load()
             [questKeys.extraObjectives] = {{{[zoneIDs.DESOLACE] = {{60.58, 62}}}, Questie.ICON_TYPE_EVENT, l10n("Lure the Kodos to Smeed Scrabblescrew.")}},
         },
         [5581] = { -- Portals of the Legion
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the portal"), 0, {{"object", 177243},{"object", 177365},{"object", 177366},{"object", 177367},{"object", 177368},{"object", 177369},{"object", 177397},{"object", 177398},{"object", 177399},{"object", 177400}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the Demon Portal"), 0, {{"object", 177243},{"object", 177365},{"object", 177366},{"object", 177367},{"object", 177368},{"object", 177369},{"object", 177397},{"object", 177398},{"object", 177399},{"object", 177400}}}},
         },
         [5601] = { -- Sister Pamela
             [questKeys.breadcrumbForQuestId] = 5149,
@@ -3748,7 +3748,7 @@ function QuestieQuestFixes:Load()
             [questKeys.objectives] = {{{1855, nil, Questie.ICON_TYPE_TALK}}},
         },
         [5781] = { -- Of Forgotten Memories
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Search the false grave for the Taelan's Hammer."), 0, {{"object", 177240}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Search the Loose Dirt Mound for Taelan's Hammer."), 0, {{"object", 177240}}}},
         },
         [5803] = { -- Araj's Scarab
             [questKeys.nextQuestInChain] = 5505,
@@ -3760,7 +3760,7 @@ function QuestieQuestFixes:Load()
             [questKeys.triggerEnd] = {"Escort Gizelton Caravan past Kolkar Centaur Village", {[zoneIDs.DESOLACE] = {{67.17, 56.62}}}},
         },
         [5862] = { -- Scarlet Subterfuge
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_TALK, l10n("Ask for the illusion"), 0, {{"monster", 11872}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_TALK, l10n("Ask Myranda the Hag for the illusion"), 0, {{"monster", 11872}}}},
             [questKeys.nextQuestInChain] = 5944,
         },
         -- Alliance
@@ -3840,7 +3840,7 @@ function QuestieQuestFixes:Load()
             [questKeys.questLevel] = 55,
         },
         [5904] = { -- A Plague Upon Thee
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the Termite Barrel"), 0, {{"object", 177490}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the Termite Barrel in the Northridge Lumber Mill Crate"), 0, {{"object", 177490}}}},
         },
         [5921] = { -- Moonglade
             [questKeys.breadcrumbs] = {5923, 5924, 5925},
@@ -4104,7 +4104,7 @@ function QuestieQuestFixes:Load()
             [questKeys.nextQuestInChain] = 6481,
         },
         [6481] = { -- Earthen Arise
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Summon Goggeroc"), 0, {{"object", 178145}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use the Resonite Cask to summon Goggeroc"), 0, {{"object", 178145}}}},
         },
         [6482] = { -- Freedom to Ruul
             [questKeys.triggerEnd] = {"Escort Ruul from the Thistlefurs.", {[zoneIDs.ASHENVALE] = {{38.53, 37.32}}}},
@@ -4203,7 +4203,7 @@ function QuestieQuestFixes:Load()
             [questKeys.objectives] = {{{4488,nil,Questie.ICON_TYPE_TALK}}},
         },
         [6641] = { -- Vorsha the Lasher
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Put the fire out"), 0, {{"object", 178247}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Put out the Naga Brazier"), 0, {{"object", 178247}}}},
             [questKeys.objectives] = {{{12940}}},
         },
         [6661] = { -- Deeprun Rat Roundup
@@ -5834,7 +5834,7 @@ function QuestieQuestFixes:Load()
             [questKeys.preQuestGroup] = {8578, 8587, 8620},
         },
         [8729] = { -- The Wrath of Neptulon
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Use Arcanite Buoy"), 0, {{"object", 180669}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Use the Arcanite Buoy at the Swirling Maelstrom"), 0, {{"object", 180669}}}},
         },
         [8733] = { -- Eranikus, Tyrant of the Dream
             [questKeys.preQuestSingle] = {8555}, -- #2365
@@ -6850,14 +6850,14 @@ function QuestieQuestFixes:Load()
             [questKeys.requiredLevel] = 1,
             [questKeys.disabledByQuest] = 9415,
             [questKeys.objectives] = {{{17090, nil, Questie.ICON_TYPE_EVENT}}},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Silithyst"), 0, {{"object", 181597}, {"object", 181598}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Collect Silithyst from a Silithyst Mound or Silithyst Geyser"), 0, {{"object", 181597}, {"object", 181598}}}},
         },
         [9422] = { -- Scouring the Desert
             [questKeys.preQuestSingle] = {},
             [questKeys.requiredLevel] = 1,
             [questKeys.disabledByQuest] = 9416,
             [questKeys.objectives] = {{{18199, nil, Questie.ICON_TYPE_EVENT}}},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Silithyst"), 0, {{"object", 181597}, {"object", 181598}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Collect Silithyst from a Silithyst Mound or Silithyst Geyser"), 0, {{"object", 181597}, {"object", 181598}}}},
         },
         [9664] = { -- Establishing New Outposts
             [questKeys.objectives] = {{{17689, nil, Questie.ICON_TYPE_EVENT}, {17690, nil, Questie.ICON_TYPE_EVENT}, {17696, nil, Questie.ICON_TYPE_EVENT}, {17698, nil, Questie.ICON_TYPE_EVENT}}},

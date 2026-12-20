@@ -184,6 +184,24 @@ local foreverObjectiveLocals = {
     },
 }
 
+-- Keep the existing locale fallback behavior while making the objective text identify the
+-- actual Forever object or NPC it refers to.
+local objectiveAliases = {
+    ["Place the Trapped Critter in the Large Nest"] = "Place the Trapped Critter",
+    ["Summon Prince Halanox at the Sacrificial Bone Pile"] = "Summon Prince Halanox",
+    ["Summon Celegosa at the Leyline Rift"] = "Summon Celegosa",
+    ["Use the Burning Keystone on the Wall of Fire"] = "Use the Burning Keystone",
+    ["Use the Cauldron of Agamaggan's Blood"] = "Use the Cauldron",
+    ["Open the Twilight Cage"] = "Open the cage",
+    ["Use the Big Ball o' Bait at the Fresh Wreckage"] = "Use the Big Ball o' Bait",
+    ["Kill the Empowered Brutes and Twilight Ritualists"] = "Kill Twilight's Hammer cultists",
+    ["Gather Coalesced Mana Crystals by standing near the Unstable Mana Rift"] = "Gather Coalesced Mana Crystals by standing near it",
+    ["Throw the Depleted Crystal Heart into the Unstable Mana Rift"] = "Throw the Depleted Crystal Heart into it",
+}
+for key, source in pairs(objectiveAliases) do
+    foreverObjectiveLocals[key] = foreverObjectiveLocals[source]
+end
+
 for k, v in pairs(foreverObjectiveLocals) do
     l10n.translations[k] = v
 end

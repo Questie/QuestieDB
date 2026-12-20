@@ -1218,6 +1218,41 @@ local classicObjectiveLocales = {
     },
 }
 
+-- Keep locale coverage when an objective is made specific to its target. The existing
+-- translations are reused for non-English clients while the enUS fallback uses the new,
+-- target-specific source text.
+local objectiveAliases = {
+    ["Destroy the Altar of the Tides"] = "Destroy the Altar",
+    ["Use the Cannon"] = "Use the cannon",
+    ["Use the Runed Pedestal"] = "Use it",
+    ["Slay Rotting Slimes until they leave behind a Rusty Chest"] = "Slay slimes until they leave behind a Rusty Chest",
+    ["Place the NG-5 Explosives (Blue) in the Venture Co. Wagon (Blue)"] = "Place the NG-5 Explosives (Blue)",
+    ["Place the NG-5 Explosives (Red) in the Venture Co. Wagon (Red)"] = "Place the NG-5 Explosives (Red)",
+    ["Use the Inconspicuous Landmark"] = "Use it",
+    ["Open the Cage Door"] = "Open the cage",
+    ["Place the meat at Un'Goro Flat Rock"] = "Place the meat",
+    ["Apply the pheromones to the Preserved Threshadon Carcass"] = "Apply the pheromones",
+    ["Use Challenge to Urok to instantly kill one nearby ogre."] = "Use it to instantly kill one nearby ogre.",
+    ["Use the Altar of Elune or Fire of Elune when Ranshalla tells you to"] = "Use it when Ranshalla tells you to",
+    ["Open the Panther Cage"] = "Open the cage",
+    ["Open the Premium Grimm Tobacco box"] = "Open the box",
+    ["Use the Brazier of the Herald to summon Kirtonos"] = "Summon Kirtonos",
+    ["Open the Demon Portal"] = "Open the portal",
+    ["Search the Loose Dirt Mound for Taelan's Hammer."] = "Search the false grave for the Taelan's Hammer.",
+    ["Ask Myranda the Hag for the illusion"] = "Ask for the illusion",
+    ["Place the Termite Barrel in the Northridge Lumber Mill Crate"] = "Place the Termite Barrel",
+    ["Use the Resonite Cask to summon Goggeroc"] = "Summon Goggeroc",
+    ["Put out the Naga Brazier"] = "Put the fire out",
+    ["Use the Arcanite Buoy at the Swirling Maelstrom"] = "Use Arcanite Buoy",
+    ["Collect Silithyst from a Silithyst Mound or Silithyst Geyser"] = "Silithyst",
+    ["Take the Portal To Rohashi Spires"] = "Take the portal",
+    ["Start the fight with Ayessa Dawnsinger"] = "Start the fight",
+    ["Start the fight with Elaadrin Evengale"] = "Start the fight",
+}
+for key, source in pairs(objectiveAliases) do
+    classicObjectiveLocales[key] = classicObjectiveLocales[source]
+end
+
 for k, v in pairs(classicObjectiveLocales) do
     l10n.translations[k] = v
 end
