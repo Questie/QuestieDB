@@ -1293,7 +1293,7 @@ function QuestieWotlkQuestFixes:Load()
         },
         [11596] = { -- The Defense of Warsong Hold (Normal Variant)
             [questKeys.preQuestSingle] = {11585,11586}, -- we have both here since exclusiveTo fields are ignored in preQuestSingle
-            [questKeys.exclusiveTo] = {7784,8745}, -- we use exclusiveTo for the Nefarian Head quest and the Scarab Lord quests, so it doesn't show when you did either of those quests
+            [questKeys.exclusiveTo] = {7783,8745}, -- we use exclusiveTo for the Nefarian Head quest and the Scarab Lord quests, so it doesn't show when you did either of those quests
         },
         [11597] = { -- The Defense of Warsong Hold (Scarab Lord Variant)
             [questKeys.preQuestGroup] = {8745,11585}, -- 11585 is exclusiveTo with 11586, so we need only 1 of them to check both
