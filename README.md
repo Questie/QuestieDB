@@ -49,7 +49,7 @@ if not GetLibQuestieDB then
     print(addonName .. " needs a newer QuestieDB. Update QuestieDB.") -- Older than contract 6.
     return
 end
-local LibQuestieDB = GetLibQuestieDB(7, addonName)
+local LibQuestieDB = GetLibQuestieDB(8, addonName)
 if not LibQuestieDB then
     return -- QuestieDB tells the player what to update.
 end
