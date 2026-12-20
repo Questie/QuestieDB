@@ -884,6 +884,8 @@ function QuestieWotlkQuestFixes:Load()
         },
         [11302] = { -- The Enigmatic Frost Nymphs
             [questKeys.preQuestSingle] = {11284},
+            [questKeys.breadcrumbForQuestId] = 11313,
+            [questKeys.nextQuestInChain] = 11313,
         },
         [11306] = { -- Apply Heat and Stir
             [questKeys.extraObjectives] = {
@@ -898,6 +900,13 @@ function QuestieWotlkQuestFixes:Load()
         [11310] = { -- Warning: Some Assembly Required
             [questKeys.objectives] = {nil,nil,nil,nil,{{{23564,24198,24199},23564,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.requiredSourceItems] = {},
+        },
+        [11312] = { -- The Frozen Glade
+            [questKeys.breadcrumbForQuestId] = 11313,
+            [questKeys.nextQuestInChain] = 11313,
+        },
+        [11313] = { -- Spirits of the Ice
+            [questKeys.breadcrumbs] = {11302,11312},
         },
         [11314] = { -- The Fallen Sisters
             [questKeys.objectives] = {{{23678,nil,Questie.ICON_TYPE_INTERACT}}},
@@ -1630,6 +1639,7 @@ function QuestieWotlkQuestFixes:Load()
                 {nil, Questie.ICON_TYPE_OBJECT, l10n("Capture stunned Drakkari trolls with Bounty Hunter's Cage"), 0, {{"monster", 26425}, {"monster", 26447}}},
             },
             [questKeys.requiredSourceItems] = {},
+            [questKeys.breadcrumbs] = {12208,12210},
         },
         [11989] = { -- Truce?
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Use the Dull Carving Knife near Drakuru"),0,{{"monster", 26423}}}},
@@ -1642,7 +1652,21 @@ function QuestieWotlkQuestFixes:Load()
             [questKeys.requiredSourceItems] = {},
         },
         [11995] = { -- Your Presence is Required at Stars' Rest
-            [questKeys.exclusiveTo] = {12439},
+            [questKeys.disabledByQuest] = 12439, -- also by 12440
+            [questKeys.breadcrumbForQuestId] = 12000,
+            [questKeys.nextQuestInChain] = 12000,
+        },
+        [11996] = { -- Your Presence is Required at Agmar's Hammer
+            [questKeys.breadcrumbForQuestId] = 11999,
+            [questKeys.nextQuestInChain] = 11999,
+        },
+        [11999] = { -- Rifle the Bodies
+            [questKeys.breadcrumbs] = {11996},
+            [questKeys.preQuestSingle] = {},
+        },
+        [12000] = { -- Rifle the Bodies
+            [questKeys.breadcrumbs] = {11995,12440},
+            [questKeys.preQuestSingle] = {},
         },
         [12007] = { -- Sacrifices Must be Made
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Drink Drakuru's Elixir after gathering Zim'bo's Mojo"),0,{{"object", 420033}}}},
@@ -1704,6 +1728,10 @@ function QuestieWotlkQuestFixes:Load()
         [12039] = { -- Black Blood of Yogg-Saron
             [questKeys.preQuestSingle] = {12034},
             [questKeys.requiredSourceItems] = {},
+        },
+        [12044] = { -- Stocking Up
+            [questKeys.preQuestSingle] = {},
+            [questKeys.breadcrumbs] = {12469},
         },
         [12049] = { -- Hard to Swallow
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Throw the Explosive Charges when it opens its mouth wide"),0,{{"monster", 26293}}}},
@@ -1980,9 +2008,13 @@ function QuestieWotlkQuestFixes:Load()
         },
         [12208] = { -- Good Troll Hunting
             [questKeys.preQuestSingle] = {12412},
+            [questKeys.breadcrumbForQuestId] = 11984,
+            [questKeys.nextQuestInChain] = 11984,
         },
         [12210] = { -- Troll Season!
             [questKeys.preQuestSingle] = {12212},
+            [questKeys.breadcrumbForQuestId] = 11984,
+            [questKeys.nextQuestInChain] = 11984,
         },
         [12211] = { -- Let Them Not Rise!
             [questKeys.objectives] = {nil,nil,nil,nil,{{{27202,27203,27206,27207,27209,27210,27211,27232,27233,27234,27235,27236,27237,27246,27247},27203,nil,Questie.ICON_TYPE_INTERACT}}},
@@ -2280,7 +2312,13 @@ function QuestieWotlkQuestFixes:Load()
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_TALK, l10n("Ride the rocket!"), 0, {{"monster", 27593}}}},
         },
         [12439] = { -- A Disturbance In The West
-            [questKeys.exclusiveTo] = {11995,12000},
+            [questKeys.exclusiveTo] = {12000},
+            [questKeys.disabledByQuest] = 11995,
+        },
+        [12440] = { -- To Stars' Rest!
+            [questKeys.breadcrumbForQuestId] = 12000,
+            [questKeys.nextQuestInChain] = 12000,
+            [questKeys.disabledByQuest] = 11995,
         },
         [12446] = { -- Always Seeking Solvent
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
@@ -2319,6 +2357,10 @@ function QuestieWotlkQuestFixes:Load()
         },
         [12468] = { -- The Conqueror's Task
             [questKeys.preQuestSingle] = {},
+        },
+        [12469] = { -- Return to Sender
+            [questKeys.breadcrumbForQuestId] = 12044,
+            [questKeys.nextQuestInChain] = 12044,
         },
         [12470] = { -- Mystery of the Infinite
             [questKeys.objectives] = {{{27840,nil,Questie.ICON_TYPE_EVENT}}},
@@ -2373,6 +2415,8 @@ function QuestieWotlkQuestFixes:Load()
         },
         [12503] = { -- Defend the Stand
             [questKeys.objectives] = {nil,nil,nil,nil,{{{28023,28026,28246,28669,28022},28022}}},
+            [questKeys.breadcrumbs] = {12795},
+            [questKeys.preQuestSingle] = {},
         },
         [12506] = { -- Trouble at the Altar of Sseratus
             [questKeys.triggerEnd] = {"Main building at the Altar of Sseratus investigated.",{[zoneIDs.ZUL_DRAK] = {{40.32,39.46}}}},
@@ -2464,6 +2508,9 @@ function QuestieWotlkQuestFixes:Load()
             },
             [questKeys.objectives] = {nil,{{190499}}},
         },
+        [12542] = { -- The Call Of The Crusade
+            [questKeys.breadcrumbForQuestId] = 12545,
+        },
         [12544] = { -- The Bones of Nozronn
             [questKeys.objectives] = {{{28256,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use Soo-rahm's Incense"), 0, {{"object", 190507}}}},
@@ -2471,6 +2518,7 @@ function QuestieWotlkQuestFixes:Load()
         },
         [12545] = { -- The Cleansing Of Jintha'kalar
             [questKeys.preQuestSingle] = {},
+            [questKeys.breadcrumbs] = {12542},
         },
         [12546] = { -- Reclamation
             [questKeys.requiredSourceItems] = {},
@@ -3094,6 +3142,10 @@ function QuestieWotlkQuestFixes:Load()
         [12788] = { -- Silvermoon
             [questKeys.preQuestSingle] = {12782},
         },
+        [12795] = { -- Taking a Stand
+            [questKeys.breadcrumbForQuestId] = 12503,
+            [questKeys.nextQuestInChain] = 12503,
+        },
         [12797] = { -- Back Through the Waygate
             [questKeys.extraObjectives] = {{{[zoneIDs.UN_GORO_CRATER] = {{50.54,7.74,}}}, Questie.ICON_TYPE_EVENT, l10n("Travel through the Waygate"),}},
         },
@@ -3657,6 +3709,10 @@ function QuestieWotlkQuestFixes:Load()
         [13035] = { -- Loken's Lackeys
             [questKeys.preQuestSingle] = {13057},
         },
+        [13036] = { -- Honor Above All Else
+            [questKeys.breadcrumbs] = {13226,13227},
+            [questKeys.preQuestSingle] = {},
+        },
         [13037] = { -- Memories of Stormhoof
             [questKeys.objectives] = {{{30395}}},
         },
@@ -4080,9 +4136,11 @@ function QuestieWotlkQuestFixes:Load()
         },
         [13226] = { -- Judgment Day Comes!
             [questKeys.nextQuestInChain] = 13036,
+            [questKeys.breadcrumbForQuestId] = 13036,
         },
         [13227] = { -- Judgment Day Comes!
-            [questKeys.nextQuestInChain] = 13036,
+            [questKeys.nextQuestInChain] = 13036,,
+            [questKeys.breadcrumbForQuestId] = 13036,
         },
         [13228] = { -- The Broken Front
             [questKeys.objectives] = {{{31273,nil,Questie.ICON_TYPE_INTERACT}}},
@@ -7791,6 +7849,7 @@ function QuestieWotlkQuestFixes:Load()
             [questKeys.requiredLevel] = 80,
             [questKeys.questLevel] = 80,
             [questKeys.requiredClasses] = classIDs.DEATH_KNIGHT,
+            [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.objectivesText] = {"Meet with your Death Knight trainer in Acherus: The Ebon Hold."},
             [questKeys.zoneOrSort] = 4281,
         },
@@ -7801,6 +7860,7 @@ function QuestieWotlkQuestFixes:Load()
             [questKeys.requiredLevel] = 80,
             [questKeys.questLevel] = 80,
             [questKeys.requiredClasses] = classIDs.DEATH_KNIGHT,
+            [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.objectivesText] = {"Open the survival kit and equip a weapon."},
             [questKeys.objectives] = {nil,{{420045}, {420046}}},
             [questKeys.zoneOrSort] = 4281,
@@ -7812,6 +7872,7 @@ function QuestieWotlkQuestFixes:Load()
             [questKeys.requiredLevel] = 80,
             [questKeys.questLevel] = 80,
             [questKeys.requiredClasses] = classIDs.DEATH_KNIGHT,
+            [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.objectivesText] = {"Train a spell by speaking to your class trainer."},
             [questKeys.objectives] = {nil,{{420047}}},
             [questKeys.zoneOrSort] = 4281,
