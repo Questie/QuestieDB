@@ -4139,7 +4139,7 @@ function QuestieWotlkQuestFixes:Load()
             [questKeys.breadcrumbForQuestId] = 13036,
         },
         [13227] = { -- Judgment Day Comes!
-            [questKeys.nextQuestInChain] = 13036,,
+            [questKeys.nextQuestInChain] = 13036,
             [questKeys.breadcrumbForQuestId] = 13036,
         },
         [13228] = { -- The Broken Front
