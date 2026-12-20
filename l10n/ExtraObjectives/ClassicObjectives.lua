@@ -1218,6 +1218,104 @@ local classicObjectiveLocales = {
     },
 }
 
+-- These clarifications intentionally update only translated locales. The English source keys
+-- remain unchanged so the correction data stays compatible across clients.
+local translatedObjectiveUpdates = {
+    ["Search the false grave for the Taelan's Hammer."] = {
+        deDE = "Durchsuche den Lockeren Erdhaufen nach Taelans Hammer",
+        esES = "Busca el Montículo de porquería blanda para encontrar el Martillo de Taelan",
+        esMX = "Busca el Montículo de porquería blanda para encontrar el Martillo de Taelan",
+        frFR = "Cherchez le Marteau de Taelan dans le Mont fangeux",
+        koKR = "푸석푸석한 흙더미에서 탤런의 망치를 찾으세요",
+        ptBR = "Procure o Martelo de Taelan no Monte de Terra Solta",
+        ruRU = "Ищите Молот Таэлана в куче рыхлой земли",
+        zhCN = "在松软的泥土堆中寻找泰兰之锤",
+        zhTW = "在鬆軟的泥土堆中尋找泰蘭之錘",
+    },
+    ["Use it to instantly kill one nearby ogre."] = {
+        deDE = "Benutze die Herausforderung an Urok, um einen nahegelegenen Oger sofort zu töten",
+        esES = "Usa el Reto a Urok para matar al instante a un ogro cercano",
+        esMX = "Usa el Reto a Urok para matar al instante a un ogro cercano",
+        frFR = "Utilisez le Défi à Urok pour tuer instantanément un ogre proche",
+        koKR = "우로크에게 도전을 사용하여 근처 오우거를 즉시 처치하세요",
+        ptBR = "Use o Desafio a Urok para matar instantaneamente um ogro próximo",
+        ruRU = "Используйте Вызов Арроку, чтобы мгновенно убить ближайшего огра",
+        zhCN = "使用挑战乌洛克立即击杀附近的食人魔",
+        zhTW = "使用挑戰烏洛克立即殺死附近的食人魔",
+    },
+    ["Place the Termite Barrel"] = {
+        deDE = "Platziere das Termitenfass in der Northridge, Sägewerk, Kiste",
+        esES = "Coloca el barril de termitas en el Cajón del aserradero de Crestanorte",
+        esMX = "Coloca el barril de termitas en el Cajón del Aserradero Crestanorte",
+        frFR = "Placez le tonneau de termites dans la Caisse de la scierie de la Crête du nord",
+        koKR = "북마루 벌목지 상자에 흰개미 통을 놓으세요",
+        ptBR = "Coloque o barril de cupins no Caixote da Serraria de Beiranorte",
+        ruRU = "Поместите бочку с термитами в ящик с лесопилки Северного Кряжа",
+        zhCN = "将白蚁桶放入北山伐木场箱子",
+        zhTW = "將白蟻桶放入北山伐木場木箱",
+    },
+    ["Use it when Ranshalla tells you to"] = {
+        deDE = "Benutze den Altar von Elune oder Elunes Feuer, wenn Ranshalla es dir sagt",
+        esES = "Usa el Altar de Elune o el Fuego de Elune cuando Ranshalla te lo indique",
+        esMX = "Usa el Altar de Elune o el Fuego de Elune cuando Ranshalla te lo indique",
+        frFR = "Utilisez l'Autel d'Elune ou le Feu d'Elune quand Ranshalla vous le dit",
+        koKR = "란샬라가 말하면 엘룬의 제단 또는 엘룬의 불꽃을 사용하세요",
+        ptBR = "Use o Altar de Eluna ou o Fogo de Eluna quando Ranshalla mandar",
+        ruRU = "Используйте Алтарь Элуны или Огонь Элуны, когда Раншалла скажет",
+        zhCN = "兰莎尔拉指示时使用艾露恩祭坛或艾露恩之火",
+        zhTW = "蘭莎爾拉指示時使用伊露恩祭壇或伊露恩之火",
+    },
+    ["Ask for the illusion"] = {
+        deDE = "Bitte Myranda die Vettel um die Illusion",
+        esES = "Pídele la ilusión a Myranda la Fada",
+        esMX = "Pídele la ilusión a Myranda la Fada",
+        frFR = "Demandez l'illusion à Myranda la Mégère",
+        koKR = "노파 미란다에게 환영을 요청하세요",
+        ptBR = "Peça a ilusão para Myranda, a Bruxa Velha",
+        ruRU = "Попросите Миранду Колдунью о иллюзии",
+        zhCN = "向巫女麦兰达索要幻象",
+        zhTW = "向巫女米蘭達索取幻象",
+    },
+    ["Summon Kirtonos"] = {
+        deDE = "Benutze das Kohlenbecken des Herolds, um Kirtonos zu beschwören",
+        esES = "Usa el Brasero del heraldo para invocar a Kirtonos",
+        esMX = "Usa el Brasero del heraldo para invocar a Kirtonos",
+        frFR = "Utilisez le Brasier du héraut pour invoquer Kirtonos",
+        koKR = "전령의 화로를 사용하여 키르토노스를 소환하세요",
+        ptBR = "Use o Braseiro do Arauto para evocar Kirtonos",
+        ruRU = "Используйте жаровню Глашатая, чтобы призвать Киртоноса",
+        zhCN = "使用传令官火盆召唤基尔图诺斯",
+        zhTW = "使用傳令官火盆召喚基爾圖諾斯",
+    },
+    ["Open the portal"] = {
+        deDE = "Öffne das Dämonenportal",
+        esES = "Abre el Portal demoníaco",
+        esMX = "Abre el Portal de demonios",
+        frFR = "Ouvrez le Portail démoniaque",
+        koKR = "악마의 차원문을 여세요",
+        ptBR = "Abra o Portal Demoníaco",
+        ruRU = "Откройте Портал демонов",
+        zhCN = "打开恶魔之门",
+        zhTW = "打開惡魔之門",
+    },
+    ["Destroy the Altar"] = {
+        deDE = "Zerstöre den Altar der Gezeiten",
+        esES = "Destruye el Altar de las Mareas",
+        esMX = "Destruye el Altar de las Mareas",
+        frFR = "Détruisez l'Autel des marées",
+        koKR = "해일의 제단을 파괴하세요",
+        ptBR = "Destrua o Altar das Marés",
+        ruRU = "Уничтожьте Алтарь Приливов",
+        zhCN = "摧毁海潮祭坛",
+        zhTW = "摧毀海潮祭壇",
+    },
+}
+for key, updates in pairs(translatedObjectiveUpdates) do
+    for locale, text in pairs(updates) do
+        classicObjectiveLocales[key][locale] = text
+    end
+end
+
 for k, v in pairs(classicObjectiveLocales) do
     l10n.translations[k] = v
 end
