@@ -3405,8 +3405,10 @@ function QuestieWotlkQuestFixes:Load()
         },
         [12932] = { -- The Amphitheater of Anguish: Yggdras!
             [questKeys.objectives] = {{{30014}}},
-            [questKeys.exclusiveTo] = {12954,9977}, -- This is the version of the quest you get if you have NOT completed 9977
+            [questKeys.exclusiveTo] = {12954},
             [questKeys.nextQuestInChain] = 12933,
+            [questKeys.availableUntilCompleted] = 9977, -- This is the version of the quest you get if you have NOT completed 9977
+            [questKeys.breadcrumbs] = {12974},
         },
         [12933] = { -- The Amphitheater of Anguish: Magnataur!
             [questKeys.objectives] = {{{30017}}},
@@ -3513,6 +3515,7 @@ function QuestieWotlkQuestFixes:Load()
         [12974] = { -- The Champion's Call!
             [questKeys.exclusiveTo] = {12954},
             [questKeys.nextQuestInChain] = 12932,
+            [questKeys.breadcrumbForQuestId] = 12932,
         },
         [12975] = { -- In Memoriam
             [questKeys.preQuestSingle] = {12924},
