@@ -46,7 +46,8 @@ function baked.CreateBackend(meta)
   local idMap = {}
   for index = 1, #ids do idMap[ids[index]] = true end
 
-  local backend = { mode = "baked", hasScalarRows = true }
+  -- readField deserializes a new tree. Only the encoded bytes belong to the backend.
+  local backend = { mode = "baked", hasScalarRows = true, returnsFreshTables = true }
   local constants, bits = meta.constantValues, {}
   for index = 1, meta.fieldCount do
     if meta.types[index] == "table" then bits[index] = 2 ^ (index - 1) end

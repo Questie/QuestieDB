@@ -74,6 +74,10 @@ return function(check, equal)
       local nested = quest.objectives(9005)
       nested[1][1][1] = -1
       equal(quest.objectives(9005), {{{6,nil,0}}}, label .. "nested objective copies are independent")
+      -- Plain ID arrays can point directly at Source data, even when normalizing
+      -- a more complex field happens to construct a fresh table.
+      quest.GetRaw(9003, "inGroupWith")[1] = -1
+      equal(quest.GetRaw(9003, "inGroupWith"), {7,8}, label .. "raw ID lists remain caller-owned")
       local raw = quest.GetRaw(9005, "objectives")
       raw[1][1][1] = -1
       equal(quest.GetRaw(9005, "objectives"), {{{6,nil,0}}}, label .. "raw nested reads remain caller-owned")

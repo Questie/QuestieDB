@@ -4589,6 +4589,7 @@ suite("perf-guard", "Vanilla", function()
 
   --- Bytes allocated by `fn` run N times, with the collector stopped so every allocation is
   --- visible and none is reclaimed mid-measurement.
+  ---@param fn fun()
   local function allocatedBytes(fn)
     collectgarbage("collect")
     collectgarbage("stop")
@@ -4621,6 +4622,14 @@ suite("perf-guard", "Vanilla", function()
   check(viaGet - baseline <= N * 16,
     ("cached table reads allocated %d bytes beyond the %d-byte producer baseline over %d reads")
       :format(viaGet - baseline, baseline, N))
+
+  -- GetRaw decodes a scalar row and a table. Measure both decodes through the backend
+  -- so the public read cannot hide an extra deep copy behind their allocation cost.
+  local field = Lib.Meta.Quest.keys.startedBy
+  local decoded = allocatedBytes(function() return Lib.Quest.backend.readField(2, field) end)
+  local raw = allocatedBytes(function() return Lib.Quest.GetRaw(2, field) end)
+  check(raw - decoded <= N * 16,
+    ("raw table reads allocated %d bytes beyond decoding over %d reads"):format(raw - decoded, N))
 
   client.reset()
 end)
