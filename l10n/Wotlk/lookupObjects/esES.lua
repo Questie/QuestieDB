@@ -1211,6 +1211,7 @@ l10n.objectLookup["esES"] = loadstring([[return {
 [178244] = "Arcón de prácticas",
 [178245] = "Arcón de prácticas",
 [178246] = "Arcón de prácticas",
+[178247] = "Blandón naga",
 [178325] = "Abrir para completar el rito",
 [178444] = "Santuario de Sha'gri",
 [178464] = "Cofre del clérigo oscuro Salem",
