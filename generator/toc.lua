@@ -48,4 +48,12 @@ function toc.read(path)
   return toc.parse(path, text)
 end
 
+---Return the ordered file list with conditions intact and normalized separators.
+---@param path string
+---@return string[]
+function toc.files(path)
+  local _, _, files = toc.read(path)
+  return files
+end
+
 return toc

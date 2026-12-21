@@ -151,6 +151,20 @@ class TestScopes(unittest.TestCase):
             self.assertIn("src/baked/Forever.lua", result.stderr)
             self.assertNotIn("[PASS]", result.stdout)
 
+    def test_type_check_distinguishes_comments_from_conditional_file_entries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.copy_harness(root)
+            selector = root / "QuestieDB_Forever.toc"
+            entry = "src\\types\\Quest.t.lua [AllowLoadTextLocale deDE]\n"
+            selector.write_text("# " + entry)
+            result = self.run_test("artifact-types", root=root)
+            self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+            selector.write_text(entry)
+            result = self.run_test("artifact-types", root=root)
+            self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+            self.assertIn("src/types/Quest.t.lua", result.stdout)
+
     def test_missing_and_partial_artifacts_fail_before_running_suites(self):
         # Only the harness's startup dependencies are copied. No owned data or real TOCs
         # are needed, and the caller's generated artifacts are never renamed or removed.

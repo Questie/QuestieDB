@@ -24,7 +24,7 @@ return function(check, equal, modeScope)
   for _, mode in ipairs(modes) do
     client.reset()
     client.install({ expansion = "Classic", locale = "deDE" })
-    emulator.install("QuestieDB", emulator.parse(mode.toc))
+    emulator.load(mode.toc, "QuestieDB")
     local db = emulator.loadAddon(mode.toc, "QuestieDB")
     if mode.name == "Baked" and not db.l10n.IsAvailable() then
       client.reset()
@@ -87,7 +87,7 @@ return function(check, equal, modeScope)
   for _, mode in ipairs(modes) do
     client.reset()
     client.install({ expansion = "Classic", season = "SoD", faction = "Horde", locale = "deDE" })
-    emulator.install("QuestieDB", emulator.parse(mode.toc))
+    emulator.load(mode.toc, "QuestieDB")
     local db = emulator.loadAddon(mode.toc, "QuestieDB")
     equal(db.Quest.extraObjectives(79242)[1][3], "Benutze das Ruderboot, um zur Ostküste zu gelangen.",
       mode.name .. ": should translate extra objectives from Dynamic Corrections")

@@ -23,6 +23,8 @@ local codec = dofile("src/meta/codec.lua")
 local encode = dofile("generator/encode.lua")
 local rowBuilder = dofile("generator/rows.lua")
 local payload = dofile("generator/payload.lua")
+local artifact = dofile("generator/artifact.lua")
+local toc = dofile("generator/toc.lua")
 local storage = dofile("tools/validation/storage-fixture.lua")
 local base64 = dofile("generator/base64.lua")
 local cbor = dofile("generator/cbor.lua")
@@ -106,11 +108,14 @@ local function roundTrip(value, message)
   return encoded
 end
 
----Read the actual Lua file even for controls that deliberately damage its contents.
----@param flavor table
----@return BakedPayload
-local function readPayload(flavor)
-  return storage.read(config.payloadPath(flavor))
+---Load a fresh client using the same mode selection as the persona tests.
+---@param path string
+---@param clientOpts? table
+local function loadPersona(path, clientOpts)
+  client.reset()
+  client.install(clientOpts or {})
+  if path ~= config.addonName .. ".toc" then emulator.load(path, config.addonName) end
+  return emulator.loadAddon(path, config.addonName)
 end
 
 --------------------------------------------------------------------------------------------
@@ -394,19 +399,19 @@ suite("artifact-toc", "artifact", function()
   for _, flavor in ipairs(artifactFlavors) do
     local path = config.tocPath(flavor)
     if lib.fileExists(path) then
-      local _, header = emulator.parse(path)
+      local _, header, files = toc.read(path)
       equal(header["X-Flavor"], flavor.name, "bounded TOC identifies its flavor")
       -- Check each language independently. A wildcard verification run would still
       -- see both translations if two TOC conditions accidentally traded places.
       local payloadPath = config.payloadPath(flavor)
       local locales = { "enUS", "itIT" }
-      local full = readPayload(flavor).localized
-      if full then
+      -- Scoped preflight already loaded every file and required full localization.
+      if selectedFlavor or artifact.read(flavor).localized then
         for _, locale in ipairs(config.locales) do locales[#locales + 1] = locale end
       end
       for _, locale in ipairs(locales) do
         local generated = {}
-        for line in io.lines(path) do
+        for _, line in ipairs(files) do
           local file = emulator.selectFile(line, flavor.gameType, locale)
           if file and file:match("^src/baked/") then generated[#generated + 1] = file end
         end
@@ -766,23 +771,23 @@ end)
 ---@param cases table<string, fun(data: BakedPayload)>
 local function checkCorruption(command, cases)
   local flavor = config.flavorByName.Vanilla
-  local toc = config.tocPath(flavor)
-  if not lib.fileExists(toc) then
-    io.write("  SKIP ", command, " controls: ", toc, " not generated\n")
+  local tocPath = config.tocPath(flavor)
+  if not lib.fileExists(tocPath) then
+    io.write("  SKIP ", command, " controls: ", tocPath, " not generated\n")
     return
   end
   local root = testFiles.temporaryDirectory()
   local ok, err = pcall(function()
     local path = root .. "/" .. config.payloadPath(flavor)
     lib.mkdirp(root .. "/src/baked")
-    lib.copyFile(toc, root .. "/" .. toc)
-    payload.write(path, readPayload(flavor))
+    lib.copyFile(tocPath, root .. "/" .. tocPath)
+    payload.write(path, artifact.read(flavor))
     local run = shellQuote(LUA_BIN) .. " " .. command .. ".lua Vanilla --types=Quest --sample=200 " ..
       shellQuote("--toc-dir=" .. root) .. " --quiet" ..
       (command == "equivalence" and " --no-self-proof" or "")
     assert(commandSucceeded(run), command .. " failed on the intact staged files")
     for label, mutate in pairs(cases) do
-      local data = readPayload(flavor)
+      local data = artifact.read(flavor)
       mutate(data)
       payload.write(path, data)
       local status = lib.execute(run .. " >" .. lib.nullDevice .. " 2>&1")
@@ -1570,10 +1575,7 @@ suite("overlay", "Vanilla", function()
     return
   end
 
-  client.reset()
-  client.install({ expansion = "Classic" })
-  emulator.install(config.antiCollision or config.addonName, emulator.parse(tocPath))
-  local Lib = emulator.loadAddon(tocPath, config.addonName)
+  local Lib = loadPersona(tocPath, { expansion = "Classic" })
   local registry = Lib.Corrections
   local Quest = Lib.Quest
 
@@ -2048,13 +2050,10 @@ suite("value-ownership", "Vanilla", function()
   check(freezeLib.freeze(plain) == plain, "re-freezing is harmless and returns the same table")
   freezeLib.reset()
 
-  local function loadMode(path, clientOpts)
-    client.reset()
-    client.install(clientOpts or {})
-    if path ~= config.addonName .. ".toc" then
-      emulator.install(config.addonName, emulator.parse(path))
-    end
-    local Lib = emulator.loadAddon(path, config.addonName)
+  ---@param path string
+  ---@param clientOpts? table
+  local function loadFrozen(path, clientOpts)
+    local Lib = loadPersona(path, clientOpts)
     freezeLib.install(Lib)
     return Lib
   end
@@ -2096,10 +2095,10 @@ suite("value-ownership", "Vanilla", function()
     equal(rawA, rawB, label .. ": GetRaw copies carry equal content")
   end
 
-  local baked = loadMode(tocPath)
+  local baked = loadFrozen(tocPath)
   checkFreshPerRead(baked, "baked")
 
-  local source = loadMode(config.addonName .. ".toc", { expansion = "Classic" })
+  local source = loadFrozen(config.addonName .. ".toc", { expansion = "Classic" })
   checkFreshPerRead(source, "source")
 
   -- Overlay-supplied tables are fresh per read as well, and the composed row is unreachable.
@@ -2147,15 +2146,6 @@ suite("read-contract", "Vanilla", function()
     return
   end
 
-  local function loadMode(path, clientOpts)
-    client.reset()
-    client.install(clientOpts or {})
-    if path ~= config.addonName .. ".toc" then
-      emulator.install(config.addonName, emulator.parse(path))
-    end
-    return emulator.loadAddon(path, config.addonName)
-  end
-
   --- ADR D6: an unknown id reads nil for EVERY field — including numerics, whose default-0
   --- rule is gated on existence — and invalid ids never reach cache internals.
   local function checkUnknownIds(Lib, label)
@@ -2190,7 +2180,7 @@ suite("read-contract", "Vanilla", function()
       label .. ": existing entity numeric field is a number")
   end
 
-  local baked = loadMode(tocPath, { locale = "deDE" })
+  local baked = loadPersona(tocPath, { locale = "deDE" })
   baked.l10n.SetLocale("enUS")
   checkUnknownIds(baked, "baked")
 
@@ -2244,7 +2234,7 @@ suite("read-contract", "Vanilla", function()
   end
 
   -- The same contract holds in source mode.
-  local source = loadMode(config.addonName .. ".toc", { expansion = "Classic" })
+  local source = loadPersona(config.addonName .. ".toc", { expansion = "Classic" })
   checkUnknownIds(source, "source")
 
   client.reset()
@@ -2336,10 +2326,7 @@ suite("name-index", "Vanilla", function()
     return
   end
 
-  client.reset()
-  client.install({ expansion = "Classic", locale = "deDE" })
-  emulator.load(tocPath)
-  local Lib = emulator.loadAddon(tocPath, config.addonName)
+  local Lib = loadPersona(tocPath, { expansion = "Classic", locale = "deDE" })
   Lib.l10n.SetLocale("enUS")
   local Object = Lib.Object
 
@@ -2493,6 +2480,15 @@ end)
 -- Distributable LuaLS declarations
 --------------------------------------------------------------------------------------------
 
+---@param path string
+local function checkNoDeclarations(path)
+  local typeEntries = {}
+  for _, file in ipairs(toc.files(path)) do
+    if file:lower():find("types/", 1, true) then typeEntries[#typeEntries + 1] = file end
+  end
+  equal(typeEntries, {}, path .. " does not runtime-load LuaLS declarations")
+end
+
 suite("lua-types", "shared", function()
   local commonMethods = {
     GetByIndex = true,
@@ -2580,38 +2576,13 @@ suite("lua-types", "shared", function()
     equal(aliasedFields, schemaFields, entity.name .. " field-name alias matches the schema")
   end
 
-  local tocPaths = { "QuestieDB.toc" }
-  for _, path in ipairs(tocPaths) do
-    local typeEntries = {}
-    for line in lib.readAll(path):gmatch("[^\r\n]+") do
-      if line:sub(1, 1) ~= "#" then
-        local lower = line:lower()
-        if lower:find("types/", 1, true) or lower:find("types\\", 1, true) then
-          typeEntries[#typeEntries + 1] = line
-        end
-      end
-    end
-    equal(typeEntries, {}, path .. " does not runtime-load LuaLS declarations")
-  end
+  checkNoDeclarations("QuestieDB.toc")
 end)
 
 suite("artifact-types", "artifact", function()
-  local tocPaths = {}
   for _, flavor in ipairs(artifactFlavors) do
     local path = config.tocPath(flavor)
-    if lib.fileExists(path) then tocPaths[#tocPaths + 1] = path end
-  end
-  for _, path in ipairs(tocPaths) do
-    local typeEntries = {}
-    for line in lib.readAll(path):gmatch("[^\r\n]+") do
-      if line:sub(1, 1) ~= "#" then
-        local lower = line:lower()
-        if lower:find("types/", 1, true) or lower:find("types\\", 1, true) then
-          typeEntries[#typeEntries + 1] = line
-        end
-      end
-    end
-    equal(typeEntries, {}, path .. " does not runtime-load LuaLS declarations")
+    if lib.fileExists(path) then checkNoDeclarations(path) end
   end
 end)
 
@@ -2637,12 +2608,7 @@ suite("toc", "shared", function()
 
   -- The base TOC is committed, so changing the manifest is not enough: Source mode can only
   -- load a new Correction file after `generate.lua toc` refreshes this exact list.
-  local committedSourceFiles = {}
-  for line in lib.readAll("QuestieDB.toc"):gmatch("[^\r\n]+") do
-    if line ~= "" and line:sub(1, 1) ~= "#" then
-      committedSourceFiles[#committedSourceFiles + 1] = line:gsub("\\", "/")
-    end
-  end
+  local committedSourceFiles = toc.files("QuestieDB.toc")
   equal(committedSourceFiles, config.sourceFileList(),
     "QuestieDB.toc exactly matches the computed Source-mode file list")
 
@@ -3674,10 +3640,7 @@ suite("api", "Vanilla", function()
     return
   end
 
-  client.reset()
-  client.install({ expansion = "Classic" })
-  emulator.install(config.addonName, emulator.parse(tocPath))
-  local Lib = emulator.loadAddon(tocPath, config.addonName)
+  local Lib = loadPersona(tocPath, { expansion = "Classic" })
 
   -- Field access, bulk field access and ID enumeration, per entity type.
   for _, entityType in ipairs(config.entityTypes) do
@@ -4052,10 +4015,10 @@ suite("translation-corrections", "shared", function()
 end)
 
 suite("source-lookups", "shared", function()
+  ---@param expansion string
+  ---@param locale string
   local function load(expansion, locale)
-    client.reset()
-    client.install({ expansion = expansion, locale = locale })
-    return emulator.loadAddon(config.addonName .. ".toc", config.addonName)
+    return loadPersona(config.addonName .. ".toc", { expansion = expansion, locale = locale })
   end
 
   local forever = load("Forever", "deDE")
@@ -4374,18 +4337,6 @@ end)
 -- Personas: branches the default Alliance-Human persona can never execute
 --------------------------------------------------------------------------------------------
 
----@param path string
----@param clientOpts table
----@return table
-local function loadPersona(path, clientOpts)
-  client.reset()
-  client.install(clientOpts)
-  if path ~= config.addonName .. ".toc" then
-    emulator.install(config.addonName, emulator.parse(path))
-  end
-  return emulator.loadAddon(path, config.addonName)
-end
-
 suite("personas", "Vanilla", function()
   local tocPath = config.tocPath(config.flavorByName.Vanilla)
   if not lib.fileExists(tocPath) then
@@ -4575,11 +4526,7 @@ suite("perf-guard", "Vanilla", function()
     return
   end
 
-  client.reset()
-  client.install({})
-  local map = emulator.parse(tocPath)
-  emulator.install(config.addonName, map)
-  local Lib = emulator.loadAddon(tocPath, config.addonName)
+  local Lib = loadPersona(tocPath)
 
   local N = 5000
 
@@ -4694,7 +4641,7 @@ if selectedFlavor then
   -- Scoped runs are release gates: partial Generation must fail, never silently skip.
   local path = config.tocPath(selectedFlavor)
   local ok, message = pcall(function()
-    local data = dofile("generator/artifact.lua").read(selectedFlavor)
+    local data = artifact.read(selectedFlavor)
     assert(data.localized, path .. " needs full localization")
     for _, entity in ipairs(config.entityTypes) do
       assert(next(data.entities[entity.name].rows), path .. " lacks " .. entity.name .. " rows")

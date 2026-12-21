@@ -42,9 +42,30 @@ local function loadData(path, db)
   chunk(config.addonName, db)
 end
 
----Load the generated files in TOC order, including languages skipped by this client.
----An intentional --no-l10n build has no locale entries. The caller decides whether
----a partial build is appropriate for its task.
+---Read the actual Lua chunks, including languages skipped by the current client.
+---Fixtures can exercise the same serialization boundary without creating a TOC.
+---@param path string Entity file path.
+---@param flavor string Expected flavor name.
+---@return BakedPayload data
+function artifact.readPayload(path, flavor)
+  local db = {}
+  loadData(path, db)
+  local data = db.bakedData
+  assert(data and data.format == codec.version and data.flavor == flavor
+    and type(data.localized) == "boolean" and type(data.locales) == "table" and not next(data.locales),
+    path .. " has a missing or incompatible payload. Regenerate " .. flavor .. ".")
+  if data.localized then
+    for _, locale in ipairs(config.locales) do
+      local language = config.localePath(path, locale)
+      loadData(language, db)
+      assert(type(data.locales[locale]) == "table", language .. " did not supply " .. locale)
+    end
+  end
+  return data
+end
+
+---Check the TOC against the generated payload. The caller decides whether an
+---intentional --no-l10n or type-filtered build is appropriate for its task.
 ---@param flavor table
 ---@return BakedPayload data
 function artifact.read(flavor)
@@ -54,7 +75,6 @@ function artifact.read(flavor)
     selector .. " must select Baked mode for " .. flavor.name)
 
   local path = config.payloadPath(flavor)
-  local db = {}
   local start
   for index, file in ipairs(files) do
     if file:match("^src/baked/") or file == config.runtimeFiles.bakedReader then
@@ -63,20 +83,11 @@ function artifact.read(flavor)
     end
   end
   assert(files[start] == path, selector .. " must load " .. path .. " before the Baked reader")
-  loadData(path, db)
-  local data = db.bakedData
-  assert(data and data.format == codec.version and data.flavor == flavor.name
-    and type(data.localized) == "boolean" and type(data.locales) == "table" and not next(data.locales),
-    path .. " has a missing or incompatible payload. Regenerate " .. flavor.name .. ".")
-
+  local data = artifact.readPayload(path, flavor.name)
   local index = start + 1
   if data.localized then
-    for i, line in ipairs(config.bakedLocaleFiles(flavor)) do
-      local locale = config.locales[i]
+    for _, line in ipairs(config.bakedLocaleFiles(flavor)) do
       assert(files[index] == line, selector .. " expected " .. line .. " before the Baked reader")
-      local language = config.localePath(path, locale)
-      loadData(language, db)
-      assert(type(data.locales[locale]) == "table", language .. " did not supply " .. locale)
       index = index + 1
     end
   end

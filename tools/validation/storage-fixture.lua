@@ -2,6 +2,7 @@
 -- This does not run generate.lua orchestration or production correction/Derived Pass sets.
 local lib = dofile("generator/lib.lua")
 local payload = dofile("generator/payload.lua")
+local artifact = dofile("generator/artifact.lua")
 local emulator = dofile("emulator/metadata.lua")
 local config = dofile("src/config.lua")
 local fixture = {}
@@ -48,22 +49,9 @@ end
 ---@param flavor? string
 ---@return BakedPayload
 function fixture.write(path, entities, translations, flavor)
-  payload.write(path, fixture.build(entities, translations, flavor))
-  return fixture.read(path)
-end
-
----Load all language files into a disposable namespace for cross-locale fixtures.
----@param path string
----@return BakedPayload
-function fixture.read(path)
-  local db = {}
-  assert(loadfile(path))(config.addonName, db)
-  if db.bakedData.localized then
-    for _, locale in ipairs(config.locales) do
-      assert(loadfile(config.localePath(path, locale)))(config.addonName, db)
-    end
-  end
-  return db.bakedData
+  local data = fixture.build(entities, translations, flavor)
+  payload.write(path, data)
+  return artifact.readPayload(path, data.flavor)
 end
 
 ---Run the Baked file list with in-memory data in place of its generated Lua file.
