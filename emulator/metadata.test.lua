@@ -91,6 +91,14 @@ error("rejected file executed")
   assert(emulator.selectFile(" src\\file.lua [ExcludeLoadGameType vanilla, wrath] \r", "tbc") == "src/file.lua")
   assert(emulator.selectFile("src/file.lua [ExcludeLoadGameType vanilla, wrath]", "wrath") == nil)
 
+  -- Exercise the actual load. A skipped translation should never be opened, even if missing.
+  write(toc, first .. "\n" .. legacy .. " [AllowLoadTextLocale deDE]\n" ..
+    rejected .. " [AllowLoadTextLocale frFR]\nmissing.lua [AllowLoadTextLocale zhTW]\n" .. last)
+  for _, locale in ipairs({ "deDE", "enUS", "itIT" }) do
+    ns = emulator.loadAddon(toc, "FixtureAddon", baseDir, nil, locale)
+    assert(table.concat(ns.order, ",") == (locale == "deDE" and "first,legacy,last" or "first,last"))
+  end
+  assert(_G.NativeTocRejectedSideEffect == nil)
   local malformed = {
     "[AllowLoadGameType]", "[AllowLoadGameType ]", "[AllowLoadGameType vanilla,]",
     "[AllowLoadGameType ,vanilla]", "[AllowLoadGameType vanilla,,wrath]",
@@ -100,7 +108,7 @@ error("rejected file executed")
     "[ExcludeLoadGameType ,vanilla]", "[ExcludeLoadGameType vanilla,,wrath]",
     "[ExcludeLoadGameType vanilla wrath]", "[ExcludeLoadGameType vanilla, unknown]",
     "[ExcludeLoadGameType vanilla] trailing", "[AllowLoadGameType vanilla] [ExcludeLoadGameType wrath]",
-    "[AllowLoadTextLocale enUS]",
+    "[AllowLoadTextLocale]", "[AllowLoadTextLocale deDE,]", "[AllowLoadTextLocale DEde]",
     "[AllowLoadGameType vanilla", "AllowLoadGameType vanilla]",
     "[AllowLoadGameType vanilla] trailing", "[AllowLoadGameType vanilla] [AllowLoadGameType wrath]",
   }

@@ -176,6 +176,10 @@ LibQuestieDB.l10n.SetCorrection("Consumer", customLocale, "Quest", "names", {
 })
 LibQuestieDB.l10n.SetLocale(customLocale)
 LibQuestieDB.l10n.SetCorrection("Consumer", customLocale, "Quest", "names", nil)
+---@type string
+local fallbackLocale = LibQuestieDB.l10n.SetLocale()
+---@type boolean
+local hasClientTranslations = LibQuestieDB.l10n.IsAvailable()
 
 -- Operation aliases are authoring keys, not additional entity getter fields.
 local questKeys = LibQuestieDB.Enum.questKeys

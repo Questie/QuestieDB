@@ -14,7 +14,7 @@ tests, and the bundled interpreters. See [the main README](../README.md#for-cont
 | [`foodType/`](foodType/README.md) | Pet food support data generated from wago.tools DB2 exports |
 | [`export/`](export/README.md) | Four inline Forever entity exports in one run; entry point `export-forever.lua` |
 | `validation/` | QuestieDB's own behavior checks and shared test-fixture helpers |
-| `probe-addon/` | Live-client storage and API probes |
+| `probe-addon/` | Live-client debugstack probes |
 
 The root commands `dbc-coordinates`, `convert-forever` and `dbc-support` reuse the owned
 [DBC tools](dbc/README.md); none runs during normal Generation. Coordinate comparison and

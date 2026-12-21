@@ -1,7 +1,7 @@
 -- src/read/source.lua
 --
 -- Source mode: entity reads resolve from raw entity data, with Static Corrections applied
--- live, because no generated TOC metadata store is present.
+-- live, because no generated flavor TOC is present.
 --
 -- A fresh clone junctioned into `AddOns` is a working development environment with no
 -- download and no Lua toolchain. Generating or bootstrapping a suffixed TOC switches the same

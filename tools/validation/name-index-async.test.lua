@@ -16,7 +16,7 @@ return function(check, equal)
     entities.Object[2][1], entities.Object[4][1] = "Shared", "Shared"
     entities.Object[6][1], entities.Object[8][1] = nil, ""
     entities.Object[1002][1] = "Last"
-    local metadata = fixture.write(root .. "/fixture.toc", entities, {
+    local payload = fixture.write(root .. "/fixture.lua", entities, {
       Object = { [2] = { [1] = { [1] = "Gemeinsam" } }, [1002] = { [1] = { [1] = "Letzter" } } },
     })
 
@@ -30,7 +30,7 @@ return function(check, equal)
 
     for _, mode in ipairs({ "source", "baked" }) do
       local label = mode .. ": "
-      local db = fixture.load(mode, entities, metadata)
+      local db = fixture.load(mode, entities, payload)
       local object = db.Object
       local spawnsKey = db.Meta.Object.keys.spawns
       local spawns = { [12] = {{10,20}} }

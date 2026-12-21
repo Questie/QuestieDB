@@ -22,6 +22,8 @@ local serialize = dofile("generator/serialize.lua")
 local codec = dofile("src/meta/codec.lua")
 local encode = dofile("generator/encode.lua")
 local rowBuilder = dofile("generator/rows.lua")
+local payload = dofile("generator/payload.lua")
+local storage = dofile("tools/validation/storage-fixture.lua")
 local base64 = dofile("generator/base64.lua")
 local cbor = dofile("generator/cbor.lua")
 local vendoredCBOR = dofile("generator/vendor/BlizzardCBOR.lua")
@@ -35,7 +37,7 @@ local config = dofile("src/config.lua")
 local validatorDiagnosticsTests -- Initialized after scope selection, before runtime suites.
 local validatorChecksTests -- Initialized with validatorDiagnosticsTests.
 
-local LUA_BIN = os.getenv("LUA") or "lua5.1"
+local LUA_BIN = lib.luaExecutable()
 
 --------------------------------------------------------------------------------------------
 -- Harness
@@ -104,24 +106,11 @@ local function roundTrip(value, message)
   return encoded
 end
 
----Replace one scalar in an unchunked CBOR row while keeping the corruption fixture decodable.
----@param content string TOC contents.
----@param entityName string Metadata key entity name.
----@param id number Entity ID.
----@param fieldIndex number Scalar field index.
----@param value any Replacement value.
----@return string content
----@return integer replacements
-local function replaceScalarInRow(content, entityName, id, fieldIndex, value)
-  local pattern = "(## X%-" .. entityName .. "%-" .. id .. "%-S: )([^\n]+)"
-  return content:gsub(pattern, function(prefix, encodedRow)
-    if encodedRow:sub(1, 1) == "~" then
-      error("test fixture expected an unchunked scalar row", 0)
-    end
-    local row = cbor.decode(base64.decode(encodedRow))
-    row[fieldIndex] = value
-    return prefix .. encode.row(row)
-  end, 1)
+---Read the actual Lua file even for controls that deliberately damage its contents.
+---@param flavor table
+---@return BakedPayload
+local function readPayload(flavor)
+  return storage.read(config.payloadPath(flavor))
 end
 
 --------------------------------------------------------------------------------------------
@@ -288,7 +277,7 @@ suite("serialize", "shared", function()
     equal(decoded, s, "string quote round trip: " .. s:gsub("%c", "?"))
   end
 
-  -- No serialized string may contain a raw newline; the TOC format is line-oriented.
+  -- A quoted Lua string cannot contain a raw newline.
   check(not serialize.quote("line\nbreak"):find("\n"), "quoted string contains a raw newline")
 
   roundTrip({ nil, nil, { 16305 }, nil, { { { 7572 }, 7572, "The Tale of Sorrow" } } }, "questgivers shape")
@@ -302,10 +291,9 @@ end)
 --------------------------------------------------------------------------------------------
 
 suite("codec", "shared", function()
-  equal(codec.chunkCount["~3~"], 3, "chunk header parsed")
-  equal(codec.chunkCount["~21~"], 21, "chunk header beyond the warmed range")
-  equal(codec.chunkCount["Sharptalon's Claw"], nil, "ordinary value is not a chunk header")
-  equal(codec.chunkCount["gqFhAQ=="], nil, "base64 CBOR is not a chunk header")
+  equal({ codec.address(63) }, { 0, 64 }, "last slot of first page")
+  equal({ codec.address(64) }, { 1, 1 }, "first slot of next page")
+  equal({ codec.address(129) }, { 2, 2 }, "page address uses the ID, not sorted position")
 end)
 
 --------------------------------------------------------------------------------------------
@@ -373,91 +361,63 @@ suite("tooling-platform", "shared", function()
 end)
 
 --------------------------------------------------------------------------------------------
--- chunking
+-- The metadata budget applies to directives, independently of the file list.
 --------------------------------------------------------------------------------------------
 
-suite("chunking", "shared", function()
-  local function emit(value, maxLen)
-    local path = ".out/test-chunk.toc"
-    lib.mkdirp(".out")
-    local out = assert(io.open(path, "wb"))
-    out:write("## Interface: 11508\n\n")
-    lib.writeMetadata(out, "X-T-1-1", value, maxLen)
-    out:close()
-    local map = emulator.parse(path)
-    return emulator.getValue(map, "X-T-1-1"), map
-  end
-
-  equal(emit("short", 1000), "short", "short value is not chunked")
-
-  local long = string.rep("a", 2500)
-  local joined, map = emit(long, 1000)
-  equal(joined, long, "long value reassembles exactly")
-  equal(map["X-T-1-1"], "~3~", "base key holds the part count")
-  equal(#map["X-T-1-1-1"], 1000, "first part is full width")
-
-  -- Splits must not land inside a UTF-8 sequence. A wall of 3-byte characters puts a
-  -- boundary at every possible offset relative to a 1000-byte limit.
-  local multibyte = string.rep("‡", 900) -- U+2021, 3 bytes each => 2700 bytes
-  local mbJoined, mbMap = emit(multibyte, 1000)
-  equal(mbJoined, multibyte, "multibyte value reassembles exactly")
-  for i = 1, tonumber(mbMap["X-T-1-1"]:match("%d+")) do
-    local part = mbMap["X-T-1-1-" .. i]
-    local firstByte = part:byte(1)
-    check(firstByte < 0x80 or firstByte >= 0xC0,
-      "chunk " .. i .. " starts on a UTF-8 continuation byte")
-  end
-
-  -- Every part except the last must be within the limit, and none may exceed it.
-  for i = 1, tonumber(mbMap["X-T-1-1"]:match("%d+")) do
-    check(#mbMap["X-T-1-1-" .. i] <= 1000, "chunk " .. i .. " exceeds the limit")
-  end
-
-  -- Key length counts against the same line budget as the value. A long key must shrink the
-  -- parts, not push the line over the limit — the client truncates silently past it.
-  local longKey = "X-l10n-Quest-1234567-2"
-  local payload = string.rep("b", 5000)
-  do
-    local path = ".out/test-chunk.toc"
-    local out = assert(io.open(path, "wb"))
-    lib.writeMetadata(out, longKey, payload, 1000)
-    out:close()
-    local map = emulator.parse(path)
-    equal(emulator.getValue(map, longKey), payload, "a long-keyed value reassembles exactly")
-
-    local overLimit = 0
-    local file = assert(io.open(path, "rb"))
-    for line in file:lines() do
-      if #line > lib.TOC_LINE_LIMIT then overLimit = overLimit + 1 end
+suite("toc-budget", "shared", function()
+  local root = testFiles.temporaryDirectory()
+  local path = root .. "/budget.toc"
+  ---@param count integer
+  ---@param width integer Whole directive length including LF.
+  ---@param extra? string
+  local function parse(count, width, extra)
+    local lines = {}
+    for i = 1, count do
+      local prefix = ("## X-%03d: "):format(i)
+      lines[i] = prefix .. ("a"):rep(width - #prefix - 1) .. "\n"
     end
-    file:close()
-    equal(overLimit, 0, "no emitted line exceeds the client's line limit")
-    os.remove(path)
+    lib.writeAll(path, table.concat(lines) .. (extra or ""))
+    local ok, err = pcall(emulator.parse, path)
+    return ok and "ok" or tostring(err)
   end
-
-
-  os.remove(".out/test-chunk.toc")
+  equal(parse(64, 256, ("file.lua\n"):rep(300)), "ok", "exact budget with additional file lines")
+  check(parse(65, 20):find("64 variables", 1, true), "reject a 65th directive")
+  check(parse(32, 513):find("16 KiB", 1, true), "reject excess metadata bytes below 64 variables")
+  check(parse(1, 1025):find("1023 bytes", 1, true), "reject a directive the client truncates")
+  check(parse(1, 18, "## x-001: duplicate"):find("duplicate metadata", 1, true),
+    "case-only collisions cannot shadow a header")
+  testFiles.removeTree(root)
+  check(pcall(emulator.parse, "QuestieDB.toc"), "Source TOC stays within the metadata budget")
 end)
 
-suite("artifact-lines", "artifact", function()
-  -- And the same holds for every generated artifact on disk.
+suite("artifact-toc", "artifact", function()
   for _, flavor in ipairs(artifactFlavors) do
-    local tocPath = config.tocPath(flavor)
-    if lib.fileExists(tocPath) then
-      local overLimit, worst = 0, 0
-      local file = assert(io.open(tocPath, "rb"))
-      for line in file:lines() do
-        if line:sub(1, 5) == "## X-" and #line > lib.TOC_LINE_LIMIT then
-          overLimit = overLimit + 1
-          if #line > worst then worst = #line end
-        end
+    local path = config.tocPath(flavor)
+    if lib.fileExists(path) then
+      local _, header = emulator.parse(path)
+      equal(header["X-Flavor"], flavor.name, "bounded TOC identifies its flavor")
+      -- Check each language independently. A wildcard verification run would still
+      -- see both translations if two TOC conditions accidentally traded places.
+      local payloadPath = config.payloadPath(flavor)
+      local locales = { "enUS", "itIT" }
+      local full = readPayload(flavor).localized
+      if full then
+        for _, locale in ipairs(config.locales) do locales[#locales + 1] = locale end
       end
-      file:close()
-      check(overLimit == 0, ("%s has %d lines over the %d-byte limit (worst %d)")
-        :format(tocPath, overLimit, lib.TOC_LINE_LIMIT, worst))
+      for _, locale in ipairs(locales) do
+        local generated = {}
+        for line in io.lines(path) do
+          local file = emulator.selectFile(line, flavor.gameType, locale)
+          if file and file:match("^src/baked/") then generated[#generated + 1] = file end
+        end
+        local expected = { payloadPath }
+        if locale ~= "enUS" and locale ~= "itIT" then
+          expected[2] = "src/baked/" .. flavor.name .. "/" .. locale .. ".lua"
+        end
+        equal(generated, expected, flavor.name .. " selects only the " .. locale .. " client files")
+      end
     end
   end
-
 end)
 
 --------------------------------------------------------------------------------------------
@@ -514,13 +474,13 @@ suite("semantics", "shared", function()
   equal(normalize.default(meta, 3), {}, "never-nil structure default is {}")
   equal(normalize.default(meta, 6), nil, "ordinary table default is nil")
 
-  -- Per-field encoding owns only table values. Defaults still produce no metadata.
-  equal(encode.field(meta, 3, {}), nil, "empty table writes no line")
-  equal(encode.field(meta, 3, nil), nil, "never-nil structure still writes no line when absent")
-  equal(encode.field(meta, 6, {}), nil, "ordinary empty table writes no line")
-  equal(encode.field(meta, 4, { 0, 0 }), nil, "zero pair writes no line")
+  -- Only non-default table fields need column slots.
+  equal(encode.field(meta, 3, {}), nil, "empty table needs no slot")
+  equal(encode.field(meta, 3, nil), nil, "never-nil structure still needs no slot when absent")
+  equal(encode.field(meta, 6, {}), nil, "ordinary empty table needs no slot")
+  equal(encode.field(meta, 4, { 0, 0 }), nil, "zero pair needs no slot")
   local encodedTable = encode.field(meta, 6, { 3 })
-  equal(cbor.decode(base64.decode(encodedTable)), { 3 }, "stored table is base64 CBOR")
+  equal(cbor.decode(encodedTable), { 3 }, "table slots contain CBOR bytes")
 
   -- Verification starts from an already-normalized value and uses this cheaper presence test
   -- instead of serializing the field again. Cover every omission class it depends on.
@@ -549,8 +509,8 @@ suite("rows", "shared", function()
     constantValues = { [4] = "placeholder" },
   }
 
-  equal(rowBuilder.build(meta, { [1] = 0, [3] = {}, [4] = "obsolete", [5] = {} }), nil,
-    "an entity with only defaults and a constant has no scalar row")
+  equal(rowBuilder.build(meta, { [1] = 0, [3] = {}, [4] = "obsolete", [5] = {} }), {},
+    "an entity with only defaults and a constant has an empty row")
 
   local row = rowBuilder.build(meta, {
     [1] = 7,
@@ -627,46 +587,18 @@ suite("l10n-blocks", "shared", function()
   equal(decoded, german, "localization block survives compressed CBOR encoding")
   equal(encoded, encode.compressedCbor(l10nGen.buildBlock("Quest", values, ids, 1)),
     "localization block bytes are deterministic")
-  equal(config.l10nBlockKey("Quest", "deDE"), "X-l10n-deDE-Quest",
-    "localization block key names its locale and entity type")
-  for _, locale in ipairs(config.locales) do
-    check(config.l10nBlockKey("Quest", locale):sub(-#locale - 1) ~= "-" .. locale,
-      "localization block key does not trigger the client's localized-directive suffix: " .. locale)
-  end
 end)
 
 suite("cbor-cache", "shared", function()
-  local questMeta = dofile("src/meta/questMeta.lua")
-  local fixturePath = ".out/test-cbor-cache.toc"
-  local lines = {
-    "## Interface: 11509",
-    "## X-Flavor: Vanilla",
-    "## X-Contract-Version: " .. tostring(config.contractVersion),
-    "## X-Quest-IDS: " .. encode.idList({ 2 }),
-    "## X-Quest-2-2: " .. encode.field(questMeta, 2, { { 123 } }),
-    "## X-Quest-2-S: " .. encode.row({ [1] = "Fixture quest", [4] = 20, p = 2 }),
-    "## X-Npc-IDS: " .. encode.idList({}),
-    "## X-Item-IDS: " .. encode.idList({}),
-    "## X-Object-IDS: " .. encode.idList({}),
-    "",
-  }
-  for _, file in ipairs(config.bakedFileList(config.flavorByName.Vanilla)) do
-    lines[#lines + 1] = file
-  end
-  lib.mkdirp(".out")
-  lib.writeAll(fixturePath, table.concat(lines, "\n") .. "\n")
-
   client.reset()
   client.install({ expansion = "Classic" })
-  local handle = emulator.install(config.addonName, emulator.parse(fixturePath))
-  local metadataCalls = {}
-  local function countedMetadata(addonName, key)
-    metadataCalls[key] = (metadataCalls[key] or 0) + 1
-    return handle.get(addonName, key)
-  end
-  C_AddOns.GetAddOnMetadata = countedMetadata
-  GetAddOnMetadata = countedMetadata
-
+  local records = { Quest = {
+    [2] = { "Fixture quest", {{123}}, nil, 20 },
+    [63] = { "Last on page" },
+    [64] = { "First on next page" },
+    [66] = { "Same slot as 2" },
+  } }
+  local data = storage.build(records)
   local deserialize = C_EncodingUtil.DeserializeCBOR
   local deserializeCalls = 0
   C_EncodingUtil.DeserializeCBOR = function(bytes)
@@ -674,33 +606,32 @@ suite("cbor-cache", "shared", function()
     return deserialize(bytes)
   end
 
-  local Lib = emulator.loadAddon(fixturePath, config.addonName)
-  metadataCalls = {}
+  local Lib = storage.addon(data)
+  local quests = data.entities.Quest
+  equal(type(quests.rows[0]), "string", "loading the addon keeps the first page compressed")
   deserializeCalls = 0
-  Lib.InvalidateCache()
-
   equal(Lib.Quest.name(2), "Fixture quest", "first scalar read returns the decoded row value")
-  equal(metadataCalls["X-Quest-2-S"], 1, "first scalar read fetches one row")
-  equal(deserializeCalls, 1, "first scalar read decodes one row")
-
-  equal(Lib.Quest.requiredLevel(2), 20, "second scalar comes from the installed row")
-  equal(metadataCalls["X-Quest-2-S"], 1, "second scalar performs no metadata lookup")
-  equal(deserializeCalls, 1, "second scalar performs no decode")
-
+  equal(deserializeCalls, 2, "one page and one scalar row decoded")
+  equal(type(quests.rows[1]), "string", "next page stays compressed")
+  equal(type(quests.tables[2][0]), "string", "table column stays compressed")
+  equal(Lib.Quest.requiredLevel(2), 20, "second scalar comes from the cached row")
   equal(Lib.Quest.triggerEnd(2), nil, "clear presence bit returns the table default")
-  equal(metadataCalls["X-Quest-2-9"], nil,
-    "clear presence bit performs no table metadata lookup")
-
+  equal(deserializeCalls, 2, "a cached scalar and absent table do no decoding")
+  equal(Lib.Quest.name(63), "Last on page", "last slot survives sparse page encoding")
+  equal(deserializeCalls, 3, "another ID on an open page decodes just its row")
+  equal(Lib.Quest.name(64), "First on next page", "next page begins at the boundary")
+  equal(Lib.Quest.name(66), "Same slot as 2", "same slot on different pages is independent")
+  deserializeCalls = 0
   local first = Lib.Quest.startedBy(2)
   local second = Lib.Quest.startedBy(2)
   equal(first, { { 123 } }, "present table decodes through its producer")
-  check(first ~= second and lib.deepEqual(first, second),
-    "cached table producer returns a fresh equal value")
-  equal(metadataCalls["X-Quest-2-2"], 1, "warm table read reuses the stored CBOR bytes")
-  equal(deserializeCalls, 3, "each present table read performs one fresh CBOR decode")
+  check(first ~= second and lib.deepEqual(first, second), "caller owns each table")
+  equal(deserializeCalls, 3, "open a table page once and deserialize each result")
+  Lib.InvalidateCache()
+  equal(Lib.Quest.name(2), "Fixture quest", "invalidating composed reads preserves stored bytes")
+  equal(deserializeCalls, 4, "invalidation does not reopen a compressed page")
 
   C_EncodingUtil.DeserializeCBOR = deserialize
-  os.remove(fixturePath)
   client.reset()
 end)
 
@@ -727,9 +658,9 @@ suite("constant-fields", "shared", function()
   equal(normalize.default(npcMeta, maxHealth), 1,
     "maxLevelHealth reconstructs its non-zero placeholder from missing storage")
   equal(encode.field(npcMeta, minHealth, 12345), nil,
-    "minLevelHealth emits no metadata for a non-zero source value")
+    "minLevelHealth emits no stored value for a non-zero source value")
   equal(encode.field(npcMeta, maxHealth, 67890), nil,
-    "maxLevelHealth emits no metadata for a non-zero source value")
+    "maxLevelHealth emits no stored value for a non-zero source value")
   check(not encode.hasStoredValue(npcMeta, maxHealth, 1),
     "Verification shares Generation's constant-field omission rule")
 
@@ -776,30 +707,13 @@ suite("constant-fields", "shared", function()
 
   -- A tiny Baked artifact proves conflicting scalar-row slots are unreadable and the
   -- constants reconstruct without generating or checking in a flavor-sized TOC.
-  local fixturePath = ".out/test-constant-fields.toc"
-  lib.mkdirp(".out")
-  local previousManifest = config.correctionManifest
-  config.correctionManifest = dofile("src/corrections/manifest.lua")
-  local lines = {
-    "## Interface: 11508",
-    "## X-Flavor: Vanilla",
-    "## X-Contract-Version: " .. tostring(config.contractVersion),
-    "## X-Quest-IDS: " .. encode.idList({}),
-    "## X-Npc-IDS: " .. encode.idList({ 30 }),
-    "## X-Npc-30-S: " .. encode.row({ [minHealth] = 9000, [maxHealth] = 9001 }),
-    "## X-Item-IDS: " .. encode.idList({}),
-    "## X-Object-IDS: " .. encode.idList({}),
-    "",
-  }
-  for _, file in ipairs(config.bakedFileList(config.flavorByName.Vanilla)) do
-    lines[#lines + 1] = file
-  end
-  lib.writeAll(fixturePath, table.concat(lines, "\n") .. "\n")
-
   client.reset()
   client.install({ expansion = "Classic" })
-  emulator.install(config.addonName, emulator.parse(fixturePath))
-  local baked = emulator.loadAddon(fixturePath, config.addonName)
+  local data = storage.build({ Npc = { [30] = {} } })
+  data.entities.Npc.rows[0] = encode.compressedCbor({
+    [31] = cbor.encode({ [minHealth] = 9000, [maxHealth] = 9001 }),
+  })
+  local baked = storage.addon(data)
   checkHealthPlaceholders(baked, "baked")
 
   local constantOnlyId = 4999998
@@ -836,8 +750,6 @@ suite("constant-fields", "shared", function()
   equal(baked.GetProvenance("Npc", mixedId, "maxLevelHealth"), baked.Corrections.OWNER,
     "the mixed NPC's ignored health field keeps database provenance")
 
-  os.remove(fixturePath)
-  config.correctionManifest = previousManifest
   client.reset()
 end)
 
@@ -848,100 +760,75 @@ end)
 -- A check that cannot fail is not a check. Each of these mutates a generated artifact and
 -- asserts the failure is caught.
 
-suite("negative-controls", "Vanilla", function()
+---Exercise the checker on a disposable copy of the generated files. First prove the same
+---command accepts the unmodified pair, so a bad path cannot pass every control.
+---@param command string
+---@param cases table<string, fun(data: BakedPayload)>
+local function checkCorruption(command, cases)
   local flavor = config.flavorByName.Vanilla
-  local sourceToc = config.tocPath(flavor)
-  if not lib.fileExists(sourceToc) then
-    io.write("  SKIP negative-controls: ", sourceToc, " not generated\n")
+  local toc = config.tocPath(flavor)
+  if not lib.fileExists(toc) then
+    io.write("  SKIP ", command, " controls: ", toc, " not generated\n")
     return
   end
-
-  lib.mkdirp(".out/corrupt")
-  local original = lib.readAll(sourceToc)
-
-  local function runVerify(content, label)
-    lib.writeAll(".out/corrupt/" .. sourceToc, content)
-    local command = shellQuote(LUA_BIN) ..
-      " verify.lua Vanilla --toc-dir=.out/corrupt --sample=200 --quiet >" .. lib.nullDevice .. " 2>&1"
-    local ok, kind, code = lib.execute(command)
-    -- Lua 5.1 returns the raw exit status; 5.2+ returns ok, "exit", code.
-    local failed
-    if type(ok) == "number" then failed = ok ~= 0 else failed = not ok end
-    check(failed, "verify.lua accepted a corrupted TOC: " .. label)
-  end
-
-  -- 1. A changed scalar inside valid CBOR must be caught.
-  local changed, changedCount =
-    replaceScalarInRow(original, "Quest", 2, 1, "Definitely Not Sharptalon")
-  check(changedCount == 1, "corruption fixture did not apply (changed value)")
-  runVerify(changed, "changed quest name")
-
-  -- 2. A deleted scalar row must be caught.
-  local deleted, deletedCount = original:gsub("## X%-Quest%-2%-S: [^\n]*\n", "", 1)
-  check(deletedCount == 1, "corruption fixture did not apply (deleted row)")
-  runVerify(deleted, "deleted quest scalar row")
-
-  -- 3. A truncated compressed ID header must be rejected.
-  local truncated, truncatedCount =
-    original:gsub("(## X%-Quest%-IDS%-1: [^\n]*)[^\n]\n", "%1\n", 1)
-  check(truncatedCount == 1, "corruption fixture did not apply (truncated id header)")
-  runVerify(truncated, "truncated id header")
-
-  -- 4. Localization blocks without their format header must not disappear silently.
-  local headerless, headerCount = original:gsub(
-    "## X%-l10n%-Version: [^\n]*\n", "", 1)
-  check(headerCount == 1, "corruption fixture did not apply (deleted l10n header)")
-  runVerify(headerless, "localization blocks without a format header")
-  local equivalenceOk = lib.execute(shellQuote(LUA_BIN) ..
-    " equivalence.lua Vanilla --toc-dir=.out/corrupt --sample=1 --no-self-proof " ..
-    "--quiet >" .. lib.nullDevice .. " 2>&1")
-  local equivalenceFailed
-  if type(equivalenceOk) == "number" then
-    equivalenceFailed = equivalenceOk ~= 0
-  else
-    equivalenceFailed = not equivalenceOk
-  end
-  check(equivalenceFailed, "equivalence accepted localization blocks without a format header")
-
-  -- 5. A missing chunk part must raise rather than return a short string. Pick the first
-  -- eligible key deterministically so this control fails the same field on every run.
-  local map = emulator.parse(sourceToc)
-  local chunkKey
-  for key, value in pairs(map) do
-    local partCount = tonumber(value:match("^~(%d+)~$"))
-    if partCount and partCount >= 2 and map[key .. "-2"] ~= nil and
-       (not chunkKey or key < chunkKey) then
-      chunkKey = key
+  local root = testFiles.temporaryDirectory()
+  local ok, err = pcall(function()
+    local path = root .. "/" .. config.payloadPath(flavor)
+    lib.mkdirp(root .. "/src/baked")
+    lib.copyFile(toc, root .. "/" .. toc)
+    payload.write(path, readPayload(flavor))
+    local run = shellQuote(LUA_BIN) .. " " .. command .. ".lua Vanilla --types=Quest --sample=200 " ..
+      shellQuote("--toc-dir=" .. root) .. " --quiet" ..
+      (command == "equivalence" and " --no-self-proof" or "")
+    assert(commandSucceeded(run), command .. " failed on the intact staged files")
+    for label, mutate in pairs(cases) do
+      local data = readPayload(flavor)
+      mutate(data)
+      payload.write(path, data)
+      local status = lib.execute(run .. " >" .. lib.nullDevice .. " 2>&1")
+      check(status ~= 0 and status ~= true, command .. " accepted " .. label)
     end
-  end
-  if chunkKey then
-    map[chunkKey .. "-2"] = nil
-    client.reset()
-    client.install({ expansion = "Classic" })
-    emulator.install(config.addonName, map)
-    local addon = emulator.loadAddon(sourceToc, config.addonName)
-    local ok = pcall(addon.read.baked.getStored, chunkKey)
-    check(not ok, "a missing chunk part was silently tolerated")
-  else
-    check(false, "no chunked value found to corrupt")
-  end
-
-  -- 6. Well-formed localization blocks under the wrong locale must not match their sources.
-  -- Each block decodes and reads back consistently, so only the source comparison sees it.
-  local swapped, swapCount = original:gsub("## X%-l10n%-(%a%a%a%a)%-Quest", function(locale)
-    if locale == "deDE" then return "## X-l10n-frFR-Quest" end
-    if locale == "frFR" then return "## X-l10n-deDE-Quest" end
   end)
-  check(swapCount > 0, "corruption fixture did not apply (swapped locale blocks)")
-  runVerify(swapped, "deDE and frFR quest blocks swapped")
+  testFiles.removeTree(root)
+  assert(ok, err)
+end
 
-  -- Later suites share the client emulator, so restore valid metadata after the intentional
-  -- corruption instead of relying on their setup order to replace this global accessor.
+---Replace the first stored quest's name without breaking the CBOR envelope.
+---@param data BakedPayload
+local function changeQuestName(data)
+  local rows = data.entities.Quest.rows
+  local slots = codec.decodeBlock(rows[0])
+  local row = cbor.decode(slots[3])
+  assert(row[1] == "Sharptalon's Claw")
+  row[1] = "Definitely Not Sharptalon"
+  slots[3] = cbor.encode(row)
+  rows[0] = encode.compressedCbor(slots)
+end
+
+suite("negative-controls", "Vanilla", function()
   client.reset()
-  client.install({ expansion = "Classic" })
-  emulator.install(config.addonName, emulator.parse(sourceToc))
-
-  os.remove(".out/corrupt/" .. sourceToc)
+  client.install({})
+  checkCorruption("verify", {
+    ["a changed quest name"] = changeQuestName,
+    ---@param data BakedPayload
+    ["a missing scalar page"] = function(data) data.entities.Quest.rows[0] = nil end,
+    ---@param data BakedPayload
+    ["a missing marked table"] = function(data) data.entities.Quest.tables[2][0] = nil end,
+    ---@param data BakedPayload
+    ["a truncated ID list"] = function(data)
+      data.entities.Quest.ids = data.entities.Quest.ids:sub(1, -3)
+    end,
+    ---@param data BakedPayload
+    ["an incompatible format"] = function(data) data.format = codec.version + 1 end,
+    ---@param data BakedPayload
+    ["a payload from a different flavor"] = function(data) data.flavor = "Forever" end,
+    ---@param data BakedPayload
+    ["valid locale blocks under the wrong locale"] = function(data)
+      local de, fr = data.locales.deDE, data.locales.frFR
+      de.Quest, fr.Quest = fr.Quest, de.Quest
+    end,
+  })
+  client.reset()
 end)
 
 --------------------------------------------------------------------------------------------
@@ -1037,36 +924,23 @@ suite("correction-enums", "shared", function()
   equal(source.RequireContract(8), false, "future consumer contracts are rejected")
 
   -- Controlled rows exercise both real backends; no generated artifact or authored eligibility changes.
-  local fixture = dofile("tools/validation/storage-fixture.lua")
   local field = source.Meta.Quest.keys.requiredRaces
   local entities = { Quest = {}, Npc = {}, Object = {}, Item = {} }
-  local metadata = {
-    ["X-Flavor"] = "Forever",
-    ["X-Quest-IDS"] = encode.idList({ 1, 2, 3 }),
-    ["X-Npc-IDS"] = encode.idList({}),
-    ["X-Object-IDS"] = encode.idList({}),
-    ["X-Item-IDS"] = encode.idList({}),
-  }
   local masks = source.Enum.raceMaskById
   local values = { masks[95], masks[96], masks[95] + masks[96] }
   local expected = { 4294967296, 8589934592, 12884901888 }
   for id, value in ipairs(values) do
     local row = { [field] = value }
     entities.Quest[id] = row
-    metadata["X-Quest-" .. id .. "-S"] = encode.row(rowBuilder.build(source.Meta.Quest, row))
   end
-  local sourceFixture = fixture.load("source", entities)
+  local sourceFixture = storage.load("source", entities)
   for id, value in ipairs(expected) do
     equal(sourceFixture.Quest.requiredRaces(id), value, "Source retains high-bit race mask " .. id)
   end
 
   client.reset()
   client.install({ expansion = "Forever" })
-  emulator.install(config.addonName, metadata)
-  local baked = {}
-  for _, path in ipairs(config.bakedFileList(config.flavorByName.Forever)) do
-    assert(loadfile(path))(config.addonName, baked)
-  end
+  local baked = storage.addon(storage.build(entities, nil, "Forever"))
   equal(baked.Enum.raceMaskById, expectedMasks, "Baked load path exposes race encoding")
   for id, value in ipairs(expected) do
     equal(baked.Quest.requiredRaces(id), value, "in-memory Baked retains high-bit race mask " .. id)
@@ -1878,28 +1752,18 @@ end)
 -- Publishing corrections
 --------------------------------------------------------------------------------------------
 
-local function correctionFixture()
-  -- Earlier suites can leave a LibStub mock that cannot register LibDeflate.
-  local savedLibStub = rawget(_G, "LibStub")
-  _G.LibStub = nil
-  local loaded, fixture = pcall(dofile, "tools/validation/storage-fixture.lua")
-  _G.LibStub = savedLibStub
-  assert(loaded, fixture)
-  return fixture
-end
-
 suite("correction-callbacks", "shared", function()
   client.reset()
   client.install({ expansion = "Classic" })
-  local fixture = correctionFixture()
+  local fixture = storage
   local entities = {
     Quest = { [2] = { "Base quest" } }, Item = { [6948] = { "Base item" } }, Npc = {}, Object = {},
   }
   local root = testFiles.temporaryDirectory()
-  local metadata = fixture.write(root .. "/callbacks.toc", entities, {})
+  local data = fixture.write(root .. "/callbacks.lua", entities, {})
   testFiles.removeTree(root)
   for _, mode in ipairs({ "source", "baked" }) do
-    local db = fixture.load(mode, entities, metadata)
+    local db = fixture.load(mode, entities, data)
     -- A deprecated Quest field gives the reader its own library and Quest tables.
     db.deprecations = { { name = "Quest.questLevel", deprecatedIn = 7 } }
     assert(loadfile("src/deprecation.lua"))(config.addonName, db)
@@ -1997,7 +1861,7 @@ end)
 suite("set-corrections", "shared", function()
   client.reset()
   client.install({ expansion = "Classic" })
-  local fixture = correctionFixture()
+  local fixture = storage
   local Lib = fixture.load("source", {
     Quest = { [2] = { "Fixture quest" } }, Npc = {},
     Item = { [6948] = { "Hearthstone" } }, Object = {},
@@ -2326,7 +2190,8 @@ suite("read-contract", "Vanilla", function()
       label .. ": existing entity numeric field is a number")
   end
 
-  local baked = loadMode(tocPath)
+  local baked = loadMode(tocPath, { locale = "deDE" })
+  baked.l10n.SetLocale("enUS")
   checkUnknownIds(baked, "baked")
 
   --- ADR D7: an entity a Dynamic Correction adds is readable, enumerable, and exists — all
@@ -2472,9 +2337,10 @@ suite("name-index", "Vanilla", function()
   end
 
   client.reset()
-  client.install({ expansion = "Classic", locale = "enUS" })
-  emulator.install(config.addonName, emulator.parse(tocPath))
+  client.install({ expansion = "Classic", locale = "deDE" })
+  emulator.load(tocPath)
   local Lib = emulator.loadAddon(tocPath, config.addonName)
+  Lib.l10n.SetLocale("enUS")
   local Object = Lib.Object
 
   local function contains(list, id)
@@ -2605,47 +2471,22 @@ end)
 --------------------------------------------------------------------------------------------
 
 suite("equivalence-control", "Vanilla", function()
-  local flavor = config.flavorByName.Vanilla
-  local sourceToc = config.tocPath(flavor)
-  if not lib.fileExists(sourceToc) then
-    io.write("  SKIP equivalence-control: ", sourceToc, " not generated\n")
-    return
-  end
-
-  lib.mkdirp(".out/corrupt")
-  local original = lib.readAll(sourceToc)
-
-  local function runEquivalence(content, label)
-    lib.writeAll(".out/corrupt/" .. sourceToc, content)
-    local ok = lib.execute(shellQuote(LUA_BIN) ..
-      " equivalence.lua Vanilla --toc-dir=.out/corrupt --types=Quest --sample=200 " ..
-      "--no-self-proof --quiet >" .. lib.nullDevice .. " 2>&1")
-    local failed
-    if type(ok) == "number" then failed = ok ~= 0 else failed = not ok end
-    check(failed, "equivalence accepted a divergence: " .. label)
-  end
-
-  -- A changed baked scalar must diverge from source.
-  local changed, changedCount =
-    replaceScalarInRow(original, "Quest", 2, 1, "Not Sharptalon's Claw")
-  check(changedCount == 1, "corruption fixture did not apply (changed quest name)")
-  runEquivalence(changed, "changed quest name")
-
-  -- A present table whose CBOR is replaced by an empty table must diverge from source.
-  local emptied, emptiedCount = original:gsub("(## X%-Quest%-2%-2: )[^\n]*",
-    "%1" .. base64.encode(cbor.encode({})), 1)
-  check(emptiedCount == 1, "corruption fixture did not apply (empty table)")
-  runEquivalence(emptied, "populated versus empty table")
-
-  -- And the healthy case still passes, so the control is not just always-fails.
-  local runEquivalenceOk = lib.execute(shellQuote(LUA_BIN) ..
-    " equivalence.lua Vanilla --types=Quest --sample=200 --no-self-proof " ..
-    "--quiet >" .. lib.nullDevice .. " 2>&1")
-  local passed
-  if type(runEquivalenceOk) == "number" then passed = runEquivalenceOk == 0 else passed = runEquivalenceOk == true end
-  check(passed, "equivalence failed on an uncorrupted artifact")
-
-  os.remove(".out/corrupt/" .. sourceToc)
+  client.reset()
+  client.install({})
+  checkCorruption("equivalence", {
+    ["a changed quest name"] = changeQuestName,
+    ---@param data BakedPayload
+    ["a populated table changed to empty"] = function(data)
+      local column = data.entities.Quest.tables[2]
+      local slots = codec.decodeBlock(column[0])
+      assert(next(cbor.decode(slots[3])))
+      slots[3] = cbor.encode({})
+      column[0] = encode.compressedCbor(slots)
+    end,
+    ---@param data BakedPayload
+    ["hidden locale blocks"] = function(data) data.localized = false end,
+  })
+  client.reset()
 end)
 
 --------------------------------------------------------------------------------------------
@@ -2814,7 +2655,7 @@ suite("toc", "shared", function()
   for _, entry in ipairs(config.sourceFileEntries()) do sourcePaths[#sourcePaths + 1] = entry.path end
   local lists = { { name = "base (source mode)", files = sourcePaths } }
   for _, flavor in ipairs(config.flavors) do
-    lists[#lists + 1] = { name = flavor.name, files = config.bakedFileList(flavor) }
+    lists[#lists + 1] = { name = flavor.name, files = config.bakedFileList(flavor), generated = config.payloadPath(flavor) }
   end
 
   -- Guard against the lists silently shrinking: a composer that returns early would make every
@@ -2844,11 +2685,10 @@ suite("toc", "shared", function()
     end
     equal(#duplicates, 0, list.name .. " has no duplicate file entries")
 
-    -- Every listed file must exist, or the client silently skips it and the failure surfaces
-    -- much later as a nil index.
+    -- Shared tests run before Generation. The flavor preflight checks the payload itself.
     local missing = 0
     for _, file in ipairs(list.files) do
-      if not lib.fileExists(file) then
+      if not file:match("^src/baked/") and not lib.fileExists(file) then
         missing = missing + 1
         check(false, ("%s lists a file that does not exist: %s"):format(list.name, file))
       end
@@ -2869,6 +2709,10 @@ suite("toc", "shared", function()
       if at[a] and at[b] then
         check(at[a] < at[b], ("%s: %s must load before %s (%s)"):format(list.name, a, b, why))
       end
+    end
+    if list.generated then
+      check(at[list.generated] and at[list.generated] < at[config.runtimeFiles.bakedReader],
+        list.name .. " loads its generated payload before the reader")
     end
     before("src/config.lua", "src/meta/normalize.lua", "everything reads config")
     for _, entityType in ipairs(config.entityTypes) do
@@ -2982,7 +2826,7 @@ suite("no-prototype-inputs", "shared", function()
 
   local function scan(dir, found)
     for _, path in ipairs(testFiles.list(dir, true, { ".lua", ".toc", ".sh", ".ps1", ".py", ".yml" })) do
-      local file = io.open(path, "rb")
+      local file = not path:match("^src/baked/") and io.open(path, "rb")
       if file then
         local content = file:read("*a")
         file:close()
@@ -4004,68 +3848,69 @@ suite("l10n", "Vanilla", function()
     return
   end
 
-  client.reset()
-  client.install({ expansion = "Classic", locale = "enUS" })
-  local deserialize = C_EncodingUtil.DeserializeCBOR
   local deserializeCalls = 0
-  C_EncodingUtil.DeserializeCBOR = function(bytes)
-    deserializeCalls = deserializeCalls + 1
-    return deserialize(bytes)
-  end
-  local metadataMap = emulator.parse(tocPath)
-  local metadataHandle = emulator.install(config.addonName, metadataMap)
-  local localizationPartReads = 0
-  local localizationBaseReads = {}
-  local function countedMetadata(addonName, key)
-    if key:find("^X%-l10n%-") and key:find("%-%d+$") then
-      localizationPartReads = localizationPartReads + 1
-    elseif key == config.l10nHeaderKey or key:match("^X%-l10n%-%a+%-%a+$") then
-      localizationBaseReads[key] = (localizationBaseReads[key] or 0) + 1
+  ---@param locale string
+  local function loadClient(locale)
+    client.reset()
+    client.install({ expansion = "Classic", locale = locale })
+    local deserialize = C_EncodingUtil.DeserializeCBOR
+    deserializeCalls = 0
+    ---@param bytes string
+    C_EncodingUtil.DeserializeCBOR = function(bytes)
+      deserializeCalls = deserializeCalls + 1
+      return deserialize(bytes)
     end
-    return metadataHandle.get(addonName, key)
+    emulator.load(tocPath)
+    return emulator.loadAddon(tocPath, config.addonName)
   end
-  C_AddOns.GetAddOnMetadata = countedMetadata
-  GetAddOnMetadata = countedMetadata
-  local Lib = emulator.loadAddon(tocPath, config.addonName)
-  local l10n = Lib.l10n
 
-  if not l10n.IsAvailable() then
+  local english = loadClient("enUS")
+  equal(deserializeCalls, 4, "enUS decodes only the four entity ID headers")
+  equal(next(english.bakedData.locales), nil, "enUS loads no locale strings")
+  check(not english.l10n.IsAvailable(), "enUS has no loaded base translations")
+  local base = english.Quest.name(2)
+  equal(base, "Sharptalon's Claw", "enUS reads the base value")
+  english.l10n.SetLocale("deDE")
+  equal(english.Quest.name(2), base, "a different UI language cannot import a skipped locale")
+
+  -- Questie forwards the locale first and only then publishes external translations.
+  local names = english.l10n
+  equal(names.SetLocale("ukUA"), "ukUA", "select an external locale before publication")
+  equal(english.Quest.name(2), base, "an unpublished custom translation uses English")
+  names.SetCorrection("QuestieLocalesOverride", "ukUA", "Quest", "EntityNames",
+    { [2] = { [1] = "Кіготь" } })
+  equal(english.Quest.name(2), "Кіготь", "external translation replaces a cached English fallback")
+  equal(english.GetProvenance("Quest", 2, "name"), "QuestieLocalesOverride", "external owner is visible")
+  names.SetLocale()
+  equal(english.Quest.name(2), base, "nil selects English and bypasses external translations")
+
+  if not english.bakedData.localized then
     assert(not selectedFlavor, "scoped l10n checks require localization")
     io.write("  SKIP l10n: artifact generated with --no-l10n\n")
     client.reset()
     return
   end
 
+  local Lib = loadClient("deDE")
+  local l10n = Lib.l10n
+  equal(deserializeCalls, 8, "deDE decodes four ID lists and four client language blocks")
+  check(l10n.IsAvailable(), "a German client has base translations")
+  equal(lib.count(Lib.bakedData.locales), 1, "only the client translation file ran")
+  equal(l10n.currentLocale, "deDE", "initial selection follows the client")
+  equal(Lib.Quest.name(2), "Klaue von Scharfkralle", "the client file supplies initial translations")
+  l10n.SetLocale("frFR")
+  equal(Lib.Quest.name(2), base, "unloaded locale drops the previous translation")
+  l10n.SetLocale("enUS")
+
   equal(#config.locales, 9, "all nine non-English locales are declared")
   for _, locale in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
     check(l10n.localeIndex[locale] ~= nil, "locale declared: " .. locale)
   end
   equal(l10n.localeIndex.enUS, nil, "enUS is not stored — base data is already English")
-  equal(deserializeCalls, 4, "enUS decodes only the four entity ID headers")
-  equal(localizationPartReads, 0, "enUS does not reassemble any localization block")
-  equal(localizationBaseReads, { [config.l10nHeaderKey] = 1 },
-    "enUS reads only the localization format header")
 
-  -- Selecting a non-English locale eagerly decodes exactly one block per entity type.
-  local base = Lib.Quest.name(2)
-  equal(base, "Sharptalon's Claw", "enUS reads the base value")
-
-  local expectedGermanParts = 0
-  for _, entityType in ipairs(config.entityTypes) do
-    local marker = metadataMap[config.l10nBlockKey(entityType.name, "deDE")]
-    expectedGermanParts = expectedGermanParts + tonumber(marker:match("^~(%d+)~$"))
-  end
-  localizationPartReads = 0
-  localizationBaseReads = {}
   local beforeLocaleDecode = deserializeCalls
   l10n.SetLocale("deDE")
   equal(deserializeCalls - beforeLocaleDecode, 4, "deDE eagerly decodes four localization blocks")
-  equal(localizationPartReads, expectedGermanParts,
-    "deDE reads each localization chunk part exactly once")
-  for _, entityType in ipairs(config.entityTypes) do
-    local key = config.l10nBlockKey(entityType.name, "deDE")
-    equal(localizationBaseReads[key], 1, "deDE reads its " .. entityType.name .. " block header once")
-  end
   equal(Lib.Quest.name(2), "Klaue von Scharfkralle", "deDE quest name")
   local expectedObjectives = {
     "Bringt die Klaue von Scharfkralle zu Senani Thunderheart im Splintertreeposten in Ashenvale.",
@@ -4118,12 +3963,16 @@ suite("l10n", "Vanilla", function()
   equal(invalidations, 0, "selecting the active locale preserves entity caches")
   equal(callbacks, 0, "selecting the active locale fires no change callback")
 
-  local russianKey = config.l10nBlockKey("Item", "ruRU")
-  local russianBlock = metadataMap[russianKey]
-  metadataMap[russianKey] = nil
+  -- Simulate a developer loading an extra file. A partial replacement must still
+  -- fail atomically, distinct from a language the TOC intentionally skipped.
+  local path = config.payloadPath(config.flavorByName.Vanilla)
+  assert(loadfile(config.localePath(path, "ruRU")))(config.addonName, Lib)
+  local blocks = Lib.bakedData.locales.ruRU
+  local russianBlock = blocks.Item
+  blocks.Item = nil
   local invalidationsBeforeFailure, callbacksBeforeFailure = invalidations, callbacks
   local switched, switchError = pcall(l10n.SetLocale, "ruRU")
-  check(not switched and tostring(switchError):find(russianKey, 1, true) ~= nil,
+  check(not switched and tostring(switchError):find("ruRU/Item", 1, true) ~= nil,
     "an incomplete replacement locale fails with its missing block key")
   equal(l10n.currentLocale, "deDE", "a failed locale switch keeps the previous locale active")
   equal(Lib.Quest.name(2), "Klaue von Scharfkralle",
@@ -4132,7 +3981,7 @@ suite("l10n", "Vanilla", function()
     "a failed locale switch preserves every entity cache")
   equal(callbacks, callbacksBeforeFailure,
     "a failed locale switch fires no change callback")
-  metadataMap[russianKey] = russianBlock
+  blocks.Item = russianBlock
   l10n.onLocaleChanged[#l10n.onLocaleChanged] = nil
   for entity, original in pairs(originalInvalidations) do entity.InvalidateCache = original end
 
@@ -4140,6 +3989,7 @@ suite("l10n", "Vanilla", function()
   l10n.SetLocale("ruRU")
   equal(deserializeCalls - beforeLocaleDecode, 4, "switching locale decodes four replacement blocks")
   equal(Lib.Quest.name(2), "Коготь гиппогрифа Острокогтя", "ruRU quest name, after a switch")
+  assert(loadfile(config.localePath(path, "zhCN")))(config.addonName, Lib)
   beforeLocaleDecode = deserializeCalls
   l10n.SetLocale("zhCN")
   equal(deserializeCalls - beforeLocaleDecode, 4, "another locale switch replaces all four blocks")
@@ -4179,19 +4029,20 @@ suite("l10n", "Vanilla", function()
   equal(Lib.Quest.name(2), base, "an unsupported locale falls back to base English")
 
   l10n.SetLocale("enUS")
-  C_EncodingUtil.DeserializeCBOR = deserialize
 
   -- A selected type is determined by its non-empty base ID header, not by whichever locale
   -- block happens to exist. Missing deDE data must fail an initial deDE load atomically.
   client.reset()
   client.install({ expansion = "Classic", locale = "deDE" })
-  local incompleteMap = emulator.parse(tocPath)
-  local missingGermanKey = config.l10nBlockKey("Item", "deDE")
-  incompleteMap[missingGermanKey] = nil
-  emulator.install(config.addonName, incompleteMap)
-  local loaded, loadError = pcall(emulator.loadAddon, tocPath, config.addonName)
-  check(not loaded and tostring(loadError):find(missingGermanKey, 1, true) ~= nil,
+  local incomplete = storage.build({ Item = { [1] = { "Item" } } }, {})
+  incomplete.locales.deDE.Item = nil
+  local loaded, loadError = pcall(storage.addon, incomplete)
+  check(not loaded and tostring(loadError):find("deDE/Item", 1, true) ~= nil,
     "an initial non-enUS load rejects a missing selected-type block")
+  incomplete.locales.deDE = nil
+  loaded, loadError = pcall(storage.addon, incomplete)
+  check(not loaded and tostring(loadError):find("missing client localization file for deDE", 1, true),
+    "a missing client file cannot masquerade as an intentionally skipped language")
 
   client.reset()
 end)
@@ -4463,139 +4314,6 @@ suite("emulator", "shared", function()
 end)
 
 --------------------------------------------------------------------------------------------
--- Wire safety: trim-safe splitting, case-folded keys (ADR 0003 D4, D5)
---------------------------------------------------------------------------------------------
-
-suite("wire-safety", "shared", function()
-  lib.mkdirp(".out")
-  local path = ".out/test-wire.toc"
-
-  local function emit(key, value, maxLen)
-    local out = assert(io.open(path, "wb"))
-    out:write("## Interface: 11508\n\n")
-    lib.writeMetadata(out, key, value, maxLen)
-    out:close()
-    return emulator.parse(path)
-  end
-
-  -- The client trims each stored value's edges (measured, docs/client-metadata-probes.md §1).
-  -- Simulate exactly that per part and require lossless reassembly.
-  local function clientTrim(s) return s:match("^[ \t\r\n]*(.-)[ \t\r\n]*$") end
-  local function clientJoin(map, key)
-    local header = map[key]
-    if not header:match("^~%d+~$") then return clientTrim(header) end
-    local joined = {}
-    for i = 1, tonumber(header:match("%d+")) do
-      joined[#joined + 1] = clientTrim(map[key .. "-" .. i])
-    end
-    return table.concat(joined)
-  end
-
-  -- A space sitting exactly at the split point must move the split, not straddle it.
-  local spaceAtBoundary = string.rep("x", 999) .. " " .. string.rep("y", 500)
-  local map = emit("X-T-1-1", spaceAtBoundary, 1000)
-  equal(clientJoin(map, "X-T-1-1"), spaceAtBoundary, "client-trimmed reassembly is lossless")
-  for i = 1, tonumber(map["X-T-1-1"]:match("%d+")) do
-    local part = map["X-T-1-1-" .. i]
-    check(not part:match("^[ \t\r\n]") and not part:match("[ \t\r\n]$"),
-      "part " .. i .. " has no trimmable edge")
-  end
-
-  -- A run of spaces near the boundary backs the split up past the whole run.
-  local runNearBoundary = string.rep("a", 995) .. "     " .. string.rep("b", 995)
-  map = emit("X-T-1-2", runNearBoundary, 1000)
-  equal(clientJoin(map, "X-T-1-2"), runNearBoundary, "space-run value reassembles losslessly")
-  for i = 1, tonumber(map["X-T-1-2"]:match("%d+")) do
-    local part = map["X-T-1-2-" .. i]
-    check(not part:match("^[ \t\r\n]") and not part:match("[ \t\r\n]$"),
-      "run part " .. i .. " has no trimmable edge")
-  end
-
-  -- Multibyte text with spaces — both split constraints at once.
-  local mixed = string.rep("Bringt die Klaue von Scharfkralle ‡u Senani ", 60)
-  mixed = mixed:sub(1, #mixed - 1) -- no trailing space: whole-value edges are the encoder's job
-  map = emit("X-T-1-3", mixed, 1000)
-  equal(clientJoin(map, "X-T-1-3"), mixed, "utf-8 + spaces reassemble losslessly under client trim")
-
-  -- A whitespace run longer than a part cannot split trim-safely: build failure, not corruption.
-  do
-    local out = assert(io.open(path, "wb"))
-    local ok, err = pcall(lib.writeMetadata, out, "X-T-1-4",
-      "x" .. string.rep(" ", 2000) .. "y", 1000)
-    out:close()
-    check(not ok and tostring(err):find("whitespace run"),
-      "unsplittable whitespace run fails the build: " .. tostring(err))
-  end
-
-  -- Whole-value edges are refused at the chokepoint — the encoders must never produce them.
-  do
-    local out = assert(io.open(path, "wb"))
-    local okLead = pcall(lib.writeMetadata, out, "X-T-1-5", " leading", 1000)
-    local okTrail = pcall(lib.writeMetadata, out, "X-T-1-6", "trailing ", 1000)
-    out:close()
-    check(not okLead, "leading-whitespace value is refused at write time")
-    check(not okTrail, "trailing-whitespace value is refused at write time")
-  end
-
-  -- GetAddOnMetadata folds key case (measured §2): a case-only key collision is one key to
-  -- the client, so generation must refuse it.
-  do
-    local out = assert(io.open(path, "wb"))
-    lib.writeMetadata(out, "X-Abc-1", "one", 1000)
-    local ok, err = pcall(lib.writeMetadata, out, "X-ABC-1", "two", 1000)
-    out:close()
-    check(not ok and tostring(err):find("case%-insensitively"),
-      "case-folded key collision is refused: " .. tostring(err))
-  end
-
-  -- Cross-family prefixes must differ by more than case, since the per-handle registry
-  -- cannot see across the entity pass and the l10n append pass.
-  do
-    local prefixes = {}
-    for _, entityType in ipairs(config.entityTypes) do
-      prefixes[#prefixes + 1] = ("x-" .. entityType.metaPrefix):lower()
-      prefixes[#prefixes + 1] = ("x-" .. config.l10nMetaPrefix .. entityType.metaPrefix):lower()
-    end
-    for i = 1, #prefixes do
-      for j = 1, #prefixes do
-        if i ~= j then
-          check(prefixes[i]:sub(1, #prefixes[j]) ~= prefixes[j],
-            ("key families %q and %q overlap case-insensitively"):format(prefixes[i], prefixes[j]))
-        end
-      end
-    end
-  end
-
-
-  os.remove(path)
-end)
-
-suite("artifact-wire", "artifact", function()
-  -- Every artifact on disk honors the edge-whitespace invariant, exactly as verify.lua checks.
-  for _, flavor in ipairs(artifactFlavors) do
-    local tocPath = config.tocPath(flavor)
-    if lib.fileExists(tocPath) then
-      local offending = 0
-      local file = assert(io.open(tocPath, "rb"))
-      for line in file:lines() do
-        line = line:gsub("\r$", "")
-        if line:sub(1, 5) == "## X-" then
-          local value = line:match("^## [^:]+: (.*)$")
-          if value and #value > 0 and
-             (lib.TRIMMABLE[value:byte(1)] or lib.TRIMMABLE[value:byte(#value)]) then
-            offending = offending + 1
-          end
-        end
-      end
-      file:close()
-      check(offending == 0,
-        ("%s has %d values with client-trimmable edges"):format(tocPath, offending))
-    end
-  end
-
-end)
-
---------------------------------------------------------------------------------------------
 -- Raw production coordinates (ADR 0006)
 --------------------------------------------------------------------------------------------
 
@@ -4647,12 +4365,12 @@ suite("raw-coordinates", "shared", function()
     "coordinate normalization does not mutate source data")
 
   local encoded = encode.field(meta, 1, { [1440] = { { 36.43, 55.89 } } })
-  equal(cbor.decode(base64.decode(encoded)), { [1440] = { { 36.43, 55.89 } } },
+  equal(cbor.decode(encoded), { [1440] = { { 36.43, 55.89 } } },
     "Baked decoding returns the same raw coordinates")
 
   local computed = 1 / 3
   local computedEncoded = encode.field(meta, 1, { [1440] = { { computed, computed * 2 } } })
-  equal(cbor.decode(base64.decode(computedEncoded)), { [1440] = { { computed, computed * 2 } } },
+  equal(cbor.decode(computedEncoded), { [1440] = { { computed, computed * 2 } } },
     "computed coordinates retain every significant digit needed to round-trip")
 end)
 
@@ -4895,10 +4613,8 @@ suite("perf-guard", "Vanilla", function()
 
   -- A cached table read allocates exactly what the producer itself allocates — the fresh
   -- copy — and nothing on top. Tolerance: 16 bytes per read, smaller than any real string.
-  local tableKey = "X-Quest-2-" .. tostring(Lib.Meta.QuestMeta.questKeys.startedBy)
-  local stored = emulator.getValue(map, tableKey)
-  check(stored ~= nil, "quest 2 startedBy stored CBOR found for calibration")
-  local bytes = base64.decode(stored)
+  local bytes = Lib.bakedData.entities.Quest.tables[Lib.Meta.Quest.keys.startedBy][0][3]
+  check(type(bytes) == "string", "quest 2 startedBy stored CBOR found for calibration")
   local producer = function() return cbor.decode(bytes) end
   local baseline = allocatedBytes(function() return producer() end)
   local viaGet = allocatedBytes(function() return Lib.Quest.Get(2, "startedBy") end)
@@ -4951,7 +4667,7 @@ if scope then
 elseif requested then
   -- Existing suite names still include the assertions split out for pipeline ownership.
   local companions = {
-    chunking = "artifact-lines", ["wire-safety"] = "artifact-wire",
+    ["toc-budget"] = "artifact-toc",
     ["lua-types"] = "artifact-types", personas = "personas-titan",
     ["sod-required-races"] = "sod-required-races-baked",
     ["titan-translations"] = "titan-translations-baked",
@@ -4973,15 +4689,10 @@ if selectedFlavor then
   -- Scoped runs are release gates: partial Generation must fail, never silently skip.
   local path = config.tocPath(selectedFlavor)
   local ok, message = pcall(function()
-    local map, headers = emulator.parse(path)
-    assert(headers["X-Flavor"] == selectedFlavor.name, path .. " has the wrong flavor")
-    assert(map[config.l10nHeaderKey] == tostring(config.l10nVersion), path .. " needs full localization")
+    local data = dofile("generator/artifact.lua").read(selectedFlavor)
+    assert(data.localized, path .. " needs full localization")
     for _, entity in ipairs(config.entityTypes) do
-      assert(map["X-" .. entity.metaPrefix .. "IDS"], path .. " lacks " .. entity.name .. " IDs")
-      for _, locale in ipairs(config.locales) do
-        local key = config.l10nBlockKey(entity.name, locale)
-        assert(emulator.getValue(map, key), path .. " lacks " .. key)
-      end
+      assert(next(data.entities[entity.name].rows), path .. " lacks " .. entity.name .. " rows")
     end
   end)
   if not ok then

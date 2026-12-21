@@ -124,7 +124,7 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          pattern: database-toc-*
+          pattern: database-files-*
           merge-multiple: true
           path: QuestieDB
 

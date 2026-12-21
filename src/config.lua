@@ -51,10 +51,6 @@ if config.plannedMinSupportedContract < config.minSupportedContract
   error("QuestieDB: plannedMinSupportedContract must be between minSupportedContract and contractVersion", 0)
 end
 
---- Values longer than this many bytes are stored as a Chunked metadata value.
---- See docs/storage-format.md.
-config.maxValueLength = 1000
-
 --------------------------------------------------------------------------------------------
 -- Client flavors
 --------------------------------------------------------------------------------------------
@@ -95,14 +91,12 @@ end
 -- `name` is the Entity global's base name — `Quest` becomes `LibQuestieDB.Quest` and the
 -- `QuestDB` global alias.
 -- `keysField` / `dataField` are the names the owned entity data files use.
--- `metaPrefix` is the per-type key prefix inside the combined TOC metadata store; see
--- docs/storage-format.md, "Combined-addon prefix".
 
 config.entityTypes = {
-  { name = "Quest",  keysField = "questKeys",  dataField = "questData",  metaPrefix = "Quest-",  fileSuffix = "QuestDB" },
-  { name = "Npc",    keysField = "npcKeys",    dataField = "npcData",    metaPrefix = "Npc-",    fileSuffix = "NpcDB" },
-  { name = "Item",   keysField = "itemKeys",   dataField = "itemData",   metaPrefix = "Item-",   fileSuffix = "ItemDB" },
-  { name = "Object", keysField = "objectKeys", dataField = "objectData", metaPrefix = "Object-", fileSuffix = "ObjectDB" },
+  { name = "Quest",  keysField = "questKeys",  dataField = "questData",  fileSuffix = "QuestDB" },
+  { name = "Npc",    keysField = "npcKeys",    dataField = "npcData",    fileSuffix = "NpcDB" },
+  { name = "Item",   keysField = "itemKeys",   dataField = "itemData",   fileSuffix = "ItemDB" },
+  { name = "Object", keysField = "objectKeys", dataField = "objectData", fileSuffix = "ObjectDB" },
 }
 
 config.entityTypeByName = {}
@@ -143,26 +137,12 @@ config.l10nExtraObjectiveFlavors = {
   ["l10n/ExtraObjectives/ForeverObjectives.lua"] = { "Forever" },
 }
 
-config.l10nVersion = 1
-config.l10nHeaderKey = "X-l10n-Version"
-config.l10nMetaPrefix = "l10n-"
-
----Storage key for one locale and entity type's compressed localization columns.
----@param typeName string
----@param locale string
----@return string key
-function config.l10nBlockKey(typeName, locale)
-  -- A key ending in `-deDE` is interpreted as a localized TOC directive and disappears on an
-  -- enUS client. Keep the entity type last so every locale's block remains directly addressable.
-  return "X-" .. config.l10nMetaPrefix .. locale .. "-" .. typeName
-end
-
 --------------------------------------------------------------------------------------------
 -- Addon file lists
 --------------------------------------------------------------------------------------------
 --
--- `src/read/` is the only place the two modes diverge, so the two lists differ by one file
--- plus, for Source mode, the raw entity data.
+-- Source mode selects raw inputs. Baked mode loads the generated files for one flavor
+-- and only the applicable runtime providers.
 
 config.runtimeFiles = {
   head = {
@@ -388,10 +368,45 @@ local function append(target, source, seen)
   return target
 end
 
---- Files a generated flavour TOC lists, in load order.
-function config.bakedFileList(flavor)
+---The payload is inside src so existing release installers can stage it as addon Lua.
+---@param flavor table
+function config.payloadPath(flavor)
+  return "src/baked/" .. flavor.name .. ".lua"
+end
+
+---Each entity file has a sibling directory for its language files.
+---@param payloadPath string
+function config.localeDirectory(payloadPath)
+  return assert(payloadPath:match("^(.*)%.lua$"), "Expected a Lua payload path")
+end
+
+---Use the same relative layout for release files and isolated fixtures.
+---@param payloadPath string Path to the generated entity Lua file.
+---@param locale string
+function config.localePath(payloadPath, locale)
+  return config.localeDirectory(payloadPath) .. "/" .. locale .. ".lua"
+end
+
+---Each locale file holds all four types, so a client opens at most one.
+---@param flavor table
+---@return string[] lines
+function config.bakedLocaleFiles(flavor)
+  local lines = {}
+  for _, locale in ipairs(config.locales) do
+    local path = config.localePath(config.payloadPath(flavor), locale)
+    lines[#lines + 1] = path .. " [AllowLoadTextLocale " .. locale .. "]"
+  end
+  return lines
+end
+
+---Files a generated flavor TOC lists, in load order.
+---@param flavor table
+---@param localized? boolean False for --no-l10n.
+function config.bakedFileList(flavor, localized)
   local files, seen = {}, {}
   append(files, config.runtimeFiles.head, seen)
+  append(files, { config.payloadPath(flavor) }, seen)
+  if localized ~= false then append(files, config.bakedLocaleFiles(flavor), seen) end
   append(files, { config.runtimeFiles.bakedReader }, seen)
   append(files, config.supportFiles(flavor), seen)
   append(files, { "src/read/shared.lua", "src/corrections/registry.lua" }, seen)

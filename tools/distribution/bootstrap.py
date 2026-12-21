@@ -21,8 +21,9 @@ from urllib.parse import quote
 from urllib.request import urlopen
 import zipfile
 
+from baked_files import FLAVORS, baked_path
 
-FLAVORS = ("Vanilla", "TBC", "Wrath", "Cata", "Mists", "Forever")
+
 LEGACY_TOCS = {"QuestieDB_%s.toc" % flavor for flavor in FLAVORS if flavor != "Forever"}
 FOREVER_TOCS = {"QuestieDB_Forever.toc"}
 TOCS = LEGACY_TOCS | FOREVER_TOCS
@@ -50,7 +51,9 @@ def stage_archive(archive_path: Path, stage: Path) -> None:
 
     with zipfile.ZipFile(archive_path) as archive:
         for entry in archive.infolist():
-            name = entry.filename.rstrip("/")
+            # On Windows zipfile normalizes backslashes before exposing filename.
+            # Validate the original name so every host rejects the same paths.
+            name = entry.orig_filename.rstrip("/")
             parts = name.split("/")
 
             mode = stat.S_IFMT(entry.external_attr >> 16)
@@ -109,6 +112,40 @@ def stage_archive(archive_path: Path, stage: Path) -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             with archive.open(entry) as source, target.open("wb") as output:
                 shutil.copyfileobj(source, output)
+
+
+def check_builds(stage: Path) -> None:
+    """Check all declared payloads in the download before looking at installed files."""
+    if any(not (stage / name).is_file() for name in LEGACY_TOCS):
+        raise ValueError("release does not contain all five generated flavor TOCs")
+
+    declared = set()
+    for flavor in FLAVORS:
+        toc = stage / f"QuestieDB_{flavor}.toc"
+        if not toc.exists():
+            continue
+        with toc.open(encoding="utf-8") as lines:
+            for line in lines:
+                entry = line.strip().replace("\\", "/")
+                if not entry.startswith("src/baked/"):
+                    continue
+                path = baked_path(flavor, entry)
+                if not (stage / path).is_file():
+                    raise ValueError(f"{toc.name} has an invalid or missing Lua payload: {path}")
+                if path in declared:
+                    raise ValueError(f"{toc.name} repeats Lua payload: {path}")
+                declared.add(path)
+
+    # Metadata-only downloads predate the Lua format and can lack Forever.
+    # Every combined Lua release must select the entity file for all six flavors.
+    baked = stage / "src/baked"
+    if declared or baked.exists():
+        for flavor in FLAVORS:
+            if f"src/baked/{flavor}.lua" not in declared:
+                raise ValueError(f"release lacks the {flavor} TOC or its Lua payload")
+        for path in baked.rglob("*.lua"):
+            if path.relative_to(stage).as_posix() not in declared:
+                raise ValueError(f"release contains an unlisted Lua payload: {path.name}")
 
 
 def install(addons: Path, tag: str = "latest", repo: str = "Questie/QuestieDB") -> Path:
@@ -187,12 +224,12 @@ def install(addons: Path, tag: str = "latest", repo: str = "Questie/QuestieDB") 
         stage = work / "extracted"
         stage.mkdir()
         stage_archive(archive, stage)
-        if any(not (stage / name).is_file() for name in LEGACY_TOCS):
-            raise ValueError("release does not contain all five generated flavor TOCs")
+        check_builds(stage)
 
         # Preflight destination paths as well as ZIP entries. A working clone can contain
         # symlinks; copying through one could modify files outside the requested addon.
-        paths = sorted(stage.rglob("*"))
+        # Install selectors last, after their runtime and data.
+        paths = sorted(stage.rglob("*"), key=lambda path: (path.suffix == ".toc", path))
         for source in paths:
             destination = target / source.relative_to(stage)
             if destination.is_symlink() or destination.resolve() != destination:
@@ -200,7 +237,7 @@ def install(addons: Path, tag: str = "latest", repo: str = "Questie/QuestieDB") 
             if destination.exists() and destination.is_dir() != source.is_dir():
                 raise ValueError("install path has the wrong file type: %s" % destination)
 
-        # Reject case aliases even when an older release omits the optional Forever pair.
+        # Reject case aliases even when an older release omits the optional Forever TOC.
         old_tocs = list(target.glob("QuestieDB_*.toc"))
         for path in target.iterdir() if target.exists() else ():
             if path.name.casefold() in {name.casefold() for name in FOREVER_TOCS}:

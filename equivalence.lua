@@ -3,10 +3,8 @@
 --
 -- Proof that what a contributor sees in Source mode is exactly what ships in Baked mode.
 --
--- This is the load-bearing test in the system. Unlike the compiled/TOC differential it never
--- retires: two permanent read modes mean it guards forever. Both readers are stood up in one
--- process, over the real `src/` files, and every entity and every field is compared — through
--- every public read form, not just `Get`:
+-- Load both modes in one process and compare every entity and field through each public
+-- read form.
 --
 --   * `Get` and `GetRaw`, by field index for every id, and by field name on a deterministic
 --     id sample (the two spellings share a lookup, so the sample guards the mapping while the
@@ -21,9 +19,7 @@
 --   * The Name index: `IdsByName` answers identically for every name either mode reads, so
 --     the reverse of `name` is proven alongside `name` itself (ADR 0008).
 --   * Baked localization shape: every locale block preserves each localized field's type,
---     including list-valued fields (ADR 0003 D3). Source mode deliberately has no l10n store,
---     so this is a baked-side invariant sweep; the cross-mode comparison itself runs
---     under enUS, where both modes read base data.
+--     including list-valued fields (ADR 0003 D3). Cross-mode comparisons run under enUS.
 --   * A season pass for Classic: with Season of Discovery active in both modes, the SoD
 --     Dynamic sets must register and compose identically (ADR 0003 D9).
 --
@@ -35,14 +31,15 @@
 --   lua equivalence.lua                     every generated flavor
 --   lua equivalence.lua Vanilla
 --   lua equivalence.lua --sample=2000       a representative subset per entity type
---   lua equivalence.lua --toc-dir=.out/x    read artifacts from elsewhere
+--   lua equivalence.lua --toc-dir=.out/x    test generated files with checkout runtime
+--   lua equivalence.lua --baked-root=DIR    test an entire extracted addon including its TOCs
 --   lua equivalence.lua --no-self-proof     skip the sensitivity check (negative controls)
 --
 -- Exits non-zero on any divergence.
 
 local config = dofile("src/config.lua")
 local lib = dofile("generator/lib.lua")
-local base64 = dofile("generator/base64.lua")
+local artifact = dofile("generator/artifact.lua")
 local cbor = dofile("generator/cbor.lua")
 local emulator = dofile("emulator/metadata.lua")
 local freezeLib = dofile("emulator/freeze.lua")
@@ -55,11 +52,13 @@ local MAX_REPORTED = 12
 --------------------------------------------------------------------------------------------
 
 local function parseArgs(argv)
-  local opts = { flavors = {}, types = nil, sample = nil, quiet = false, tocDir = ".",
+  local opts = { flavors = {}, types = nil, sample = nil, quiet = false,
                  selfProof = true }
   for _, value in ipairs(argv or {}) do
     local key, val = value:match("^%-%-([%w%-]+)=(.*)$")
-    if key == "types" then
+    if value == "--help" or value == "-h" then
+      lib.printUsage(arg[0])
+    elseif key == "types" then
       opts.types = {}
       for name in val:gmatch("[^,]+") do opts.types[name] = true end
     elseif key == "sample" then
@@ -80,6 +79,7 @@ local function parseArgs(argv)
       opts.flavors[#opts.flavors + 1] = value
     end
   end
+  opts.tocDir = opts.tocDir or opts.bakedRoot or "."
   return opts
 end
 
@@ -143,24 +143,15 @@ local function loadSourceMode(flavor, clientOpts)
   return Lib
 end
 
----Loads Baked mode from a parsed metadata map or parses the artifact when none is supplied.
----A supplied map may back several read-only passes. `mutate` changes that map in place before
----the addon loads and is reserved for the self-proof's data-level injection.
----
----`--baked-root=<dir>` resolves the TOC's file list against another root, so the baked side
----can be an unpacked release package while Source mode keeps reading the working tree.
----@param tocPath string Generated TOC path.
----@param clientOpts table? Mocked client persona.
----@param map table<string, string>? Parsed metadata reused across passes.
----@param mutate? fun(map: table<string, string>): nil Pre-install data mutation.
----@return table LibQuestieDB Loaded addon namespace.
-local function loadBakedMode(tocPath, clientOpts, map, mutate)
+---An explicit Baked root exercises an unpacked release alongside the Source checkout.
+---@param tocPath string
+---@param clientOpts table?
+local function loadBakedMode(tocPath, clientOpts)
   client.reset()
   client.install(clientOpts or {})
-  map = map or emulator.parse(tocPath)
-  if mutate then mutate(map) end
-  emulator.install(config.addonName, map)
-  local Lib = emulator.loadAddon(tocPath, config.addonName, opts.bakedRoot)
+  emulator.load(tocPath, config.addonName)
+  -- Include every locale file for the language sweep. Entity comparisons start in enUS.
+  local Lib = emulator.loadAddon(tocPath, config.addonName, opts.bakedRoot, nil, "*")
   if opts.freeze then freezeLib.install(Lib) end
   return Lib
 end
@@ -352,7 +343,10 @@ end
 ---@return integer checked
 local function checkBakedL10nShape(report, bakedLib, entityChecks)
   local l10n = bakedLib.l10n
-  if not l10n or not l10n.IsAvailable() then return 0 end
+  if not bakedLib.bakedData.localized then return 0 end
+  for _, locale in ipairs(config.locales) do
+    assert(bakedLib.bakedData.locales[locale], "Missing Baked locale " .. locale)
+  end
 
   local checks = {}
   for _, entityCheck in ipairs(entityChecks) do
@@ -425,7 +419,7 @@ local function sampleIds(sourceIds)
   return checkIds
 end
 
----Runs one cross-mode pass against a caller-owned parsed metadata map.
+---Run one cross-mode pass, loading a fresh Lua payload for each persona.
 ---`label` names the pass, `clientOpts` selects the persona, and `idStride` narrows seasonal
 ---coverage after the full base sweep has already checked every value.
 ---@param report table Mutable divergence counters.
@@ -434,13 +428,12 @@ end
 ---@param label string Diagnostic pass name.
 ---@param clientOpts table? Mocked client persona.
 ---@param idStride integer? Stride for the seasonal follow-up pass.
----@param bakedMap table<string, string> Parsed metadata shared by this flavor's passes.
 ---@return table sourceLib Loaded Source-mode addon namespace.
 ---@return table bakedLib Loaded Baked-mode addon namespace.
-local function comparePass(report, flavor, tocPath, label, clientOpts, idStride, bakedMap)
+local function comparePass(report, flavor, tocPath, label, clientOpts, idStride)
   local sourceLib = loadSourceMode(flavor, clientOpts and { faction = clientOpts.faction,
     season = clientOpts.season } or nil)
-  local bakedLib = loadBakedMode(tocPath, clientOpts, bakedMap)
+  local bakedLib = loadBakedMode(tocPath, clientOpts)
 
   if sourceLib.readMode ~= "source" then
     io.write("  ERROR: base TOC did not select source mode\n")
@@ -519,45 +512,33 @@ local function comparePass(report, flavor, tocPath, label, clientOpts, idStride,
 end
 
 ---Proves sensitivity by changing one stored value and requiring one divergence per read form.
----Restores the shared metadata map before returning because the seasonal pass reuses it.
----@param tocPath string Generated TOC path.
----@param sourceLib table Source-mode addon namespace from the full pass.
----@param bakedMap table<string, string> Parsed metadata shared by this flavor's passes.
----@return integer failures Zero when the injected mutation causes exactly four divergences.
-local function selfProof(tocPath, sourceLib, bakedMap)
-  local mutatedKey, mutatedId, originalValue
-
-  ---@param map table<string, string>
-  ---@return nil
-  local function mutate(map)
-    -- Find the first unchunked scalar row containing a quest name, then change only that
-    -- scalar. The CBOR remains valid so the proof reaches every public read form.
-    local mutatedRow
-    for key, value in pairs(map) do
-      local id = key:match("^X%-Quest%-(%d+)%-S$")
-      if id and value:sub(1, 1) ~= "~" then
-        local row = cbor.decode(base64.decode(value))
-        if type(row[1]) == "string" and (not mutatedId or tonumber(id) < mutatedId) then
-          mutatedId, mutatedKey, mutatedRow = tonumber(id), key, row
-        end
-      end
+---Mutate a stored CBOR slot rather than the composed cache. Invalidating that ID
+---forces both the public getter and the name index back through the Baked reader.
+---@param sourceLib table
+---@param bakedLib table
+local function selfProof(sourceLib, bakedLib)
+  local codec = bakedLib.Meta.codec
+  local rows = bakedLib.bakedData.entities.Quest.rows
+  local mutatedId
+  for _, id in ipairs(bakedLib.Quest.backend.getAllIds()) do
+    local page, slot = codec.address(id)
+    local slots = codec.openPage(rows, page)
+    local row = cbor.decode(slots[slot])
+    if type(row[1]) == "string" then
+      row[1] = row[1] .. "X"
+      slots[slot] = cbor.encode(row)
+      bakedLib.Quest.InvalidateCache(id)
+      mutatedId = id
+      break
     end
-    assert(mutatedKey, "self-proof found no unchunked quest scalar row with a name")
-    originalValue = map[mutatedKey]
-    mutatedRow[1] = mutatedRow[1] .. "X"
-    map[mutatedKey] = base64.encode(cbor.encode(mutatedRow))
   end
-
-  -- The full pass has already loaded both the source data and the artifact map. Reusing them
-  -- keeps the proof at the data level without parsing both databases a second time.
-  local bakedLib = loadBakedMode(tocPath, {}, bakedMap, mutate)
+  assert(mutatedId, "self-proof found no stored quest name")
 
   -- The divergences this pass finds are the injected ones — expected, so not reported.
   local report = { errors = 0, fields = 0, entities = 0, byKind = {}, silent = true }
   local meta = bakedLib.Meta.Quest
   compareIdRange(report, "Quest", sourceLib.Quest, bakedLib.Quest, meta, { mutatedId })
   compareNameIndex(report, "Quest", sourceLib.Quest, bakedLib.Quest, { mutatedId })
-  bakedMap[mutatedKey] = originalValue
 
   -- One mutation, three read forms: Get and GetRaw each see it once, and the Name index sees
   -- it twice — the id leaves the old name's bucket and appears under the new one — so the
@@ -569,46 +550,23 @@ local function selfProof(tocPath, sourceLib, bakedMap)
   if report.errors ~= 4 or (report.byKind.STRING or 0) ~= 1 or (report.byKind["RAW-STRING"] or 0) ~= 1
      or nameIndexHits ~= 2 then
     io.write(("  SELF-PROOF FAILED: injected one string mutation at %s, detected %d divergences (%d in the Name index)\n")
-      :format(tostring(mutatedKey), report.errors, nameIndexHits))
+      :format("Quest " .. mutatedId, report.errors, nameIndexHits))
     return 1
   end
   return 0
 end
 
-local function compareFlavor(flavor)
-  local tocPath = (opts.tocDir or ".") .. "/" .. config.tocPath(flavor)
-  if not lib.fileExists(tocPath) then
-    say(("[SKIP] %s: %s not generated"):format(flavor.name, tocPath))
-    return 0, true
-  end
-
+local function compareFlavor(flavor, tocPath)
   local started = os.clock()
   local report = { errors = 0, fields = 0, entities = 0, byKind = {} }
 
-  -- Parse once for the base pass, self-proof, and seasonal pass. The self-proof restores its
-  -- one changed value before the map reaches the seasonal pass.
-  local bakedMap = emulator.parse(tocPath)
-  local hasLocalizationBlocks = false
-  for key in pairs(bakedMap) do
-    if key:match("^X%-l10n%-%a+%-%a+$") then
-      hasLocalizationBlocks = true
-      break
-    end
-  end
-  if hasLocalizationBlocks and
-     bakedMap[config.l10nHeaderKey] ~= tostring(config.l10nVersion) then
-    diverge(report, "L10N-HEADER", "%s has localization blocks without format version %d",
-      flavor.name, config.l10nVersion)
-  end
-
-  local sourceLib = comparePass(report, flavor, tocPath, flavor.name, nil, nil, bakedMap)
-
+  local sourceLib, bakedLib = comparePass(report, flavor, tocPath, flavor.name)
   local proofFailures = 0
   if opts.selfProof then
-    proofFailures = selfProof(tocPath, sourceLib, bakedMap)
+    proofFailures = selfProof(sourceLib, bakedLib)
     report.errors = report.errors + proofFailures
   end
-  sourceLib = nil
+  sourceLib, bakedLib = nil, nil
 
   -- The season pass: SoD is a Dynamic Correction set over Era, so with the season active the
   -- composed view must still be identical across modes — including the entities the SoD base
@@ -619,7 +577,7 @@ local function compareFlavor(flavor)
     local before = report.entities
     local seasonReport = { errors = 0, fields = 0, entities = 0, byKind = {} }
     local seasonSource = comparePass(seasonReport, flavor, tocPath, flavor.name .. "+SoD",
-      { season = "SoD" }, 7, bakedMap)
+      { season = "SoD" }, 7)
     report.errors = report.errors + seasonReport.errors
     for kind, count in pairs(seasonReport.byKind) do
       report.byKind[kind] = (report.byKind[kind] or 0) + count
@@ -649,35 +607,17 @@ local function compareFlavor(flavor)
             #kinds > 0 and (" [" .. table.concat(kinds, " ") .. "]") or "",
             opts.selfProof and (proofFailures == 0 and ", self-proof ok" or ", SELF-PROOF FAILED") or "",
             os.clock() - started))
-  return report.errors, false
+  return report.errors
 end
 
 --------------------------------------------------------------------------------------------
 -- Driver
 --------------------------------------------------------------------------------------------
 
-local flavors = {}
-if #opts.flavors == 0 then
-  flavors = config.flavors
-else
-  for _, name in ipairs(opts.flavors) do
-    local flavor = config.flavorByName[name]
-    if not flavor then error("Unknown flavor: " .. name, 0) end
-    flavors[#flavors + 1] = flavor
-  end
-end
-
-local totalErrors, checked = 0, 0
-for _, flavor in ipairs(flavors) do
-  local errors, skipped = compareFlavor(flavor)
-  totalErrors = totalErrors + errors
-  if not skipped then checked = checked + 1 end
+local totalErrors = 0
+for _, build in ipairs(artifact.select(opts.flavors, opts.tocDir)) do
+  totalErrors = totalErrors + compareFlavor(build.flavor, build.toc)
   collectgarbage()
-end
-
-if checked == 0 then
-  io.write("equivalence: nothing to compare — no generated TOC found.\n")
-  os.exit(1)
 end
 
 os.exit(totalErrors == 0 and 0 or 1)

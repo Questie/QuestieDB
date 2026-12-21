@@ -10,7 +10,13 @@ assert(not lib.fileExists(path), "refusing to overwrite an artifact")
 
 -- These literals satisfy forever-delta-base.test.lua's public Baked witnesses.
 -- No raw entity payloads, correction providers, or production Generation are needed.
-fixture.write(path, {
+local payload = db.config.payloadPath(db.config.flavorByName.Forever)
+assert(not lib.fileExists(output .. "/" .. payload), "refusing to overwrite an existing payload")
+for _, locale in ipairs(db.config.locales) do
+  assert(not lib.fileExists(db.config.localePath(output .. "/" .. payload, locale)),
+    "refusing to overwrite an existing locale file")
+end
+fixture.write(output .. "/" .. payload, {
   Quest = {
     [86585] = {
       [quest.name] = "Banner of the Fallen",
@@ -113,13 +119,14 @@ fixture.write(path, {
       [item.npcDrops] = {252711},
     },
   },
-}, {})
+}, {}, "Forever")
 
-local content, replaced = lib.readAll(path):gsub("## X%-Flavor: Vanilla", "## X-Flavor: Forever", 1)
-assert(replaced == 1, "fixture must declare exactly one flavor")
+local content = "## X-Flavor: Forever\n## X-Mode: baked\n"
 local files = {}
 for _, file in ipairs(db.config.runtimeFiles.head) do files[#files + 1] = file end
 for _, file in ipairs(db.config.enumFiles) do files[#files + 1] = file end
+files[#files + 1] = payload
+for _, line in ipairs(db.config.bakedLocaleFiles(db.config.flavorByName.Forever)) do files[#files + 1] = line end
 for _, file in ipairs({
   db.config.runtimeFiles.bakedReader,
   "src/read/shared.lua",

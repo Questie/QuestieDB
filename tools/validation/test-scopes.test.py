@@ -28,7 +28,7 @@ class TestScopes(unittest.TestCase):
         flavors = {flavor: self.selected("--flavor=" + flavor)
                    for flavor in ("Vanilla", "TBC", "Wrath", "Cata", "Mists")}
         forever = self.selected("--flavor=Forever")
-        self.assertEqual(forever, {"artifact-lines", "artifact-wire", "artifact-types",
+        self.assertEqual(forever, {"artifact-toc", "artifact-types",
                                    "forever-delta-base-baked"})
         self.assertFalse(shared & forever)
         self.assertIn("forever-data", shared)
@@ -37,7 +37,7 @@ class TestScopes(unittest.TestCase):
         self.assertEqual(self.selected(), shared.union(forever, *flavors.values()))
         for suites in flavors.values():
             self.assertFalse(shared & suites)
-            self.assertTrue({"artifact-lines", "artifact-wire", "artifact-types"} <= suites)
+            self.assertTrue({"artifact-toc", "artifact-types"} <= suites)
         self.assertIn("personas", flavors["Vanilla"])
         self.assertNotIn("personas-titan", flavors["Vanilla"])
         self.assertIn("personas-titan", flavors["Wrath"])
@@ -57,13 +57,13 @@ class TestScopes(unittest.TestCase):
 
     def test_legacy_names_keep_split_assertions(self):
         self.assertEqual(self.selected("personas"), {"personas", "personas-titan"})
-        self.assertEqual(self.selected("chunking"), {"chunking", "artifact-lines"})
+        self.assertEqual(self.selected("toc-budget"), {"toc-budget", "artifact-toc"})
         self.assertEqual(self.selected("lua-types"), {"lua-types", "artifact-types"})
 
     def copy_harness(self, root):
         """Copy artifact-scope dependencies, without shared-only validators or entity data."""
         for path in ("generator", "src", "emulator", "l10n/ExtraObjectives"):
-            shutil.copytree(ROOT / path, root / path)
+            shutil.copytree(ROOT / path, root / path, ignore=shutil.ignore_patterns("baked"))
         for path in ("test.lua", "deprecations.lua", "tools/validation/test-files.lua",
                      "tools/validation/storage-fixture.lua",
                      "tools/validation/test-scopes-fixture.lua",
@@ -102,8 +102,24 @@ class TestScopes(unittest.TestCase):
             result = self.run_test("--flavor=Forever", root=root)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("[PASS] forever-delta-base-baked", result.stdout)
-            self.assertIn("4 checks, 0 failed", result.stdout)
+            self.assertIn("0 failed", result.stdout)
             self.assertNotIn("SKIP", result.stdout)
+
+            # Even an English test machine must catch a missing non-client locale.
+            french = root / "src/baked/Forever/frFR.lua"
+            saved = french.read_bytes()
+            french.unlink()
+            result = self.run_test("--flavor=Forever", root=root)
+            self.assertEqual(1, result.returncode)
+            self.assertIn("frFR.lua", result.stderr)
+            french.write_bytes(saved)
+
+            # A present selector must not let a missing payload pass an artifact-only run.
+            (root / "src/baked/Forever.lua").unlink()
+            result = self.run_test("--flavor=Forever", root=root)
+            self.assertEqual(1, result.returncode)
+            self.assertIn("src/baked/Forever.lua", result.stderr)
+            self.assertNotIn("[PASS]", result.stdout)
 
     def test_missing_and_partial_artifacts_fail_before_running_suites(self):
         # Only the harness's startup dependencies are copied. No owned data or real TOCs
@@ -114,7 +130,7 @@ class TestScopes(unittest.TestCase):
             toc = root / "QuestieDB_TBC.toc"
             for content in (None, "## X-Flavor: Wrath\n",
                             "## X-Flavor: TBC\n",
-                            "## X-Flavor: TBC\n## X-l10n-Version: 1\n"):
+                            "## X-Flavor: TBC\n## X-Mode: baked\n"):
                 with self.subTest(content=content):
                     if content is not None:
                         toc.write_text(content)

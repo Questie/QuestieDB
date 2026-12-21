@@ -333,7 +333,7 @@ function shared.CreateEntity(meta, backend)
       if value == nil then
         if types[fieldIndex] == "table" and backend.tableProducer then
           -- The Producer closes over CBOR bytes. Its Presence-mask check uses the Scalar row
-          -- already in hand, so an absent table needs no metadata call.
+          -- already in hand, so an absent table leaves its column compressed.
           local producer = backend.tableProducer(id, fieldIndex, byId)
           if producer and textIndex then
             value, fresh = producer(), true

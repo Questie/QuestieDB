@@ -294,10 +294,9 @@ It leaves those points unchanged and records their source lines for review.
 
 `--dry-run` may download the missing DBC cache and creates temporary validation
 files. It does not install Forever outputs or write their conversion manifest.
-`--lua PATH` or `LUA` selects the Lua 5.1 executable. Neither command generates TOCs,
-registers a flavor, nor modifies runtime Correction selection. Existing Forever registrations
-read the installed outputs on subsequent Source loads or Generation; existing Baked TOCs
-are not rebuilt.
+`--lua PATH` or `LUA` selects the Lua 5.1 executable. Both commands leave flavor registration and
+runtime Correction selection unchanged. Subsequent Source loads read the installed outputs.
+Regenerate the Forever Baked build to include them in its Lua payload.
 
 ### Output files
 

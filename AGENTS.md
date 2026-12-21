@@ -1,7 +1,7 @@
 # QuestieDB Agent Notes
 
-The database Questie consumes. Stores entity data as WoW addon TOC metadata and owns the
-offline generator that produces it.
+The database Questie consumes. Owns the offline generator that writes Baked Lua
+payloads and the flavor TOCs that load them.
 
 This repo is **implemented**: the generator, both runtime modes, corrections,
 localization, validators, CI, and release tooling all exist. `DESIGN.md` describes the
@@ -10,13 +10,14 @@ architecture as designed; where it and the code disagree, read the ADRs in `docs
 supersedes its coordinate decision, ADR 0010 defines Baked entity storage, ADR 0011 defines
 compressed Localization blocks, and ADR 0013 defines locale-first reads and Translation
 Corrections. ADR 0014 retires migration tooling and establishes the owned schema and data workflow.
+ADR 0018 supersedes the TOC metadata transport with paged Lua payloads.
 No external Questie checkout, compiler comparison, or full-data golden refresh is required.
 
 ## Read first
 
 - `DESIGN.md` — architecture, locked decisions, rejected alternatives, phasing
 - `CONTEXT.md` — glossary
-- `docs/storage-format.md` — the on-disk TOC contract and nil/empty rules
+- `docs/storage-format.md` — the Baked payload and TOC contract and nil/empty rules
 - `docs/adr/` — decision records; `0003` is the broad contract, `0006` supersedes its
   coordinate decision, `0010` defines CBOR entity storage, `0011` defines compressed
   Localization blocks, `0013` defines locale-first reads and Translation Corrections, and

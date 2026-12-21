@@ -22,10 +22,12 @@ return function(check, equal)
       close = function() end,
     }
   end
+  local override
   local env = setmetatable({
     package = { config = "\\\n;\n?\n!\n-\n" },
     os = {
       getenv = function(name)
+        if name == "LUA" then return override end
         if name == "TEMP" then return "C:\\Users\\dev\\AppData\\Local\\Temp" end
       end,
       execute = function(command) commands[#commands + 1] = command; return 0 end,
@@ -42,6 +44,10 @@ return function(check, equal)
   local load = assert(loadfile("generator/lib.lua"))
   setfenv(load, env)
   local windows = load()
+  env.arg = { [-3] = "C:\\Lua Tools\\lua.exe", [-2] = "-e", [-1] = "print(42)", [0] = "test.lua" }
+  equal(windows.luaExecutable(), "C:\\Lua Tools\\lua.exe", "nested tests reuse the parent executable before its options")
+  override = "custom-lua"
+  equal(windows.luaExecutable(), "custom-lua", "explicit LUA overrides the parent executable")
   check(windows.isWindows, "Windows detection uses Lua's platform separator")
   equal(windows.nullDevice, "NUL", "Windows redirects to its native null device")
   equal(windows.shellQuote("C:\\Data Files\\Questie"), '"C:\\Data Files\\Questie"', "Windows paths keep spaces quoted")

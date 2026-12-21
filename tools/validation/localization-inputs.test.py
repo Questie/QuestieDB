@@ -27,8 +27,22 @@ class LocalizationInputsTest(LuaFixture):
         self.assert_success(self.run_lua(*generate))
         baked = self.root / "QuestieDB_TBC.toc"
         source_bytes, baked_bytes = source.read_bytes(), baked.read_bytes()
-        self.assertIn(b"## X-l10n-deDE-Quest:", baked_bytes)
+        payload = self.root / "src/baked/TBC.lua"
+        lua_bytes = payload.read_bytes()
+        self.assertIn(b"src\\baked\\TBC.lua", baked_bytes)
+        self.assertNotIn(b"## X-Quest-", baked_bytes)
+        self.assertIn(b"src\\baked\\TBC\\deDE.lua [AllowLoadTextLocale deDE]", baked_bytes)
+        self.assertIn(b"locales = {}", lua_bytes)
+        german = self.root / "src/baked/TBC/deDE.lua"
+        german_bytes = german.read_bytes()
+        self.assertIn(b"db.bakedData.locales.deDE", german_bytes)
+        self.assertEqual(sorted(locales.stdout.split()), sorted(p.stem for p in german.parent.glob("*.lua")))
         self.assert_success(self.run_lua(*verify))
+        # A missing requested flavor must fail even when another build exists.
+        for command in ("verify.lua", "equivalence.lua"):
+            result = self.run_lua(command, "Wrath", "TBC", "--types=Quest", "--quiet")
+            self.assertNotEqual(0, result.returncode)
+            self.assertIn("QuestieDB_Wrath.toc", result.stderr)
         # Real Git traces expose attempts to inspect/fetch external state without fake shell
         # executables. Only the producer commit lookup in this disposable root is permitted.
         calls = [json.loads(line)["argv"] for line in trace.read_text(encoding="utf-8").splitlines()
@@ -45,6 +59,8 @@ class LocalizationInputsTest(LuaFixture):
         self.assertIn("deDE.lua", result.stderr)
         self.assertEqual(source_bytes, source.read_bytes())
         self.assertEqual(baked_bytes, baked.read_bytes())
+        self.assertEqual(lua_bytes, payload.read_bytes())
+        self.assertEqual(german_bytes, german.read_bytes())
         result = self.run_lua(*verify)
         self.assertNotEqual(0, result.returncode)
         self.assertIn("deDE.lua", result.stderr)
@@ -57,6 +73,8 @@ class LocalizationInputsTest(LuaFixture):
         self.assertIn("lookupOverrides.lua", result.stderr)
         self.assertEqual(source_bytes, source.read_bytes())
         self.assertEqual(baked_bytes, baked.read_bytes())
+        self.assertEqual(lua_bytes, payload.read_bytes())
+        self.assertEqual(german_bytes, german.read_bytes())
         result = self.run_lua(*verify)
         self.assertNotEqual(0, result.returncode)
         self.assertIn("lookupOverrides.lua", result.stderr)
@@ -72,6 +90,8 @@ class LocalizationInputsTest(LuaFixture):
         self.assertNotEqual(0, result.returncode)
         self.assertIn("no translation entry", result.stderr)
         self.assertEqual(baked_bytes, baked.read_bytes())
+        self.assertEqual(lua_bytes, payload.read_bytes())
+        self.assertEqual(german_bytes, german.read_bytes())
 
         # Extra objective texts are required only by types that translate them.
         shutil.rmtree(self.root / "l10n" / "ExtraObjectives")

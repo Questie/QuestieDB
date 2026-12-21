@@ -63,7 +63,8 @@ return function(check, equal, selectedFlavor)
       for _, flavor in ipairs(generated) do
         local toc = config.tocPath(flavor)
         lib.copyFile(toc, stage .. "/" .. toc)
-        for _, file in ipairs(fixture.tocFiles(toc)) do
+        for _, line in ipairs(fixture.tocFiles(toc)) do
+          local file = assert(emulator.selectFile(line, flavor.gameType, "*"))
           if not copied[file] then
             local directory = file:match("^(.+)/") -- Nil for a root file such as deprecations.lua.
             if directory then lib.mkdirp(stage .. "/" .. directory) end
@@ -72,7 +73,7 @@ return function(check, equal, selectedFlavor)
           end
         end
       end
-      local lua = os.getenv("LUA") or "lua5.1"
+      local lua = lib.luaExecutable()
       assert(succeeds(quote(lua) .. " tools/distribution/strip-static.lua " .. quote(stage) .. " --quiet"),
         "staged package failed Static Correction stripping and per-file behavior parity")
       local stripped = lib.readAll(stage .. "/src/corrections/Era/classicQuestFixes.lua")
