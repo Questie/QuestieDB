@@ -325,6 +325,7 @@ function ForeverNpcFixes:Load()
         },
         [8379] = { -- Archmage Xylem
             [npcKeys.waypoints] = {},
+            [npcKeys.questStarts_remove] = {94316},
         },
         [8856] = { -- Tyrion's Spybot
             [npcKeys.name] = "Tyrion's Spybot",
@@ -337,6 +338,9 @@ function ForeverNpcFixes:Load()
         },
         [9619] = { -- Torwa Pathfinder
             [npcKeys.questStarts_remove] = {87494},
+        },
+        [9622] = { -- U'cha
+            [npcKeys.spawns] = {[zoneIDs.UN_GORO_CRATER] = {{68.34,12.24}}},
         },
         [9937] = { -- Common Kitten
             [npcKeys.spawns] = {[zoneIDs.FELWOOD] = {{34.31,52.02}}},

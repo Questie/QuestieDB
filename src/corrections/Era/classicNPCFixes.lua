@@ -1721,6 +1721,9 @@ function QuestieNPCFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.UN_GORO_CRATER] = {{46.27,25.21},{56.83,69.68},{56.61,18.16},{56.77,63.03},{51.99,17.82}}},
             [npcKeys.zoneID] = zoneIDs.UN_GORO_CRATER,
         },
+        [9622] = { -- U'cha
+            [npcKeys.spawns] = {[zoneIDs.UN_GORO_CRATER] = {{68.34,12.24}}},
+        },
         [9683] = { -- Lar'korwi Mate
             [npcKeys.spawns] = {[zoneIDs.UN_GORO_CRATER] = {{58,78},{60,72},{62,65},{62,80},{63,77},{66,62},{66,66},{67,60},{67,73},{67,67},{70,60},{71,59}}},
             [npcKeys.zoneID] = zoneIDs.UN_GORO_CRATER,

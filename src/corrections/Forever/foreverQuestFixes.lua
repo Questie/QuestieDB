@@ -994,6 +994,12 @@ function ForeverQuestFixes:Load()
         [8356] = { -- Flexing for Nougat
             [questKeys.objectivesText] = {"Do a flex emote at Innkeeper Allison, and in exchange you'll receive Stormwind Nougat!"},
         },
+        [8376] = { -- Armaments of War
+            [questKeys.requiredRaces] = raceIDs.NONE,
+        },
+        [8380] = { -- Armaments of War
+            [questKeys.requiredRaces] = raceIDs.NONE,
+        },
         [8409] = { -- Ruined Kegs
             [questKeys.requiredLevel] = 30,
         },
@@ -3405,6 +3411,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 55,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.UN_GORO_CRATER,
+            [questKeys.sourceItemId] = 275903,
         },
         [92064] = { -- Tree Free
             [questKeys.preQuestSingle] = {92702},
@@ -5075,7 +5082,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 20,
         },
         [94316] = { -- Craftsman's Writ: Potion of Demonslaying
-            [questKeys.startedBy] = {{8379},nil,{264116}},
+            [questKeys.startedBy] = {nil,nil,{264116}},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredLevel] = 35,
         },
