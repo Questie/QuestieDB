@@ -338,6 +338,9 @@ function ForeverItemFixes:Load()
         [11080] = { -- Gor'tesh's Lopped Off Head
             [itemKeys.npcDrops] = {9176},
         },
+        [11568] = { -- Torwa's Pouch
+            [itemKeys.class] = itemClasses.QUEST,
+        },
         [12263] = { -- Caged Worg Pup
             [itemKeys.npcDrops] = {10221},
         },

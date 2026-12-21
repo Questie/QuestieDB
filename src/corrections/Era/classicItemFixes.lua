@@ -1031,6 +1031,9 @@ function QuestieItemFixes:Load()
             [itemKeys.objectDrops] = {},
             [itemKeys.class] = itemClasses.QUEST,
         },
+        [11568] = { -- Torwa's Pouch
+            [itemKeys.class] = itemClasses.QUEST,
+        },
         [11569] = { -- Preserved Threshadon Meat
             [itemKeys.itemDrops] = {11568},
         },
