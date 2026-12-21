@@ -279,7 +279,12 @@ lua-language-server --check=src/types --checklevel=Warning --check_format=pretty
 ```
 
 Without flavor names, `verify.lua` and `equivalence.lua` discover generated builds.
-Naming a flavor requires it to exist. Use `--toc-dir=DIR` for generated files with
+Naming a flavor requires it to exist. All three Lua commands validate `--types`.
+Generation and verification accept `--fields` drawn from the selected types.
+For a smaller check, verification and equivalence accept a positive integer
+`--sample=N` and sample up to N IDs per type for field comparisons.
+
+Use `--toc-dir=DIR` for generated files with
 the checkout runtime, or `equivalence.lua --baked-root=DIR` to test an unpacked
 addon's TOCs, Lua payloads and runtime against the checkout's Source mode.
 

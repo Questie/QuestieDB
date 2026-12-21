@@ -24,6 +24,7 @@
 
 local config = dofile("src/config.lua")
 local lib = dofile("generator/lib.lua")
+local selection = dofile("generator/selection.lua")
 local payload = dofile("generator/payload.lua")
 local toc = dofile("generator/toc.lua")
 local flavorLoader = dofile("generator/flavor.lua")
@@ -38,23 +39,18 @@ local generate = {}
 -- Arguments
 --------------------------------------------------------------------------------------------
 
+---@param argv string[]
 local function parseArgs(argv)
-  local opts = { flavors = {}, types = nil, fields = nil, quiet = false, target = nil }
+  local fieldNames
+  local opts = { flavors = {}, quiet = false, target = nil }
   for _, value in ipairs(argv) do
     local key, val = value:match("^%-%-([%w%-]+)=(.*)$")
     if value == "--help" or value == "-h" then
       lib.printUsage(arg[0])
     elseif key == "types" then
-      opts.types = {}
-      for name in val:gmatch("[^,]+") do
-        assert(config.entityTypeByName[name], "Unknown entity type: " .. name)
-        opts.types[name] = true
-      end
-      assert(next(opts.types), "--types needs at least one entity type")
+      opts.types = selection.types(val)
     elseif key == "fields" then
-      opts.fields = {}
-      for name in val:gmatch("[^,]+") do opts.fields[name] = true end
-      assert(next(opts.fields), "--fields needs at least one field")
+      fieldNames = val
     elseif value == "--no-l10n" then
       opts.noL10n = true
     elseif value == "--no-base-toc" then
@@ -69,6 +65,7 @@ local function parseArgs(argv)
       opts.flavors[#opts.flavors + 1] = value
     end
   end
+  opts.fields = selection.fields(fieldNames, opts.types)
   return opts
 end
 
@@ -282,15 +279,6 @@ function generate.flavor(flavor, opts)
       stats.corrections and stats.corrections.files or 0))
   end
 
-  if opts.fields then
-    for field in pairs(opts.fields) do
-      local known = false
-      for _, entry in pairs(loaded) do
-        if entry.meta.keys[field] then known = true break end
-      end
-      assert(known, "Unknown field for selected entity types: " .. field)
-    end
-  end
   if not opts.noL10n then l10nGen.assertTexts(loaded) end
 
   local data = payload.new(flavor.name, not opts.noL10n)

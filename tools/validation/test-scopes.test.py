@@ -55,6 +55,36 @@ class TestScopes(unittest.TestCase):
                 self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
                 self.assertNotIn("[PASS]", result.stdout)
 
+    def test_invalid_filters_fail_before_reading_or_writing_a_build(self):
+        # The disposable checkout has no TOCs or data. An invalid selection must report
+        # the offending option before it can touch output or skip the entire sweep.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.copy_harness(root)
+            for script in ("generate.lua", "verify.lua", "equivalence.lua"):
+                shutil.copyfile(ROOT / script, root / script)
+                cases = [
+                    (("--types=Quset",), "Quset"),
+                    (("--types=Quest,Bad",), "Bad"),
+                    (("--types=",), "--types"),
+                    (("--types=Quest,,Npc",), "--types"),
+                ]
+                if script != "equivalence.lua":
+                    cases.extend([
+                        (("--fields=",), "--fields"),
+                        (("--fields=name,subName", "--types=Quest"), "subName"),
+                    ])
+                if script != "generate.lua":
+                    cases.extend([((f"--sample={size}",), "--sample")
+                                  for size in ("", "abc", "0", "-1", "1.5")])
+                for args, reason in cases:
+                    with self.subTest(script=script, args=args):
+                        result = subprocess.run([LUA, script, "Forever", *args], cwd=root,
+                                                capture_output=True, text=True, timeout=15)
+                        self.assertNotEqual(0, result.returncode, result.stdout)
+                        self.assertIn(reason, result.stderr)
+                        self.assertNotIn("[PASS]", result.stdout)
+
     def test_legacy_names_keep_split_assertions(self):
         self.assertEqual(self.selected("personas"), {"personas", "personas-titan"})
         self.assertEqual(self.selected("toc-budget"), {"toc-budget", "artifact-toc"})

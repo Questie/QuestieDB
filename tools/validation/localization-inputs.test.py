@@ -38,6 +38,11 @@ class LocalizationInputsTest(LuaFixture):
         self.assertIn(b"db.bakedData.locales.deDE", german_bytes)
         self.assertEqual(sorted(locales.stdout.split()), sorted(p.stem for p in german.parent.glob("*.lua")))
         self.assert_success(self.run_lua(*verify))
+        # Exercise the actual selection on a dataset much larger than the requested sample.
+        sample = self.run_lua("verify.lua", "TBC", "--fields=name", "--types=Quest", "--sample=7")
+        self.assert_success(sample)
+        self.assertIn("[PASS] TBC: 7 entities, 7 fields,", sample.stdout)
+
         # A missing requested flavor must fail even when another build exists.
         for command in ("verify.lua", "equivalence.lua"):
             result = self.run_lua(command, "Wrath", "TBC", "--types=Quest", "--quiet")

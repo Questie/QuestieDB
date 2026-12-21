@@ -13,13 +13,14 @@
 --   lua verify.lua                     every generated flavor found on disk
 --   lua verify.lua Vanilla TBC         named flavors
 --   lua verify.lua --toc-dir=.out/x   generated TOCs and Lua payloads with checkout runtime
---   lua verify.lua Vanilla --types=Quest
+--   lua verify.lua Vanilla --types=Quest --fields=name,questLevel
 --   lua verify.lua Vanilla --sample=500      check N ids per type instead of all
 --
 -- Exits non-zero on any mismatch.
 
 local config = dofile("src/config.lua")
 local lib = dofile("generator/lib.lua")
+local selection = dofile("generator/selection.lua")
 local artifact = dofile("generator/artifact.lua")
 local encode = dofile("generator/encode.lua")
 local l10nGen = dofile("generator/l10n.lua")
@@ -33,20 +34,20 @@ local MAX_REPORTED = 12
 -- Arguments
 --------------------------------------------------------------------------------------------
 
+---@param argv string[]
 local function parseArgs(argv)
-  local opts = { flavors = {}, types = nil, fields = nil, sample = nil, quiet = false, tocDir = "." }
+  local fieldNames
+  local opts = { flavors = {}, quiet = false, tocDir = "." }
   for _, value in ipairs(argv or {}) do
     local key, val = value:match("^%-%-([%w%-]+)=(.*)$")
     if value == "--help" or value == "-h" then
       lib.printUsage(arg[0])
     elseif key == "types" then
-      opts.types = {}
-      for name in val:gmatch("[^,]+") do opts.types[name] = true end
+      opts.types = selection.types(val)
     elseif key == "fields" then
-      opts.fields = {}
-      for name in val:gmatch("[^,]+") do opts.fields[name] = true end
+      fieldNames = val
     elseif key == "sample" then
-      opts.sample = tonumber(val)
+      opts.sample = selection.sampleSize(val)
     elseif key == "toc-dir" then
       opts.tocDir = val
     elseif value == "--quiet" then
@@ -57,6 +58,7 @@ local function parseArgs(argv)
       opts.flavors[#opts.flavors + 1] = value
     end
   end
+  opts.fields = selection.fields(fieldNames, opts.types)
   return opts
 end
 
@@ -150,13 +152,7 @@ local function verifyFlavor(flavor, tocPath)
       end
       local expectedTables = 0
 
-      local checkIds = sourceIds
-      if opts.sample and #sourceIds > opts.sample then
-        checkIds = {}
-        local stride = math.floor(#sourceIds / opts.sample)
-        for i = 1, #sourceIds, stride do checkIds[#checkIds + 1] = sourceIds[i] end
-      end
-
+      local checkIds = selection.sampleIds(sourceIds, opts.sample)
       for _, id in ipairs(checkIds) do
         report.entities = report.entities + 1
         local row = sourceEntities[id]

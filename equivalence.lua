@@ -39,6 +39,7 @@
 
 local config = dofile("src/config.lua")
 local lib = dofile("generator/lib.lua")
+local selection = dofile("generator/selection.lua")
 local artifact = dofile("generator/artifact.lua")
 local cbor = dofile("generator/cbor.lua")
 local emulator = dofile("emulator/metadata.lua")
@@ -51,6 +52,7 @@ local MAX_REPORTED = 12
 -- Arguments
 --------------------------------------------------------------------------------------------
 
+---@param argv string[]
 local function parseArgs(argv)
   local opts = { flavors = {}, types = nil, sample = nil, quiet = false,
                  selfProof = true }
@@ -59,10 +61,9 @@ local function parseArgs(argv)
     if value == "--help" or value == "-h" then
       lib.printUsage(arg[0])
     elseif key == "types" then
-      opts.types = {}
-      for name in val:gmatch("[^,]+") do opts.types[name] = true end
+      opts.types = selection.types(val)
     elseif key == "sample" then
-      opts.sample = tonumber(val)
+      opts.sample = selection.sampleSize(val)
     elseif key == "toc-dir" then
       opts.tocDir = val
     elseif key == "baked-root" then
@@ -411,14 +412,6 @@ end
 -- Flavor comparison
 --------------------------------------------------------------------------------------------
 
-local function sampleIds(sourceIds)
-  if not opts.sample or #sourceIds <= opts.sample then return sourceIds end
-  local checkIds = {}
-  local stride = math.floor(#sourceIds / opts.sample)
-  for i = 1, #sourceIds, stride do checkIds[#checkIds + 1] = sourceIds[i] end
-  return checkIds
-end
-
 ---Run one cross-mode pass, loading a fresh Lua payload for each persona.
 ---`label` names the pass, `clientOpts` selects the persona, and `idStride` narrows seasonal
 ---coverage after the full base sweep has already checked every value.
@@ -471,7 +464,7 @@ local function comparePass(report, flavor, tocPath, label, clientOpts, idStride)
         diverge(report, "IDS-MAP", "%s GetAllIds(true) hashmaps differ", entityType.name)
       end
 
-      local checkIds = sampleIds(sourceIds)
+      local checkIds = selection.sampleIds(sourceIds, opts.sample)
       if idStride and idStride > 1 then
         local strided = {}
         for i = 1, #checkIds, idStride do strided[#strided + 1] = checkIds[i] end
