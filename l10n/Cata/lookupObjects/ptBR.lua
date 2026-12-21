@@ -1177,6 +1177,7 @@ l10n.objectLookup["ptBR"] = loadstring([[return {
 [178244] = "Baú de Exercício",
 [178245] = "Baú de Exercício",
 [178246] = "Baú de Exercício",
+[178247] = "Braseiro Naga",
 [178325] = "Abra para passar pelo seu rito.",
 [178444] = "Altar de Sha'gri",
 [178464] = "Baú do Clérigo das Trevas Salem",

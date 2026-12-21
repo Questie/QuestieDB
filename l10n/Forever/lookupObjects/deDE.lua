@@ -1226,6 +1226,7 @@ l10n.objectLookup["deDE"] = loadstring([[return {
 [178244] = "Übungsschließkassette",
 [178245] = "Übungsschließkassette",
 [178246] = "Übungsschließkassette",
+[178247] = "Nagakohlenpfanne",
 [178325] = "Öffnen, um Euren Ritus durchzuführen.",
 [178444] = "Schrein von Sha’gri",
 [178464] = "Dunkler Kleriker Salems Truhe",

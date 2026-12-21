@@ -4209,6 +4209,7 @@ l10n.objectLookup["esMX"] = loadstring([[return {
 [178244] = "Arcón de prácticas",
 [178245] = "Arcón de prácticas",
 [178246] = "Arcón de prácticas",
+[178247] = "Blandón naga",
 [178264] = "Puesto de Mercutio",
 [178265] = "Puesto de Mercutio",
 [178304] = "Caja de ardillas",

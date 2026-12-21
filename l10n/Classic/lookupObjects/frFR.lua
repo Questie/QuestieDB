@@ -1225,6 +1225,7 @@ l10n.objectLookup["frFR"] = loadstring([[return {
 [178244] = "Coffret d'entraînement",
 [178245] = "Coffret d'entraînement",
 [178246] = "Coffret d'entraînement",
+[178247] = "Brasero naga",
 [178325] = "Ouvrir pour accomplir le rite.",
 [178444] = "Autel de Sha'gri",
 [178464] = "Coffre du sombre clerc Salem",
