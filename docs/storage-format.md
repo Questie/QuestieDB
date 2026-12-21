@@ -78,6 +78,11 @@ Sparse arrays preserve positions through CBOR nulls.
 
 ## Localization blocks
 
+`config.l10nFields` defines the column order and shapes published as `l10n.fields`.
+Source and Generation share the lookup adapter in `src/l10n/source/_begin.lua`.
+It maps raw tuple positions to named fields and cleans display values. Baked
+clients load the compact schema and skip the adapter.
+
 There is one block per non-English locale and selected entity type. The ordinary columns
 use **positions in the ascending base ID list**, independent of the page address. A nil
 hole falls back to the corrected English field. Quest columns contain names, objective

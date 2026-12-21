@@ -4010,18 +4010,14 @@ suite("l10n", "Vanilla", function()
   check(translated > 0, "translations resolve (" .. translated .. " of 400)")
   check(fallbacks + translated == math.min(#ids, 400), "every id resolves to something")
 
-  -- Field coverage matches what Questie translates today, and no more.
-  local covered = {}
-  for typeName, fields in pairs(l10n.fields) do
-    local names = {}
-    for _, field in ipairs(fields) do names[#names + 1] = field.name end
-    table.sort(names)
-    covered[typeName] = table.concat(names, ",")
-  end
-  equal(covered.Quest, "extraObjectives,name,objectivesText", "quest translates name, objectivesText and extraObjectives")
-  equal(covered.Npc, "name,subName", "npc translates name and subName")
-  equal(covered.Item, "name", "item translates name only")
-  equal(covered.Object, "name", "object translates name only")
+  -- Preserve the published column order and shapes independently of the schema
+  -- used to generate and read the payload. Import positions must stay private.
+  equal(l10n.fields, {
+    Quest = { { name = "name" }, { name = "objectivesText", list = true }, { name = "extraObjectives", textIndex = 3 } },
+    Npc = { { name = "name" }, { name = "subName" } },
+    Item = { { name = "name" } },
+    Object = { { name = "name" } },
+  }, "public translation columns keep their order and value shapes")
 
   l10n.SetLocale("itIT")
   equal(l10n.currentLocale, "itIT", "an unsupported requested locale remains observable")

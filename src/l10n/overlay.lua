@@ -29,17 +29,7 @@ overlay.currentIndex = nil
 overlay.onLocaleChanged = {}
 overlay.available = false
 
--- Compact field indices match generator/l10n.lua. They are intentionally separate from entity
--- field indices, which differ by schema. A `textIndex` field translates only the text at that
--- position of each list element: its translation is an English text -> translated text map that
--- is merged over the English value, so spawns, icons, and references stay with the entity.
--- Baked blocks store that map once per locale instead of a column aligned with base IDs.
-overlay.fields = {
-  Quest = { { name = "name" }, { name = "objectivesText", list = true }, { name = "extraObjectives", textIndex = 3 } },
-  Npc = { { name = "name" }, { name = "subName" } },
-  Item = { { name = "name" } },
-  Object = { { name = "name" } },
-}
+overlay.fields = config.l10nFields
 
 --------------------------------------------------------------------------------------------
 -- Dynamic Translation Corrections

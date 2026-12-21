@@ -112,6 +112,17 @@ end
 -- only translations. Keep this order stable so generated blocks remain byte-identical.
 
 config.locales = { "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }
+-- The order within each type defines the Baked columns and the public l10n.fields
+-- table. textIndex selects the display text within each extra objective. That column
+-- holds a dictionary keyed by English text, independent of the entity ID list.
+---@type table<string, QuestieDBL10nField[]>
+config.l10nFields = {
+  Quest = { { name = "name" }, { name = "objectivesText", list = true }, { name = "extraObjectives", textIndex = 3 } },
+  Npc = { { name = "name" }, { name = "subName" } },
+  Item = { { name = "name" } },
+  Object = { { name = "name" } },
+}
+
 -- Raw lookup directories under l10n/<expansion>/, loaded directly only in Source mode.
 config.l10nLookupDirs = { "lookupQuests", "lookupNpcs", "lookupItems", "lookupObjects" }
 -- Extra objective texts keyed by their English text. Like corrections, each file loads only for
