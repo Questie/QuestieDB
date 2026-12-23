@@ -654,7 +654,7 @@ function ForeverNpcFixes:Load()
         [227853] = { -- Pix Xizzix
             [npcKeys.npcFlags] = npcFlags.VENDOR + npcFlags.GOSSIP + npcFlags.QUEST_GIVER,
             [npcKeys.questStarts_add] = {96087},
-            [npcKeys.questEnds_remove] = {96087},
+            [npcKeys.questEnds_add] = {96087},
         },
         [228216] = { -- Nami
             [npcKeys.spawns] = {[zoneIDs.WINTERSPRING] = {{61.32,36.9}}},
