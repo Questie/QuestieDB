@@ -647,6 +647,9 @@ function ForeverQuestFixes:Load()
         [5148] = { -- Tribal Leatherworking
             [questKeys.reputationReward] = {},
         },
+        [5154] = { -- The Annals of Darrowshire
+            [questKeys.nextQuestInChain] = 5210,
+        },
         [5226] = { -- Return to Chillwind Point
             [questKeys.nextQuestInChain] = 5237,
         },
