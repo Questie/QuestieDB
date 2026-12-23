@@ -496,6 +496,12 @@ function ForeverItemFixes:Load()
         [248004] = { -- Arcane Explainer: Magical Stuff in Simple Words
             [itemKeys.npcDrops] = {471},
         },
+        [249695] = { -- Fel-Tainted Flesh
+            [itemKeys.npcDrops_remove] = {247249,255247,277474},
+        },
+        [249698] = { -- Feathered Charm Necklace
+            [itemKeys.npcDrops_remove] = {247249,255247},
+        },
         [252760] = { -- Stolen Shen'dar Supplies
             [itemKeys.npcDrops] = {252068,254596,259385,259398},
         },
@@ -1315,11 +1321,8 @@ function ForeverItemFixes:Load()
         [271629] = { -- Wood Bundle
             [itemKeys.class] = itemClasses.QUEST,
         },
-        [249695] = { -- Fel-Tainted Flesh
-            [itemKeys.npcDrops_remove] = {247249,255247,277474},
-        },
-        [249698] = { -- Feathered Charm Necklace
-            [itemKeys.npcDrops_remove] = {247249,255247},
+        [272025] = { -- Dathrohan's Correspondance
+            [itemKeys.npcDrops] = {10812},
         },
         [273050] = { -- Blackmaw Pouch
             [itemKeys.npcDrops_remove] = {247249,255247,268865,277474},
