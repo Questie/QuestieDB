@@ -3362,6 +3362,9 @@ function QuestieQuestFixes:Load()
         [5151] = { -- Hypercapacitor Gizmo
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open the cage"), 0, {{"object", 176195}}}},
         },
+        [5154] = { -- The Annals of Darrowshire
+            [questKeys.nextQuestInChain] = 5210,
+        },
         [5156] = { -- Verifying the Corruption
             [questKeys.triggerEnd] = {"Explore the craters in Shatter Scar Vale", {[zoneIDs.FELWOOD] = {{41.03, 41.96}}}},
         },

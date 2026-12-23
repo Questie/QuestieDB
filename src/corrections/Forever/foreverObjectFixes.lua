@@ -807,6 +807,9 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.BADLANDS] = {{28.38,60.69}}},
             [objectKeys.zoneID] = zoneIDs.BADLANDS,
         },
+        [668183] = { -- Argent Wayfinder
+            [objectKeys.spawns] = {[zoneIDs.EASTERN_PLAGUELANDS] = {{4.04,32.99}}},
+        },
         [670427] = { -- Warden's Footlocker
             [objectKeys.name] = "Warden's Footlocker",
             [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{16.3,89.31}}},
