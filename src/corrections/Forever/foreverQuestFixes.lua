@@ -1006,20 +1006,20 @@ function ForeverQuestFixes:Load()
         [8414] = { -- Dispelling Evil
             [questKeys.preQuestSingle] = {},
         },
-        [8461] = { -- Deadwood of the North
-            [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD_AZSHARA,
+        [8467] = { -- Feathers for Nafien
+            [questKeys.zoneOrSort] = zoneIDs.TIMBERMAW_HOLD,
         },
-        [8464] = { -- Winterfall Activity
-            [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD_AZSHARA,
+        [8469] = { -- Beads for Salfa
+            [questKeys.zoneOrSort] = zoneIDs.TIMBERMAW_HOLD,
         },
         [8481] = { -- The Root of All Evil
-            [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD_AZSHARA,
+            [questKeys.zoneOrSort] = zoneIDs.TIMBERMAW_HOLD,
         },
         [8484] = { -- The Brokering of Peace
-            [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD_AZSHARA,
+            [questKeys.zoneOrSort] = zoneIDs.TIMBERMAW_HOLD,
         },
         [8485] = { -- The Brokering of Peace
-            [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD_AZSHARA,
+            [questKeys.zoneOrSort] = zoneIDs.TIMBERMAW_HOLD,
         },
         [8551] = { -- The Captain's Chest
             [questKeys.exclusiveTo] = {614},
@@ -2932,7 +2932,7 @@ function ForeverQuestFixes:Load()
         [86798] = { -- Timbermaw Reinforcements
             [questKeys.requiredLevel] = 47,
             [questKeys.requiredRaces] = raceIDs.NONE,
-            [questKeys.zoneOrSort] = zoneIDs.BLACKMAW_HOLD_AZSHARA,
+            [questKeys.zoneOrSort] = zoneIDs.TIMBERMAW_HOLD,
             [questKeys.requiredMinRep] = {factionIDs.TIMBERMAW_HOLD, 0},
         },
         [86799] = { -- Encroaching Corruption
@@ -6852,14 +6852,20 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{263369}}},
         },
         [96075] = { -- In Demand - Blackrock Legal Records
-            [questKeys.exclusiveTo] = {96076,96088},
+            [questKeys.exclusiveTo] = {96076,96087,96088},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.questFlags] = questFlags.WEEKLY,
+            [questKeys.zoneOrSort] = zoneIDs.BOOTY_BAY,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [96076] = { -- In Demand - Ancient Elven Curiosities
-            [questKeys.exclusiveTo] = {96075,96088},
+            [questKeys.exclusiveTo] = {96075,96087,96088},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.questFlags] = questFlags.WEEKLY,
+            [questKeys.zoneOrSort] = zoneIDs.BOOTY_BAY,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [96077] = { -- Belle's Ring
             [questKeys.preQuestSingle] = {94832},
@@ -6887,12 +6893,28 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{263615}}},
             [questKeys.preQuestSingle] = {96084},
         },
+        [96087] = { -- In Demand - Plague Records
+            [questKeys.name] = "In Demand - Plague Records",
+            [questKeys.startedBy] = {{227853}},
+            [questKeys.finishedBy] = {{227853}},
+            [questKeys.requiredLevel] = 60,
+            [questKeys.questLevel] = 60,
+            [questKeys.objectivesText] = {"Acquire Headmaster's Records from Darkmaster Gandling, Grain Shipment Orders from Baron Rivendare, and Dathrohan's Correspondence from Grand Crusader Saidan Dathrohan, and bring them to Pix Xizzix in Booty Bay."},
+            [questKeys.objectives] = {nil, nil, {{272023}, {272024}, {272025}}},
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.zoneOrSort] = zoneIDs.BOOTY_BAY,
+            [questKeys.exclusiveTo] = {96075,96076,96088},
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.questFlags] = questFlags.WEEKLY,
+        },
         [96088] = { -- In Demand - Titan Relics
             [questKeys.name] = "In Demand - Titan Relics",
             [questKeys.requiredLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.NONE,
-            [questKeys.zoneOrSort] = zoneIDs.STRANGLETHORN_VALE,
-            [questKeys.exclusiveTo] = {96075,96076},
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.zoneOrSort] = zoneIDs.BOOTY_BAY,
+            [questKeys.exclusiveTo] = {96075,96076,96087},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
             [questKeys.questFlags] = questFlags.WEEKLY,
         },
@@ -9044,6 +9066,7 @@ function ForeverQuestFixes:Load()
             [questKeys.name] = "Shroud of the Winter Wilds",
             [questKeys.preQuestSingle] = {92859},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
+            [questKeys.objectivesText] = {},
         },
         [98476] = { -- More Unstable Magic
             [questKeys.preQuestSingle] = {98477},

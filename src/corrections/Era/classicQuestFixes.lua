@@ -5491,9 +5491,11 @@ function QuestieQuestFixes:Load()
         },
         [8467] = { -- Feathers for Nafien
             [questKeys.objectivesText] = {},
+            [questKeys.zoneOrSort] = zoneIDs.TIMBERMAW_HOLD,
         },
         [8469] = { -- Beads for Salfa
             [questKeys.objectivesText] = {},
+            [questKeys.zoneOrSort] = zoneIDs.TIMBERMAW_HOLD,
         },
         [8481] = { -- The Root of All Evil
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_EVENT, l10n("Plant the Demon Summoning Torch"), 0, {{"object", 180673}}}},
