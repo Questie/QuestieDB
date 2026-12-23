@@ -652,7 +652,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.questStarts] = {82062},
         },
         [227853] = { -- Pix Xizzix
-            [npcKeys.npcFlags] = npcFlags.VENDOR, -- traces record no flags
+            [npcKeys.npcFlags] = npcFlags.VENDOR + npcFlags.GOSSIP + npcFlags.QUEST_GIVER,
+            [npcKeys.questStarts_add] = {96087},
+            [npcKeys.questEnds_remove] = {96087},
         },
         [228216] = { -- Nami
             [npcKeys.spawns] = {[zoneIDs.WINTERSPRING] = {{61.32,36.9}}},
@@ -719,6 +721,12 @@ function ForeverNpcFixes:Load()
         [243855] = { -- Toron Rockhoof
             [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{68.9,47.31}}},
         },
+        [244766] = { -- Balnazzar
+            [npcKeys.name] = "Balnazzar",
+            [npcKeys.spawns] = {[zoneIDs.STRATHOLME] = {{-1,-1}}},
+            [npcKeys.zoneID] = zoneIDs.STRATHOLME,
+            [npcKeys.rank] = 1,
+        },
         [246016] = { -- Arcanic Enigma
             [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
@@ -771,6 +779,9 @@ function ForeverNpcFixes:Load()
         },
         [247013] = { -- Ranger Lydrea
             [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{69.85,30.27}}},
+        },
+        [247015] = { -- Vek'zol
+            [npcKeys.spawns] = {[zoneIDs.BLASTED_LANDS] = {{39,31.99}}},
         },
         [247126] = { -- Atrexis the Grave Knight
             [npcKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
@@ -1919,6 +1930,9 @@ function ForeverNpcFixes:Load()
         [266852] = { -- Halikor
             [npcKeys.spawns] = {[zoneIDs.DUROTAR] = {{43.36,23.83},{40.68,30.13}}},
         },
+        [266861] = { -- Nelanna Keeneye
+            [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.REPAIR + npcFlags.QUEST_GIVER,
+        },
         [266940] = { -- Turroc
             [npcKeys.spawns] = {[zoneIDs.DUROTAR] = {{53.95,42.59}}},
         },
@@ -2100,6 +2114,9 @@ function ForeverNpcFixes:Load()
         [269151] = { -- Sabella No-Eyes
             [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [269213] = { -- Hailspite
+            [npcKeys.spawns] = {[zoneIDs.WINTERSPRING] = {{68.34,58.53}}},
         },
         [269756] = { -- Malevolent Mirage
             [npcKeys.spawns] = {[zoneIDs.BADLANDS] = {{31.1,72.5},{15.7,74.4},{67.7,36.8},{38.09,45.9}}},
