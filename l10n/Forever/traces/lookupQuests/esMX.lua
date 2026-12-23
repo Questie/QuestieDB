@@ -2705,6 +2705,7 @@ l10n.questLookup["esMX"] = loadstring([[return {
 [6985] = {"Suministros de Ferrohondo", {"Lleva 10 suministros de Ferrohondo al intendente de la Horda en el Bastión Lobo Gélido."}},
 [7001] = {"Establos vacíos", {"Encuentra a un Lobo Gélido en el Valle de Alterac. Usa el bozal Lobo Gélido cuando estés junto a él para domarlo. Cuando lo consigas, te seguirá hasta el maestro de establos de los Lobo Gélido. Habla con el maestro de establos para ganarte el crédito por la captura."}},
 [7003] = {"Gigantes reducidos", {"Utiliza el Ultra-reductor de Zorbin para encoger a cualquier gigante que encuentres en Feralas a un tamaño más manejable. Lleva 15 residuos de miniaturización encontrados en las versiones encogidas de los gigantes a Zorbin Hipnoviento, al embarcadero de La Costa Olvidada de Feralas."}},
+[7021] = {"¡El Gran Padre Invierno está aquí!", {"Habla con el Gran Padre Invierno. Está cerca de la zona de comercio de los Pastos de Bosquehumeante, en Orgrimmar."}},
 [7022] = {"¡El Gran Padre Invierno está aquí!", {"Habla con el Gran Padre Invierno. Está cerca de la zona de comercio de los Pastos de Bosquehumeante, en Forjaz."}},
 [7023] = {"¡El Gran Padre Invierno está aquí!", {"Habla con el Gran Padre Invierno. Está cerca de la zona de comercio de los Pastos de Bosquehumeante, en Forjaz."}},
 [7024] = {"¡El Gran Padre Invierno está aquí!", {"Habla con el Gran Padre Invierno. Está cerca de la zona de comercio de los Pastos de Bosquehumeante, en Orgrimmar."}},
