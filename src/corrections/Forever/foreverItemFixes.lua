@@ -1351,6 +1351,9 @@ function ForeverItemFixes:Load()
         [277197] = { -- Cycles of Morality
             [itemKeys.objectDrops] = {660732},
         },
+        [277558] = { -- Mushgog's Crown of Thorns
+            [itemKeys.startQuest] = 99234,
+        },
         [278744] = { -- Mirage Mirror
             [itemKeys.startQuest] = 97821,
         },

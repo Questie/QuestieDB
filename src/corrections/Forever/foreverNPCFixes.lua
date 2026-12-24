@@ -394,6 +394,18 @@ function ForeverNpcFixes:Load()
         [11406] = { -- High Priest Rohan
             [npcKeys.questStarts_add] = {94778},
         },
+        [11447] = { -- Mushgog
+            [npcKeys.spawns] = {[zoneIDs.FERALAS] = {{62.99,30.93}}},
+            [npcKeys.zoneID] = zoneIDs.FERALAS,
+        },
+        [11497] = { -- The Razza
+            [npcKeys.spawns] = {[zoneIDs.FERALAS] = {{63.03,29.45}}},
+            [npcKeys.zoneID] = zoneIDs.FERALAS,
+        },
+        [11498] = { -- Skarr the Unbreakable
+            [npcKeys.spawns] = {[zoneIDs.FERALAS] = {{62.8,28.58}}},
+            [npcKeys.zoneID] = zoneIDs.FERALAS,
+        },
         [11701] = { -- Mor'vek
             [npcKeys.spawns] = {[zoneIDs.UN_GORO_CRATER] = {{71.57,73.87}}},
             [npcKeys.zoneID] = zoneIDs.UN_GORO_CRATER,
@@ -436,6 +448,12 @@ function ForeverNpcFixes:Load()
         [14368] = { -- Lorekeeper Lydros
             [npcKeys.questEnds_add] = {98685},
             [npcKeys.questStarts_add] = {98685},
+        },
+        [14395] = { -- Griniblix the Spectator
+            [npcKeys.questStarts_add] = {97271},
+            [npcKeys.questEnds_add] = {97271,99234},
+            [npcKeys.spawns] = {[zoneIDs.FERALAS] = {{61.96,30.13}}},
+            [npcKeys.zoneID] = zoneIDs.FERALAS,
         },
         [14624] = { -- Master Smith Burninate <The Thorium Brotherhood>
             [npcKeys.npcFlags] = npcFlags.REPAIR + npcFlags.VENDOR, -- base data adds a wrong auctioneer bit
@@ -1947,6 +1965,8 @@ function ForeverNpcFixes:Load()
         },
         [266861] = { -- Nelanna Keeneye
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.REPAIR + npcFlags.QUEST_GIVER,
+            [npcKeys.questStarts_add] = {97266},
+            [npcKeys.questEnds_add] = {97266},
         },
         [266940] = { -- Turroc
             [npcKeys.spawns] = {[zoneIDs.DUROTAR] = {{53.95,42.59}}},
@@ -2266,7 +2286,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
         },
         [271866] = { -- Night Watch Guard
-            [npcKeys.spawns] = {[zoneIDs.DUSKWOOD] = {{20.9,34.4},{23.7,33.4},{21.8,72.6},{30.0,67.4},{47.8,59.4},{66.1,34.0},{68.8,69.7},{45.58,79.16},{17,54.75}}}, -- todo polish the 1 digit spawns
+            [npcKeys.spawns] = {[zoneIDs.DUSKWOOD] = {{20.9,34.4},{16.99,54.76},{68.85,69.53},{23.66,33.42},{30.08,67.46},{47.73,59.43},{66.13,34.02},{45.58,79.16},{21.82,72.61}}}, -- todo polish the 1 digit spawns
             [npcKeys.questStarts_add] = {98372},
             [npcKeys.friendlyToFaction] = "AH",
         },

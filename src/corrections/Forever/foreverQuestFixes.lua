@@ -769,6 +769,9 @@ function ForeverQuestFixes:Load()
         [6133] = { -- The Ranger Lord's Behest
             [questKeys.disabledByQuest] = 5961,
         },
+        [6382] = { -- The Ashenvale Hunt
+            [questKeys.availableUntilCompleted] = 0,
+        },
         [6403] = { -- The Great Masquerade
             [questKeys.exclusiveTo] = {99435},
         },
@@ -7826,6 +7829,8 @@ function ForeverQuestFixes:Load()
         },
         [97235] = { -- A Ring of Gems
             [questKeys.requiredLevel] = 60,
+            [questKeys.requiredMinRep] = {factionIDs.THE_WATCHERS,3000},
+            [questKeys.nextQuestInChain] = 97266,
         },
         [97237] = { -- Shelf Picked
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
@@ -7873,8 +7878,15 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [97266] = { -- First One's Free
+            [questKeys.startedBy] = {{266861}},
+            [questKeys.finishedBy] = {{266861}},
             [questKeys.questLevel] = 60,
             [questKeys.requiredLevel] = 60,
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.preQuestSingle] = {97235},
+            [questKeys.requiredMinRep] = {factionIDs.THE_WATCHERS,9000},
+            [questKeys.zoneOrSort] = zoneIDs.WINTERSPRING,
         },
         [97267] = { -- Unsullied Owl Statuette
             [questKeys.requiredLevel] = 60,
@@ -7886,10 +7898,15 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = 3217, -- The Maul
         },
         [97271] = { -- Maul or Nothing!
+            [questKeys.startedBy] = {{14395}},
+            [questKeys.finishedBy] = {{14395}},
             [questKeys.requiredLevel] = 55,
             [questKeys.questLevel] = 60,
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.zoneOrSort] = 3217, -- The Maul
+            [questKeys.preQuestSingle] = {97270,99233,99234},
+            [questKeys.objectives] = {nil,nil,{{277558},{277556},{277557}}},
         },
         [97275] = { -- Whuut's the Rush
             [questKeys.preQuestSingle] = {97242},
@@ -10116,6 +10133,8 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = 3217, -- The Maul
         },
         [99234] = { -- Brawl at the Maul
+            [questKeys.startedBy] = {nil,nil,{277558}},
+            [questKeys.finishedBy] = {{14395}},
             [questKeys.requiredLevel] = 55,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
