@@ -626,6 +626,9 @@ function ForeverQuestFixes:Load()
             [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {nil,{{176210}}},
         },
+        [5128] = { -- Words of the High Chief
+            [questKeys.nextQuestInChain] = 7741,
+        },
         [5141] = { -- Dragonscale Leatherworking
             [questKeys.reputationReward] = {},
         },
@@ -913,7 +916,14 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {7638,97174},
         },
         [7741] = { -- Praise from the Emerald Circle <NYI> <TXT>
-            [questKeys.requiredRaces] = raceIDs.NONE, -- Remove once blacklisting was moved
+            [questKeys.startedBy] = {{10920}},
+            [questKeys.finishedBy] = {{10920}},
+            [questKeys.requiredLevel] = 52,
+            [questKeys.questLevel] = 59,
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.preQuestSingle] = {5128},
+            -- 6400 xp
         },
         [7790] = { -- River Ends
             [questKeys.name] = "River Ends",
@@ -946,6 +956,7 @@ function ForeverQuestFixes:Load()
         },
         [8152] = { -- Rapid Escape
             [questKeys.name] = "Rapid Escape",
+            [questKeys.finishedBy] = {{16284}},
             [questKeys.requiredLevel] = 53,
             [questKeys.questLevel] = 57,
             [questKeys.preQuestSingle] = {7790},
@@ -7180,6 +7191,7 @@ function ForeverQuestFixes:Load()
         [96422] = { -- Dust to Dust
             [questKeys.questLevel] = 60,
             [questKeys.requiredLevel] = 60,
+            [questKeys.requiredSkill] = {profKeys.ENCHANTING, 300},
         },
         [96435] = { -- A Fitting End
             [questKeys.triggerEnd] = {},
@@ -7960,7 +7972,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {569},
         },
         [97404] = { -- Too Bad to Bear
-            [questKeys.preQuestSingle] = {97264},
+            [questKeys.preQuestGroup] = {97264,97403},
         },
         [97411] = { -- An Earnest Proposition (Horde Paladin)
             [questKeys.name] = "An Earnest Proposition",
@@ -9069,7 +9081,6 @@ function ForeverQuestFixes:Load()
             [questKeys.name] = "Shroud of the Winter Wilds",
             [questKeys.preQuestSingle] = {92859},
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
-            [questKeys.objectivesText] = {},
         },
         [98476] = { -- More Unstable Magic
             [questKeys.preQuestSingle] = {98477},
@@ -11124,6 +11135,9 @@ function ForeverQuestFixes:LoadDynamic()
         [97490] = { -- Halt the Hail
             [questKeys.reputationReward] = {},
         },
+        [98109] = { -- Bleeding Edge
+            [questKeys.nextQuestInChain] = 97988,
+        },
     }
 
     local questFixesAlliance = {
@@ -11957,6 +11971,9 @@ function ForeverQuestFixes:LoadDynamic()
         [97286] = { -- Research Access
             [questKeys.startedBy] = {{211033}},
             [questKeys.finishedBy] = {{211033}},
+        },
+        [98109] = { -- Bleeding Edge
+            [questKeys.nextQuestInChain] = 97987,
         },
     }
 
