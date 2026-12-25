@@ -5886,6 +5886,7 @@ l10n.objectLookup["esMX"] = loadstring([[return {
 [187115] = "Laboratorio de alquimia",
 [187193] = "Standing, Giant - Xmas",
 [187235] = "Standing, Exterior, Medium - Xmas",
+[187236] = "Obsequio del Festival de Invierno",
 [187252] = "Hoguera",
 [187254] = "Pergamino enrollado",
 [187272] = "Huella de casco genérica",
