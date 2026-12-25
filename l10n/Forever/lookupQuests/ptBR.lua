@@ -4258,4 +4258,5 @@ l10n.questLookup["ptBR"] = loadstring([[return {
 [65603] = {"A vinculação", {"Usando a Estatueta de Madeira, evoque e subjugue um íncubo. Depois, devolva a Estatueta de Madeira para Gakin, o Neromante, no Cordeiro Imolado."}},
 [65604] = {"A vinculação", {"Usando o Lenço Fenecido, evoque e subjugue um íncubo. Depois, devolva o Lenço Fenecido para Gan'rul Olho de Sangue em Orgrimmar."}},
 [65610] = {"A esperança é a última que morre", {"Investigue o Lago Céu Caído, que fica no Vale Gris, e relate suas descobertas a Gan'rul Olho de Sangue em Orgrimmar."}},
+[99145] = {"Um presente de Véu de Inverno", nil},
 }]])

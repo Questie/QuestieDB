@@ -308,6 +308,9 @@ function ForeverQuestFixes:Load()
         [1049] = { -- Compendium of the Fallen
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE - raceIDs.UNDEAD,
         },
+        [1070] = { -- On Guard in Stonetalon
+            [questKeys.breadcrumbForQuestId] = 0,
+        },
         [1079] = { -- Covert Ops - Alpha
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the NG-5 Explosives (Blue)"), 0, {{"object", 19591}}}},
         },
@@ -315,7 +318,8 @@ function ForeverQuestFixes:Load()
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Place the NG-5 Explosives (Red)"), 0, {{"object", 19600}}}},
         },
         [1085] = { -- On Guard in Stonetalon
-            [questKeys.preQuestSingle] = {},
+            [questKeys.preQuestSingle] = {1070},
+            [questKeys.breadcrumbs] = {},
         },
         [1086] = { -- The Flying Machine Airport
             [questKeys.triggerEnd] = {},
@@ -1053,6 +1057,9 @@ function ForeverQuestFixes:Load()
         },
         [8762] = { -- Metzen the Reindeer
             [questKeys.objectives] = {{{15664,nil,Questie.ICON_TYPE_TALK}},nil,{{21211}}},
+        },
+        [8767] = { -- A Gently Shaken Gift
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [8905] = { -- An Earnest Proposition
             [questKeys.exclusiveTo] = {8906,8907,8908,8909,8910,8911,8912,84147,84148,84149,84150,84151,84152,84153,84154,97447},
@@ -4312,7 +4319,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {93685},
+            [questKeys.nextQuestInChain] = 93686,
             [questKeys.zoneOrSort] = zoneIDs.BLASTED_LANDS,
+            [questKeys.triggerEnd] = {"Protect the draenei refugees as they pass through Kum'isha's rift", {[zoneIDs.BLASTED_LANDS] = {{51.99,35.6}}}},
         },
         [93574] = { -- Corpsefeeder's Carapace
             [questKeys.startedBy] = {nil,nil,{259893}},
@@ -4378,13 +4387,13 @@ function ForeverQuestFixes:Load()
         [93685] = { -- To Serve Kum'isha
             [questKeys.requiredLevel] = 45,
             [questKeys.preQuestSingle] = {93684},
-            [questKeys.nextQuestInChain] = 93686,
+            [questKeys.nextQuestInChain] = 93572,
             [questKeys.zoneOrSort] = zoneIDs.BLASTED_LANDS,
         },
         [93686] = { -- Kum'isha's Endeavors
             [questKeys.requiredLevel] = 45,
             [questKeys.requiredClasses] = classIDs.NONE,
-            [questKeys.preQuestSingle] = {93685},
+            [questKeys.preQuestSingle] = {93572},
             [questKeys.zoneOrSort] = zoneIDs.BLASTED_LANDS,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
@@ -9908,6 +9917,16 @@ function ForeverQuestFixes:Load()
         [99144] = { -- Seeking Refuge
             [questKeys.triggerEnd] = {"Escort Bareth Dawnstone out of Crusader's Outpost", {[zoneIDs.TIRISFAL_GLADES] = {{39,48.75}}}},
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+        },
+        [99145] = { -- A Winter Veil Gift
+            [questKeys.name] = "A Winter Veil Gift",
+            [questKeys.startedBy] = {nil,{187236}},
+            [questKeys.finishedBy] = {nil,{187236}},
+            [questKeys.requiredLevel] = 1,
+            [questKeys.questLevel] = 1,
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.zoneOrSort] = sortKeys.SEASONAL,
         },
         [99152] = { -- As Above, So Below
             [questKeys.preQuestSingle] = {96896},

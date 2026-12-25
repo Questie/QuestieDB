@@ -4250,4 +4250,5 @@ l10n.questLookup["deDE"] = loadstring([[return {
 [65603] = {"Die Bindung", {"Beschwört mit Hilfe der Holzstatuette einen Inkubus, unterwerft ihn und bringt dann die Holzstatuette zu Gakin dem Dunkelbinder im geschlachteten Lamm zurück."}},
 [65604] = {"Die Bindung", {"Beschwört mithilfe des abgetragenen Schals einen Inkubus, unterwerft ihn und bringt dann den abgetragenen Schal zu Gan'rul Bloodeye in Orgrimmar zurück."}},
 [65610] = {"Irgendwo anders", {"Untersucht den Fallenskysee in Ashenvale und erstattet Gan'rul Bloodeye in Orgrimmar Bericht."}},
+[99145] = {"Ein Winterhauchgeschenk", nil},
 }]])

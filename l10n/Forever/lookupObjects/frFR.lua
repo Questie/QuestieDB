@@ -1539,6 +1539,7 @@ l10n.objectLookup["frFR"] = loadstring([[return {
 [186232] = "Enclume",
 [186630] = "Forge",
 [186631] = "Enclume",
+[187236] = "Cadeau du Voile d'hiver",
 [190483] = "Coffre de documents",
 [190484] = "Coffre de documents",
 [375544] = "Figurine en bois",
