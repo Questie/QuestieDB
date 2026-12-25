@@ -1539,6 +1539,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{28.79,66.18}}},
             [npcKeys.questStarts_add] = {94375},
         },
+        [257595] = { -- Barracks Master Harlan
+            [npcKeys.friendlyToFaction] = "A",
+        },
         [257597] = { -- Bruegs Kindleborn
             [npcKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{87.94,44.8}}},
         },

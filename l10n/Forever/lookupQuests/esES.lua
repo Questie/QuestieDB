@@ -4257,4 +4257,5 @@ l10n.questLookup["esES"] = loadstring([[return {
 [65603] = {"El vínculo", {"Utilizando la figurilla de madera, invoca y somete a un íncubo. Después devuelve la figurilla de madera a Gakin el Presotenebra en El Cordero Degollado."}},
 [65604] = {"El vínculo", {"Usa el pañuelo deshilachado para invocar y dominar a un íncubo y después lleva el pañuelo a Gan'rul Ojosangre en Orgrimmar."}},
 [65610] = {"Ojalá estuvieras aquí", {"Investiga el Lago Cielo Estrellado de Vallefresno e informa de tus hallazgos a Gan'rul Ojosangre, que está en Orgrimmar."}},
+[99145] = {"Un obsequio del Festival de Invierno", nil},
 }]])

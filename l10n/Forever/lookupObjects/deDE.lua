@@ -1543,6 +1543,7 @@ l10n.objectLookup["deDE"] = loadstring([[return {
 [186232] = "Amboss",
 [186630] = "Schmiede",
 [186631] = "Amboss",
+[187236] = "Winterhauchgeschenk",
 [190483] = "Dokumententruhe",
 [190484] = "Dokumententruhe",
 [375544] = "Holzstatuette",

@@ -4251,4 +4251,5 @@ l10n.questLookup["frFR"] = loadstring([[return {
 [65603] = {"Le lien", {"Utilisez la Figurine en bois pour invoquer et asservir un incube, puis rapportez l’objet à Gakin le Tisse-noir à l’Agneau assassiné."}},
 [65604] = {"Le lien", {"Utilisez l’Écharpe flétrie pour invoquer et asservir un Incube, puis rapportez-la à Gan’rul Bloodeye, à Orgrimmar."}},
 [65610] = {"Comme tu me manques", {"Explorez le Lac Tombeciel en Ashenvale et rendez compte de vos découvertes à Gan’rul Bloodeye, à Orgrimmar."}},
+[99145] = {"Un cadeau pour la fête du Voile d'hiver", nil},
 }]])

@@ -1488,6 +1488,7 @@ l10n.objectLookup["ptBR"] = loadstring([[return {
 [186232] = "Bigorna",
 [186630] = "Forja",
 [186631] = "Bigorna",
+[187236] = "Presente de Véu de Inverno",
 [190483] = "Baú de Documentos",
 [190484] = "Baú de Documentos",
 [375544] = "Estatueta de Madeira",

@@ -953,6 +953,9 @@ function QuestieItemFixes:Load()
         [10757] = { -- Ward of the Defiler
             [itemKeys.class] = itemClasses.QUEST,
         },
+        [10834] = { -- Felhound Tracker Kit
+            [itemKeys.class] = itemClasses.QUEST,
+        },
         [11018] = { -- Un'Goro Soil
             [itemKeys.npcDrops] = {},
         },
