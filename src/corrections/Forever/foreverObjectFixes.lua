@@ -72,6 +72,9 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{44.53,28.15}}},
             [objectKeys.zoneID] = zoneIDs.THE_BARRENS,
         },
+        [176206] = { -- Davil's Libram
+            [objectKeys.name] = "Davil's Libram",
+        },
         [176210] = { -- Command Tent
             [objectKeys.name] = "Command Tent",
             [objectKeys.spawns] = {[zoneIDs.WESTERN_PLAGUELANDS] = {{40.71,52.73}}},
@@ -882,6 +885,9 @@ function ForeverObjectFixes:Load()
         },
         [695222] = { -- Coalbeard's Rifle
             [objectKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{52.1,44.04}}},
+        },
+        [695223] = { -- Sunhammer's Rifle
+            [objectKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{59.92,50.1}}},
         },
         [695277] = { -- Stoneanvil's Rifle
             [objectKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{53.16,58.78}}},

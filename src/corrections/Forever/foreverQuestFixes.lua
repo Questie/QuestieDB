@@ -773,6 +773,9 @@ function ForeverQuestFixes:Load()
         [6133] = { -- The Ranger Lord's Behest
             [questKeys.disabledByQuest] = 5961,
         },
+        [6146] = { -- Nathanos' Ruse
+            [questKeys.requiredSourceItems] = {15875},
+        },
         [6382] = { -- The Ashenvale Hunt
             [questKeys.availableUntilCompleted] = 0,
         },
@@ -1126,6 +1129,9 @@ function ForeverQuestFixes:Load()
         [8930] = { -- In Search of Anthion
             [questKeys.startedBy] = {{230317}}, -- Mokvar
             [questKeys.preQuestSingle] = {84171,84172,84173,84174,84175,84176,84177,84178,97412}, -- any Horde "Just Compensation"
+        },
+        [8945] = { -- Dead Man's Plea
+            [questKeys.objectives] = {{{16031,nil,Questie.ICON_TYPE_EVENT}}},
         },
         [8951] = { -- Anthion's Parting Words
             -- Forever's Anthion gives 84179-84194, 97413 and 97449 instead; traces never show this Era ID offered.
