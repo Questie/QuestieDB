@@ -393,4 +393,22 @@ return function(check, equal)
         equal(findings, case.findings, case.name)
         equal(failed, next(case.findings) ~= nil, case.name .. ": the check fails exactly when it finds problems")
     end
+
+    -- Daily, weekly and monthly quests must be repeatable
+    local frequencyRows = questRows({
+        [27675] = {name = "Forged Documents", questFlags = 4096}, -- daily, no specialFlags
+        [9001] = {name = "Synthetic weekly", questFlags = 32768, specialFlags = 0},
+        [9002] = {name = "Synthetic monthly", questFlags = 65536 + 8, specialFlags = 2},
+        [9003] = {name = "Synthetic repeatable daily", questFlags = 4096, specialFlags = 1},
+        [9004] = {name = "Synthetic plain quest", questFlags = 8},
+    })
+    local realPrint = print
+    _G.print = function() end
+    local frequencyFindings = Validators.checkFrequencyQuestsRepeatable(frequencyRows, questMeta.keys)
+    _G.print = realPrint
+    equal(frequencyFindings, {
+        [27675] = "daily quest without the repeatable special flag",
+        [9001] = "weekly quest without the repeatable special flag",
+        [9002] = "monthly quest without the repeatable special flag",
+    }, "should flag only frequency quests missing the repeatable special flag")
 end

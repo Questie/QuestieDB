@@ -855,6 +855,46 @@ function Validators.checkObjectQuestEnds(objects, objectKeys, quests, questKeys)
     end
 end
 
+local FREQUENCY_FLAGS = { { "daily", 4096 }, { "weekly", 32768 }, { "monthly", 65536 } }
+
+---A quest with a daily, weekly or monthly questFlag must also carry the REPEATABLE special flag.
+---@param quests table<QuestId, Quest>
+---@param questKeys DatabaseQuestKeys
+---@return table<QuestId, string>?
+function Validators.checkFrequencyQuestsRepeatable(quests, questKeys)
+    print("\n\27[36mSearching for daily/weekly/monthly quests that are not repeatable...\27[0m")
+    local invalidQuests = {}
+
+    for questId, questData in pairs(quests) do
+        local questFlags = questData[questKeys.questFlags] or 0
+        local specialFlags = questData[questKeys.specialFlags] or 0
+        if specialFlags % 2 ~= 1 then
+            for _, frequency in ipairs(FREQUENCY_FLAGS) do
+                if math.floor(questFlags / frequency[2]) % 2 == 1 then
+                    invalidQuests[questId] = frequency[1] .. " quest without the repeatable special flag"
+                    break
+                end
+            end
+        end
+    end
+
+    local count = 0
+    for _ in pairs(invalidQuests) do count = count + 1 end
+
+    if count > 0 then
+        print("\27[31mFound " .. count .. " daily/weekly/monthly quests that are not repeatable:\27[0m")
+        for questId, reason in pairs(invalidQuests) do
+            print("\27[31m- Quest " .. questId .. " (" .. reason .. ")\27[0m")
+        end
+
+        Validators.failed = true
+        return invalidQuests
+    else
+        print("\27[32mNo daily/weekly/monthly quests found without the repeatable special flag\27[0m")
+        return nil
+    end
+end
+
 ---@param quests table<QuestId, Quest>
 ---@param questKeys DatabaseQuestKeys
 ---@param raceKeys RaceKeys
