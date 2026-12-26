@@ -19,7 +19,7 @@ if not GetLibQuestieDB then
     print(addonName .. " needs a newer QuestieDB. Update QuestieDB.") -- Older than contract 6.
     return
 end
-local LibQuestieDB = GetLibQuestieDB(7, addonName)
+local LibQuestieDB = GetLibQuestieDB(8, addonName)
 if not LibQuestieDB then
     return -- QuestieDB tells the player what to update.
 end
@@ -1064,6 +1064,14 @@ Contracts 1 to 5 remain supported.
 Contract 7 adds [`LibQuestieDB.RegisterCorrectionsChangedCallback`](#watching-for-corrections).
 Contracts 1 to 6 remain supported.
 
+Contract 8 turns `Quest.disabledByQuest` from a single quest ID into a list of quest IDs
+(`QuestId[]?`): any quest in the list that is active disables the quest, and a quest without any
+reads `nil`. This is a breaking change of the value, so a consumer that asks `GetLibQuestieDB`
+for a contract below 8 keeps getting an integer: the first ID of the list, or `0` when there is
+none, as the number field always read. That holds for the `disabledByQuest` accessor and for `Get`, `GetAll`, `GetRaw` and
+`GetByIndex`, and prints no warning. Quests with several IDs are only fully visible to consumers of
+contract 8 and later. Contracts 1 to 7 remain supported.
+
 The check is a **range**: `GetLibQuestieDB(v, addonName)` accepts any
 `minSupportedContract <= v <= contractVersion`, so a consumer built against an older
 contract keeps working across additive releases. Requirements must be positive integers;
@@ -1150,7 +1158,7 @@ mode, gives `GetLibQuestieDB` a handler as the third argument.
 > other way, and tell the author they take on this responsibility.
 
 ```lua
-local LibQuestieDB = GetLibQuestieDB(7, addonName, function(message, reason)
+local LibQuestieDB = GetLibQuestieDB(8, addonName, function(message, reason)
     if MyAddon.debug then print(message) end
 end)
 ```

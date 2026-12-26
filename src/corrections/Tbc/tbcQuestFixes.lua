@@ -2485,7 +2485,7 @@ function QuestieTBCQuestFixes:Load()
         },
         [9454] = { -- The Great Moongraze Hunt
             [questKeys.preQuestSingle] = {},
-            [questKeys.disabledByQuest] = 9453,
+            [questKeys.disabledByQuest] = {9453},
         },
         [9455] = { -- Strange Findings
             [questKeys.startedBy] = {nil,nil,{23678}},
@@ -2806,7 +2806,7 @@ function QuestieTBCQuestFixes:Load()
         },
         [9634] = { -- Alien Predators
             [questKeys.preQuestSingle] = {},
-            [questKeys.disabledByQuest] = 9625,
+            [questKeys.disabledByQuest] = {9625},
         },
         [9635] = { -- The Zapthrottle Mote Extractor!
             [questKeys.requiredSkill] = {202,305},
@@ -2902,7 +2902,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Open it"), 3, {{"object", 182024}}}},
         },
         [9693] = { -- What Argus Means to Me
-            [questKeys.disabledByQuest] = 9668,
+            [questKeys.disabledByQuest] = {9668},
         },
         [9694] = { -- Blood Watch
             [questKeys.nextQuestInChain] = 9779,
@@ -4232,7 +4232,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.requiredSourceItems] = {30651,30652,30653,30654,30655},
         },
         [10567] = { -- Creating the Pendant
-            [questKeys.disabledByQuest] = 10615,
+            [questKeys.disabledByQuest] = {10615},
             [questKeys.extraObjectives] = {{{[zoneIDs.BLADES_EDGE_MOUNTAINS] = {{64.48,33.11}}}, Questie.ICON_TYPE_EVENT, l10n("Use 6 Ruuan'ok Claws to summon a Harbinger of the Raven")}},
         },
         [10570] = { -- To Catch A Thistlehead
@@ -5550,7 +5550,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.exclusiveTo] = {12135},
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
-            [questKeys.disabledByQuest] = 11356,
+            [questKeys.disabledByQuest] = {11356},
         },
         [11132] = { -- Oooh, Shinies!
             [questKeys.breadcrumbs] = {11130},
@@ -5691,7 +5691,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.exclusiveTo] = {12139},
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
-            [questKeys.disabledByQuest] = 11357,
+            [questKeys.disabledByQuest] = {11357},
         },
         [11220] = { -- The Headless Horseman
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
@@ -5773,7 +5773,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.objectives] = {{{23537,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
-            [questKeys.disabledByQuest] = 11356,
+            [questKeys.disabledByQuest] = {11356},
             [questKeys.nextQuestInChain] = 12135,
         },
         [11361] = { -- Fire Training
@@ -5783,7 +5783,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.requiredSourceItems] = {32971},
             [questKeys.objectives] = {{{23537,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
-            [questKeys.disabledByQuest] = 11357,
+            [questKeys.disabledByQuest] = {11357},
             [questKeys.nextQuestInChain] = 12139,
         },
         [11379] = { -- Super Hot Stew
@@ -5846,7 +5846,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.objectives] = {{{23537,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
-            [questKeys.disabledByQuest] = 11356,
+            [questKeys.disabledByQuest] = {11356},
             [questKeys.nextQuestInChain] = 12135,
         },
         [11440] = { -- Fire Brigade Practice
@@ -5856,7 +5856,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.objectives] = {{{23537,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
-            [questKeys.disabledByQuest] = 11356,
+            [questKeys.disabledByQuest] = {11356},
             [questKeys.nextQuestInChain] = 12135,
         },
         [11441] = { -- Brewfest!
@@ -5886,7 +5886,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.objectives] = {{{23537,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
-            [questKeys.disabledByQuest] = 11357,
+            [questKeys.disabledByQuest] = {11357},
             [questKeys.nextQuestInChain] = 12139,
         },
         [11450] = { -- Fire Training
@@ -5896,7 +5896,7 @@ function QuestieTBCQuestFixes:Load()
             [questKeys.objectives] = {{{23537,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.requiredLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
-            [questKeys.disabledByQuest] = 11357,
+            [questKeys.disabledByQuest] = {11357},
             [questKeys.nextQuestInChain] = 12139,
         },
         [11481] = { -- Crisis at the Sunwell

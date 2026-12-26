@@ -17,6 +17,11 @@
 --   callable      true for a function other than an entity field, so its stub stays callable
 --                 once removed. The contract-surface suite fails when it's missing or misplaced.
 --   fallback      What the name answers once removed. Defaults to nil.
+--   legacyValue   Only for an entity field whose value changed shape in `deprecatedIn`: a function
+--                 turning the new value into the old one. Consumers of a lower contract get the
+--                 old shape through the accessor and every read by name or index, without a
+--                 warning. It isn't called for an unknown id, which reads nil as always. The old shape ends with those contracts, so don't combine it with
+--                 removedIn.
 --
 -- Replacing a name:
 --   1. Add the replacement in contract N and list the old name with deprecatedIn = N.
@@ -29,12 +34,16 @@
 local _, LibQuestieDB = ...
 
 LibQuestieDB.deprecations = {
-  -- Examples, not active yet. Quest Conditions (contract 8) replace these three fields, and
-  -- contract 9 removes them: uncomment them in the release that ships contract 8. Once removed,
+  -- Contract 8 turned disabledByQuest from a quest ID into a list of quest IDs. Consumers of
+  -- an older contract still get the first ID, or 0 when there is none, as the number field
+  -- always read.
+  { name = "Quest.disabledByQuest", deprecatedIn = 8,
+    legacyValue = function(value) return (type(value) == "table" and value[1]) or value or 0 end },
+  -- Examples, not active yet. Quest Conditions (contract 9) replace these two fields, and
+  -- contract 10 removes them: uncomment them in the release that ships contract 9. Once removed,
   -- they answer nil, the default fallback, so a quest they restricted shows no restriction.
-  -- { name = "Quest.disabledByQuest", deprecatedIn = 8, removedIn = 9 },
-  -- { name = "Quest.availableUntilCompleted", deprecatedIn = 8, removedIn = 9 },
-  -- { name = "Quest.availableStartingWith", deprecatedIn = 8, removedIn = 9 },
+  -- { name = "Quest.availableUntilCompleted", deprecatedIn = 9, removedIn = 10 },
+  -- { name = "Quest.availableStartingWith", deprecatedIn = 9, removedIn = 10 },
   -- When the LibQuestieDB global starts going away, list RequireContract here in the same
   -- release, with callable = true: GetLibQuestieDB makes the same check and replaces it.
 }

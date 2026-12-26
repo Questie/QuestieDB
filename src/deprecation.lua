@@ -7,8 +7,9 @@
 -- names it may use were deprecated or removed since, a view of the library. The view keeps the
 -- library's tables except along the path to each changed name, where a wrapper warns the
 -- player to update that addon and, once the name is removed, answers with its fallback instead
--- of crashing the addon. A consumer with nothing to warn about gets the library itself, at full
--- speed.
+-- of crashing the addon. A field whose value changed shape is served to older consumers in its
+-- old shape, without a warning. A consumer with nothing to warn about gets the library itself,
+-- at full speed.
 
 local ADDON_NAME, LibQuestieDB = ...
 
@@ -262,6 +263,8 @@ for index, entry in ipairs(entries) do
     problem = "deprecatedIn must be a positive integer"
   elseif entry.removedIn ~= nil and (not isContract(entry.removedIn) or entry.removedIn <= entry.deprecatedIn) then
     problem = "removedIn must be a positive integer above deprecatedIn"
+  elseif entry.legacyValue ~= nil and (type(entry.legacyValue) ~= "function" or entry.removedIn ~= nil) then
+    problem = "legacyValue must be a function and can't be combined with removedIn"
   end
   if problem then error(("QuestieDB: deprecations.lua entry %d: %s"):format(index, problem), 0) end
 end
@@ -276,13 +279,21 @@ function deprecation.IsEntityField(name)
   return type(meta) == "table" and type(meta.keys) == "table" and fieldName:match("^%l") ~= nil
 end
 
----The entries a consumer of `contract` should be warned about: deprecated by this release, and
----not yet removed in the contract it asked for.
+---The entries a consumer of `contract` is served differently: deprecated by this release, and
+---not yet removed in the contract it asked for. An entry with `legacyValue` is no deprecation,
+---but a field whose value changed shape in `deprecatedIn`; only consumers below that contract
+---are served the old shape.
 local function entriesFor(contract)
   local current = LibQuestieDB.config.contractVersion
   local found = {}
   for _, entry in ipairs(entries) do
-    if entry.deprecatedIn <= current and (entry.removedIn == nil or contract < entry.removedIn) then
+    local applies
+    if entry.legacyValue then
+      applies = entry.deprecatedIn <= current and contract < entry.deprecatedIn
+    else
+      applies = entry.deprecatedIn <= current and (entry.removedIn == nil or contract < entry.removedIn)
+    end
+    if applies then
       found[#found + 1] = entry
     end
   end
@@ -322,7 +333,7 @@ local function buildView(contract, addonName)
   local current = LibQuestieDB.config.contractVersion
   local warned = {} -- entry -> true once this view's addon has been warned about it
   local function warnAbout(entry)
-    if warned[entry] then return end
+    if warned[entry] or entry.legacyValue then return end
     local name = addonName or deprecation.RequestingAddon()
     if name == "" then return end
     deprecation.WarnName(name, entry.name, entry.removedIn ~= nil and entry.removedIn <= current)
@@ -368,6 +379,12 @@ local function buildView(contract, addonName)
         -- Field accessors and functions keep working, then answer the fallback once removed.
         rawset(parent, leaf, function(...)
           warnAbout(entry)
+          if real and entry.legacyValue then
+            local value = real(...)
+            -- An unknown id reads nil for every field, in the old shape too.
+            if value == nil and not libraryParent.Exists((...)) then return nil end
+            return entry.legacyValue(value)
+          end
           if real then return real(...) end
           -- An unknown id reads nil for every field, so a fallback can't pass for a real row.
           if field and not libraryParent.Exists((...)) then return nil end
@@ -416,6 +433,11 @@ local function buildView(contract, addonName)
               if not entity.Exists(id) then return nil end
               return copyValue(entry.fallback)
             end
+            if entry.legacyValue then
+              local value = original(id, key)
+              if value == nil and not entity.Exists(id) then return nil end
+              return entry.legacyValue(value)
+            end
           end
           return original(id, key)
         end
@@ -432,7 +454,11 @@ local function buildView(contract, addonName)
           if entry then
             warnAbout(entry)
             -- The library no longer knows a removed field, so it left the slot empty.
-            if values and removed[entry] then values[index] = copyValue(entry.fallback) end
+            if values and removed[entry] then
+              values[index] = copyValue(entry.fallback)
+            elseif values and entry.legacyValue then
+              values[index] = entry.legacyValue(values[index])
+            end
           end
         end
         return values
