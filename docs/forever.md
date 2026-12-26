@@ -121,16 +121,15 @@ same field, and authored fixes override both.
 ## Baked artifacts
 
 `generate.lua Forever` writes `QuestieDB_Forever.toc` after Localization blocks are complete.
-Legacy underscore filenames are unchanged. Baked file lists
-remain resolved plain paths, without native file conditions or conditional entity metadata.
+The entity payload loads unconditionally. The TOC selects just the client's language file
+with `[AllowLoadTextLocale]`. English loads no translation file.
 
 All six flavors produce six flavor ZIPs plus `QuestieDB-<version>-all.zip`. Bootstrap still accepts
 five-flavor combined releases using the nested `questiedb` manifest; the old flat manifest
 format is not accepted.
 
-All nine generated locales remain in Baked artifacts so `LibQuestieDB.l10n.SetLocale()` can
-switch locales. There is no client-locale filtering. Source Base translations are still
-unavailable; Dynamic Translation Corrections continue to work in either mode.
+Both modes use Base translations for the client language only. `SetLocale` still selects
+custom translations, with corrected English as the fallback.
 
 ## Offline workflow
 
@@ -167,9 +166,13 @@ handoff, so review new exports rather than copying them wholesale.
 
 Source mode requires native per-file allow and exclude conditions. Historical Interface metadata
 alone does not prove support. There is no Lua fallback. The exclusion-based selection passed a
-live Anniversary 2.5.6 (69795), Interface 20506 startup check. Forever and other supported-client
-Source acceptance remains pending. Offline emulator
-and distribution tests cannot establish native parser behavior.
+live Anniversary 2.5.6 (69795), Interface 20506 startup check.
+
+On 2026-12-21 a read-only bridge check on Forever 1.60.1 (71542), Interface 16001,
+reported `source` in both addon metadata and the provider, with flavor `Forever`.
+The installed addon exposed `EraToForever` from the last file in the Source TOC.
+This checks startup on that client. Native Baked file selection and the 12.2 PTR
+metadata cap still need client testing.
 
 [TOC selection research](toc-flavor-selection.md) records earlier source evidence and parser
 questions. The former mixed-token probe reported success without a client build; it did not
@@ -194,7 +197,8 @@ these checks in a disposable client/addon setup:
 - Compare the loaded file set and order with the emulator: one initializer, only applicable
   raw/support/provider files, cumulative legacy ordering, seasonal gates and loader restoration.
 - Check suffixed-TOC recognition and Baked precedence over the base TOC on each supported
-  client build. Confirm the Forever TOC carries complete metadata and plain file lists.
+  client build. Confirm the entity file loads first and that the Baked reader sees only the
+  client language. An English client should load no language file.
 - Verify that Forever-only files are excluded on legacy clients and included on Forever, without
   depending on recognition of `forever`. Record the exact builds and conditions tested.
 - Check several separated static landmarks on Mulgore, Eastern Plaguelands, Redridge Mountains

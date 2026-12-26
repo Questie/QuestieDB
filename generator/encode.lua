@@ -20,7 +20,7 @@ local type, next = type, next
 -- Fields
 --------------------------------------------------------------------------------------------
 
----Whether a normalized field needs storage in a Scalar row or table Metadata field.
+---Whether a normalized field needs storage in a Scalar row or table column.
 ---Verification calls this after normalization so it shares Generation's omission rules
 ---without serializing every table a second time.
 ---@param meta table
@@ -51,31 +51,24 @@ end
 
 encode.hasStoredValue = hasStoredValue
 
----Encode one stored table field as base64 CBOR, or nil when its normalized value is absent.
----Scalar fields are collected by generator/rows.lua and encoded together through `row`.
+---Return a normalized scalar or a table's CBOR bytes. A nil result needs no storage.
 ---@param meta table
----@param fieldIndex number
+---@param fieldIndex integer
 ---@param value any Raw source value
----@return string? encoded
+---@return string|number?
 function encode.field(meta, fieldIndex, value)
   local normalized = normalize.field(meta, fieldIndex, value)
   if not hasStoredValue(meta, fieldIndex, normalized) then return nil end
-  if meta.types[fieldIndex] ~= "table" then
-    error("encode.field: scalar fields belong in the entity row", 2)
-  end
-  return base64.encode(cbor.encode(normalized))
+  if meta.types[fieldIndex] == "table" then return cbor.encode(normalized) end
+  return normalized
 end
 
----Encode one Scalar row as base64 CBOR.
----@param scalarRow table
----@return string encoded
-function encode.row(scalarRow)
-  return base64.encode(cbor.encode(scalarRow))
+---Stable checksum for detecting accidental file mixing. Release integrity uses SHA-256.
+---@param value any
+---@return string
+function encode.checksum(value)
+  return ("%08x"):format(LibDeflate:Adler32(cbor.encode(value)))
 end
-
---------------------------------------------------------------------------------------------
--- Compressed blocks
---------------------------------------------------------------------------------------------
 
 ---Encode one value as deterministic CBOR, zlib level 9, then base64.
 ---@param value any

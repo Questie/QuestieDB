@@ -4,7 +4,7 @@
 -- Strips Static Correction function bodies from a staged package (issue #5).
 --
 -- Baked artifacts ship correction files that can contain both Static and Dynamic functions.
--- Static bodies are already folded into the TOC metadata store and need not be parsed again
+-- Static bodies are already folded into the generated Lua payload and need not be parsed again
 -- at login. Dynamic functions and module-level hints must remain intact.
 --
 -- This tool rewrites STAGED COPIES only. Repository files retain their full bodies for
@@ -80,7 +80,7 @@ end
 
 local STUB_BODY = {
   "  -- Static body stripped at package time (tools/distribution/strip-static.lua): this correction is",
-  "  -- already folded into the TOC metadata store. The repository copy keeps the full body.",
+  "  -- already folded into the generated Lua payload. The repository copy keeps the full body.",
   "  return {}",
 }
 

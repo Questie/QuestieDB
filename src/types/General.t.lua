@@ -86,18 +86,18 @@
 
 ---Localization state and dot-called controls. Missing translations fall back to corrected entity data.
 ---@class QuestieDBL10n
----@field locales string[] Configured non-English locales with Baked Localization blocks.
----@field localeIndex table<string, integer> Stored locale to stable configuration index; enUS is absent.
----@field currentLocale string Active locale; enUS selects base entity data.
----@field currentIndex? integer Configuration index for a stored locale; nil for enUS or a custom locale.
+---@field locales string[] Generated language inventory. Only the client locale normally loads.
+---@field localeIndex table<string, integer> Generated locale to stable index, independent of which files loaded.
+---@field currentLocale string Selected translation locale. Unloaded languages can still receive Dynamic translations.
+---@field currentIndex? integer Inventory index even when the file was skipped. Nil for enUS or custom locales.
 ---@field onLocaleChanged QuestieDBLocaleChangedCallback[] Callbacks invoked after cache invalidation with the selected locale.
----@field available boolean Whether the artifact declares Localization blocks.
+---@field available boolean Whether any Baked language file loaded.
 ---@field fields table<QuestieDBCanonicalDatatype, QuestieDBL10nField[]> Localized field coverage by entity type.
 ---@field CreateProvider fun(meta: QuestieDBEntitySchema, entity: QuestieDBEntity): QuestieDBL10nProvider?, QuestieDBL10nScalarFields?, QuestieDBL10nIsActive? Build a provider over active columns plus Baked scalar-row cache hints, or nil when the entity type has no translatable fields.
 ---@field Initialize fun() Attach available providers and select the client locale.
 ---@field DetectLocale fun(): string Return the client locale, or enUS outside the client.
----@field SetLocale fun(locale?: string): string Select and eagerly decode a changed locale, defaulting nil to enUS, then invalidate entity caches; selecting the active locale is a no-op.
----@field IsAvailable fun(): boolean Test whether the artifact contains base Localization blocks; dynamic translations also work in Source mode.
+---@field SetLocale fun(locale?: string): string Select translation slots and any loaded Base translations. Missing text falls back to corrected English. Nil or enUS bypasses translations.
+---@field IsAvailable fun(): boolean Whether Base translations loaded for this client. Dynamic translations work even when false.
 ---@field SetCorrection fun(owner: string, locale: QuestieDBTranslationLocale, datatype: QuestieDBDatatype, name: string, rows: QuestieDBTranslationRows?): boolean Snapshot and publish a translation slot; nil withdraws it. Accepts custom non-English locales and only translatable entity field indices.
 ---@field GetProvenance fun(datatype: QuestieDBDatatype, id: number, key: string|integer): string? Return the active translation owner, or nil when entity fallback supplies the value.
 

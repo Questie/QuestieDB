@@ -108,6 +108,7 @@ local NIL = setmetatable({}, { __tostring = function() return "<nil>" end })
 
 --- Build one Entity global over a backend.
 ---
+---A backend sets returnsFreshTables only when readField transfers ownership of every returned table.
 ---@param meta table Entity meta from src/meta/<entity>Meta.lua
 ---@param backend table { readField(id, fieldIndex) -> value|nil, getAllIds() -> list, map }
 ---@return table entity
@@ -333,7 +334,7 @@ function shared.CreateEntity(meta, backend)
       if value == nil then
         if types[fieldIndex] == "table" and backend.tableProducer then
           -- The Producer closes over CBOR bytes. Its Presence-mask check uses the Scalar row
-          -- already in hand, so an absent table needs no metadata call.
+          -- already in hand, so an absent table leaves its column compressed.
           local producer = backend.tableProducer(id, fieldIndex, byId)
           if producer and textIndex then
             value, fresh = producer(), true
@@ -444,7 +445,9 @@ function shared.CreateEntity(meta, backend)
       end
       return nil
     end
-    if type(value) == "table" then return deepCopy(value) end
+    -- Source normalization can retain parts of the original row. Baked already
+    -- hands the caller a fresh table, independent of the composed cache.
+    if type(value) == "table" and not backend.returnsFreshTables then return deepCopy(value) end
     return value
   end
 

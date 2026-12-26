@@ -98,6 +98,8 @@ class ReleaseTest(unittest.TestCase):
 
         self.dist = Path(".out/dist")
         self.dist.mkdir(parents=True)
+        self.notes_path = str(self.dist / "RELEASE_NOTES.md")
+        self.manifest_path = str(self.dist / "release.json")
         (self.dist / "RELEASE_NOTES.md").write_text("# Release notes\n", encoding="utf-8")
         self.archives = []
         artifacts = []
@@ -278,17 +280,17 @@ class ReleaseTest(unittest.TestCase):
                     "--title",
                     "QuestieDB 1.2.3",
                     "--notes-file",
-                    ".out/dist/RELEASE_NOTES.md",
+                    self.notes_path,
                 ),
                 (
                     "release",
                     "upload",
                     "v1.2.3",
                     *self.archives,
-                    ".out/dist/RELEASE_NOTES.md",
+                    self.notes_path,
                     "--clobber",
                 ),
-                ("release", "upload", "v1.2.3", ".out/dist/release.json", "--clobber"),
+                ("release", "upload", "v1.2.3", self.manifest_path, "--clobber"),
                 (
                     "release",
                     "edit",
@@ -299,7 +301,7 @@ class ReleaseTest(unittest.TestCase):
                     "--title",
                     "QuestieDB 1.2.3",
                     "--notes-file",
-                    ".out/dist/RELEASE_NOTES.md",
+                    self.notes_path,
                     "--prerelease=false",
                     "--latest=true",
                 ),
@@ -326,7 +328,7 @@ class ReleaseTest(unittest.TestCase):
                 "upload",
                 "v1.2.3",
                 *self.archives,
-                ".out/dist/RELEASE_NOTES.md",
+                self.notes_path,
                 "--clobber",
             ),
             self.writes[0],
@@ -345,7 +347,7 @@ class ReleaseTest(unittest.TestCase):
             self.writes[1],
         )
         self.assertEqual(
-            ("release", "upload", "v1.2.3", ".out/dist/release.json", "--clobber"), self.writes[2]
+            ("release", "upload", "v1.2.3", self.manifest_path, "--clobber"), self.writes[2]
         )
         self.assertEqual(("release", "edit", "v1.2.3"), self.writes[3][:3])
         self.assertEqual(
@@ -409,7 +411,7 @@ class ReleaseTest(unittest.TestCase):
                         self.writes[3],
                     )
                     self.assertEqual(
-                        ("release", "upload", "preview", ".out/dist/release.json", "--clobber"),
+                        ("release", "upload", "preview", self.manifest_path, "--clobber"),
                         self.writes[4],
                     )
                     self.assertEqual(("release", "edit", "preview"), self.writes[5][:3])

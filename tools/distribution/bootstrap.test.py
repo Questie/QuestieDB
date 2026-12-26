@@ -35,6 +35,16 @@ def archive_bytes(flavors, extra=None):
             archive.writestr(name, value)
     return output.getvalue()
 
+
+def baked_files(flavors):
+    files = {}
+    for flavor in flavors:
+        path = f"src/baked/{flavor}.lua"
+        files[f"QuestieDB/QuestieDB_{flavor}.toc"] = path + "\n"
+        files["QuestieDB/" + path] = "-- data"
+    return files
+
+
 ARCHIVE = "QuestieDB-1.0.0-all.zip"
 
 
@@ -184,6 +194,49 @@ class BootstrapTest(unittest.TestCase):
             self.install()
         self.assertEqual(self.original, self.snapshot())
 
+    def test_partial_lua_release_cannot_pass_as_a_legacy_download(self):
+        # A modern archive missing Forever must fail before removing a working selector.
+        files = baked_files(bootstrap.FLAVORS[:-1])
+        self.assets[ARCHIVE] = archive_bytes([], files)
+        self.refresh_manifest()
+        with self.assertRaisesRegex(ValueError, "Forever"):
+            self.install()
+        self.assertEqual(self.original, self.snapshot())
+
+    def test_unlisted_language_file_fails_before_installation(self):
+        files = baked_files(bootstrap.FLAVORS)
+        files["QuestieDB/src/baked/Forever/deDE.lua"] = "-- German"
+        self.assets[ARCHIVE] = archive_bytes([], files)
+        self.refresh_manifest()
+        with self.assertRaisesRegex(ValueError, "unlisted.*deDE.lua"):
+            self.install()
+        self.assertEqual(self.original, self.snapshot())
+
+    def test_missing_lua_payload_cannot_reuse_old_local_file(self):
+        old = self.target / "src/baked/Forever.lua"
+        old.parent.mkdir(parents=True)
+        old.write_text("stale data")
+        before = self.snapshot()
+        self.assets[ARCHIVE] = archive_bytes(bootstrap.FLAVORS[:-1], {
+            "QuestieDB/QuestieDB_Forever.toc": "src\\baked\\Forever.lua\n",
+        })
+        self.refresh_manifest()
+        with self.assertRaisesRegex(ValueError, "missing Lua payload"):
+            self.install()
+        self.assertEqual(before, self.snapshot())
+
+    def test_missing_foreign_locale_is_rejected_before_installation(self):
+        self.assets[ARCHIVE] = archive_bytes(bootstrap.FLAVORS[:-1], {
+            "QuestieDB/QuestieDB_Forever.toc": (
+                "src\\baked\\Forever.lua\nsrc\\baked\\Forever\\deDE.lua [AllowLoadTextLocale deDE]\n"
+            ),
+            "QuestieDB/src/baked/Forever.lua": "-- valid path",
+        })
+        self.refresh_manifest()
+        with self.assertRaisesRegex(ValueError, "missing Lua payload.*deDE.lua"):
+            self.install()
+        self.assertEqual(self.original, self.snapshot())
+
     def test_malformed_manifests_are_rejected_before_zip_download(self):
         cases = [
             [],
@@ -230,9 +283,11 @@ class BootstrapTest(unittest.TestCase):
             "QuestieDB/CHANGELOG.md.bak",
         ):
             with self.subTest(name=name):
-                self.assets[ARCHIVE] = archive_bytes(
-                    bootstrap.FLAVORS, {name: "unsafe"}
-                )
+                # Python's Windows ZIP writer converts backslashes to slashes.
+                # Preserve the exact bytes under test in both ZIP filename records.
+                stored_name = name.replace("\\", "/")
+                data = archive_bytes(bootstrap.FLAVORS, {stored_name: "unsafe"})
+                self.assets[ARCHIVE] = data.replace(stored_name.encode(), name.encode())
                 self.refresh_manifest()
                 with self.assertRaises(ValueError):
                     self.install()

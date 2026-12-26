@@ -8,7 +8,7 @@ This is a **single-context** repo: one `CONTEXT.md` and one `docs/adr/` at the r
 
 - **`CONTEXT.md`** at the repo root — the glossary.
 - **`DESIGN.md`** at the repo root — the architecture as designed and its rejected alternatives. The implementation exists; later accepted ADRs supersede the original design where they differ.
-- **`docs/storage-format.md`** — the on-disk TOC contract, including the nil/empty rules. Read this before writing anything that encodes or decodes entity data.
+- **`docs/storage-format.md`** — the Baked Lua payload and TOC contract, including the nil/empty rules. Read this before writing anything that encodes or decodes entity data.
 - **`docs/adr/`** — read ADRs that touch the area you're about to work in.
 
 If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates them lazily when terms or decisions actually get resolved.
@@ -50,7 +50,7 @@ If your output contradicts an existing ADR, surface it explicitly rather than si
 
 ## Relationship to Questie
 
-QuestieDB is a separate project from Questie, tightly coupled but independently released. Storage vocabulary stops at the boundary: Questie has no terms for metadata fields, chunked values, or Generation.
+QuestieDB is a separate project from Questie, tightly coupled but independently released. Storage vocabulary stops at the boundary: Questie has no terms for entity pages, Localization blocks, or Generation.
 
 The governing rule, from `CONTEXT.md`:
 

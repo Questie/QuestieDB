@@ -7,52 +7,17 @@
 -- backs QuestieDB's round-trip verification, the source/baked equivalence test, and Questie's
 -- own unit tests against a real generated artifact.
 --
--- Chunk reassembly deliberately does NOT happen here. `GetAddOnMetadata` in a live client
--- returns exactly what is on the line, so an emulator that transparently joined chunks would
--- hide the very code path most likely to be wrong. Reassembly is src/read/baked.lua's job and
--- is exercised through it. `emulator.getValue` is available for callers that want the joined
--- form directly.
+-- The generated payload runs like any other Lua file. Only small header directives
+-- travel through the metadata API.
 
 local emulator = {}
+local toc = dofile("generator/toc.lua")
 
-local concat = table.concat
-
---------------------------------------------------------------------------------------------
--- Parsing
---------------------------------------------------------------------------------------------
-
---- Parse a generated .toc into a key/value map.
----
---- `map` holds the `## X-...` directives, which is what the storage format uses and what a
---- client returns from `GetAddOnMetadata`. `header` holds every directive including those, so
---- a caller can check `Interface` and `X-Flavor` without knowing which bucket they land in.
---- A value may legitimately be empty, so the pattern accepts one.
+---Return the custom headers and full header set for a generated TOC.
 ---@param path string
----@return table map key -> value, `X-` directives only
----@return table header every `## Key: value` directive
 function emulator.parse(path)
-  local map, header = {}, {}
-  local file = assert(io.open(path, "rb"), "Cannot open: " .. tostring(path))
-  local lineNumber = 0
-
-  for line in file:lines() do
-    lineNumber = lineNumber + 1
-    -- Tolerate CRLF, which a Windows checkout or a naive editor will introduce.
-    line = line:gsub("\r$", "")
-    local key, value = line:match("^## ([^:]+): ?(.*)$")
-    if key then
-      header[key] = value
-      if key:sub(1, 2) == "X-" then
-        if map[key] ~= nil then
-          error(("%s:%d duplicate metadata key %s"):format(path, lineNumber, key), 0)
-        end
-        map[key] = value
-      end
-    end
-  end
-
-  file:close()
-  return map, header
+  local custom, headers = toc.read(path)
+  return custom, headers
 end
 
 --------------------------------------------------------------------------------------------
@@ -62,8 +27,6 @@ end
 --- Install `C_AddOns.GetAddOnMetadata` over a parsed map, matching the client's signature:
 --- `GetAddOnMetadata(addonName, key) -> value or nil`.
 ---
---- Returns a handle so a caller can swap the backing map — which is how the equivalence test
---- and the corruption test drive the same reader over different data.
 ---@param addonName string
 ---@param map table
 function emulator.install(addonName, map)
@@ -93,29 +56,6 @@ function emulator.load(path, addonName)
 end
 
 --------------------------------------------------------------------------------------------
--- Direct access
---------------------------------------------------------------------------------------------
-
---- Read a value with Chunked metadata values joined. For callers that want the stored value
---- without going through the runtime reader.
-function emulator.getValue(map, key)
-  local value = map[key]
-  if value == nil then return nil end
-  local parts = value:match("^~(%d+)~$")
-  if not parts then return value end
-  parts = tonumber(parts)
-  local buffer = {}
-  for i = 1, parts do
-    local part = map[key .. "-" .. i]
-    if part == nil then
-      return nil, ("key %s declares %d parts but part %d is missing"):format(key, parts, i)
-    end
-    buffer[i] = part
-  end
-  return concat(buffer)
-end
-
---------------------------------------------------------------------------------------------
 -- Native file selection (only the subset emitted by QuestieDB)
 --------------------------------------------------------------------------------------------
 
@@ -126,12 +66,13 @@ local gameTypes = { vanilla = true, tbc = true, wrath = true, cata = true, mists
 
 ---Parse and evaluate a file line; return its normalized path only when selected.
 ---Blank lines and comments (including metadata) return nil. XML remains ignored by this
----Lua-only loader. Only one trailing AllowLoadGameType or ExcludeLoadGameType list is supported.
+---Lua-only loader. Source files use game-type conditions and Baked files use text locale.
 ---Unknown tokens are rejected, not modeled as a particular client's recognition set.
 ---@param line string
----@param gameType EmulatorGameType? Required for conditional files; never inferred from paths.
+---@param gameType EmulatorGameType? Required for game-type conditions.
+---@param textLocale? string Client locale, or "*" for verification and staging of all locale files.
 ---@return string? path Selected Lua file path.
-function emulator.selectFile(line, gameType)
+function emulator.selectFile(line, gameType, textLocale)
   if gameType ~= nil and not gameTypes[gameType] then
     error("Unknown TOC game-type persona: " .. tostring(gameType), 0)
   end
@@ -142,8 +83,19 @@ function emulator.selectFile(line, gameType)
   if line:find("[%[%]]") then
     local directive, tokens
     path, directive, tokens = line:match("^([^%[%]]-)%s+%[(%a+)%s+([^%[%]]+)%]$")
-    if not path or path == "" or
-       (directive ~= "AllowLoadGameType" and directive ~= "ExcludeLoadGameType") then
+    if not path or path == "" then
+      error("Unsupported or malformed TOC file condition: " .. line, 0)
+    end
+    if directive == "AllowLoadTextLocale" then
+      -- Generation emits exactly one locale per file.
+      if not tokens:match("^[a-z][a-z][A-Z][A-Z]$") then
+        error("Malformed AllowLoadTextLocale token: " .. tokens, 0)
+      end
+      if not textLocale then error("Conditional TOC file requires an explicit text locale", 0) end
+      if textLocale ~= "*" and textLocale ~= tokens then return nil end
+      return (path:gsub("\\", "/"))
+    end
+    if directive ~= "AllowLoadGameType" and directive ~= "ExcludeLoadGameType" then
       error("Unsupported or malformed TOC file condition: " .. line, 0)
     end
     local selected = false
@@ -181,11 +133,13 @@ end
 ---@param tocPath string
 ---@param addonName string?
 ---@param baseDir string? Root the TOC's file list resolves against; default the working dir
----@param gameType EmulatorGameType? Explicit native persona; required for conditional files.
+---@param gameType EmulatorGameType? Explicit native game-type persona.
+---@param textLocale? string Uses GetLocale() by default. Offline sweeps pass "*" to exercise all shipped languages.
 ---@return table addonTable The addon namespace, i.e. LibQuestieDB
 ---@return table files Selected file paths, in execution order.
-function emulator.loadAddon(tocPath, addonName, baseDir, gameType)
+function emulator.loadAddon(tocPath, addonName, baseDir, gameType, textLocale)
   gameType = gameType or rawget(_G, "QUESTIEDB_EMULATOR_GAME_TYPE")
+  textLocale = textLocale or (GetLocale and GetLocale())
   addonName = addonName or "QuestieDB"
   local addonTable = {}
 
@@ -195,7 +149,7 @@ function emulator.loadAddon(tocPath, addonName, baseDir, gameType)
   -- Resolve the whole list before executing anything, and close the TOC on syntax errors.
   for line in file:lines() do
     lineNumber = lineNumber + 1
-    local ok, path = pcall(emulator.selectFile, line, gameType)
+    local ok, path = pcall(emulator.selectFile, line, gameType, textLocale)
     if not ok then
       file:close()
       error(("%s:%d: %s"):format(tocPath, lineNumber, path), 0)
@@ -205,7 +159,11 @@ function emulator.loadAddon(tocPath, addonName, baseDir, gameType)
   file:close()
 
   for _, relativePath in ipairs(files) do
-    local path = baseDir and (baseDir .. "/" .. relativePath) or relativePath
+    -- --toc-dir may hold just the generated files. Never silently substitute
+    -- the checkout's payload for a missing or deliberately corrupted test artifact.
+    local root = baseDir
+    if not root and relativePath:match("^src/baked/") then root = tocPath:match("^(.*)[/\\]") end
+    local path = root and (root .. "/" .. relativePath) or relativePath
     local chunk, err = loadfile(path)
     if not chunk then
       error("Cannot load " .. path .. ": " .. tostring(err), 0)

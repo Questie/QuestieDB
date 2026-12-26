@@ -141,7 +141,7 @@ LibQuestieDB.Object
 
 Each field is read through its own getter, generated from the schema. Baked mode decodes the
 entity's scalar row on its first field read; later scalar reads from that entity are cache
-lookups. See [`read-performance.md`](./read-performance.md).
+lookups. See [Baked storage and measurements](adr/0018-baked-lua-payloads.md).
 
 ```lua
 LibQuestieDB.Quest.name(2)             --> "Sharptalon's Claw"
@@ -546,7 +546,7 @@ Use the Correction aliases in `LibQuestieDB.Enum.questKeys`, `npcKeys`, `itemKey
 `objectKeys`. Canonical `Meta.*.keys`, field counts and entity getters do not gain aliases.
 Older Baked copies whose generated TOC omits `src/corrections/tablePatch.lua` still support
 ordinary replacements, but operations raise an actionable error. Install an updated Baked
-artifact or regenerate its TOC before using operations; updating Lua files alone is not enough.
+build or regenerate the complete flavor before using operations.
 The numeric encoding is private; author with names:
 
 ```lua
@@ -780,30 +780,40 @@ LibQuestieDB.Corrections.debug = true            --> logs entity-owner collision
 
 ## Localization
 
-```lua
-LibQuestieDB.l10n.SetLocale("deDE")
-LibQuestieDB.Quest.name(2)            --> "Klaue von Scharfkralle"
-LibQuestieDB.l10n.SetLocale("enUS")
-LibQuestieDB.Quest.name(2)            --> "Sharptalon's Claw"
+The default is the client's text locale. Both Source and Baked mode load Base translations
+only for that language. The nine generated locales are `deDE esES esMX frFR koKR ptBR ruRU
+zhCN zhTW`. Membership in `l10n.localeIndex` describes the inventory, not whether a language
+file ran. English is already part of entity data.
 
-LibQuestieDB.l10n.currentLocale
-LibQuestieDB.l10n.IsAvailable()       --> whether Base translations are present
-LibQuestieDB.l10n.onLocaleChanged[#… + 1] = function(locale) … end
+`SetLocale` selects which translation slots to use. It cannot load another file. This
+changes earlier Baked behavior for addons that selected a built-in language different
+from the game client. A separate UI language can be used for an addon's own UI strings.
+Leave QuestieDB on the client locale to keep entity names in the game's language.
+
+```lua
+local l10n = LibQuestieDB.l10n
+l10n.SetLocale("enUS")                 -- nil also selects English
+LibQuestieDB.Quest.name(2)            --> "Sharptalon's Claw"
+l10n.SetLocale(l10n.DetectLocale())   -- restore the client locale
+-- On a deDE client, quest 2 now reads "Klaue von Scharfkralle".
+
+l10n.SetLocale("ukUA")                -- external translations may arrive later
+l10n.SetCorrection("MyAddon", "ukUA", "Quest", "names", {
+    [2] = { [LibQuestieDB.Meta.Quest.keys.name] = "Кіготь" },
+})
+LibQuestieDB.Quest.name(2)            --> "Кіготь"
 ```
 
-Nine locales have generated Base translations: `deDE esES esMX frFR koKR ptBR ruRU zhCN
-zhTW`. `enUS` bypasses localization because entity data is already English. In Baked mode,
-selecting one of those nine locales decodes its four compressed Localization blocks. A custom
-locale has no generated block or `localeIndex` entry, but `SetLocale(customLocale)` activates
-Dynamic Translation Corrections registered for that exact string. Missing translated fields,
-including every field in a custom locale with no registered slot, fall through to the normal
-corrected entity value. Changing locale replaces the active Base blocks atomically and invalidates
-cached entity values and Name indexes. Selecting the active locale is a no-op.
+For a non-English selection, a Dynamic Translation Correction wins, then a loaded Base
+translation for that exact locale, then corrected English. This also applies if a UI addon
+selects a generated locale that the client skipped. `currentLocale` and the return value
+remain the requested locale, so an addon can register translations after selection.
+`enUS` bypasses both translation layers.
 
-`l10n.IsAvailable()` reports whether Base translations are present: generated blocks in Baked
-mode, or raw `l10n/` lookups in Source mode. Source mode captures only the client locale, so
-selecting another locale there has no Base translations. Dynamic Translation Corrections work in
-either mode and do not change that result.
+`l10n.IsAvailable()` reports whether Base translations loaded on this client. It is false on
+an English client even when custom translation slots are active. Changing the selection
+replaces active blocks atomically, invalidates entity caches and Name indexes, then calls
+`l10n.onLocaleChanged` subscribers. Selecting the current locale is a no-op.
 
 A translated `objectivesText` remains a table; element counts follow the upstream lookup and
 may differ where a locale combines objectives. Every read returns a fresh mutable copy.
@@ -868,7 +878,7 @@ at render time with their own string-keyed localization function.
 
 ## Support data
 
-Game reference data consumed as whole tables rather than through the metadata store.
+Game reference data consumed as whole Lua tables.
 
 ```lua
 LibQuestieDB.Support.Get("ZoneDB").zoneIDs
@@ -1000,7 +1010,7 @@ LibQuestieDB.ModeIndicator.GetStatus()  --> { mode =, expansion =, contractVersi
 **Source mode** reads from raw entity data with Static Corrections applied live — a working
 development environment from a clone on clients supporting native per-file game-type
 selection, with no download and no Lua toolchain. **Baked mode**
-reads from a generated TOC metadata store. The client picks by TOC suffix precedence, so a
+reads from a generated Lua payload. The client picks by TOC suffix precedence, so a
 generated artifact wins simply by existing.
 
 Forever uses the same public API and LuaLS declarations. Its independent inputs and pending
@@ -1063,6 +1073,10 @@ Contracts 1 to 5 remain supported.
 
 Contract 7 adds [`LibQuestieDB.RegisterCorrectionsChangedCallback`](#watching-for-corrections).
 Contracts 1 to 6 remain supported.
+
+The Baked storage format is internal. The API names stay available. See
+[Localization](#localization) for the limit on selecting other built-in languages. Use public getters for entity values. Raw entity and translation keys
+are no longer available from `GetAddOnMetadata`.
 
 The check is a **range**: `GetLibQuestieDB(v, addonName)` accepts any
 `minSupportedContract <= v <= contractVersion`, so a consumer built against an older
@@ -1242,4 +1256,4 @@ In Baked mode, the first read of a known entity decodes its CBOR scalar row and 
 table as the cache row. Corrections and active scalar translations settle before the row is
 installed. Table fields cache producers over decoded CBOR bytes, not decoded tables, so each
 read still returns a fresh value. Presence-mask misses cache their nil or never-nil default
-without a metadata call. Unknown IDs create no cache entry.
+without opening a table page. Unknown IDs create no cache entry.

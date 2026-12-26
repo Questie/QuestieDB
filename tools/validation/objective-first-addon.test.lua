@@ -3,7 +3,7 @@
 local lib = dofile("generator/lib.lua")
 local testFiles = dofile("tools/validation/test-files.lua")
 local config = dofile("src/config.lua")
-local fixture = dofile("tools/validation/correction-block.lua")
+local toc = dofile("generator/toc.lua")
 -- Earlier suites may leave a LibStub mock that cannot register LibDeflate. Load the
 -- client's offline dependencies without it, then restore it even if loading fails.
 local savedLibStub = rawget(_G, "LibStub")
@@ -61,9 +61,10 @@ return function(check, equal, selectedFlavor)
     if stage then
       local copied = {}
       for _, flavor in ipairs(generated) do
-        local toc = config.tocPath(flavor)
-        lib.copyFile(toc, stage .. "/" .. toc)
-        for _, file in ipairs(fixture.tocFiles(toc)) do
+        local path = config.tocPath(flavor)
+        lib.copyFile(path, stage .. "/" .. path)
+        for _, line in ipairs(toc.files(path)) do
+          local file = assert(emulator.selectFile(line, flavor.gameType, "*"))
           if not copied[file] then
             local directory = file:match("^(.+)/") -- Nil for a root file such as deprecations.lua.
             if directory then lib.mkdirp(stage .. "/" .. directory) end
@@ -72,7 +73,7 @@ return function(check, equal, selectedFlavor)
           end
         end
       end
-      local lua = os.getenv("LUA") or "lua5.1"
+      local lua = lib.luaExecutable()
       assert(succeeds(quote(lua) .. " tools/distribution/strip-static.lua " .. quote(stage) .. " --quiet"),
         "staged package failed Static Correction stripping and per-file behavior parity")
       local stripped = lib.readAll(stage .. "/src/corrections/Era/classicQuestFixes.lua")
@@ -112,7 +113,7 @@ return function(check, equal, selectedFlavor)
         client.install({ expansion = flavor.expansion })
         _G.C_Seasons.GetActiveSeason = function() return persona.season end
         _G.C_Seasons.HasActiveSeason = function() return persona.season ~= 0 end
-        emulator.install(config.addonName, emulator.parse(mode.toc))
+        emulator.load(mode.toc, config.addonName)
         local namespace = emulator.loadAddon(mode.toc, config.addonName, mode.root)
         local label = persona.name .. " full " .. mode.name
         check(namespace.mode == mode.mode, label .. " selects the expected backend")

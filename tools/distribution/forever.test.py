@@ -34,11 +34,21 @@ class ForeverDistributionTest(LuaFixture):
         self.write("QuestieDB.toc", "## Version: 1.2.3\n")
         self.assert_success(self.run_lua("generate.lua", "all", "--no-l10n", "--no-base-toc",
                                          "--types=Quest", "--fields=name", "--quiet"))
+        # Ship one localized build alongside five English-only tracer builds.
+        locales = self.run_lua("-e", 'print(table.concat(dofile("src/config.lua").locales, " "))')
+        self.assert_success(locales)
+        for locale in locales.stdout.split():
+            self.write(f"l10n/Forever/lookupQuests/{locale}.lua",
+                       f'QuestieLoader:ImportModule("l10n").questLookup["{locale}"] = function()\n'
+                       f'return {{ [2] = {{ "Quest 2 in {locale}" }} }} end\n')
         primary = self.root / "QuestieDB_Forever.toc"
-        generated = primary.read_bytes()
-        self.assert_success(self.run_lua("generate.lua", "Forever", "--no-l10n", "--no-base-toc",
-                                         "--types=Quest", "--fields=name", "--quiet"))
-        self.assertEqual(generated, primary.read_bytes())
+        generated = ["src/baked/Forever.lua", *(f"src/baked/Forever/{locale}.lua" for locale in locales.stdout.split())]
+        generate = ("generate.lua", "Forever", "--no-base-toc", "--types=Quest", "--fields=name", "--quiet")
+        self.assert_success(self.run_lua(*generate))
+        expected = {path: (self.root / path).read_bytes() for path in [primary.name, *generated]}
+        self.assert_success(self.run_lua(*generate))
+        for path, content in expected.items():
+            self.assertEqual(content, (self.root / path).read_bytes(), path)
         result = subprocess.run([sys.executable, "tools/distribution/package.py", "all"],
                                 cwd=self.root, env=self.env, capture_output=True, text=True, timeout=120)
         self.assert_success(result)
@@ -48,6 +58,11 @@ class ForeverDistributionTest(LuaFixture):
         bootstrap.stage_archive(archive, stage)
         self.assertTrue((stage / primary.name).is_file())
         with zipfile.ZipFile(archive) as packaged:
+            self.assertCountEqual(["QuestieDB/" + path for path in generated],
+                                  [name for name in packaged.namelist()
+                                   if name.startswith("QuestieDB/src/baked/") and not name.endswith("/")])
+            for path, content in expected.items():
+                self.assertEqual(content, packaged.read("QuestieDB/" + path), path)
             providers = [name for name in packaged.namelist()
                          if name.startswith("QuestieDB/src/corrections/Forever/") and name.endswith(".lua")]
             # Static-only providers are folded into Generation and omitted from Baked lists.
@@ -70,8 +85,11 @@ class ForeverDistributionTest(LuaFixture):
             installed = bootstrap.install(addons)
             # Replacing an existing install must clean up the TOC only once.
             self.assertEqual(installed, bootstrap.install(addons))
-        self.assertEqual((stage / primary.name).read_bytes(), (installed / primary.name).read_bytes())
-        self.assert_success(self.run_lua("tools/distribution/fixtures/forever-read.lua", str(installed), primary.name))
+        for path, content in expected.items():
+            self.assertEqual(content, (installed / path).read_bytes(), path)
+        for locale in ("enUS", "deDE"):
+            self.assert_success(self.run_lua("tools/distribution/fixtures/forever-read.lua",
+                                             str(installed), primary.name, locale))
 
         # A combined stage can contain mutually exclusive providers sharing module names.
         # Each parity observation must still load a fresh sandbox for that file's flavor.

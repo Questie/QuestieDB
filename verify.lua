@@ -12,17 +12,17 @@
 -- Usage:
 --   lua verify.lua                     every generated flavor found on disk
 --   lua verify.lua Vanilla TBC         named flavors
---   lua verify.lua Vanilla --types=Quest
+--   lua verify.lua --toc-dir=.out/x   generated TOCs and Lua payloads with checkout runtime
+--   lua verify.lua Vanilla --types=Quest --fields=name,questLevel
 --   lua verify.lua Vanilla --sample=500      check N ids per type instead of all
 --
 -- Exits non-zero on any mismatch.
 
 local config = dofile("src/config.lua")
 local lib = dofile("generator/lib.lua")
-local loader = dofile("generator/loader.lua")
-local schema = dofile("generator/schema.lua")
+local selection = dofile("generator/selection.lua")
+local artifact = dofile("generator/artifact.lua")
 local encode = dofile("generator/encode.lua")
-local rowBuilder = dofile("generator/rows.lua")
 local l10nGen = dofile("generator/l10n.lua")
 local emulator = dofile("emulator/metadata.lua")
 local client = dofile("emulator/client.lua")
@@ -34,20 +34,20 @@ local MAX_REPORTED = 12
 -- Arguments
 --------------------------------------------------------------------------------------------
 
+---@param argv string[]
 local function parseArgs(argv)
-  local opts = { flavors = {}, types = nil, fields = nil, sample = nil, quiet = false, tocDir = "." }
+  local fieldNames
+  local opts = { flavors = {}, quiet = false, tocDir = "." }
   for _, value in ipairs(argv or {}) do
     local key, val = value:match("^%-%-([%w%-]+)=(.*)$")
     if value == "--help" or value == "-h" then
       lib.printUsage(arg[0])
     elseif key == "types" then
-      opts.types = {}
-      for name in val:gmatch("[^,]+") do opts.types[name] = true end
+      opts.types = selection.types(val)
     elseif key == "fields" then
-      opts.fields = {}
-      for name in val:gmatch("[^,]+") do opts.fields[name] = true end
+      fieldNames = val
     elseif key == "sample" then
-      opts.sample = tonumber(val)
+      opts.sample = selection.sampleSize(val)
     elseif key == "toc-dir" then
       opts.tocDir = val
     elseif value == "--quiet" then
@@ -58,6 +58,7 @@ local function parseArgs(argv)
       opts.flavors[#opts.flavors + 1] = value
     end
   end
+  opts.fields = selection.fields(fieldNames, opts.types)
   return opts
 end
 
@@ -81,24 +82,21 @@ local function reportMismatch(report, entityName, id, fieldIndex, fieldName, exp
   end
 end
 
----Verify one flavor's generated TOC against its Static-corrected, derived Generation input.
-local function verifyFlavor(flavor, opts)
-  local tocPath = (opts.tocDir or ".") .. "/" .. config.tocPath(flavor)
-  if not lib.fileExists(tocPath) then
-    say(("[SKIP] %s: %s not generated"):format(flavor.name, tocPath))
-    return 0, true
-  end
-
-  local report = { errors = 0, entities = 0, fields = 0, chunked = 0 }
+---Verify the generated files against the corrected, derived input for one flavor.
+---@param flavor table
+---@param tocPath string
+local function verifyFlavor(flavor, tocPath)
+  local report = { errors = 0, entities = 0, fields = 0 }
   local started = os.clock()
 
-  -- Install the emulator before loading the addon: src/read/baked.lua captures
-  -- GetAddOnMetadata at load time, exactly as it does in a client.
+  -- Install the selected TOC headers before the addon resolves its read mode.
   local map, header = emulator.parse(tocPath)
   client.reset()
   client.install({ expansion = flavor.expansion })
   emulator.install(config.addonName, map)
-  local LibQuestieDB = emulator.loadAddon(tocPath, config.addonName)
+  -- Validate every shipped locale in one pass. The artifact tests separately
+  -- exercise the per-client selection made by the unmodified TOC.
+  local LibQuestieDB = emulator.loadAddon(tocPath, config.addonName, nil, nil, "*")
 
   if header["X-Flavor"] ~= flavor.name then
     io.write(("  HEADER %s: X-Flavor is %s, expected %s\n"):format(tocPath, tostring(header["X-Flavor"]), flavor.name))
@@ -110,53 +108,19 @@ local function verifyFlavor(flavor, opts)
     report.errors = report.errors + 1
   end
 
-  for key, value in pairs(map) do
-    if value:match("^~%d+~$") then report.chunked = report.chunked + 1 end
-  end
-
-  -- Scan the raw artifact once for the two client parser constraints the metadata emulator
-  -- cannot reproduce. The client silently truncates over-long lines and trims value edges.
-  do
-    local overLimit, worst, worstKey = 0, 0, nil
-    local edgeWhitespace, exampleKey = 0, nil
-    local file = assert(io.open(tocPath, "rb"))
-    for line in file:lines() do
-      line = line:gsub("\r$", "")
-      if line:sub(1, 5) == "## X-" then
-        local key, value = line:match("^## ([^:]+): (.*)$")
-        if #line > lib.TOC_LINE_LIMIT then
-          overLimit = overLimit + 1
-          if #line > worst then
-            worst, worstKey = #line, key
-          end
-        end
-        if value and #value > 0 then
-          local first, lastByte = value:byte(1), value:byte(#value)
-          if lib.TRIMMABLE[first] or lib.TRIMMABLE[lastByte] then
-            edgeWhitespace = edgeWhitespace + 1
-            exampleKey = exampleKey or key
-          end
-        end
-      end
-    end
-    file:close()
-
-    if overLimit > 0 then
-      io.write(("  LINE LIMIT %s: %d lines exceed %d bytes (worst %d, key %s) — the client " ..
-        "will truncate these silently\n"):format(tocPath, overLimit, lib.TOC_LINE_LIMIT, worst,
-        tostring(worstKey)))
-      report.errors = report.errors + overLimit
-    end
-    if edgeWhitespace > 0 then
-      io.write(("  EDGE WHITESPACE %s: %d stored values begin or end with a byte the client " ..
-        "trims (first: %s) — reassembly loses those bytes in-client\n")
-        :format(tocPath, edgeWhitespace, tostring(exampleKey)))
-      report.errors = report.errors + edgeWhitespace
-    end
-  end
-
   local normalize = LibQuestieDB.Meta.normalize
-  local seenKeys = {}
+  local codec = LibQuestieDB.Meta.codec
+  local data = LibQuestieDB.bakedData
+  -- Every required slot is read below. Count the stored slots independently as well
+  -- so a stray row or table hidden by the ID list or presence mask also fails.
+  ---@param column BakedColumn
+  local function countSlots(column)
+    local count = 0
+    for page in pairs(column) do
+      count = count + lib.count(codec.openPage(column, page))
+    end
+    return count
+  end
 
   -- Load the same Static-corrected, derived tables that Generation wrote. This checks the
   -- storage round trip rather than re-testing whether Corrections and Derived Passes ran.
@@ -186,15 +150,9 @@ local function verifyFlavor(flavor, opts)
           break
         end
       end
-      seenKeys["X-" .. meta.metaPrefix .. "IDS"] = true
+      local expectedTables = 0
 
-      local checkIds = sourceIds
-      if opts.sample and #sourceIds > opts.sample then
-        checkIds = {}
-        local stride = math.floor(#sourceIds / opts.sample)
-        for i = 1, #sourceIds, stride do checkIds[#checkIds + 1] = sourceIds[i] end
-      end
-
+      local checkIds = selection.sampleIds(sourceIds, opts.sample)
       for _, id in ipairs(checkIds) do
         report.entities = report.entities + 1
         local row = sourceEntities[id]
@@ -216,16 +174,22 @@ local function verifyFlavor(flavor, opts)
             reportMismatch(report, entityType.name, id, fieldIndex,
               meta.names[fieldIndex] .. " (named vs generic getter)", generic, named)
           end
-          -- Only table fields retain per-field keys. Scalars and the table presence mask live
-          -- in the entity's `-S` row.
-          if meta.types[fieldIndex] == "table" and
-             encode.hasStoredValue(meta, fieldIndex, expected) then
-            seenKeys["X-" .. meta.metaPrefix .. id .. "-" .. fieldIndex] = true
+          if meta.types[fieldIndex] == "table" and encode.hasStoredValue(meta, fieldIndex, expected) then
+            expectedTables = expectedTables + 1
           end
          end
         end
-        if rowBuilder.build(meta, row) then
-          seenKeys["X-" .. meta.metaPrefix .. id .. "-S"] = true
+      end
+
+      if not opts.sample and not opts.fields then
+        local stored = data.entities[entityType.name]
+        local actualTables = 0
+        for _, column in pairs(stored.tables) do actualTables = actualTables + countSlots(column) end
+        local actualRows = countSlots(stored.rows)
+        if actualRows ~= #sourceIds or actualTables ~= expectedTables then
+          io.write(("  MISMATCH %s: %d rows (expected %d), %d tables (expected %d)\n")
+            :format(entityType.name, actualRows, #sourceIds, actualTables, expectedTables))
+          report.errors = report.errors + 1
         end
       end
 
@@ -252,53 +216,8 @@ local function verifyFlavor(flavor, opts)
     end
   end
 
-  -- Orphan keys mean the generator wrote something no read will ever reach.
-  if not opts.types and not opts.sample and not opts.fields then
-    local headerKeys = {
-      ["X-Contract-Version"] = true, ["X-Flavor"] = true, ["X-Mode"] = true,
-      ["X-BUILD-COMMIT"] = true, ["X-BUILD-TIME"] = true,
-    }
-    local orphans = 0
-    for key in pairs(map) do
-     -- Localization keys are verified separately, below.
-     if not headerKeys[key] and not key:find("^X%-" .. config.l10nMetaPrefix) then
-      if not seenKeys[key] and not key:match("%-%d+$") then
-        orphans = orphans + 1
-      elseif not seenKeys[key] then
-        -- Chunk parts are named `<baseKey>-<n>`; accept them when their base key is known.
-        local base = key:match("^(.*)%-%d+$")
-        if not (base and seenKeys[base]) then orphans = orphans + 1 end
-      end
-     end
-    end
-    if orphans > 0 then
-      io.write(("  ORPHANS %s: %d stored keys no read path reaches\n"):format(tocPath, orphans))
-      report.errors = report.errors + orphans
-    end
-  end
-
-  -- Localization blocks are typed columns aligned with the base entity ID list. Validate the
-  -- raw shape before exercising the public locale overlay below.
+  -- Compare stored translations with owned inputs before testing public locale reads.
   local l10nBlocks, l10nResolved = 0, 0
-  local storedL10nVersion = map[config.l10nHeaderKey]
-  local hasLocalizationBlocks = false
-  for key in pairs(map) do
-    if key:match("^X%-l10n%-%a+%-%a+$") then
-      hasLocalizationBlocks = true
-      break
-    end
-  end
-  if hasLocalizationBlocks and not storedL10nVersion then
-    io.write(("  L10N %s: localization blocks exist without the format header\n")
-      :format(config.l10nHeaderKey))
-    report.errors = report.errors + 1
-  end
-  if storedL10nVersion and storedL10nVersion ~= tostring(config.l10nVersion) then
-    io.write(("  L10N %s: format version %s, expected %d\n")
-      :format(config.l10nHeaderKey, tostring(storedL10nVersion), config.l10nVersion))
-    report.errors = report.errors + 1
-  end
-
   ---Name the first stored value that differs from the expected block, for a readable failure.
   ---@return string
   local function firstBlockDifference(stored, expected)
@@ -320,7 +239,7 @@ local function verifyFlavor(flavor, opts)
     return "blocks differ outside the field columns"
   end
 
-  if storedL10nVersion then
+  if data.localized then
     -- Name missing localization sources up front rather than as block differences.
     l10nGen.assertInputs(config.paths.l10n, { flavor }, opts.types)
     for _, entityType in ipairs(config.entityTypes) do
@@ -335,17 +254,13 @@ local function verifyFlavor(flavor, opts)
         for _, id in ipairs(sourceIds) do knownIds[id] = true end
         local sourceValues = l10nGen.extract(config.paths.l10n, flavor, typeName, knownIds)
         for localeIndex, locale in ipairs(config.locales) do
-          local key = config.l10nBlockKey(typeName, locale)
-          local encoded, storedError = emulator.getValue(map, key)
+          local key = locale .. "/" .. typeName
+          local encoded = data.locales[locale] and data.locales[locale][typeName]
           if not encoded then
-            io.write(("  L10N %s: missing or incomplete block: %s\n")
-              :format(key, tostring(storedError)))
+            io.write(("  L10N %s: missing block\n"):format(key))
             report.errors = report.errors + 1
           else
-            local ok, block = pcall(function()
-              return C_EncodingUtil.DeserializeCBOR(C_EncodingUtil.DecompressString(
-                C_EncodingUtil.DecodeBase64(encoded), 1))
-            end)
+            local ok, block = pcall(codec.decodeBlock, encoded)
             if not ok or type(block) ~= "table" then
               io.write(("  L10N %s: block decode failed: %s\n"):format(key, tostring(block)))
               report.errors = report.errors + 1
@@ -401,7 +316,7 @@ local function verifyFlavor(flavor, opts)
   -- Decode each locale once, then compare every stored translation through the public reader.
   -- This proves that the runtime's position lookup agrees with Generation's column alignment.
   local l10n = LibQuestieDB.l10n
-  if storedL10nVersion and l10n then
+  if report.errors == 0 and data.localized and l10n then
     for _, locale in ipairs(config.locales) do
       l10n.SetLocale(locale)
       for _, entityType in ipairs(config.entityTypes) do
@@ -410,9 +325,7 @@ local function verifyFlavor(flavor, opts)
           local entity = LibQuestieDB[typeName]
           if entity and entity.HasL10nProvider and entity.HasL10nProvider() then
             local sourceIds = lib.sortedIds(loadedFlavor[typeName].entities)
-            local encoded = emulator.getValue(map, config.l10nBlockKey(typeName, locale))
-            local block = C_EncodingUtil.DeserializeCBOR(C_EncodingUtil.DecompressString(
-              C_EncodingUtil.DecodeBase64(encoded), 1))
+            local block = codec.decodeBlock(data.locales[locale][typeName])
             for columnIndex, fieldConfig in ipairs(l10nGen.types[typeName].fields) do
               local fieldIndex = entity.meta.keys[fieldConfig.name]
               local mismatchReported = false
@@ -484,37 +397,20 @@ local function verifyFlavor(flavor, opts)
       :format(l10nBlocks, l10nResolved, #config.locales))
   end
 
-  say(("[%s] %s: %d entities, %d fields, %d chunked values, %d errors, %.1fs")
+  say(("[%s] %s: %d entities, %d fields, %d errors, %.1fs")
     :format(report.errors == 0 and "PASS" or "FAIL", flavor.name,
-            report.entities, report.fields, report.chunked, report.errors, os.clock() - started))
-  return report.errors, false
+            report.entities, report.fields, report.errors, os.clock() - started))
+  return report.errors
 end
 
 --------------------------------------------------------------------------------------------
 -- Driver
 --------------------------------------------------------------------------------------------
 
-local flavors = {}
-if #opts.flavors == 0 then
-  flavors = config.flavors
-else
-  for _, name in ipairs(opts.flavors) do
-    local flavor = config.flavorByName[name]
-    if not flavor then error("Unknown flavor: " .. name, 0) end
-    flavors[#flavors + 1] = flavor
-  end
-end
-
-local totalErrors, checked = 0, 0
-for _, flavor in ipairs(flavors) do
-  local errors, skipped = verifyFlavor(flavor, opts)
-  totalErrors = totalErrors + errors
-  if not skipped then checked = checked + 1 end
-end
-
-if checked == 0 then
-  io.write("verify: nothing to verify — no generated TOC found. Run `lua generate.lua all` first.\n")
-  os.exit(1)
+local totalErrors = 0
+for _, build in ipairs(artifact.select(opts.flavors, opts.tocDir)) do
+  totalErrors = totalErrors + verifyFlavor(build.flavor, build.toc)
+  collectgarbage()
 end
 
 os.exit(totalErrors == 0 and 0 or 1)

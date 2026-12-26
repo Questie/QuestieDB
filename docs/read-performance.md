@@ -1,5 +1,8 @@
 # Read performance and cost model — measured 2026-08-19
 
+These measurements describe the historical TOC readers. See [ADR 0018](adr/0018-baked-lua-payloads.md)
+for the current Lua payload layout and its offline measurements.
+
 Live-client measurements of what a read actually costs, why, and how QuestieDB compares to
 the two other implementations of the same data. Recorded so the numbers are not re-derived,
 in the same spirit as [`client-metadata-probes.md`](./client-metadata-probes.md) and
@@ -883,7 +886,7 @@ _G.__P = P
 
 For blob measurements, take the best of three with `collectgarbage("collect")` before each
 run; without it the second decode in a frame pays for the first one's garbage (9.8). The
-CBOR transport battery and its generators are in `tools/probe-addon/`.
+CBOR transport probes are [archived with the previous reader](https://github.com/Questie/QuestieDB/tree/05524aea41ad5189ea65738efa94297ecd2dbf87/tools/probe-addon).
 
 ## 9.12 CBOR row acceptance, 2026-09-03
 

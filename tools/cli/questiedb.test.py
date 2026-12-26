@@ -251,7 +251,7 @@ class CommandFlowTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="questiedb commands ")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for directory in ("tools/cli", "tools/distribution", "tools/validation", "tools/dbc", "tools/foodType", "validators"):
+        for directory in ("tools/cli", "tools/distribution", "tools/validation", "tools/dbc", "tools/foodType", "validators", "src/baked"):
             (self.root / directory).mkdir(parents=True)
         shutil.copy(ROOT / "tools/cli/questiedb.py", self.root / "tools/cli/questiedb.py")
         shutil.copy(ROOT / "questiedb.sh", self.root / "questiedb.sh")
@@ -260,15 +260,14 @@ class CommandFlowTest(unittest.TestCase):
         self.env = dict(os.environ, LUA=self.lua, QUESTIEDB_TEST_EXIT="0")
         self.env.pop("FAIL_GENERATE", None)
         self.env.pop("CHANGE_ARTIFACT", None)
+        self.env.pop("CHANGE_PAYLOAD", None)
+        self.env.pop("CHANGE_LOCALE", None)
         self.env.pop("FAIL_READ", None)
         shutil.copyfile(FIXTURES / "generate.lua", self.root / "generate.lua")
         for script in ("verify.lua", "equivalence.lua", "validators/run.lua", "test.lua"):
             shutil.copyfile(FIXTURES / "read.lua", self.root / script)
-        for script in ("tools/cli/questiedb.test.py", "tools/validation/test-scopes.test.py",
-                       "tools/distribution/forever.test.py",
-                       "tools/dbc/coordinates.test.py", "tools/dbc/download.test.py",
-                       "tools/dbc/rewrite.test.py", "tools/dbc/convert.test.py", "tools/dbc/support.test.py",
-                       "tools/foodType/generate.test.py"):
+        self.python_tests = {script.relative_to(ROOT).as_posix() for script in ROOT.glob("tools/*/*.test.py")}
+        for script in self.python_tests:
             shutil.copyfile(FIXTURES / "read.py", self.root / script)
 
     def run_cli(self, *args):
@@ -283,8 +282,11 @@ class CommandFlowTest(unittest.TestCase):
         self.assertEqual(1, events.count("generate:Mists"))
         last_generation = max(events.index("generate:Vanilla"), events.index("generate:Mists"))
         reads = [index for index, event in enumerate(events) if event.startswith("read:")]
-        self.assertEqual(18, len(reads))
-        self.assertEqual(1, sum(event.endswith("tools/distribution/forever.test.py") for event in events))
+        # Two flavors run three checkers and their own tests. The shared Lua and
+        # Python suites run exactly once, including packaging and installation.
+        self.assertEqual(2 * 4 + 1 + len(self.python_tests), len(reads))
+        self.assertCountEqual(self.python_tests, [event[5:].replace("\\", "/") for event in events
+                                                  if event.endswith(".test.py")])
         self.assertTrue(all(index > last_generation for index in reads))
         self.assertFalse((self.root / ".out/dist").exists())
 
@@ -302,7 +304,7 @@ class CommandFlowTest(unittest.TestCase):
             [self.lua, "test.lua", "--flavor=TBC"],
             [self.lua, "test.lua", "--flavor=Forever"],
         ], lua_tests)
-        self.assertTrue({"test:distribution:forever", "test:scopes"} <= {job.label for job in jobs})
+        self.assertTrue({"test:distribution:forever", "test:validation:test-scopes"} <= {job.label for job in jobs})
         self.assertEqual(len(jobs), len({job.label for job in jobs}))
 
     def test_default_check_includes_six_flavors(self):
@@ -319,6 +321,32 @@ class CommandFlowTest(unittest.TestCase):
         changed = self.run_cli("determinism", "Forever")
         self.assertNotEqual(0, changed.returncode)
         self.assertIn("checksum differs", (self.root / ".out/checks/determinism_Forever.log").read_text())
+
+    def test_determinism_detects_changed_lua_with_identical_toc(self):
+        result = self.run_cli("generate", "Forever")
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        self.env["CHANGE_PAYLOAD"] = "1"
+        result = self.run_cli("determinism", "Forever")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("checksum differs", (self.root / ".out/checks/determinism_Forever.log").read_text())
+
+    def test_determinism_detects_changed_locale_only(self):
+        (self.root / "src/baked/Forever").mkdir()
+        result = self.run_cli("generate", "Forever")
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        self.env["CHANGE_LOCALE"] = "1"
+        result = self.run_cli("determinism", "Forever")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("checksum differs", (self.root / ".out/checks/determinism_Forever.log").read_text())
+
+    def test_determinism_detects_a_missing_locale_restored_by_generation(self):
+        (self.root / "src/baked/Forever").mkdir()
+        result = self.run_cli("generate", "Forever")
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        (self.root / "src/baked/Forever/deDE.lua").unlink()
+        result = self.run_cli("determinism", "Forever")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("deDE.lua", (self.root / ".out/checks/determinism_Forever.log").read_text())
 
     def test_generation_failure_blocks_later_phases(self):
         self.env["FAIL_GENERATE"] = "Vanilla"

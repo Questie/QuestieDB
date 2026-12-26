@@ -15,6 +15,18 @@ class VersionTest(LuaFixture):
         self.assert_success(self.run_lua(assertions, str(scratch)))
         self.assertFalse(scratch.exists())
 
+    def test_oversized_source_header_fails_before_replacing_the_committed_toc(self):
+        self.copy_inputs("Classic")
+        source = self.write("QuestieDB.toc", "## Version: 1.2.3\n")
+        original = source.read_bytes()
+        config = self.root / "src/config.lua"
+        config.write_text(config.read_text().replace('interface = "11508, 11509"',
+                                                     'interface = "' + "1" * 1024 + '"'))
+        result = self.run_lua("generate.lua", "toc")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("1023 bytes", result.stderr)
+        self.assertEqual(original, source.read_bytes())
+
     def test_generation_preserves_versions_and_rejects_invalid_inputs_before_writes(self):
         self.copy_inputs("Classic")
         source = self.write("QuestieDB.toc", "## Version: 12.34.567\n")

@@ -65,9 +65,9 @@ Generate conditions from explicit flavor applicability, not folder names.
   `[Family]` is also not a substitute for QuestieDB's data-flavor mapping.
 - Keep Baked metadata and filenames unchanged. Already-specialized Baked file lists need no
   extra condition just because Source mode benefits from it.
-- Do not locale-filter stored translations or Dynamic Translation Correction files.
-  `LibQuestieDB.l10n.SetLocale()` may select a locale different from the client's text locale;
-  loading only `[TextLocale]` would change that public contract.
+- [ADR 0018](adr/0018-baked-lua-payloads.md) supersedes the earlier guidance to retain
+  all translations in memory. Baked locale files now use `[AllowLoadTextLocale]`.
+  Dynamic Translation Corrections remain independent of native file selection.
 
 ## Tooling and acceptance
 

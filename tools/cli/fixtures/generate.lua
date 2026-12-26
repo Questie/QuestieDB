@@ -11,6 +11,17 @@ local output = assert(io.open(path, "w"))
 output:write(value)
 output:close()
 
+if flavor ~= "toc" then
+  local data = assert(io.open("src/baked/" .. flavor .. ".lua", "w"))
+  data:write(os.getenv("CHANGE_PAYLOAD") == "1" and "changed" or "data")
+  data:close()
+  local locale = io.open("src/baked/" .. flavor .. "/deDE.lua", "w")
+  if locale then
+    locale:write(os.getenv("CHANGE_LOCALE") == "1" and "changed" or "German")
+    locale:close()
+  end
+end
+
 local log = assert(io.open("events.log", "a"))
 log:write("generate:" .. flavor .. "\n")
 log:close()

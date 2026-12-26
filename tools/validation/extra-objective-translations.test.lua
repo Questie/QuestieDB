@@ -13,25 +13,24 @@ return function(check, equal, modeScope)
   if modeScope == "Source" then
     modes[1] = { name = "Source", toc = "QuestieDB.toc" }
   else
-    local artifact = lib.fileExists("QuestieDB_Vanilla.toc") and lib.readAll("QuestieDB_Vanilla.toc"):gsub("\\", "/")
-    local current = artifact and artifact:find("## X-l10n-Version:", 1, true) ~= nil
-    for _, path in ipairs(dofile("src/config.lua").sourceFileList()) do
-      if current and path:find("^src/corrections/enum/") and (not artifact:find(path, 1, true)) then
-        current = false
-      end
-    end
+    local current = lib.fileExists("QuestieDB_Vanilla.toc")
     if current then
       modes[1] = { name = "Baked", toc = "QuestieDB_Vanilla.toc" }
     else
-      io.write("  SKIP extra-objective-translations Baked: Vanilla artifact absent, stale or without localization\n")
+      io.write("  SKIP extra-objective-translations Baked: Vanilla artifact absent\n")
     end
   end
 
   for _, mode in ipairs(modes) do
     client.reset()
     client.install({ expansion = "Classic", locale = "deDE" })
-    emulator.install("QuestieDB", emulator.parse(mode.toc))
+    emulator.load(mode.toc, "QuestieDB")
     local db = emulator.loadAddon(mode.toc, "QuestieDB")
+    if mode.name == "Baked" and not db.l10n.IsAvailable() then
+      client.reset()
+      io.write("  SKIP extra-objective-translations Baked: generated without localization\n")
+      return
+    end
     local label = mode.name .. ": "
 
     local objectives = db.Quest.extraObjectives(questId)
@@ -88,7 +87,7 @@ return function(check, equal, modeScope)
   for _, mode in ipairs(modes) do
     client.reset()
     client.install({ expansion = "Classic", season = "SoD", faction = "Horde", locale = "deDE" })
-    emulator.install("QuestieDB", emulator.parse(mode.toc))
+    emulator.load(mode.toc, "QuestieDB")
     local db = emulator.loadAddon(mode.toc, "QuestieDB")
     equal(db.Quest.extraObjectives(79242)[1][3], "Benutze das Ruderboot, um zur Ostküste zu gelangen.",
       mode.name .. ": should translate extra objectives from Dynamic Corrections")

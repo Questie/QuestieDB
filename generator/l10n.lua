@@ -9,7 +9,7 @@
 --
 -- ## Reading every locale in one run
 --
--- Each of the 180 lookup files opens with a client-locale guard:
+-- Each of the 216 lookup files opens with a client-locale guard:
 --
 --     if GetLocale() ~= "deDE" then
 --         return
@@ -20,14 +20,13 @@
 --
 -- ## Memory
 --
--- The lookup tree is 214 MB of Lua across 180 files. Entity types are processed one at a time
--- and their metadata written before the next begins, so peak cost is one type's nine locales
+-- The lookup tree is large. Entity types are processed one at a time
+-- and their blocks written before the next begins, so peak cost is one type's nine locales
 -- rather than all four types at once.
 
 local config = dofile("src/config.lua")
 local lib = dofile("generator/lib.lua")
 local inputs = dofile("generator/l10n-inputs.lua")
-local encode = dofile("generator/encode.lua")
 
 local l10n = {}
 
@@ -256,37 +255,6 @@ function l10n.buildBlock(typeName, values, ids, localeIndex)
   end
 
   return block, translatedEntities, translatedValues
-end
-
----Write the localization format marker once before any blocks.
----@param out file*
----@return integer lines
-function l10n.writeHeader(out)
-  return lib.writeMetadata(out, config.l10nHeaderKey, tostring(config.l10nVersion),
-    config.maxValueLength)
-end
-
----Write all locale blocks for one entity type.
----@param out file*
----@param typeName string
----@param values table<number, table> Output from l10n.extract.
----@param ids number[] Exact ascending base entity IDs stored in the artifact.
----@return table stats Block count, translated counts, encoded bytes, and emitted lines.
-function l10n.writeMetadata(out, typeName, values, ids)
-  local stats = { blocks = 0, translatedEntities = 0, translatedValues = 0, bytes = 0, lines = 0 }
-
-  for localeIndex, locale in ipairs(config.locales) do
-    local block, entityCount, valueCount = l10n.buildBlock(typeName, values, ids, localeIndex)
-    local encoded = encode.compressedCbor(block)
-    stats.lines = stats.lines + lib.writeMetadata(out,
-      config.l10nBlockKey(typeName, locale), encoded, config.maxValueLength)
-    stats.blocks = stats.blocks + 1
-    stats.translatedEntities = stats.translatedEntities + entityCount
-    stats.translatedValues = stats.translatedValues + valueCount
-    stats.bytes = stats.bytes + #encoded
-  end
-
-  return stats
 end
 
 return l10n

@@ -23,7 +23,7 @@ return function(check, equal)
     install.locale = "deDE"
     client.reset()
     client.install(install)
-    emulator.install("QuestieDB", emulator.parse("QuestieDB.toc"))
+    emulator.load("QuestieDB.toc", "QuestieDB")
     local db = emulator.loadAddon("QuestieDB.toc", "QuestieDB")
 
     local untranslated = {}

@@ -258,7 +258,7 @@
 
 ---@class QuestieDBQuestSchema
 ---@field entity "Quest" Canonical entity type.
----@field metaPrefix "Quest-" Metadata key prefix for quest fields.
+---@field metaPrefix "Quest-" Legacy prefix kept for schema compatibility. Entity data is stored in Lua.
 ---@field fieldCount integer Number of positional fields.
 ---@field keys QuestieDBQuestKeys Canonical field name to positional index.
 ---@field names table<integer, QuestieDBQuestField> Positional index to canonical field name.
@@ -272,7 +272,7 @@
 
 ---@class QuestieDBNpcSchema
 ---@field entity "Npc" Canonical entity type.
----@field metaPrefix "Npc-" Metadata key prefix for NPC fields.
+---@field metaPrefix "Npc-" Legacy prefix kept for schema compatibility. Entity data is stored in Lua.
 ---@field fieldCount integer Number of positional fields.
 ---@field keys QuestieDBNpcKeys Canonical field name to positional index.
 ---@field names table<integer, QuestieDBNpcField> Positional index to canonical field name.
@@ -287,7 +287,7 @@
 
 ---@class QuestieDBItemSchema
 ---@field entity "Item" Canonical entity type.
----@field metaPrefix "Item-" Metadata key prefix for item fields.
+---@field metaPrefix "Item-" Legacy prefix kept for schema compatibility. Entity data is stored in Lua.
 ---@field fieldCount integer Number of positional fields.
 ---@field keys QuestieDBItemKeys Canonical field name to positional index.
 ---@field names table<integer, QuestieDBItemField> Positional index to canonical field name.
@@ -301,7 +301,7 @@
 
 ---@class QuestieDBObjectSchema
 ---@field entity "Object" Canonical entity type.
----@field metaPrefix "Object-" Metadata key prefix for object fields.
+---@field metaPrefix "Object-" Legacy prefix kept for schema compatibility. Entity data is stored in Lua.
 ---@field fieldCount integer Number of positional fields.
 ---@field keys QuestieDBObjectKeys Canonical field name to positional index.
 ---@field names table<integer, QuestieDBObjectField> Positional index to canonical field name.
