@@ -529,19 +529,20 @@ class PackageTest(unittest.TestCase):
         for flavor in FLAVORS:
             for locale in self.locales:
                 self.write(f"src/baked/{flavor}/{locale}.lua",
-                           f"local _, db = ...\ndb.bakedData.locales.{locale} = {{}}\n")
+                           f"local _, db = ...\ndb.Meta.codec.attachLocale(db.bakedData, '{locale}', {{buildId='{flavor}-test'}})\n")
             self.write(f"src/baked/{flavor}.lua",
                        "local _, db = ...\n"
                        "local empty = {ids='ids',rows={},tables={}}\n"
-                       f"db.bakedData = {{format=2,flavor='{flavor}',localized=true,locales={{}},"
-                       "entities={Quest=empty,Npc=empty,Item=empty,Object=empty}}\n")
+                       f"db.bakedData = db.Meta.codec.newPayload(3, '{flavor}', true, '{flavor}-test', "
+                       "{Quest=empty,Npc=empty,Item=empty,Object=empty})\n")
             self.write(f"support/{flavor}.lua", f"return '{flavor}'\n")
             self.write(
                 f"QuestieDB_{flavor}.toc",
                 "## Version: 1.2.3-dev.abcdef0\n## X-Contract-Version: 7\n"
                 f"## Interface: {TOC_INTERFACES[flavor]}\n## X-Mode: baked\n## X-Flavor: {flavor}\n"
+                f"## X-BUILD-ID: {flavor}-test\n"
                 "## IconTexture: Interface\\AddOns\\QuestieDB\\icons\\QuestieTDB_64x64.png\n"
-                "src\\config.lua\nsrc\\runtime.lua\nsrc\\corrections\\Era\\fixes.lua\n"
+                "src\\config.lua\nsrc\\meta\\codec.lua\nsrc\\runtime.lua\nsrc\\corrections\\Era\\fixes.lua\n"
                 f"support\\{flavor}.lua\nsrc\\baked\\{flavor}.lua\n"
                 + "".join(f"src\\baked\\{flavor}\\{locale}.lua [AllowLoadTextLocale {locale}]\n"
                           for locale in self.locales)
@@ -613,6 +614,7 @@ class PackageTest(unittest.TestCase):
                 expected = {
                     "QuestieDB/src/config.lua",
                     "QuestieDB/src/runtime.lua",
+                    "QuestieDB/src/meta/codec.lua",
                     "QuestieDB/src/read/baked.lua",
                     "QuestieDB/src/corrections/Era/fixes.lua",
                     "QuestieDB/Types/Quest.t.lua",
@@ -964,6 +966,25 @@ class PackageTest(unittest.TestCase):
         result = self.run_package("Vanilla")
         self.assertNotEqual(0, result.returncode)
         self.assertIn("frFR", result.stderr)
+        self.assert_previous_output()
+
+    def test_missing_codec_entry_preserves_previous_output(self):
+        self.preserve_previous_output()
+        toc = self.root / "QuestieDB_Forever.toc"
+        toc.write_text(toc.read_text().replace("src\\meta\\codec.lua\n", ""))
+        result = self.run_package("Forever")
+        self.assertNotEqual(0, result.returncode, result.stdout)
+        self.assertIn("codec.lua", result.stderr)
+        self.assert_previous_output()
+
+    def test_foreign_locale_contents_preserve_previous_output(self):
+        self.preserve_previous_output()
+        source = self.root / "src/baked/Vanilla/deDE.lua"
+        target = self.root / "src/baked/Forever/deDE.lua"
+        shutil.copyfile(source, target)
+        result = self.run_package("Forever")
+        self.assertNotEqual(0, result.returncode, result.stdout)
+        self.assertIn("deDE", result.stderr)
         self.assert_previous_output()
 
     def test_truncated_lua_payload_preserves_previous_output(self):

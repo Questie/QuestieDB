@@ -4,7 +4,7 @@ A full build consists of `QuestieDB_<Flavor>.toc`, `src/baked/<Flavor>.lua` and 
 `src/baked/<Flavor>/<locale>.lua` files. The client selects a suffixed TOC before the
 committed Source TOC. That TOC loads the schema and codec, the entity file, the matching
 language file if present, then the Baked reader. The reader checks the payload format and
-the TOC's `X-Flavor` before Dynamic Corrections register. See
+the TOC's `X-Flavor` and `X-BUILD-ID` before Dynamic Corrections register. See
 [ADR 0018](adr/0018-baked-lua-payloads.md) for the tradeoffs and measurements.
 
 Only small addon and build headers belong in the TOC. The offline checks budget 64
@@ -26,23 +26,50 @@ example shows the shape for quests.
 
 ```lua
 local _, db = ...
-db.bakedData = {
-  format = 2, flavor = "Forever", localized = true, locales = {},
-  entities = {
-    Quest = {
-      ids = "...",
-      rows = { [0] = "...", [1] = "..." },
-      tables = { [2] = { [0] = "..." } },
-    },
-    -- Npc, Item and Object use the same structure.
+db.bakedData = db.Meta.codec.newPayload(3, "Forever", true, "Forever-12345678-9abcdef0", {
+  Quest = {
+    ids = "...",
+    rows = { [0] = "...", [1] = "..." },
+    tables = { [2] = { [0] = "..." } },
   },
-}
+  -- Npc, Item and Object use the same structure.
+})
 ```
 
 Every string shown as `"..."` contains deterministic CBOR, compressed with zlib level 9
 and base64 encoded. The generator sorts encoded CBOR map keys at every nesting level.
 Lua literals hold only controlled keys, numbers, booleans and text. Long blocks need
 no chunk markers. The payload format version is separate from the public API contract.
+
+## Build identity and replacement
+
+Format 3 binds the selector, entity chunk and all language chunks to one build.
+`src/meta/codec.lua` owns the private format, payload initialization, file compatibility,
+page addressing and language attachment. Both package preflight and the game use it.
+The reader compares the IDs written by the generator without hashing or decoding pages
+at login. A format 2 build needs regeneration.
+
+The build ID contains the flavor and two Adler-32 checksums over deterministic CBOR.
+The first covers the format version, flavor, localization schema and each entity type's
+encoded ordered ID list. The second covers the actual entity columns and language blocks
+before the ID is added. Neither the timestamp nor the producing Git commit participates.
+These checksums detect accidental mismatches. Release verification still uses SHA-256.
+
+This matters even when two builds have the same number of entities. With base IDs
+`[2,3]`, the second translation belongs to ID 3. In a newer build with IDs `[1,2]`,
+the same position now belongs to ID 2. A stale language file must fail before a provider
+can return the wrong name.
+
+Generation stages each flavor under `.out/generate-<Flavor>/`, reads the staged files
+back and compares them with the composed data. It checks destination writability,
+moves the old selector aside first, saves the old data and installs the new selector
+last. A failed replacement restores the previous files in reverse order. A successful
+`--no-l10n` build retires the previous generated language files.
+
+This is rollback on ordinary file errors. A process kill or machine failure can interrupt
+the sequence. A failed rollback leaves the selector disabled and preserves the remaining
+backups under `previous/` in the staging directory. A new run refuses to overwrite a
+pre-existing staging directory. See [recovery instructions](../README.md#recovering-an-interrupted-build).
 
 ## ID lists and pages
 
@@ -99,7 +126,10 @@ The generated file adds a set of type blocks to the table initialized by the ent
 
 ```lua
 local _, db = ...
-db.bakedData.locales.deDE = { Quest = "...", Npc = "...", Item = "...", Object = "..." }
+db.Meta.codec.attachLocale(db.bakedData, "deDE", {
+  buildId = "Forever-12345678-9abcdef0",
+  Quest = "...", Npc = "...", Item = "...", Object = "...",
+})
 ```
 
 The inventory ships in full, but only the selected locale enters Lua memory. English
@@ -121,6 +151,7 @@ use `vX.X.X`. These addon versions are separate from the storage/API contract ve
 Each generated flavor TOC records the build provenance.
 
 ```toc
+## X-BUILD-ID: <flavor and layout and content checksums>
 ## X-BUILD-COMMIT: <sha or 40 zeros>
 ## X-BUILD-TIME: <ISO 8601 UTC>
 ```

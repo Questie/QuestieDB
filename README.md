@@ -208,6 +208,17 @@ The entity file contains compressed ID lists and entity pages. Reading
 a scalar opens only its row page. Large table fields such as spawns have their own pages.
 See the [storage format](docs/storage-format.md) and [measurements](docs/adr/0018-baked-lua-payloads.md).
 
+### Recovering an interrupted build
+
+The generator stages and checks each flavor before replacing it. The game and packager
+reject files from different builds. Regenerate older Baked output after updating the reader.
+
+If Generation reports an existing `.out/generate-<Flavor>/` directory, first check whether
+another generator is running for that flavor. If it was interrupted, move that directory
+aside to preserve any backups under `previous/`, then regenerate the complete flavor.
+For example, run `./questiedb.sh generate Forever` or `.\questiedb.ps1 generate Forever`.
+Keep the backups until the new build passes its checks.
+
 ### Understanding validation failures
 
 `validators/run.lua` prints every new finding with the entity's name and ID, affected fields,

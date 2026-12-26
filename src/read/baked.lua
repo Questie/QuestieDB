@@ -8,15 +8,7 @@ local floor = math.floor
 local data = db.bakedData
 local metadata = C_AddOns and C_AddOns.GetAddOnMetadata or GetAddOnMetadata
 local flavor = metadata(addonName, "X-Flavor")
-if not data or data.format ~= codec.version or data.flavor ~= flavor or
-   not db.config.flavorByName[flavor] or type(data.localized) ~= "boolean" or type(data.locales) ~= "table" then
-  error(("QuestieDB: missing or incompatible Baked payload for %s. Regenerate or reinstall QuestieDB.")
-    :format(tostring(flavor)), 0)
-end
-
-if not data.localized and next(data.locales) then
-  error("QuestieDB: unexpected localization files in unlocalized " .. flavor .. " payload", 0)
-end
+codec.validatePayload(data, db.config, flavor, metadata(addonName, "X-BUILD-ID"))
 
 local baked = {}
 

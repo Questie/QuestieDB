@@ -244,33 +244,6 @@ local function sourceRowsFor(typeName)
   return rows
 end
 
----Decode a loaded locale. A different UI language may have Dynamic translations
----only. A missing block inside a loaded language file is always corruption.
----The caller does not publish the result until this function completes.
----@param locale string
----@return table<string, table> blocks
-local function loadLocaleBlocks(locale)
-  local blocks = {}
-  local loaded = data and data.locales[locale]
-  if not loaded or locale == "enUS" then return blocks end
-
-  -- Decode into a temporary table first. A corrupt or incomplete locale must leave the
-  -- currently active blocks and entity caches untouched.
-  for _, entityType in ipairs(config.entityTypes) do
-    local typeName = entityType.name
-    if availableTypes[typeName] then
-      local encoded = loaded[typeName]
-      if not encoded then error("QuestieDB: missing localization block " .. locale .. "/" .. typeName, 0) end
-      local block = LibQuestieDB.Meta.codec.decodeBlock(encoded)
-      if type(block) ~= "table" then
-        error("QuestieDB: invalid localization block " .. locale .. "/" .. typeName, 0)
-      end
-      blocks[typeName] = block
-    end
-  end
-  return blocks
-end
-
 --------------------------------------------------------------------------------------------
 -- Provider
 --------------------------------------------------------------------------------------------
@@ -475,8 +448,7 @@ function overlay.SetLocale(locale)
   locale = locale or "enUS"
   if locale == overlay.currentLocale then return locale end
 
-  local nextBlocks = loadLocaleBlocks(locale)
-  activeBlocks = nextBlocks
+  activeBlocks = LibQuestieDB.Meta.codec.decodeLocale(data, locale, availableTypes)
   overlay.currentLocale = locale
   overlay.currentIndex = overlay.localeIndex[locale]
 

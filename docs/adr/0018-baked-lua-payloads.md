@@ -22,8 +22,20 @@ on metadata. The generator counts complete directive lines, including localized 
 and newlines, and checks both TOCs before writing them. File references and comments
 fall outside that budget. This interpretation has not been tested on the PTR.
 
-A stale metadata-only Baked TOC must
-be regenerated or removed when switching checkouts.
+Regenerate or remove stale Baked TOCs when switching checkouts.
+
+### Update 2026-12-26
+
+With position-based translations, mixing valid files from different builds can return
+another entity's name. A test loading Vanilla's German file alongside Forever's entities
+reproduced this failure. Format 3 gives the TOC, entities and language files a shared
+deterministic ID. The same Lua codec checks compatibility in the client and during packaging.
+Generation stages and reads back the complete flavor, saves the previous files, and
+installs the selector last. On failure it restores the prior set or leaves the selector
+disabled with recoverable backups. [Build identity and replacement](../storage-format.md#build-identity-and-replacement)
+describes the failure modes and the limits of multi-file replacement.
+
+### Read behavior
 
 The generated Lua table holds compressed ID lists, entity pages and Localization blocks.
 Each page contains up to 64 independently encoded CBOR strings from one column. The scalar

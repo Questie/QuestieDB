@@ -46,14 +46,13 @@ end
 ---Fixtures can exercise the same serialization boundary without creating a TOC.
 ---@param path string Entity file path.
 ---@param flavor string Expected flavor name.
+---@param buildId string Expected build identity.
 ---@return BakedPayload data
-function artifact.readPayload(path, flavor)
-  local db = {}
+function artifact.readPayload(path, flavor, buildId)
+  local db = { Meta = { codec = codec } }
   loadData(path, db)
   local data = db.bakedData
-  assert(data and data.format == codec.version and data.flavor == flavor
-    and type(data.localized) == "boolean" and type(data.locales) == "table" and not next(data.locales),
-    path .. " has a missing or incompatible payload. Regenerate " .. flavor .. ".")
+  assert(data and type(data.locales) == "table" and not next(data.locales), path .. " must supply the entity payload")
   if data.localized then
     for _, locale in ipairs(config.locales) do
       local language = config.localePath(path, locale)
@@ -61,29 +60,34 @@ function artifact.readPayload(path, flavor)
       assert(type(data.locales[locale]) == "table", language .. " did not supply " .. locale)
     end
   end
+  codec.validatePayload(data, config, flavor, buildId)
   return data
 end
 
 ---Check the TOC against the generated payload. The caller decides whether an
 ---intentional --no-l10n or type-filtered build is appropriate for its task.
 ---@param flavor table
+---@param root? string Staged build root.
 ---@return BakedPayload data
-function artifact.read(flavor)
-  local selector = config.tocPath(flavor)
+function artifact.read(flavor, root)
+  local prefix = root and (root .. "/") or ""
+  local selector = prefix .. config.tocPath(flavor)
   local header, _, files = toc.read(selector)
   assert(header["X-Mode"] == "baked" and header["X-Flavor"] == flavor.name,
     selector .. " must select Baked mode for " .. flavor.name)
 
   local path = config.payloadPath(flavor)
-  local start
+  local start, codecLoaded
   for index, file in ipairs(files) do
+    if file == "src/meta/codec.lua" then codecLoaded = true end
     if file:match("^src/baked/") or file == config.runtimeFiles.bakedReader then
       start = index
       break
     end
   end
   assert(files[start] == path, selector .. " must load " .. path .. " before the Baked reader")
-  local data = artifact.readPayload(path, flavor.name)
+  assert(codecLoaded, selector .. " must load src/meta/codec.lua before the generated payload")
+  local data = artifact.readPayload(prefix .. path, flavor.name, header["X-BUILD-ID"])
   local index = start + 1
   if data.localized then
     for _, line in ipairs(config.bakedLocaleFiles(flavor)) do
@@ -96,17 +100,6 @@ function artifact.read(flavor)
     assert(not files[i]:match("^src/baked/"), selector .. " unexpected payload " .. files[i])
   end
 
-  for _, entity in ipairs(config.entityTypes) do
-    local name = entity.name
-    local stored = data.entities and data.entities[name]
-    assert(stored and type(stored.ids) == "string" and type(stored.rows) == "table"
-      and type(stored.tables) == "table", path .. " lacks " .. name .. " data")
-    if next(stored.rows) then
-      for locale, blocks in pairs(data.locales) do
-        assert(type(blocks[name]) == "string", selector .. " lacks " .. locale .. "/" .. name)
-      end
-    end
-  end
   return data
 end
 

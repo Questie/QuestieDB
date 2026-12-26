@@ -26,6 +26,7 @@ local config = dofile("src/config.lua")
 local lib = dofile("generator/lib.lua")
 local selection = dofile("generator/selection.lua")
 local payload = dofile("generator/payload.lua")
+local publish = dofile("generator/publish.lua")
 local toc = dofile("generator/toc.lua")
 local flavorLoader = dofile("generator/flavor.lua")
 local l10nGen = dofile("generator/l10n.lua")
@@ -116,8 +117,8 @@ local function addonHeaders(write, addonVersion)
 end
 
 ---@param flavor table
----@param localized boolean
-local function bakedToc(flavor, localized)
+---@param data BakedPayload
+local function bakedToc(flavor, data)
   local parts, write = manifest()
   -- Keep Interface first: leading comments were reported to break metadata reads on Mists.
   write("## Interface: ", flavor.interface, "\n")
@@ -137,10 +138,11 @@ local function bakedToc(flavor, localized)
   addonHeaders(write, BUILD.version)
   write("## X-Flavor: ", flavor.name, "\n")
   write("## X-Mode: baked\n")
+  write("## X-BUILD-ID: ", data.buildId, "\n")
   write("## X-BUILD-COMMIT: ", BUILD.commit, "\n")
   write("## X-BUILD-TIME: ", BUILD.time, "\n")
   write("\n")
-  for _, file in ipairs(config.bakedFileList(flavor, localized)) do
+  for _, file in ipairs(config.bakedFileList(flavor, data.localized)) do
     write(file:gsub("/", "\\"), "\n")
   end
   write("\n")
@@ -306,13 +308,13 @@ function generate.flavor(flavor, opts)
   end
 
   -- Complete composition before writing any file. Install the TOC selector last.
-  local path, selector = config.payloadPath(flavor), config.tocPath(flavor)
-  local text = bakedToc(flavor, data.localized)
+  local selector = config.tocPath(flavor)
+  payload.finish(data)
+  local text = bakedToc(flavor, data)
   toc.parse(selector, text)
-  local bytes = payload.write(path, data)
-  lib.writeAll(selector, text)
+  local bytes = publish.flavor(flavor, data, text)
   say(("Generated %s + %s and %d locale files — %d entities, %.1f MiB, %.1fs"):format(
-    selector, path, data.localized and #config.locales or 0, count, (#text + bytes) / 1048576, os.clock() - started))
+    selector, config.payloadPath(flavor), data.localized and #config.locales or 0, count, bytes / 1048576, os.clock() - started))
 end
 
 --------------------------------------------------------------------------------------------

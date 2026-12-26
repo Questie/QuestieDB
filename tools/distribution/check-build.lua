@@ -4,6 +4,7 @@ local config = dofile("src/config.lua")
 local artifact = dofile("generator/artifact.lua")
 
 for _, name in ipairs(arg) do
-  artifact.read(assert(config.flavorByName[name], "Unknown flavor: " .. name))
+  local flavor = assert(config.flavorByName[name], "Unknown flavor: " .. name)
+  artifact.read(flavor)
 end
 io.write(config.contractVersion, "\n", config.minSupportedContract, "\n", config.plannedMinSupportedContract, "\n")

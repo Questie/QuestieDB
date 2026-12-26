@@ -16,7 +16,7 @@ for _, locale in ipairs(db.config.locales) do
   assert(not lib.fileExists(db.config.localePath(output .. "/" .. payload, locale)),
     "refusing to overwrite an existing locale file")
 end
-fixture.write(output .. "/" .. payload, {
+local data = fixture.write(output .. "/" .. payload, {
   Quest = {
     [86585] = {
       [quest.name] = "Banner of the Fallen",
@@ -121,7 +121,7 @@ fixture.write(output .. "/" .. payload, {
   },
 }, {}, "Forever")
 
-local content = "## X-Flavor: Forever\n## X-Mode: baked\n"
+local content = "## X-Flavor: Forever\n## X-Mode: baked\n## X-BUILD-ID: " .. data.buildId .. "\n"
 local files = {}
 for _, file in ipairs(db.config.runtimeFiles.head) do files[#files + 1] = file end
 for _, file in ipairs(db.config.enumFiles) do files[#files + 1] = file end

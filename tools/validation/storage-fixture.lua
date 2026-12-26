@@ -39,6 +39,7 @@ function fixture.build(entities, translations, flavor)
     if translations then payload.addLocales(data, name, ids, translations[name] or {}) end
     data.entities[name] = stored
   end
+  payload.finish(data)
   return data
 end
 
@@ -51,7 +52,7 @@ end
 function fixture.write(path, entities, translations, flavor)
   local data = fixture.build(entities, translations, flavor)
   payload.write(path, data)
-  return artifact.readPayload(path, data.flavor)
+  return artifact.readPayload(path, data.flavor, data.buildId)
 end
 
 ---Run the Baked file list with in-memory data in place of its generated Lua file.
@@ -59,7 +60,7 @@ end
 ---@return table db
 function fixture.addon(data)
   local flavor = config.flavorByName[data.flavor]
-  emulator.install(config.addonName, { ["X-Flavor"] = flavor.name })
+  emulator.install(config.addonName, { ["X-Flavor"] = flavor.name, ["X-BUILD-ID"] = data.buildId })
   local db = {}
   for _, path in ipairs(config.bakedFileList(flavor, false)) do
     if path == config.payloadPath(flavor) then
@@ -88,7 +89,7 @@ function fixture.load(mode, entities, data)
     -- Do not mutate the caller's metadata API table when installing the emulator.
     _G.C_AddOns = nil
     db.bakedData = copy(data)
-    emulator.install("QuestieDB", { ["X-Flavor"] = db.bakedData.flavor })
+    emulator.install("QuestieDB", { ["X-Flavor"] = db.bakedData.flavor, ["X-BUILD-ID"] = db.bakedData.buildId })
     assert(loadfile(config.runtimeFiles.bakedReader))("QuestieDB", db)
   end
   assert(loadfile("src/l10n/overlay.lua"))("QuestieDB", db)

@@ -395,6 +395,10 @@ suite("toc-budget", "shared", function()
   check(pcall(emulator.parse, "QuestieDB.toc"), "Source TOC stays within the metadata budget")
 end)
 
+suite("baked-integrity", "shared", function()
+  dofile("tools/validation/baked-integrity.test.lua")(check, equal)
+end)
+
 suite("artifact-toc", "artifact", function()
   for _, flavor in ipairs(artifactFlavors) do
     local path = config.tocPath(flavor)

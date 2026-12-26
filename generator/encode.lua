@@ -63,6 +63,13 @@ function encode.field(meta, fieldIndex, value)
   return normalized
 end
 
+---Stable checksum for detecting accidental file mixing. Release integrity uses SHA-256.
+---@param value any
+---@return string
+function encode.checksum(value)
+  return ("%08x"):format(LibDeflate:Adler32(cbor.encode(value)))
+end
+
 ---Encode one value as deterministic CBOR, zlib level 9, then base64.
 ---@param value any
 ---@return string encoded

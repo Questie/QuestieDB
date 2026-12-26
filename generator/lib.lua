@@ -45,9 +45,11 @@ function lib.fileSize(path)
 end
 
 function lib.writeAll(path, content)
-  local f = assert(io.open(path, "wb"), "Cannot open for writing: " .. tostring(path))
-  assert(f:write(content))
-  assert(f:close())
+  local f = assert(io.open(path, "wb"))
+  local ok, err = f:write(content)
+  local closed, reason = f:close()
+  assert(ok, err)
+  assert(closed, reason)
 end
 
 function lib.copyFile(src, dst)
