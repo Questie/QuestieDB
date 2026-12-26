@@ -4076,6 +4076,9 @@ function QuestieQuestFixes:Load()
         [6144] = { -- The Call to Command
             [questKeys.preQuestGroup] = {6135, 6136}, -- #1950
         },
+        [6146] = { -- Nathanos' Ruse
+            [questKeys.requiredSourceItems] = {15875},
+        },
         [6163] = { -- Ramstein
             [questKeys.preQuestSingle] = {},
             [questKeys.preQuestGroup] = {6135, 6136}, -- #1950
@@ -6250,6 +6253,9 @@ function QuestieQuestFixes:Load()
         },
         [8920] = { -- An Earnest Proposition
             [questKeys.nextQuestInChain] = 8923,
+        },
+        [8945] = { -- Dead Man's Plea
+            [questKeys.objectives] = {{{16031,nil,Questie.ICON_TYPE_EVENT}}},
         },
         [8950] = { -- The Instigator's Enchantment
             [questKeys.nextQuestInChain] = 9015,
