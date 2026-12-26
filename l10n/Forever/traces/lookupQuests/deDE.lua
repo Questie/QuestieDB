@@ -4550,6 +4550,7 @@ l10n.questLookup["deDE"] = loadstring([[return {
 [96915] = {"Feld der Ehre: Woche 4", {"Schließt 3 Schlachten im Arathibecken ab."}},
 [96916] = {"Feld der Ehre: Woche 5", {"Tötet 25 Spielercharaktere der gegnerischen Fraktion im Arathibecken."}},
 [96917] = {"Feld der Ehre: Woche 6", {"Schließt 3 Schlachten auf den Darkspear-Inseln ab."}},
+[96918] = {"Feld der Ehre: Woche 7", {"Tötet 25 Spielercharaktere der gegnerischen Fraktion auf den Darkspear-Inseln."}},
 [96930] = {"Ein verschmitzter Vogel", {"Kehrt zur seltsamen Krähe zurück."}},
 [96931] = {"Hoch oben auf dem Berg", {"Berührt das Krähenbildnis auf der Brücke über der Wiege der Ruhe, um die Wilde Göttin Jereman zu rufen."}},
 [96939] = {"Der Grat zwischen Leben und Tod", {"Sprecht mit dem wilden Gott, Marrosis."}},
