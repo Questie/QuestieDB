@@ -1844,6 +1844,16 @@ function CataNpcFixes.Load()
             [npcKeys.spawns] = {[zoneIDs.MARAUDON] = {{16.2,33.98},{-1,-1}}},
             [npcKeys.questStarts] = {},
         },
+        [12337] = { -- Crimson Courier
+            [npcKeys.spawns] = {},
+            [npcKeys.waypoints] = {},
+            [npcKeys.zoneID] = 0,
+        },
+        [12339] = { -- Demetria
+            [npcKeys.spawns] = {},
+            [npcKeys.waypoints] = {},
+            [npcKeys.zoneID] = 0,
+        },
         [12480] = { -- Melris Malagan
             [npcKeys.questEnds] = {82948,82983,88796,88797},
         },
