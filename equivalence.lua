@@ -85,6 +85,13 @@ local function parseArgs(argv)
 end
 
 local opts = parseArgs(arg)
+local entityNames = {}
+for _, entityType in ipairs(config.entityTypes) do
+  if not opts.types or opts.types[entityType.name] then
+    entityNames[#entityNames + 1] = entityType.name
+  end
+end
+
 local function say(...)
   if not opts.quiet then print(...) end
 end
@@ -449,41 +456,39 @@ local function comparePass(report, flavor, tocPath, label, clientOpts, idStride)
   local Lib = { source = sourceLib, baked = bakedLib }
   local l10nChecks = {}
 
-  for _, entityType in ipairs(config.entityTypes) do
-    if not opts.types or opts.types[entityType.name] then
-      local sourceEntity = sourceLib[entityType.name]
-      local bakedEntity = bakedLib[entityType.name]
-      local meta = bakedLib.Meta[entityType.name]
+  for _, entityName in ipairs(entityNames) do
+    local sourceEntity = sourceLib[entityName]
+    local bakedEntity = bakedLib[entityName]
+    local meta = bakedLib.Meta[entityName]
 
-      local sourceIds = sourceEntity.GetAllIds()
-      if not lib.deepEqual(sourceIds, bakedEntity.GetAllIds()) then
-        diverge(report, "IDS", "%s GetAllIds: source %d ids, baked %d",
-          entityType.name, #sourceIds, #bakedEntity.GetAllIds())
-      end
-      if not lib.deepEqual(sourceEntity.GetAllIds(true), bakedEntity.GetAllIds(true)) then
-        diverge(report, "IDS-MAP", "%s GetAllIds(true) hashmaps differ", entityType.name)
-      end
+    local sourceIds = sourceEntity.GetAllIds()
+    if not lib.deepEqual(sourceIds, bakedEntity.GetAllIds()) then
+      diverge(report, "IDS", "%s GetAllIds: source %d ids, baked %d",
+        entityName, #sourceIds, #bakedEntity.GetAllIds())
+    end
+    if not lib.deepEqual(sourceEntity.GetAllIds(true), bakedEntity.GetAllIds(true)) then
+      diverge(report, "IDS-MAP", "%s GetAllIds(true) hashmaps differ", entityName)
+    end
 
-      local checkIds = selection.sampleIds(sourceIds, opts.sample)
-      if idStride and idStride > 1 then
-        local strided = {}
-        for i = 1, #checkIds, idStride do strided[#strided + 1] = checkIds[i] end
-        checkIds = strided
-      end
+    local checkIds = selection.sampleIds(sourceIds, opts.sample)
+    if idStride and idStride > 1 then
+      local strided = {}
+      for i = 1, #checkIds, idStride do strided[#strided + 1] = checkIds[i] end
+      checkIds = strided
+    end
 
-      compareIdRange(report, entityType.name, sourceEntity, bakedEntity, meta, checkIds)
-      compareNamedForms(report, Lib, entityType.name, sourceEntity, bakedEntity, meta, checkIds)
-      compareNameIndex(report, entityType.name, sourceEntity, bakedEntity, sourceIds)
-      compareUnknownIds(report, entityType.name, sourceEntity, bakedEntity, meta, sourceIds)
+    compareIdRange(report, entityName, sourceEntity, bakedEntity, meta, checkIds)
+    compareNamedForms(report, Lib, entityName, sourceEntity, bakedEntity, meta, checkIds)
+    compareNameIndex(report, entityName, sourceEntity, bakedEntity, sourceIds)
+    compareUnknownIds(report, entityName, sourceEntity, bakedEntity, meta, sourceIds)
 
-      if not idStride then
-        compareOwnership(report, entityType.name,
-          { source = sourceEntity, baked = bakedEntity }, meta, checkIds)
-        compareComposedAdd(report, Lib, entityType.name, sourceEntity, bakedEntity, sourceIds)
-        l10nChecks[#l10nChecks + 1] = {
-          entityName = entityType.name, entity = bakedEntity, meta = meta, ids = checkIds,
-        }
-      end
+    if not idStride then
+      compareOwnership(report, entityName,
+        { source = sourceEntity, baked = bakedEntity }, meta, checkIds)
+      compareComposedAdd(report, Lib, entityName, sourceEntity, bakedEntity, sourceIds)
+      l10nChecks[#l10nChecks + 1] = {
+        entityName = entityName, entity = bakedEntity, meta = meta, ids = checkIds,
+      }
     end
   end
 
@@ -504,34 +509,44 @@ local function comparePass(report, flavor, tocPath, label, clientOpts, idStride)
   return sourceLib, bakedLib
 end
 
----Proves sensitivity by changing one stored value and requiring one divergence per read form.
----Mutate a stored CBOR slot rather than the composed cache. Invalidating that ID
----forces both the public getter and the name index back through the Baked reader.
+---Mutate a stored name from the selected types. A Dynamic override would hide
+---the mutation from Get and the name index, leaving only GetRaw able to see it.
+---@param bakedLib table
+---@return string entityName
+---@return integer id
+local function mutateStoredName(bakedLib)
+  local codec = bakedLib.Meta.codec
+  for _, entityName in ipairs(entityNames) do
+    local entity = bakedLib[entityName]
+    local field = entity.meta.keys.name
+    local rows = bakedLib.bakedData.entities[entityName].rows
+    for _, id in ipairs(entity.backend.getAllIds()) do
+      local page, slot = codec.address(id)
+      local slots = codec.openPage(rows, page)
+      local row = cbor.decode(slots[slot])
+      local layer = entity.overlay[id]
+      if type(row[field]) == "string" and (not layer or layer[field] == nil) then
+        row[field] = row[field] .. "X"
+        slots[slot] = cbor.encode(row)
+        entity.InvalidateCache(id)
+        return entityName, id
+      end
+    end
+  end
+  error("self-proof found no stored name without a Dynamic override in " .. table.concat(entityNames, ", "), 0)
+end
+
+---Prove sensitivity by changing one stored value and checking each affected read form.
 ---@param sourceLib table
 ---@param bakedLib table
 local function selfProof(sourceLib, bakedLib)
-  local codec = bakedLib.Meta.codec
-  local rows = bakedLib.bakedData.entities.Quest.rows
-  local mutatedId
-  for _, id in ipairs(bakedLib.Quest.backend.getAllIds()) do
-    local page, slot = codec.address(id)
-    local slots = codec.openPage(rows, page)
-    local row = cbor.decode(slots[slot])
-    if type(row[1]) == "string" then
-      row[1] = row[1] .. "X"
-      slots[slot] = cbor.encode(row)
-      bakedLib.Quest.InvalidateCache(id)
-      mutatedId = id
-      break
-    end
-  end
-  assert(mutatedId, "self-proof found no stored quest name")
+  local entityName, mutatedId = mutateStoredName(bakedLib)
+  local source, baked = sourceLib[entityName], bakedLib[entityName]
 
-  -- The divergences this pass finds are the injected ones — expected, so not reported.
+  -- The divergences this pass finds are the injected ones, so keep them out of the report.
   local report = { errors = 0, fields = 0, entities = 0, byKind = {}, silent = true }
-  local meta = bakedLib.Meta.Quest
-  compareIdRange(report, "Quest", sourceLib.Quest, bakedLib.Quest, meta, { mutatedId })
-  compareNameIndex(report, "Quest", sourceLib.Quest, bakedLib.Quest, { mutatedId })
+  compareIdRange(report, entityName, source, baked, baked.meta, { mutatedId })
+  compareNameIndex(report, entityName, source, baked, { mutatedId })
 
   -- One mutation, three read forms: Get and GetRaw each see it once, and the Name index sees
   -- it twice — the id leaves the old name's bucket and appears under the new one — so the
@@ -542,8 +557,8 @@ local function selfProof(sourceLib, bakedLib)
   end
   if report.errors ~= 4 or (report.byKind.STRING or 0) ~= 1 or (report.byKind["RAW-STRING"] or 0) ~= 1
      or nameIndexHits ~= 2 then
-    io.write(("  SELF-PROOF FAILED: injected one string mutation at %s, detected %d divergences (%d in the Name index)\n")
-      :format("Quest " .. mutatedId, report.errors, nameIndexHits))
+    io.write(("  SELF-PROOF FAILED: injected one string mutation at %s %d, detected %d divergences (%d in the Name index)\n")
+      :format(entityName, mutatedId, report.errors, nameIndexHits))
     return 1
   end
   return 0

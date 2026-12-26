@@ -1,4 +1,4 @@
-"""Test scope selection and fail-closed artifact admission without generating databases.
+"""Test scope selection and artifact admission using isolated builds.
 
 Run with uv run tools/validation/test-scopes.test.py.
 """
@@ -9,8 +9,24 @@ import subprocess
 import tempfile
 import unittest
 
-ROOT = Path(__file__).resolve().parents[2]
+from fixture import LuaFixture, ROOT
+
 LUA = shutil.which(os.environ.get("LUA", "lua5.1"))
+
+
+class EquivalenceScopes(LuaFixture):
+    def test_object_only_build_proves_equivalence_without_quests(self):
+        self.copy_inputs("Classic")
+        # Source still loads the client lookup files even for an English-only Baked build.
+        shutil.copytree(ROOT / "l10n/Classic", self.root / "l10n/Classic")
+        for path in ("QuestieDB.toc", "data/_end.lua"):
+            shutil.copyfile(ROOT / path, self.root / path)
+
+        self.assert_success(self.run_lua("generate.lua", "Vanilla", "--types=Object",
+                                         "--no-l10n", "--no-base-toc"))
+        result = self.run_lua("equivalence.lua", "Vanilla", "--types=Object", "--sample=20")
+        self.assert_success(result)
+        self.assertIn("0 divergences, self-proof ok", result.stdout)
 
 
 class TestScopes(unittest.TestCase):
