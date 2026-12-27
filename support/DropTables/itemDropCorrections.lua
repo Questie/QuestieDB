@@ -562,6 +562,28 @@ QuestieItemDropCorrections.Era = {
     [21110] = { -- Draconic for Dummies (Chapter VIII)
         [11502] = 100,
     },
+    [22226] = { -- Druidical Remains
+        [11730] = 7,
+        [11731] = 18,
+        [11732] = 10,
+        [11733] = 8,
+        [11734] = 9,
+    },
+    [22227] = { -- Starbreeze Village Relic
+        [7428] = 3,
+        [7429] = 2,
+    },
+    [22228] = { -- Brilliant Sword of Zealotry
+        [9448] = 6,
+    },
+    [22229] = { -- Soul Ashes of the Banished
+        [7068] = 7,
+        [7069] = 11,
+        [7070] = 9,
+        [7071] = 8,
+        [7072] = 9,
+        [7075] = 10,
+    },
     [190232] = { -- Withered Scarf
         [3782] = 5, -- super bad drop rate, wowhead shows 3%. it's somewhere between 5-10%
         [3784] = 5, -- super bad drop rate, wowhead shows 3%. it's somewhere between 5-10%

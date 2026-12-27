@@ -627,7 +627,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.REDRIDGE_MOUNTAINS] = {{72.82,86.33}}},
         },
         [214954] = { -- Rix Xizzix
-            [npcKeys.npcFlags] = npcFlags.VENDOR, -- traces record no flags
+            [npcKeys.npcFlags] = npcFlags.REPAIR + npcFlags.GOSSIP + npcFlags.VENDOR + npcFlags.QUEST_GIVER,
         },
         [217305] = { -- Ancient Fire Elemental
             [npcKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{60.1,45.58}}},
@@ -745,6 +745,9 @@ function ForeverNpcFixes:Load()
                 84179,84180,84181,84182,84183,84184,84185,84186,97449, -- Anthion's Parting Words
                 84195,84196,84197,84198,84199,84200,84201,84202,97450, -- Saving the Best for Last
             },
+        },
+        [235251] = { -- Bubbles
+            [npcKeys.spawns] = {},
         },
         [235325] = { -- Fathom Dweller
             [npcKeys.name] = "Fathom Dweller",

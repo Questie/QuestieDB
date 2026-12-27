@@ -6351,21 +6351,25 @@ function QuestieQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.DRUID + classIDs.PALADIN + classIDs.SHAMAN,
             [questKeys.preQuestSingle] = {8985, 8986, 8987, 8988},
             [questKeys.exclusiveTo] = {8990, 8991, 8992},
+            [questKeys.requiredSourceItems] = {22046}, -- not placing the other pieces here so they don't pop misleading map icons
         },
         [8990] = { -- The Right Piece of Lord Valthalak's Amulet
             [questKeys.requiredClasses] = classIDs.WARRIOR + classIDs.ROGUE,
             [questKeys.preQuestSingle] = {8985, 8986, 8987, 8988},
             [questKeys.exclusiveTo] = {8989, 8991, 8992},
+            [questKeys.requiredSourceItems] = {22046}, -- not placing the other pieces here so they don't pop misleading map icons
         },
         [8991] = { -- The Right Piece of Lord Valthalak's Amulet
             [questKeys.requiredClasses] = classIDs.MAGE + classIDs.PRIEST,
             [questKeys.preQuestSingle] = {8985, 8986, 8987, 8988},
             [questKeys.exclusiveTo] = {8989, 8990, 8992},
+            [questKeys.requiredSourceItems] = {22046}, -- not placing the other pieces here so they don't pop misleading map icons
         },
         [8992] = { -- The Right Piece of Lord Valthalak's Amulet
             [questKeys.requiredClasses] = classIDs.HUNTER + classIDs.WARLOCK,
             [questKeys.preQuestSingle] = {8985, 8986, 8987, 8988},
             [questKeys.exclusiveTo] = {8989, 8990, 8991},
+            [questKeys.requiredSourceItems] = {22046}, -- not placing the other pieces here so they don't pop misleading map icons
         },
         [9015] = { -- The Challenge
             [questKeys.objectives] = {{{16059, nil, Questie.ICON_TYPE_EVENT}}, nil, {{22047}}}, -- #2408
