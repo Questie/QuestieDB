@@ -1725,6 +1725,18 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
         },
+        [260151] = { -- Hoarfrost Revenant
+            [npcKeys.name] = "Hoarfrost Revenant",
+            [npcKeys.rank] = 1,
+        },
+        [260152] = { -- Frost Elemental
+            [npcKeys.name] = "Frost Elemental",
+            [npcKeys.rank] = 1,
+        },
+        [260154] = { -- Frost Giant
+            [npcKeys.name] = "Frost Giant",
+            [npcKeys.rank] = 1,
+        },
         [260202] = { -- Deathless Marrow
             [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
@@ -1761,6 +1773,31 @@ function ForeverNpcFixes:Load()
         },
         [260429] = { -- Venture Co. Agent
             [npcKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{43.36,20.43}}},
+        },
+        [260433] = { -- Fungal Abomination
+            [npcKeys.name] = "Fungal Abomination",
+            [npcKeys.rank] = 1,
+        },
+        [260451] = { -- Forlorn Sentinel
+            [npcKeys.name] = "Forlorn Sentinel",
+            [npcKeys.rank] = 1,
+        },
+        [260452] = { -- Phantom Druid
+            [npcKeys.name] = "Phantom Druid",
+            [npcKeys.subName] = "Druid of the Claw",
+            [npcKeys.rank] = 1,
+        },
+        [260455] = { -- Doomed Naturalist
+            [npcKeys.name] = "Doomed Naturalist",
+            [npcKeys.rank] = 1,
+        },
+        [260456] = { -- Spectral Wildkin
+            [npcKeys.name] = "Spectral Wildkin",
+            [npcKeys.rank] = 1,
+        },
+        [260575] = { -- Deathvenom Spider
+            [npcKeys.name] = "Deathvenom Spider",
+            [npcKeys.rank] = 1,
         },
         [260626] = { -- Bluebell
             [npcKeys.npcFlags] = npcFlags.FLIGHT_MASTER,
@@ -1963,6 +2000,14 @@ function ForeverNpcFixes:Load()
         [265654] = { -- Faladriaal Featherfall
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{61.14,76.74}}},
         },
+        [265694] = { -- Deathvenom Crawler
+            [npcKeys.name] = "Deathvenom Crawler",
+            [npcKeys.rank] = 1,
+        },
+        [265713] = { -- Fungal Brute
+            [npcKeys.name] = "Fungal Brute",
+            [npcKeys.rank] = 1,
+        },
         [265756] = { -- Genn Fairweather
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{53.83,81.33}}},
         },
@@ -1974,6 +2019,34 @@ function ForeverNpcFixes:Load()
         },
         [265813] = { -- Eric Brighthammer
             [npcKeys.questEnds_remove] = {420},
+        },
+        [266586] = { -- Deepfrost Weaver
+            [npcKeys.name] = "Deepfrost Weaver",
+            [npcKeys.rank] = 1,
+        },
+        [266590] = { -- Deepscar Yeti
+            [npcKeys.name] = "Deepscar Yeti",
+            [npcKeys.rank] = 1,
+        },
+        [266592] = { -- Deepscar Wendigo
+            [npcKeys.name] = "Deepscar Wendigo",
+            [npcKeys.rank] = 1,
+        },
+        [266595] = { -- Deepscar Seer
+            [npcKeys.name] = "Deepscar Seer",
+            [npcKeys.rank] = 1,
+        },
+        [266598] = { -- Deepscar Brute
+            [npcKeys.name] = "Deepscar Brute",
+            [npcKeys.rank] = 1,
+        },
+        [266605] = { -- Deepfrost Matriarch
+            [npcKeys.name] = "Deepfrost Matriarch",
+            [npcKeys.rank] = 1,
+        },
+        [266749] = { -- Ice Elemental
+            [npcKeys.name] = "Ice Elemental",
+            [npcKeys.rank] = 1,
         },
         [266852] = { -- Halikor
             [npcKeys.spawns] = {[zoneIDs.DUROTAR] = {{43.36,23.83},{40.68,30.13}}},
@@ -2079,6 +2152,14 @@ function ForeverNpcFixes:Load()
         [267806] = { -- "Flipfin"
             [npcKeys.questEnds_add] = {97065,97066,97067},
         },
+        [267834] = { -- Crystal Revenant
+            [npcKeys.name] = "Crystal Revenant",
+            [npcKeys.rank] = 1,
+        },
+        [267967] = { -- Vor'danaar Huntress
+            [npcKeys.name] = "Vor'danaar Huntress",
+            [npcKeys.rank] = 1,
+        },
         [268044] = { -- Loren Ravenlock
             [npcKeys.questStarts_add] = {98969,98970,98974,98979,98981,99004,99008,99010,99015,99019,99020,99025,99027,99030,99033,99036,99039,99042},
             [npcKeys.questEnds_add] = {98969,98970,98974,98979,98981,99004,99008,99010,99015,99019,99020,99025,99027,99030,99033,99036,99039,99042},
@@ -2149,6 +2230,10 @@ function ForeverNpcFixes:Load()
         },
         [269075] = { -- Snow Leopard Prowler
             [npcKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{27.37,62.86}}},
+        },
+        [269090] = { -- Hungering Felhound
+            [npcKeys.name] = "Hungering Felhound",
+            [npcKeys.rank] = 1,
         },
         [269104] = { -- Moontouched Wanderer
             [npcKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
@@ -2265,6 +2350,18 @@ function ForeverNpcFixes:Load()
         },
         [271181] = { -- Eye of Kilrogg
             [npcKeys.spawns] = {[zoneIDs.ASHENVALE] = {{44.37,56.48}}},
+        },
+        [271356] = { -- Stone Giant
+            [npcKeys.name] = "Stone Giant",
+            [npcKeys.rank] = 1,
+        },
+        [271381] = { -- Rime Elemental
+            [npcKeys.name] = "Rime Elemental",
+            [npcKeys.rank] = 1,
+        },
+        [271418] = { -- Fel Imp
+            [npcKeys.name] = "Fel Imp",
+            [npcKeys.rank] = 1,
         },
         [271465] = { -- Falfaan Halfwind
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{59.4,75.73}}},
