@@ -1245,15 +1245,19 @@ function ForeverQuestFixes:Load()
         },
         [8989] = { -- The Right Piece of Lord Valthalak's Amulet
             [questKeys.requiredClasses] = classIDs.DRUID + classIDs.PALADIN + classIDs.SHAMAN,
+            [questKeys.requiredSourceItems] = {22046}, -- not placing the other pieces here so they don't pop misleading map icons
         },
         [8990] = { -- The Right Piece of Lord Valthalak's Amulet
             [questKeys.requiredClasses] = classIDs.WARRIOR + classIDs.ROGUE,
+            [questKeys.requiredSourceItems] = {22046}, -- not placing the other pieces here so they don't pop misleading map icons
         },
         [8991] = { -- The Right Piece of Lord Valthalak's Amulet
             [questKeys.requiredClasses] = classIDs.MAGE + classIDs.PRIEST,
+            [questKeys.requiredSourceItems] = {22046}, -- not placing the other pieces here so they don't pop misleading map icons
         },
         [8992] = { -- The Right Piece of Lord Valthalak's Amulet
             [questKeys.requiredClasses] = classIDs.HUNTER + classIDs.WARLOCK,
+            [questKeys.requiredSourceItems] = {22046}, -- not placing the other pieces here so they don't pop misleading map icons
         },
         [8997] = { -- Back to the Beginning
             [questKeys.finishedBy] = {{230319}}, -- Deliana
