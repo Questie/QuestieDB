@@ -1709,6 +1709,10 @@ function ForeverNpcFixes:Load()
         [259431] = { -- Rudolph Gelhardt
             [npcKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{11.51,64.18}}},
         },
+        [259906] = { -- Darlissa
+            [npcKeys.name] = "Darlissa",
+            [npcKeys.rank] = 3,
+        },
         [259979] = { -- Saltseer Murderer
             [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
@@ -2160,6 +2164,14 @@ function ForeverNpcFixes:Load()
             [npcKeys.name] = "Vor'danaar Huntress",
             [npcKeys.rank] = 1,
         },
+        [267969] = { -- Vor'danaar Priestess
+            [npcKeys.name] = "Vor'danaar Priestess",
+            [npcKeys.rank] = 1,
+        },
+        [267979] = { -- Vor'danaar Sentry
+            [npcKeys.name] = "Vor'danaar Sentry",
+            [npcKeys.rank] = 1,
+        },
         [268044] = { -- Loren Ravenlock
             [npcKeys.questStarts_add] = {98969,98970,98974,98979,98981,99004,99008,99010,99015,99019,99020,99025,99027,99030,99033,99036,99039,99042},
             [npcKeys.questEnds_add] = {98969,98970,98974,98979,98981,99004,99008,99010,99015,99019,99020,99025,99027,99030,99033,99036,99039,99042},
@@ -2321,6 +2333,9 @@ function ForeverNpcFixes:Load()
         [270438] = { -- Deathstalker Masoj
             [npcKeys.spawns] = {[zoneIDs.HILLSBRAD_FOOTHILLS] = {{64,53.82}}},
         },
+        [270451] = { -- Executor Asharell
+            [npcKeys.spawns] = {[zoneIDs.BURNING_STEPPES] = {{72.5,69.09}}},
+        },
         [270513] = { -- Spellweaver Thaldris
             [npcKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{17.75,60.61}}},
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.TRANSMOGRIFIER,
@@ -2374,6 +2389,10 @@ function ForeverNpcFixes:Load()
         },
         [271483] = { -- Ergaan Eastwind
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{59.72,75.95}}},
+        },
+        [271494] = { -- Vor'danaar Jailer
+            [npcKeys.name] = "Vor'danaar Jailer",
+            [npcKeys.rank] = 1,
         },
         [271546] = { -- Mountaineer Gretchen
             [npcKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{44.1,57.07}}},

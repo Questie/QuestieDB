@@ -3118,6 +3118,7 @@ function QuestieQuestFixes:Load()
         },
         [4771] = { -- Dawn's Gambit
             [questKeys.triggerEnd] = {"Place Dawn's Gambit", {[zoneIDs.SCHOLOMANCE] = {{-1, -1}}}},
+            [questKeys.preQuestSingle] = {5522},
         },
         [4785] = { -- Fine Gold Thread
             [questKeys.specialFlags] = specialFlags.REPEATABLE, -- #1367
@@ -3538,6 +3539,9 @@ function QuestieQuestFixes:Load()
         },
         [5529] = { -- Plagued Hatchlings
             [questKeys.nextQuestInChain] = 5582,
+        },
+        [5531] = { -- Betina Bigglezink
+            [questKeys.nextQuestInChain] = 0,
         },
         [5542] = { -- Demon Dogs
             [questKeys.startedBy] = {{1855, 12126}},

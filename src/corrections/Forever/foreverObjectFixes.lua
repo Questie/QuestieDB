@@ -818,6 +818,11 @@ function ForeverObjectFixes:Load()
         [668183] = { -- Argent Wayfinder
             [objectKeys.spawns] = {[zoneIDs.EASTERN_PLAGUELANDS] = {{4.04,32.99}}},
         },
+        [670359] = { -- Forgotten Brazier
+            [objectKeys.name] = "Forgotten Brazier",
+            [objectKeys.spawns] = {[zoneIDs.BURNING_STEPPES] = {{72.5,69.09}}},
+            [objectKeys.zoneID] = zoneIDs.BURNING_STEPPES,
+        },
         [670427] = { -- Warden's Footlocker
             [objectKeys.name] = "Warden's Footlocker",
             [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{16.3,89.31}}},
