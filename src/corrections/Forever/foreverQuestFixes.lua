@@ -615,6 +615,9 @@ function ForeverQuestFixes:Load()
                 {nil, Questie.ICON_TYPE_SLAY, l10n("Kill Xabraxxis"), 0, {{"monster", 10373}}},
             },
         },
+        [4771] = { -- Dawn's Gambit
+            [questKeys.preQuestSingle] = {5522},
+        },
         [4882] = { -- Guarding Secrets
             [questKeys.preQuestSingle] = {},
             [questKeys.availableStartingWith] = 4721,
@@ -703,6 +706,9 @@ function ForeverQuestFixes:Load()
         [5511] = { -- The Key to Scholomance
             [questKeys.startedBy] = {{11057}},
             [questKeys.finishedBy] = {{11057}},
+        },
+        [5531] = { -- Betina Bigglezink
+            [questKeys.nextQuestInChain] = 0,
         },
         [5542] = { -- Demon Dogs
             [questKeys.nextQuestInChain] = 0,
@@ -1175,6 +1181,7 @@ function ForeverQuestFixes:Load()
             [questKeys.objectivesText] = {"Gather the Incendicite of Incendius, the Ember of Emberseer and the Ash of Asharell, along with a Hallowed Brazier, and return them to Bodley inside Blackrock Mountain."},
             [questKeys.objectives] = {nil,nil,{{21987},{21988},{279415},{22014}}}, -- Incendicite of Incendius, Ember of Emberseer, Ash of Asharell, Hallowed Brazier
             [questKeys.preQuestSingle] = {8960}, -- Bodley's Unfortunate Fate
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Summon Executor Asharell"), 3, {{"object", 670359}}}},
         },
         [8962] = { -- Components of Importance
             -- Bodley assigns this by class, not at random: traces show only these classes taking it.
