@@ -344,6 +344,9 @@ function ForeverItemFixes:Load()
         [11568] = { -- Torwa's Pouch
             [itemKeys.class] = itemClasses.QUEST,
         },
+        [12241] = { -- Collected Dragon Egg
+            [itemKeys.objectDrops] = {175124},
+        },
         [12263] = { -- Caged Worg Pup
             [itemKeys.npcDrops] = {10221},
         },
