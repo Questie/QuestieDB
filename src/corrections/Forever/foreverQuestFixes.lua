@@ -606,6 +606,9 @@ function ForeverQuestFixes:Load()
         [4729] = { -- Kibler's Exotic Pets
             [questKeys.extraObjectives] = {},
         },
+        [4735] = { -- Egg Collection
+            [questKeys.objectives] = {nil,nil,{{12241}}},
+        },
         [4763] = { -- The Blackwood Corrupted
             [questKeys.extraObjectives] = {
                 {nil, Questie.ICON_TYPE_OBJECT, l10n("Summon Xabraxxis once you have the required items from the Blackwood Stores."), 0, {{"object", 176705}}},

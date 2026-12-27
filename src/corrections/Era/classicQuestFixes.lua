@@ -3057,7 +3057,7 @@ function QuestieQuestFixes:Load()
             [questKeys.nextQuestInChain] = 4735,
         },
         [4735] = { -- Egg Collection
-            [questKeys.objectives] = {nil, {{175124}}},
+            [questKeys.objectives] = {nil,nil,{{12241}}},
             [questKeys.nextQuestInChain] = 5522,
         },
         [4736] = { -- In Search of Menara Voidrender

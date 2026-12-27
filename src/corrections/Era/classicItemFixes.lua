@@ -1083,6 +1083,9 @@ function QuestieItemFixes:Load()
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {175265},
         },
+        [12241] = { -- Collected Dragon Egg
+            [itemKeys.objectDrops] = {175124},
+        },
         [12263] = { -- Caged Worg Pup
             [itemKeys.npcDrops] = {10221},
         },
