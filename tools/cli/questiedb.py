@@ -14,6 +14,7 @@ Tasks:
   convert-forever  Convert Era data/corrections into separate Forever files (--help)
   dbc-support     Generate candidate-only Forever map support from local DBC (--help)
   food-type       Regenerate pet food support data from wago.tools (--help)
+  starting-reputation  Regenerate starting reputation support data from wago.tools (--help)
   verify equivalence validators test determinism
 
 Flavors: Vanilla TBC Wrath Cata Mists Forever; omitted means all applicable flavors.
@@ -382,6 +383,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         "package": "tools/distribution/package.py", "bootstrap": "tools/distribution/bootstrap.py",
         "dbc-coordinates": "tools/dbc/maps.py", "convert-forever": "tools/dbc/convert.py",
         "dbc-support": "tools/dbc/support.py", "food-type": "tools/foodType/generate.py",
+        "starting-reputation": "tools/startingReputation/generate.py",
     }
     if args and args[0] in standalone:
         task = args.pop(0)

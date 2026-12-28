@@ -136,4 +136,7 @@ add(6, "number", { "LibQuestieDB.plannedMinSupportedContract" })
 
 add(7, "function", { "LibQuestieDB.RegisterCorrectionsChangedCallback" })
 
+add(8, "table", { "LibQuestieDB.Support.Get(StartingReputation).byFaction" })
+add(8, "function", { "LibQuestieDB.GetStartingReputation" })
+
 return entries
