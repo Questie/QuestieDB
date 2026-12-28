@@ -2,11 +2,9 @@
 --
 -- The optional localization layer for selected composed entity fields in the active locale.
 --
--- Baked artifacts store one compressed CBOR column block per locale and entity type. Columns
--- align with the backend's ascending base ID list. A non-enUS client eagerly decodes its
--- available type blocks during addon load and keeps those translations in memory; enUS
--- decodes none.
---
+-- The Baked TOC selects one translation file by the client's text locale. Its
+-- columns align with the ascending base ID list. Other locales can still receive
+-- Dynamic Translation Corrections, including after Questie selects a custom locale.
 -- Locale changes replace the active blocks and invalidate entity caches. Translations outrank entity
 -- Corrections for translatable fields; translated tables pass through shared.lua's copy
 -- producer so every caller receives a fresh mutable value.
@@ -16,7 +14,7 @@ local _, LibQuestieDB = ...
 local overlay = {}
 
 local config = LibQuestieDB.config
-local Encoding = C_EncodingUtil
+local data = LibQuestieDB.bakedData
 
 --------------------------------------------------------------------------------------------
 -- Locale and field coverage
@@ -31,17 +29,7 @@ overlay.currentIndex = nil
 overlay.onLocaleChanged = {}
 overlay.available = false
 
--- Compact field indices match generator/l10n.lua. They are intentionally separate from entity
--- field indices, which differ by schema. A `textIndex` field translates only the text at that
--- position of each list element: its translation is an English text -> translated text map that
--- is merged over the English value, so spawns, icons, and references stay with the entity.
--- Baked blocks store that map once per locale instead of a column aligned with base IDs.
-overlay.fields = {
-  Quest = { { name = "name" }, { name = "objectivesText", list = true }, { name = "extraObjectives", textIndex = 3 } },
-  Npc = { { name = "name" }, { name = "subName" } },
-  Item = { { name = "name" } },
-  Object = { { name = "name" } },
-}
+overlay.fields = config.l10nFields
 
 --------------------------------------------------------------------------------------------
 -- Dynamic Translation Corrections
@@ -256,47 +244,6 @@ local function sourceRowsFor(typeName)
   return rows
 end
 
----@param key string
----@return string? value
-local function readStored(key)
-  local baked = LibQuestieDB.read and LibQuestieDB.read.baked
-  if not baked then return nil end
-  return baked.getStored(key)
-end
-
----@param encoded string Base64 zlib CBOR.
----@return table block
-local function decodeBlock(encoded)
-  return Encoding.DeserializeCBOR(
-    Encoding.DecompressString(Encoding.DecodeBase64(encoded), 1))
-end
-
----Decode every selected entity type for one configured locale.
----The caller does not publish the result until this function completes.
----@param locale string
----@return table<string, table> blocks
-local function loadLocaleBlocks(locale)
-  local blocks = {}
-  if not overlay.available or not overlay.localeIndex[locale] then return blocks end
-
-  -- Decode into a temporary table first. A corrupt or incomplete locale must leave the
-  -- currently active blocks and entity caches untouched.
-  for _, entityType in ipairs(config.entityTypes) do
-    local typeName = entityType.name
-    if availableTypes[typeName] then
-      local key = config.l10nBlockKey(typeName, locale)
-      local encoded = readStored(key)
-      if not encoded then error("QuestieDB: missing localization block " .. key, 0) end
-      local block = decodeBlock(encoded)
-      if type(block) ~= "table" then
-        error("QuestieDB: localization block " .. key .. " did not decode to a table", 0)
-      end
-      blocks[typeName] = block
-    end
-  end
-  return blocks
-end
-
 --------------------------------------------------------------------------------------------
 -- Provider
 --------------------------------------------------------------------------------------------
@@ -452,11 +399,16 @@ end
 --------------------------------------------------------------------------------------------
 
 ---Attach providers and load the client's active locale.
----enUS reads only the format header; non-empty base ID headers identify the types a filtered
----artifact selected, so a missing locale block remains corruption rather than disabling a type.
 function overlay.Initialize()
-  overlay.available = readStored(config.l10nHeaderKey) == tostring(config.l10nVersion)
+  local clientLocale = overlay.DetectLocale()
+  overlay.available = data ~= nil and next(data.locales) ~= nil
   availableTypes = {}
+
+  -- Only the client language is expected at startup. Later SetLocale calls may
+  -- intentionally select a language for which WoW skipped the file.
+  if data and data.localized and overlay.localeIndex[clientLocale] and not data.locales[clientLocale] then
+    error("QuestieDB: missing client localization file for " .. clientLocale, 0)
+  end
 
   if overlay.available then
     -- Type-filtered artifacts already publish empty base ID headers for omitted types. Use
@@ -477,7 +429,7 @@ function overlay.Initialize()
     end
   end
 
-  overlay.SetLocale(overlay.DetectLocale())
+  overlay.SetLocale(clientLocale)
 end
 
 ---The client's UI locale, or enUS when no client function is present.
@@ -487,7 +439,8 @@ function overlay.DetectLocale()
   return "enUS"
 end
 
----Select a locale atomically; selecting the current locale is a no-op.
+---Select the active translation slots. Unloaded languages fall back to corrected
+---English for any field without a Dynamic translation. nil or enUS bypasses both layers.
 ---Replacement blocks finish decoding before the old blocks or entity caches are changed.
 ---@param locale string?
 ---@return string activeLocale
@@ -495,8 +448,7 @@ function overlay.SetLocale(locale)
   locale = locale or "enUS"
   if locale == overlay.currentLocale then return locale end
 
-  local nextBlocks = loadLocaleBlocks(locale)
-  activeBlocks = nextBlocks
+  activeBlocks = LibQuestieDB.Meta.codec.decodeLocale(data, locale, availableTypes)
   overlay.currentLocale = locale
   overlay.currentIndex = overlay.localeIndex[locale]
 
@@ -509,7 +461,7 @@ function overlay.SetLocale(locale)
   return locale
 end
 
----Report whether base translations are available: artifact blocks or Source-mode lookups.
+---Report whether this client loaded base translations, independent of the selected locale.
 ---@return boolean available
 function overlay.IsAvailable()
   local lookups = LibQuestieDB.l10nSource

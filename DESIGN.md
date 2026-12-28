@@ -1,8 +1,9 @@
-# QuestieDB — Questie TOC Database
+# QuestieDB
 
 The design document this implementation was built from. Contracts decided after the
 buildout live in `docs/adr/`. ADR 0003 supersedes the broad read contract, ADR 0006 owns
-coordinate storage, and ADR 0010 owns Baked entity storage.
+coordinate storage, and [ADR 0018](docs/adr/0018-baked-lua-payloads.md) moves the CBOR
+rows and locale columns of ADRs 0010 and 0011 into generated Lua files.
 
 Questie's migration completed on September 18, 2026. [ADR 0014](docs/adr/0014-owned-data-after-migration.md)
 supersedes the migration checks, import workflow, and derived-schema requirements below.
@@ -12,7 +13,7 @@ Vocabulary is defined in [`CONTEXT.md`](./CONTEXT.md) and used precisely here.
 
 ## Mission
 
-Replace Questie's binary/SavedVariables database with a TOC-metadata-backed database
+Replace Questie's binary/SavedVariables database with a database generated offline and
 delivered as a companion addon. Questie becomes a **consumer** of the database rather than
 its owner, while retaining the ability to register Corrections.
 
@@ -28,7 +29,7 @@ its owner, while retaining the ability to register Corrections.
 | Dependency | Hard `## Dependencies: QuestieDB`. The client's red warning covers absence; the contract version covers mismatch. |
 | Runtime modes | **Source mode** and **Baked mode**, selected automatically by TOC suffix precedence. |
 | Variants | SoD / Classic+ are Dynamic Correction sets over the Era database, not separate databases. |
-| Localization | Baked into the TOC alongside entity data. |
+| Localization | One Baked Lua file per generated locale, selected by client text locale. |
 | Value ownership | Caller-owned. Table reads return a **fresh mutable copy** per read (ADR 0003 D10, revised after live measurement — originally "Frozen values"). |
 | Engine base | `toc-database`'s generator, retargeted at Questie's schema. |
 | Schema reference | `Getters` — already encodes Questie's field layout, though **stale** (32 fields vs Questie's current 36). |
@@ -112,7 +113,7 @@ Take accordingly.
 
 | Reject | Why |
 | --- | --- |
-| The `.lua-table` intermediate stage | Produces the dead-end format above. QuestieDB goes raw → corrections → TOC in one pass. |
+| The `.lua-table` intermediate stage | Produces the dead-end format above. Generation writes the corrected rows directly to the Baked payload. |
 | `require("lfs")` | GetterDB depends on LuaFileSystem, a **C module**. `Getters/generate.lua` is pure Lua and proves it is avoidable by enumerating inputs in config. Keeping the generator dependency-free preserves the option of shipping a bare `lua` binary for contributors. |
 | `mangos_translation`, `translations` | Questie's lookups are taken as-is. |
 | `Meta/*Meta.lua` field ordering | Served the compiler's skip-map. QuestieDB uses Questie's current positional indices in scalar rows and table keys instead. |
@@ -216,6 +217,7 @@ artifact wins simply by existing.
 | Wrath Classic, **Titan Reforged** | `QuestieDB_Wrath.toc` |
 | Cataclysm Classic | `QuestieDB_Cata.toc` |
 | Mists of Pandaria Classic | `QuestieDB_Mists.toc` |
+| Forever | `QuestieDB_Forever.toc` |
 | none of the above present | `QuestieDB.toc` → **source mode** |
 
 Use these modern underscore suffixes. `-WOTLKC` and `-BCC` are recognised legacy forms and
@@ -229,12 +231,12 @@ runtime through its own flag rather than through separate data.
 | | Source mode | Baked mode |
 | --- | --- | --- |
 | TOC | base `QuestieDB.toc` (committed) | `QuestieDB_Vanilla.toc` etc. (gitignored, generated) |
-| Reads resolve from | raw entity data | TOC metadata store |
+| Reads resolve from | raw entity data | generated `src/baked/<Flavor>.lua` |
 | Static Corrections | applied live | already folded in; files absent |
 | Requires | nothing but a clone | a bootstrap download or local Generation |
 
 A fresh clone junctioned into `AddOns` is a working development environment with **no
-download and no Lua toolchain**. Generating or bootstrapping the suffixed TOC switches the
+download and no Lua toolchain**. Generating or bootstrapping the suffixed TOC and its payload switches the
 same folder to Baked mode.
 
 **Mode must be unmistakable in-game.** Source mode gets a permanent visible indicator — on
@@ -251,7 +253,7 @@ The backend seam is narrow:
 | Cache, defaults and Name index | | |
 
 Source reads `rawData[id][fieldIndex]`. Baked mode decodes one scalar row on first touch and
-uses the row's presence mask before reading a table key.
+uses the row's presence mask before opening a table column page.
 
 Source mode and Generation apply Static Corrections through the *same* path, so "what I see
 in dev is what ships" follows from shared code rather than from a test.
@@ -459,10 +461,9 @@ bypasses localization, and fields outside the localization field set never enter
 including legitimate locale-specific element counts, and the shared copy producer still returns
 a fresh mutable table on every read.
 
-l10n stays **inside** the QuestieDB TOC rather than becoming a separate addon. Compression
-across whole field columns removes about 65% of localization directive bytes. The retained
-active-locale heap is the deliberate trade: 3.2 to 4.1 MB on Vanilla and 14.2 to 18.4 MB on
-Mists. The inactive eight locales remain compressed metadata and never enter the Lua heap.
+Each Baked TOC uses `[AllowLoadTextLocale]` to select the client language file. Other
+languages do not occupy Lua memory. `SetLocale` selects translations already available
+to the addon, including custom translations and English fallback (ADR 0018).
 
 The nine stored locales are `deDE, esES, esMX, frFR, koKR, ptBR, ruRU, zhCN, zhTW`; base data
 is already enUS. Field coverage is quest `name` + `objectivesText`, npc `name` + `subName`, item
@@ -493,7 +494,7 @@ this case: a `-nolib` variant lets standalone installers avoid a folder collisio
 
 ### Release-backed data bootstrap
 
-Baked TOCs are **never committed**. Successful default-branch builds update one rolling
+Baked TOCs and Lua payloads are **never committed**. Successful default-branch builds update one rolling
 `preview` pre-release. A manual full release uses `vX.X.X` from the maintained `## Version:`
 in `QuestieDB.toc`, rejecting an existing tag or release unless the maintainer explicitly
 selects `override`. The manifest carries the producer commit, per-artifact SHA-256, and the
@@ -501,12 +502,10 @@ contract version. Owned localization is identified by
 the producer commit. See [release operations](./README.md#releases) for publication
 ordering, failure recovery, and local version selection.
 
-A bootstrap script — PowerShell or bash, no Lua — installs artifacts into the gitignored TOC
-slot in the developer's clone. Deviations from the generic pattern: the install target is
-`Interface/AddOns/QuestieDB/` rather than a project cache dir, and **all flavors are
-downloaded** so switching test clients needs no re-bootstrap.
+Bootstrap verifies and installs the combined archive, including all generated language files.
+See [distribution](tools/distribution/README.md) for staging and installation behavior.
 
-### Measured sizes
+### Historical TOC storage measurements
 
 Deterministic contract-2 artifacts after ADRs 0010 and 0011, in decimal bytes:
 
@@ -557,7 +556,9 @@ QuestieDB/
 
   src/
     config.lua                flavors, entity types, l10n block contract
-    meta/                     schema, field keys, types, defaults, chunk markers
+    baked/<Flavor>.lua        generated entity payload (gitignored)
+    baked/<Flavor>/           generated language files (gitignored)
+    meta/                     schema, field keys, types, defaults, page codec
     read/
       shared.lua              getters, row cache, overlay lookup, defaults, freezing
       source.lua              readField/getAllIds over raw tables
@@ -573,7 +574,7 @@ QuestieDB/
   l10n/                       owned entity translations and static lookup overrides
   support/                    zones, questXP, dropTables, factionTemplates
 
-  generate.lua                data + Static Corrections -> TOC
+  generate.lua                data + Static Corrections -> Baked payload and TOC
   verify.lua                  round-trip verification
   validators/                 data-invariant checks, moved from Questie cli/
   emulator/                   metadata emulator + mocked-env loader
@@ -609,31 +610,11 @@ See [the contributor commands](README.md#the-full-toolchain) and
 
 ## Open risks and gates
 
-### 1. TOC size in the live client: cleared; Mists is 57.1 MB
+### 1. Baked Lua startup and heap
 
-Previously the blocking gate. **Resolved by prior in-client testing**: both `toc-database` and
-`Getters` were tested deeply against real clients at full size and load fast, with no parse or
-memory problem at the 20–85 MB range. The merged Vanilla artifact (25.4 MB) is additionally
-live-validated end-to-end on build 69109
-([`docs/client-metadata-probes.md`](./docs/client-metadata-probes.md) §7b).
-
-ADR 0011 reduces the Mists artifact to 57,111,494 bytes, below the historically cleared
-85 MB range. Its active non-enUS locale retains 14.2 to 18.4 MiB in the Era-client prototype
-and takes 71 to 128 ms to decode. A Mists-client acceptance session for full load and
-client-wide memory remains open in [issue #6](https://github.com/Questie/QuestieDB/issues/6).
-
-This settles the l10n-in-TOC decision. Keeping all nine compressed locales in the store costs
-less artifact and metadata memory than the earlier joined format, while enUS decodes none.
-Splitting l10n out remains available if the artifact grows substantially beyond today's size.
-
-Consequence for the rest of the plan: **the prototypes' runtime behaviour is validated**, which
-raises the value of extracting their format precisely — see
-[`docs/storage-format.md`](./docs/storage-format.md).
-
-Generated and intermediate data is disposable: `Getters/{Database}` and `Getters/data/` are
-untracked derived output. `Getters` and `toc-database` themselves are recoverable from their
-remotes. **`GetterDB` is not** — it is a nested repository with no remote, and must be
-preserved before the folder around it is removed. See phase 11.
+Earlier metadata measurements predate [ADR 0018](docs/adr/0018-baked-lua-payloads.md).
+Measure a packaged Baked load in the client before drawing conclusions from offline timings.
+Include enUS and a translated locale, a quest sweep, and sparse Item and NPC reads.
 
 ### 2. `*Pointers` semantics — audit
 
@@ -684,10 +665,9 @@ mutable tables, and native CBOR returns them without a Lua parse. Freezing would
 public ownership contract and does not work reliably for values owned by another execution
 context.
 
-**Splitting localization into its own addon.** Would let English users skip the compressed
-locale blocks. Rejected because ADR 0011 removes about 65% of localization directive bytes,
-enUS decodes no blocks, and a second addon would add packaging and dependency complexity for
-little runtime benefit. It remains the first lever to pull if artifact size grows again.
+**Splitting localization into its own addon.** Client text locale conditions let us
+skip inactive language files in the same addon. We accept the resulting limit on
+arbitrary language switching (ADR 0018).
 
 **Keeping raw data in Questie.** Rejected: the generator would need Questie checked out to
 build, and support-data validators such as

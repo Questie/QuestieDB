@@ -10,7 +10,7 @@ lua5.1 test.lua --shared
 ```
 
 Both commands work without generated flavor TOCs. The fixture writes a tiny temporary
-metadata store and removes it after the test, including on failure.
+Lua payload and removes it after the test, including on failure.
 
 ## Inventory and scope
 
@@ -30,7 +30,7 @@ correction output. Arbitrary different IDs, text, and coordinates are not separa
 | `questgivers` | All seven nonempty starter-group combinations; multiple IDs; mixed NPC/object finishers; missing/empty field |
 | `extraobjectives` | References only; coordinates only; explicit index; coordinates and references; multiple entries; missing/zero/nonzero index |
 | `trigger` | Text alone and text with coordinates |
-| `idarray` | Single/multiple IDs, missing/empty field, large chunked table |
+| `idarray` | Single/multiple IDs, missing/empty field, large table |
 | `pair` | Zero-pair absence, zero second component, signed reputation value |
 | `pairs` | Single and multiple rank requirements |
 | `reputationpairs` | Single and multiple reputation rewards |
@@ -47,17 +47,21 @@ normalization, and Derived Pass tests retain their boundary coverage.
 ## What the fixture executes
 
 [`storage-fixture.lua`](../tools/validation/storage-fixture.lua) supplies authored rows to the
-real schema, Scalar row builder, field encoder, compressed ID headers, metadata writer/parser,
-and readers. Localization goes through the real column builder, compression, and overlay.
+real schema, Scalar row builder, field encoder, compressed ID lists, Lua payload writer,
+addon chunk loader and readers. Localization goes through the real column builder, compression, and overlay.
 Expectations never come from those components.
 
 [`storage-contract.test.lua`](../tools/validation/storage-contract.test.lua) checks public
-reads, nested caller-owned copies (including raw reads), actual chunk reassembly, clearing a
+reads, nested caller-owned copies (including raw reads), sparse slots, clearing a
 cached populated field, correction-added entities, enumeration, and withdrawal. It mutates
 returned base, raw, corrected, and translated tables and checks that later reads remain unchanged;
 these ownership checks do not install a freeze substitute. Translation IDs deliberately differ
 from their stored positions. It checks translated scalar/list values, missing-translation
-fallback, and locale switching. Source mode correctly has no ordinary Base translations.
+fallback, and locale switching. The synthetic Source fixture has no raw locale inputs.
+The Source lookup tests cover the client locale. Baked artifact tests check all nine
+TOC conditions, English and an unlisted client. The locale suite checks Ukrainian
+translations published after selection and the English fallback. The `cbor-cache` suite checks page
+boundaries, independent column access and reuse after cache invalidation.
 
 This suite does not load production correction providers or Derived Pass sets, and it does
 not invoke the full `generate.lua` orchestration. Existing tests cover those boundaries:
@@ -73,7 +77,7 @@ not invoke the full `generate.lua` orchestration. Existing tests cover those bou
 | Table operations across all ten shapes, normalization-aware equality, conflicts, failure recovery and Static/Source/Baked composition | `table-corrections` |
 | Locale precedence, custom locales, withdrawal and invalid inputs | `translation-corrections`, `titan-translations` |
 | Whole-row localization overrides versus native field corrections | `localization-overrides` |
-| CBOR holes, presence-mask limits, chunk boundaries, malformed/unsafe metadata, constant fields | `cbor`, `rows`, `chunking`, `wire-safety`, `constant-fields` |
+| CBOR holes, presence-mask limits, page access, TOC limits, constant fields | `cbor`, `rows`, `cbor-cache`, `toc-budget`, `constant-fields` |
 
 Some existing integration suites require their flavor's generated artifact. Full Generation,
 verification, equivalence, and validators continue to run on actual data in CI.

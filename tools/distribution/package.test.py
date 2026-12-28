@@ -488,14 +488,17 @@ class PackageTest(unittest.TestCase):
 
         # Python and Lua are explicit: no external ZIP, checksum, Git, or shell tools.
         (self.root / "tools/distribution").mkdir(parents=True)
-        for filename in ("package.py", "release_notes.py"):
+        for filename in ("package.py", "release_notes.py", "baked_files.py", "check-build.lua"):
             shutil.copy(
                 ROOT / "tools/distribution" / filename, self.root / "tools/distribution" / filename
             )
 
         # Minimal runtime payload, plus files that must not leak into the archives.
-        (self.root / "src").mkdir()
-        shutil.copy(ROOT / "src/config.lua", self.root / "src" / "config.lua")
+        for path in ("src/config.lua", "src/meta/codec.lua",
+                     "generator/artifact.lua", "generator/lib.lua", "generator/toc.lua"):
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / path, self.root / path)
+        self.write("src/read/baked.lua", "-- reader\n")
         self.write("src/types/Quest.t.lua", "---@meta _\n")
         self.write("src/types/General.t.lua", "---@meta _\n")
         self.write("src/types/consumer.test.lua", "-- not shipped\n")
@@ -522,16 +525,28 @@ class PackageTest(unittest.TestCase):
             self.root / "tools/distribution/strip-static.lua",
         )
 
+        self.locales = ("deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW")
         for flavor in FLAVORS:
-            self.write("support/%s.lua" % flavor, "return '%s'\n" % flavor)
+            for locale in self.locales:
+                self.write(f"src/baked/{flavor}/{locale}.lua",
+                           f"local _, db = ...\ndb.Meta.codec.attachLocale(db.bakedData, '{locale}', {{buildId='{flavor}-test'}})\n")
+            self.write(f"src/baked/{flavor}.lua",
+                       "local _, db = ...\n"
+                       "local empty = {ids='ids',rows={},tables={}}\n"
+                       f"db.bakedData = db.Meta.codec.newPayload(3, '{flavor}', true, '{flavor}-test', "
+                       "{Quest=empty,Npc=empty,Item=empty,Object=empty})\n")
+            self.write(f"support/{flavor}.lua", f"return '{flavor}'\n")
             self.write(
-                "QuestieDB_%s.toc" % flavor,
+                f"QuestieDB_{flavor}.toc",
                 "## Version: 1.2.3-dev.abcdef0\n## X-Contract-Version: 7\n"
-                + "## Interface: %s\n" % TOC_INTERFACES[flavor]
-                + "## IconTexture: Interface\\AddOns\\QuestieDB\\icons\\QuestieTDB_64x64.png\n"
-                + "src\\config.lua\nsrc\\runtime.lua\nsrc\\corrections\\Era\\fixes.lua\n"
-                + "support\\%s.lua\n" % flavor
-                + "## X-Quest-1-S: fixture\n",
+                f"## Interface: {TOC_INTERFACES[flavor]}\n## X-Mode: baked\n## X-Flavor: {flavor}\n"
+                f"## X-BUILD-ID: {flavor}-test\n"
+                "## IconTexture: Interface\\AddOns\\QuestieDB\\icons\\QuestieTDB_64x64.png\n"
+                "src\\config.lua\nsrc\\meta\\codec.lua\nsrc\\runtime.lua\nsrc\\corrections\\Era\\fixes.lua\n"
+                f"support\\{flavor}.lua\nsrc\\baked\\{flavor}.lua\n"
+                + "".join(f"src\\baked\\{flavor}\\{locale}.lua [AllowLoadTextLocale {locale}]\n"
+                          for locale in self.locales)
+                + "src\\read\\baked.lua\n",
             )
 
         self.env = dict(
@@ -599,6 +614,8 @@ class PackageTest(unittest.TestCase):
                 expected = {
                     "QuestieDB/src/config.lua",
                     "QuestieDB/src/runtime.lua",
+                    "QuestieDB/src/meta/codec.lua",
+                    "QuestieDB/src/read/baked.lua",
                     "QuestieDB/src/corrections/Era/fixes.lua",
                     "QuestieDB/Types/Quest.t.lua",
                     "QuestieDB/Types/General.t.lua",
@@ -608,14 +625,17 @@ class PackageTest(unittest.TestCase):
                     "QuestieDB/gpl-3.0.md",
                 }
                 expected.update("QuestieDB/QuestieDB_%s.toc" % f for f in flavors)
+                expected.update("QuestieDB/src/baked/%s.lua" % f for f in flavors)
+                expected.update(f"QuestieDB/src/baked/{f}/{locale}.lua"
+                                for f in flavors for locale in self.locales)
                 if "Forever" in flavors:
                     primary = archive.read("QuestieDB/QuestieDB_Forever.toc")
-                    self.assertTrue(primary.endswith(b"# staged transformation\n"))
+                    self.assertEqual(primary, (self.root / "QuestieDB_Forever.toc").read_bytes())
                 self.assertEqual(
                     sum(
                         info.file_size
                         for info in archive.infolist()
-                        if info.filename.endswith(".toc")
+                        if info.filename.endswith(".toc") or info.filename.startswith("QuestieDB/src/baked/")
                     ),
                     entry["rawBytes"],
                 )
@@ -691,6 +711,7 @@ class PackageTest(unittest.TestCase):
         )
         self.assertIn("/releases/download/preview/QuestieDB-1.2.3-dev.abcdef0-all.zip", notes)
         self.assertIn("Interface/AddOns/QuestieDB/QuestieDB_<Flavor>.toc", notes)
+        self.assertIn("src/baked/", notes)
         self.assertIn("GitHub's **Source code** archives are not the packaged addon", notes)
         self.assertIn(
             "The all-flavors ZIP works on every client. A single-flavor ZIP must match your game "
@@ -918,6 +939,71 @@ class PackageTest(unittest.TestCase):
         result = self.run_package("all")
         self.assertNotEqual(0, result.returncode)
         self.assertIn("QuestieDB_Mists.toc is not generated", result.stderr)
+        self.assert_previous_output()
+
+    def test_rejects_cross_flavor_payload_before_replacing_output(self):
+        self.preserve_previous_output()
+        toc = self.root / "QuestieDB_Forever.toc"
+        toc.write_text(toc.read_text().replace(r"src\baked\Forever.lua", r"src\baked\Vanilla.lua"))
+        result = self.run_package("all")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("invalid Forever payload entry", result.stderr)
+        self.assert_previous_output()
+
+    def test_locale_condition_must_match_its_language_file(self):
+        self.preserve_previous_output()
+        toc = self.root / "QuestieDB_Forever.toc"
+        toc.write_text(toc.read_text().replace("[AllowLoadTextLocale deDE]", "[AllowLoadTextLocale frFR]"))
+        result = self.run_package("Forever")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("invalid Forever payload entry", result.stderr)
+        self.assert_previous_output()
+
+    def test_omitted_locale_line_cannot_ship_an_incomplete_build(self):
+        self.preserve_previous_output()
+        toc = self.root / "QuestieDB_Vanilla.toc"
+        toc.write_text(toc.read_text().replace("src\\baked\\Vanilla\\frFR.lua [AllowLoadTextLocale frFR]\n", ""))
+        result = self.run_package("Vanilla")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("frFR", result.stderr)
+        self.assert_previous_output()
+
+    def test_missing_codec_entry_preserves_previous_output(self):
+        self.preserve_previous_output()
+        toc = self.root / "QuestieDB_Forever.toc"
+        toc.write_text(toc.read_text().replace("src\\meta\\codec.lua\n", ""))
+        result = self.run_package("Forever")
+        self.assertNotEqual(0, result.returncode, result.stdout)
+        self.assertIn("codec.lua", result.stderr)
+        self.assert_previous_output()
+
+    def test_foreign_locale_contents_preserve_previous_output(self):
+        self.preserve_previous_output()
+        source = self.root / "src/baked/Vanilla/deDE.lua"
+        target = self.root / "src/baked/Forever/deDE.lua"
+        shutil.copyfile(source, target)
+        result = self.run_package("Forever")
+        self.assertNotEqual(0, result.returncode, result.stdout)
+        self.assertIn("deDE", result.stderr)
+        self.assert_previous_output()
+
+    def test_truncated_lua_payload_preserves_previous_output(self):
+        self.preserve_previous_output()
+        self.write("src/baked/Vanilla.lua", "local _, db = ...\ndb.bakedData = {\n")
+        result = self.run_package("Vanilla")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("Vanilla.lua", result.stderr)
+        self.assert_previous_output()
+
+    def test_metadata_budget_is_checked_before_packaging(self):
+        self.preserve_previous_output()
+        toc = self.root / "QuestieDB_Vanilla.toc"
+        with toc.open("a") as out:
+            for index in range(64):
+                out.write(f"## X-Extra-{index}: a\n")
+        result = self.run_package("Vanilla")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("64 variables", result.stderr)
         self.assert_previous_output()
 
     def test_missing_runtime_file_preserves_previous_output(self):

@@ -75,7 +75,7 @@ return function(check, equal)
     end
     local original = lib.show(entities)
     local originalOperands = lib.show(corrections)
-    local metadata = fixture.write(root .. "/patches.toc", entities, {})
+    local payload = fixture.write(root .. "/patches.lua", entities, {})
     for _, datatype in ipairs({ "Quest", "Npc", "Item", "Object" }) do
       local rows = {}
       for id, row in pairs(entities[datatype]) do
@@ -103,7 +103,7 @@ return function(check, equal)
     equal(lib.show(corrections), originalOperands, "Static operations never mutate operands")
 
     for _, mode in ipairs({ "source", "baked" }) do
-      local live = fixture.load(mode, entities, metadata)
+      local live = fixture.load(mode, entities, payload)
       local registry = live.Corrections
       for datatype, rows in pairs(corrections) do live.SetCorrection("Author", datatype, "shapes", rows) end
       for id, case in ipairs(cases) do
@@ -302,7 +302,7 @@ return function(check, equal)
       assert(loadfile("src/corrections/compat.lua"))("QuestieDB", stale)
       return stale
     end
-    local loaded, stale = pcall(fixture.load, "baked", entities, metadata)
+    local loaded, stale = pcall(fixture.load, "baked", entities, payload)
     fixture.namespace = namespace
     assert(loaded, stale)
     equal(stale.TablePatch, nil, "stale manifest genuinely omits operation engine")

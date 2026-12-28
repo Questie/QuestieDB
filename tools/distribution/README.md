@@ -6,6 +6,8 @@ Run commands from the repository root. For setup and platform requirements, see
 
 | File | Responsibility |
 | --- | --- |
+| [`baked_files.py`](baked_files.py) | Resolve flavor and language paths for packaging and installation |
+| [`check-build.lua`](check-build.lua) | Check generated files with the same Lua checks as scoped tests and read the runtime contract |
 | [`package.py`](package.py) | Validate generated inputs, stage and hash ZIPs, write `release.json` and `RELEASE_NOTES.md` |
 | [`release_notes.py`](release_notes.py) | Collect changelog entries and render release notes |
 | [`release_artifacts.py`](release_artifacts.py) | Verify the release handoff and return the approved archives for reporting or publication |
@@ -50,7 +52,8 @@ render its changes without reconstructing provider metadata.
 
 Bootstrap and the shared release verifier read the nested `questiedb` object only. The former
 flat manifest format is not accepted; update consumers alongside this format change before
-publishing. ZIP names, contents, and release-selection policies are unchanged.
+publishing. ZIP names and release-selection policies are unchanged. Each flavor now ships
+its entity and language files alongside the TOC.
 
 ## Changelog entries
 
@@ -231,10 +234,18 @@ After choosing the tag, shared checks and the
 Generation, Determinism, scoped tests, Verification, Equivalence, and validators.
 Release fully checks all six flavors; CI pull requests fully check only the affected ones.
 
-Release records each TOC's checksum at Generation, matches it against the flavor's other
-Generations, and checks it again after collecting all six.
+Release records checksums for `QuestieDB_<Flavor>.toc`, `src/baked/<Flavor>.lua` and
+each `src/baked/<Flavor>/<locale>.lua`. The two jobs compare the checksum lists and
+packaging verifies all files after download. The packager and installer resolve every
+locale entry even when WoW would skip it on the current client.
+Each artifact's `rawBytes` counts its generated TOCs and Lua payloads.
+Before replacing existing packages, the packager loads those payloads with Lua 5.1 and
+checks the format, flavor, language conditions and load order. Bootstrap checks the
+declared paths in the staged download before merging any file. A combined Lua build needs
+all six flavors and every language file in the archive must have a matching TOC entry.
+Older metadata-only downloads can still contain just the five legacy flavors.
 Packaging waits for the shared and flavor checks, creates per-flavor and combined ZIPs from
-those exact verified TOCs, and never regenerates them. Publication requires successful shared
+those exact verified files, and never regenerates them. Publication requires successful shared
 and flavor checks followed by successful packaging. Only GitHub publication is configured.
 Publication jobs queue without cancelling active or pending releases. The publisher checks the
 handoff's commit and ZIP checksums before any mutation, then rejects stale preview builds.

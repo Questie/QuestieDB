@@ -110,7 +110,7 @@ function register.FromManifest(flavor, moduleFor)
   local registered, skipped = 0, 0
 
   -- Baked mode never applies Static Corrections: Generation already folded them into the
-  -- metadata store, and ApplyStaticToEntities is only called by Source mode and the
+  -- generated Lua payload, and ApplyStaticToEntities is only called by Source mode and the
   -- generator. Skip the registrations rather than build wrap() closures nothing can ever
   -- run — the packaged copies of these files have their static bodies stripped anyway
   -- (tools/distribution/strip-static.lua, issue #5). Offline (`generator/runtime.lua`) and in Source

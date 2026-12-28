@@ -1,5 +1,9 @@
 # Live-client metadata probes — 2026-08-18
 
+These tests describe the retired metadata transport. The [historical probes](https://github.com/Questie/QuestieDB/tree/05524aea41ad5189ea65738efa94297ecd2dbf87/tools/probe-addon)
+are archived alongside the old reader. [ADR 0018](adr/0018-baked-lua-payloads.md)
+describes the current Lua payloads.
+
 Measurements taken against a running client through WoWDevBridge. Recorded so they are not
 repeated, in the same spirit as [`table.freeze.md`](./table.freeze.md).
 
@@ -134,7 +138,7 @@ either native path at every size. CBOR-as-storage is rejected for artifact diffa
 
 ## 7. Synthetic-TOC probes — MEASURED (TDBProbe addon, build 69109)
 
-The deferred battery ran via `tools/probe-addon/` after a full client restart:
+The historical TDBProbe addon ran after a full client restart.
 
 | Directive | Line bytes | Returned |
 | --- | ---: | --- |
@@ -211,7 +215,7 @@ buckets with provenance naming the owner; withdrawing both restored the base nam
 ## 10. CBOR transport — MEASURED (build 69547, TDBProbe addon)
 
 Whether the client's native CBOR codec can replace `loadstring` as the decode path, probed
-through `tools/probe-addon/` with its `gen-cbor-probe.*` generators. The Classic quest table
+through TDBProbe with its `gen-cbor-probe.*` generators. The Classic quest table
 from `data/Classic/classicQuestDB.lua` (4,244 rows, every field) was encoded offline with
 Questie's verified `BlizzardCBOR.lua`, shipped in the TOC two ways, and shipped once more as
 a plain Lua literal in `data.lua` for a deep comparison.

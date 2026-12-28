@@ -3,7 +3,7 @@ return function(equal)
   local config = dofile("src/config.lua")
   local client = dofile("emulator/client.lua")
   local emulator = dofile("emulator/metadata.lua")
-  local encode = dofile("generator/encode.lua")
+  local fixture = dofile("tools/validation/storage-fixture.lua")
   local cases = {
     { flavor = "Vanilla", Alliance = 77, Horde = 178, allClasses = 1503, vendor = 4, repair = 16384 },
     { flavor = "TBC", Alliance = 1101, Horde = 690, allClasses = 1503, vendor = 128, repair = 4096 },
@@ -38,15 +38,7 @@ return function(equal)
     client.reset()
     client.install({ expansion = "Classic", season = case.season })
     -- Deliberately keep a Classic client persona: the artifact's X-Flavor owns Baked selection.
-    local metadata = { ["X-Flavor"] = case.flavor }
-    for _, entity in ipairs(config.entityTypes) do
-      metadata["X-" .. entity.name .. "-IDS"] = encode.idList({})
-    end
-    emulator.install(config.addonName, metadata)
-    local baked = {}
-    for _, path in ipairs(config.bakedFileList(flavor)) do
-      assert(loadfile(path))(config.addonName, baked)
-    end
+    local baked = fixture.addon(fixture.build({}, nil, case.flavor))
     equal(baked.readMode, "baked", label .. " exercises Baked mode")
     equal(baked.Enum.factionRaceMasks, expected, label .. " Baked publishes active faction masks")
     equal(baked.Enum.classKeys.ALL_CLASSES, case.allClasses, label .. " Baked publishes active class keys")

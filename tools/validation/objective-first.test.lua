@@ -9,7 +9,7 @@ local fields = {
 }
 
 return function(check, equal)
-  local sourceFiles = fixture.tocFiles("QuestieDB.toc")
+  local sourceFiles = dofile("generator/toc.lua").files("QuestieDB.toc")
   local vanilla, scopedNamespace, env = fixture.loadProvider(sourceFiles, "Vanilla", 0, "source")
   check(vanilla.killCreditObjectiveFirst[52] == nil, "Vanilla excludes Cata quest 52")
   check(vanilla.itemObjectiveFirst[503] == true, "Vanilla retains its own quest 503")

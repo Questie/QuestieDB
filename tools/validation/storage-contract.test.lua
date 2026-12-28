@@ -21,7 +21,7 @@ return function(check, equal)
     end
 
     -- Fixed synthetic boundaries complement observed data: only-default, scalar-only,
-    -- table-only and values large enough to require real TOC chunking.
+    -- table-only and values well beyond the old TOC line limit.
     local keys = meta.Quest.keys
     local longText = string.rep("Long multilingual text ä中 ", 100)
     local longList = {}
@@ -37,16 +37,17 @@ return function(check, equal)
     -- position, so confusing those two addresses cannot accidentally return the right value.
     local deDE
     for index, locale in ipairs(dbConfig.locales) do if locale == "deDE" then deDE = index end end
-    local metadata = fixture.write(root .. "/fixture.toc", entities, {
+    local payload = fixture.write(root .. "/fixture.lua", entities, {
       Item = { [9000] = { [1] = { [deDE] = "Übersetzung" } } },
       Quest = { [9005] = { [1] = { [deDE] = "Übersetzte Quest" }, [2] = { [deDE] = {"Ziel", ""} } } },
     })
-    check(metadata["X-Quest-9004-S"]:match("^~%d+~$") ~= nil, "long scalar row actually uses chunks")
-    check(metadata["X-Quest-9004-" .. keys.inGroupWith]:match("^~%d+~$") ~= nil, "long table actually uses chunks")
-    equal(metadata["X-Quest-9001-S"], nil, "all-default entity has no stored row")
+    local codec = namespace.Meta.codec
+    local page, slot = codec.address(9001)
+    local slots = codec.openPage(payload.entities.Quest.rows, page)
+    equal(C_EncodingUtil.DeserializeCBOR(slots[slot]), {}, "a known default-only entity has an empty row")
 
     for _, mode in ipairs({ "source", "baked" }) do
-      local db = fixture.load(mode, entities, metadata)
+      local db = fixture.load(mode, entities, payload)
       local label = mode .. ": "
       for id, case in ipairs(cases) do
         local entity = db[case.entity or "Quest"]
@@ -65,14 +66,18 @@ return function(check, equal)
       equal(quest.requiredLevel(999999), nil, label .. "unknown number is not zero")
       equal(quest.objectives(999999), nil, label .. "unknown structure is not an empty table")
       equal(quest.inGroupWith(9003), {7,8}, label .. "table-only row reads through presence mask")
-      equal(quest.name(9004), longText, label .. "chunked scalar round trip")
-      equal(quest.inGroupWith(9004), longList, label .. "chunked table round trip")
+      equal(quest.name(9004), longText, label .. "long scalar round trip")
+      equal(quest.inGroupWith(9004), longList, label .. "long table round trip")
       local owned = quest.inGroupWith(9004)
       owned[1] = -1
       equal(quest.inGroupWith(9004)[1], 1, label .. "cached table reads remain caller-owned")
       local nested = quest.objectives(9005)
       nested[1][1][1] = -1
       equal(quest.objectives(9005), {{{6,nil,0}}}, label .. "nested objective copies are independent")
+      -- Plain ID arrays can point directly at Source data, even when normalizing
+      -- a more complex field happens to construct a fresh table.
+      quest.GetRaw(9003, "inGroupWith")[1] = -1
+      equal(quest.GetRaw(9003, "inGroupWith"), {7,8}, label .. "raw ID lists remain caller-owned")
       local raw = quest.GetRaw(9005, "objectives")
       raw[1][1][1] = -1
       equal(quest.GetRaw(9005, "objectives"), {{{6,nil,0}}}, label .. "raw nested reads remain caller-owned")

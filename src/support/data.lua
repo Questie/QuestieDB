@@ -1,11 +1,8 @@
 -- src/support/data.lua
 --
--- Support data: game reference data consumed as whole tables rather than through the TOC
--- metadata store — zone mappings, quest XP, drop tables, faction templates, pet food.
---
--- It stays plain Lua rather than becoming metadata because callers want the whole table, not
--- lazy per-field access. Lazy decoding buys nothing when the first read materialises
--- everything anyway.
+-- Support data stays in plain Lua tables. Consumers read zone mappings, quest XP,
+-- drop tables, faction templates and pet food as whole tables, so per-field decoding
+-- would add work to their first read.
 --
 -- **Only the data moves.** The modules that wrap it — `zoneDB.lua`, `QuestieXP.lua`,
 -- `dropDB.lua` — are `QuestieLoader` modules with runtime behaviour and stay with the

@@ -44,7 +44,7 @@ return function(check, equal, modeScope)
     for _, faction in ipairs({ "Alliance", "Horde" }) do
       client.reset()
       client.install({ expansion = "Classic", season = "SoD", faction = faction })
-      emulator.install("QuestieDB", emulator.parse(mode.toc))
+      emulator.load(mode.toc, "QuestieDB")
       local db = emulator.loadAddon(mode.toc, "QuestieDB")
       local label = mode.name .. " " .. faction
       if mode.name == "Source" then

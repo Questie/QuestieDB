@@ -14,13 +14,7 @@ _G.Questie = capture.previousQuestie
 
 local module, locale = capture.module, capture.locale
 
-local types = {
-  Quest = { field = "questLookup", override = "questLookupOverrides",
-    fields = { { name = "name", from = 1 }, { name = "objectivesText", from = 2, list = true } } },
-  Npc = { field = "npcNameLookup", fields = { { name = "name", from = 1 }, { name = "subName", from = 2 } } },
-  Item = { field = "itemLookup", override = "itemLookupOverrides", scalar = true, fields = { { name = "name" } } },
-  Object = { field = "objectLookup", scalar = true, fields = { { name = "name" } } },
-}
+local lookup = capture.lookup
 
 ---@param payload any Table or deferred loadstring chunk.
 ---@return table
@@ -38,16 +32,8 @@ end
 local function apply(rows, payload, cfg, keys, replaceRows)
   for id, source in pairs(payload) do
     local row = rows[id] or {}
-    for _, field in ipairs(cfg.fields) do
-      local value
-      if cfg.scalar then value = source else value = source[field.from] end
-      if field.list then
-        if type(value) == "string" and value ~= "" then value = { value }
-        elseif type(value) ~= "table" or next(value) == nil then value = nil end
-      elseif type(value) == "string" then
-        value = value:gsub("[%z\1-\31\127]", ""):match("^[ \t\r\n]*(.-)[ \t\r\n]*$")
-        if value == "" then value = nil end
-      end
+    for _, field in ipairs(cfg.lookupFields) do
+      local value = lookup.value(source, field)
       local index = keys[field.name]
       if value ~= nil then row[index] = value
       elseif replaceRows then row[index] = nil end
@@ -76,7 +62,7 @@ LibQuestieDB.l10nSource = {
   ---@param keys table Entity metadata keys.
   ---@return table rows id -> entity field index -> translated value
   load = function(typeName, keys)
-    local cfg = types[typeName]
+    local cfg = lookup.types[typeName]
     local rows = {}
     if not cfg then return rows end
     apply(rows, resolve(capture.base and capture.base[cfg.field][locale]), cfg, keys, false)

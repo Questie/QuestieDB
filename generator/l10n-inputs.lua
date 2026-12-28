@@ -3,25 +3,8 @@
 -- Generation receives named translation fields; false in a Static Translation Correction
 -- explicitly clears an imported field so an omitted override field cannot retain stale text.
 
-local inputs = {}
-
----@type table<string, table>
-inputs.types = {
-  Quest = {
-    dir = "lookupQuests", field = "questLookup",
-    fields = {
-      { name = "name", from = 1 }, { name = "objectivesText", from = 2, list = true },
-      -- Translated from l10n/ExtraObjectives by English text, not from the lookup rows.
-      { name = "extraObjectives", textIndex = 3 },
-    },
-  },
-  Npc = {
-    dir = "lookupNpcs", field = "npcNameLookup",
-    fields = { { name = "name", from = 1 }, { name = "subName", from = 2 } },
-  },
-  Item = { dir = "lookupItems", field = "itemLookup", scalar = true, fields = { { name = "name" } } },
-  Object = { dir = "lookupObjects", field = "objectLookup", scalar = true, fields = { { name = "name" } } },
-}
+local lookup = dofile("src/l10n/source/_begin.lua")
+local inputs = { types = lookup.types }
 
 -- Override applicability follows the original flavor TOCs. Selection and preflight use
 -- the same inventory; another correction source belongs here, not in extract().
@@ -30,12 +13,12 @@ inputs.staticSources = {
   {
     path = "lookupOverrides.lua",
     expansions = { TBC = true, Wotlk = true, Cata = true, MoP = true },
-    fields = { Quest = "questLookupOverrides", Item = "itemLookupOverrides" },
+    types = { Quest = true, Item = true },
   },
   {
     path = "Forever/lookupOverrides.lua",
     expansions = { Forever = true },
-    fields = { Item = "itemLookupOverrides" },
+    types = { Item = true },
   },
 }
 
@@ -75,7 +58,7 @@ end
 function inputs.correctionSources(flavor, typeName)
   local sources = {}
   for _, source in ipairs(inputs.staticSources) do
-    if source.expansions[flavor.expansion] and source.fields[typeName] then
+    if source.expansions[flavor.expansion] and source.types[typeName] then
       sources[#sources + 1] = source
     end
   end
@@ -87,7 +70,7 @@ end
 ---@return table environment
 ---@return table module
 local function environment(locale)
-  local module = { questLookup = {}, npcNameLookup = {}, itemLookup = {}, objectLookup = {}, translations = {} }
+  local module = lookup.newModule()
   local modules = { l10n = module, QuestieDB = {} }
   local env = setmetatable({ Questie = {} }, { __index = _G })
   env._G = env
@@ -121,22 +104,10 @@ end
 ---@return table rows
 local function translationRows(payload, typeCfg, replaceRows)
   local rows = {}
-  local lookupFields = {}
-  for _, field in ipairs(typeCfg.fields) do
-    if not field.textIndex then lookupFields[#lookupFields + 1] = field end
-  end
   for id, row in pairs(payload) do
     local fields = {}
-    for _, field in ipairs(lookupFields) do
-      local value
-      if typeCfg.scalar then value = row else value = row[field.from] end
-      if field.list then
-        if type(value) == "string" and value ~= "" then value = { value }
-        elseif type(value) ~= "table" or next(value) == nil then value = nil end
-      elseif type(value) == "string" then
-        value = value:gsub("[%z\1-\31\127]", ""):match("^[ \t\r\n]*(.-)[ \t\r\n]*$")
-        if value == "" then value = nil end
-      end
+    for _, field in ipairs(typeCfg.lookupFields) do
+      local value = lookup.value(row, field)
       if value ~= nil then fields[field.name] = value
       elseif replaceRows then fields[field.name] = false end
     end
@@ -170,7 +141,7 @@ function inputs.load(root, flavor, typeName, locale)
     corrections[#corrections + 1] = translationRows(traceRows or {}, typeCfg, false)
   end
   for _, source in ipairs(inputs.correctionSources(flavor, typeName)) do
-    local field = source.fields[typeName]
+    local field = assert(typeCfg.override, "No translation override field for " .. typeName)
     module[field] = nil
     execute(root .. "/" .. source.path, env)
     local rows = module[field]

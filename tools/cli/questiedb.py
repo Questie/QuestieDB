@@ -5,10 +5,10 @@ Usage: questiedb.sh <task> [task ...] [flavor ...] [options]
        questiedb.ps1 <task> [task ...] [flavor ...] [options]
 
 Tasks:
-  generate       Generate Baked TOCs
+  generate       Generate Baked Lua files and their TOCs
   check          Verify, equivalence, validators
   all            Generate, check, and unit tests (not packaging)
-  package        Package existing TOCs: package [all|Vanilla TBC Wrath Cata Mists Forever]
+  package        Package existing builds: package [all|Vanilla TBC Wrath Cata Mists Forever]
   bootstrap      Download an install: bootstrap <AddOns-path> [tag] [--repo=OWNER/REPO]
   dbc-coordinates  Inspect Era/Forever map transforms (--help for build/point options)
   convert-forever  Convert Era data/corrections into separate Forever files (--help)
@@ -17,7 +17,7 @@ Tasks:
   verify equivalence validators test determinism
 
 Flavors: Vanilla TBC Wrath Cata Mists Forever; omitted means all applicable flavors.
-Test runs shared suites once and artifact suites for each selected flavor; generate those TOCs first.
+Test runs shared suites once and artifact suites for each selected flavor; generate those flavors first.
 
 Options:
   --flavors=Vanilla,Mists  Select flavors instead of positional names
@@ -205,12 +205,19 @@ def run_command(command: list[str], root: Optional[Path] = None,
 
 
 def file_hash(path: Path) -> str:
-    """Stream a TOC checksum rather than retaining large metadata files in memory."""
+    """Stream checksums so large payloads need no extra in-memory copy."""
     digest = hashlib.sha256()
     with path.open("rb") as source:
         for block in iter(lambda: source.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def generated_hashes(root: Path, flavor: str) -> dict[Path, str]:
+    """Collect paths and contents on both sides so a restored locale also counts as a change."""
+    payload = root / "src/baked" / flavor
+    files = [root / f"QuestieDB_{flavor}.toc", payload.with_suffix(".lua"), *payload.glob("*.lua")]
+    return {path.relative_to(root): file_hash(path) for path in files}
 
 
 @dataclass
@@ -219,7 +226,7 @@ class Job:
     command: list[str]
     weight: int
     priority: int = 0
-    artifacts: tuple[Path, ...] = ()
+    verify_flavor: Optional[str] = None
 
 
 @dataclass
@@ -228,7 +235,7 @@ class Running:
     process: subprocess.Popen
     log: BinaryIO
     started: float
-    before: tuple[str, ...]
+    before: dict[Path, str]
 
 
 def run_jobs(jobs: list[Job], phase: str, root: Path, env: dict[str, str],
@@ -253,7 +260,7 @@ def run_jobs(jobs: list[Job], phase: str, root: Path, env: dict[str, str],
                 if index is None:
                     break
                 job = pending.pop(index)
-                before = tuple(file_hash(root / path) for path in job.artifacts)
+                before = generated_hashes(root, job.verify_flavor) if job.verify_flavor else {}
                 log = (logdir / (job.label.replace(":", "_") + ".log")).open("wb")
                 print("  start %-22s (%4d MB, %d in flight)" %
                       (job.label, job.weight, len(running) + 1), flush=True)
@@ -271,11 +278,12 @@ def run_jobs(jobs: list[Job], phase: str, root: Path, env: dict[str, str],
                 continue
             for active in finished:
                 code = active.process.wait()
-                if code == 0 and active.job.artifacts:
+                if code == 0 and active.job.verify_flavor:
                     try:
-                        after = tuple(file_hash(root / path) for path in active.job.artifacts)
-                        if after != active.before:
-                            raise ValueError("regenerated TOC checksum differs")
+                        after = generated_hashes(root, active.job.verify_flavor)
+                        for path in sorted(active.before.keys() | after.keys()):
+                            if active.before.get(path) != after.get(path):
+                                raise ValueError(f"regenerated artifact checksum differs for {path}")
                         active.log.write(b"Determinism: identical bytes\n")
                     except (OSError, ValueError) as error:
                         active.log.write(("Determinism: %s\n" % error).encode("utf-8"))
@@ -337,8 +345,7 @@ def execute(options: Options, root: Path) -> int:
 
     if "determinism" in options.tasks:
         jobs = [Job("determinism:" + flavor, [lua, "generate.lua", flavor, "--no-base-toc", "--quiet"],
-                    WEIGHTS[flavor], artifacts=(Path("QuestieDB_%s.toc" % flavor),))
-                for flavor in options.flavors]
+                    WEIGHTS[flavor], verify_flavor=flavor) for flavor in options.flavors]
         if not run_jobs(jobs, "determinism", root, env, budget, options.sequential):
             return 1
 
@@ -348,16 +355,20 @@ def execute(options: Options, root: Path) -> int:
             continue
         if gate == "test":
             # Match CI's ownership: shared suites never discover generated artifacts, and
-            # each flavor suite requires only its explicitly selected TOC.
+            # each flavor suite requires only its own generated files.
             jobs.append(Job("test:shared", [lua, "test.lua", "--shared"], 650, priority=100))
             for flavor in options.flavors:
                 jobs.append(Job("test:" + flavor, [lua, "test.lua", "--flavor=" + flavor], WEIGHTS[flavor]))
             jobs.append(Job("test:cli", [sys.executable, "tools/cli/questiedb.test.py"], 100))
-            jobs.append(Job("test:scopes", [sys.executable, "tools/validation/test-scopes.test.py"], 100))
-            jobs.append(Job("test:distribution:forever",
-                            [sys.executable, "tools/distribution/forever.test.py"], 450))
+            for tool in ("test-scopes", "version", "localization-inputs", "affected-flavors"):
+                jobs.append(Job("test:validation:" + tool,
+                                [sys.executable, f"tools/validation/{tool}.test.py"], 100))
+            for tool in ("forever", "package", "bootstrap", "release_artifacts", "release", "curseforge"):
+                jobs.append(Job("test:distribution:" + tool,
+                                [sys.executable, f"tools/distribution/{tool}.test.py"],
+                                450 if tool == "forever" else 100))
             for tool in ("coordinates", "download", "rewrite", "convert", "support"):
-                jobs.append(Job("test:dbc:" + tool, [sys.executable, "tools/dbc/" + tool + ".test.py"], 100))
+                jobs.append(Job("test:dbc:" + tool, [sys.executable, f"tools/dbc/{tool}.test.py"], 100))
             jobs.append(Job("test:foodType", [sys.executable, "tools/foodType/generate.test.py"], 100))
             continue
         for flavor in options.flavors:

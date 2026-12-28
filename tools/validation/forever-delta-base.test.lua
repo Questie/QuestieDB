@@ -16,7 +16,7 @@ local function load(flavor, gameType)
   local path = "QuestieDB.toc"
   if baked then
     path = config.tocPath(config.flavorByName.Forever)
-    emulator.install(config.addonName, emulator.parse(path))
+    emulator.load(path, config.addonName)
   end
   return emulator.loadAddon(path, config.addonName)
 end

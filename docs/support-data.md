@@ -2,7 +2,7 @@
 
 QuestieDB owns and publishes zone mappings, quest XP, faction templates, drop tables, drop-table
 Corrections, and pet food as plain Lua values through `LibQuestieDB.Support`. These datasets are
-consumed as whole tables, so they do not use the TOC metadata store. The public access points
+consumed as whole tables and remain separate from the Baked payload. The public access points
 and value examples are documented in [`api.md`](./api.md#support-data).
 
 ## Flavor selection

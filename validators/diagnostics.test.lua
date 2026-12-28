@@ -206,7 +206,7 @@ return function(check, equal)
     ----------------------------------------------------------------------------------------
     -- The child injects bad rows in memory. Only this owned temporary directory is written.
     local root = files.temporaryDirectory()
-    local lua = os.getenv("LUA") or "lua5.1"
+    local lua = lib.luaExecutable()
     local function runFailureFixture(mode, quiet)
         local name = mode .. (quiet and "-quiet" or "")
         local output = root .. "/" .. name .. ".txt"

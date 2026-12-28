@@ -1,10 +1,10 @@
 # QuestieDB
 
-The database Questie consumes. Stores entity data as WoW addon TOC metadata, readable at
-runtime with no file I/O, and owns the offline generator that produces it.
+QuestieDB owns the database Questie consumes and the offline generator that prepares
+the Baked Lua files. WoW selects the data for the current client through the addon's TOC.
 
 Quests, NPCs, items and objects for Classic Era, TBC, Wrath, Cataclysm, Mists and Forever. Baked
-artifacts include nine generated Base locales as compressed CBOR column blocks. Dynamic
+artifacts ship nine language files. WoW loads only the matching text locale. Dynamic
 Translation Corrections can also supply any custom non-English locale. Source and Baked modes
 return the same base entity values.
 
@@ -19,9 +19,9 @@ existing.**
 | | Source mode | Baked mode |
 | --- | --- | --- |
 | TOC | `QuestieDB.toc` (committed) | `QuestieDB_Vanilla.toc` etc. (generated, gitignored) |
-| Reads resolve from | raw entity data | CBOR rows and tables in the TOC metadata store |
+| Reads resolve from | raw entity data | CBOR rows and tables in the generated Lua file |
 | Static Corrections | applied live | already folded in |
-| Base translations | raw `l10n/` lookups, client locale only | generated Localization blocks |
+| Base translations | raw `l10n/` lookups, client locale only | client locale only via `[AllowLoadTextLocale]` |
 | Dynamic Translation Corrections | any active non-English locale | any active non-English locale |
 | Requires | a clone and native per-file game-type selection | one bootstrap command, or local Generation |
 
@@ -68,8 +68,9 @@ LibQuestieDB.Quest.name(2)                       --> "Sharptalon's Claw"
 LibQuestieDB.Quest.requiredLevel(2)              --> 20
 LibQuestieDB.Npc.spawns(30)                      --> { [12] = { {36.43, 55.89}, ... } }
 
-LibQuestieDB.l10n.SetLocale("deDE")
-LibQuestieDB.Quest.name(2)                       --> "Klaue von Scharfkralle"
+-- On a German client, return to its built-in translations after selecting English.
+LibQuestieDB.l10n.SetLocale("enUS")
+LibQuestieDB.l10n.SetLocale(LibQuestieDB.l10n.DetectLocale())
 
 -- The Darkmoon Faire is in Mulgore this month: show its ticket redeemer only there. The write
 -- shows immediately, and writing nil to the slot when the faire leaves withdraws it.
@@ -137,8 +138,8 @@ These work in Static and Dynamic Corrections. Add/remove preserves unsupplied gr
 compares complete rows, not list positions or just IDs. See the
 [shape rule matrix](docs/api.md#table-addremove-operations) for all ten canonical shapes,
 atomic records, validation and conflicts. Ordinary replacement and `{}` deletion are unchanged.
-Older Baked copies need an updated generated TOC before using operations; ordinary replacements
-continue working with stale manifests. No reverse links are added automatically. Run the small shared behavior suite without Generation:
+Regenerate or update older Baked builds before using operations. No reverse links are
+added automatically. The shared behavior suite runs without Generation.
 
 ```sh
 lua5.1 test.lua table-corrections correction-enums corrections set-corrections lua-types
@@ -189,9 +190,34 @@ flavor you are testing. Every script prints its options with `--help`. Nothing h
 Python, Git, Bash, or network access; Git only adds the commit hash to the artifact's version
 when it is present.
 
-Generation writes `QuestieDB_<Flavor>.toc` for all six flavors. These files are gitignored;
-a client that recognizes its suffixed TOC selects Baked mode. Remove the matching generated
-TOCs to return to Source mode.
+Each full build creates a gitignored TOC, an entity file and nine language files per
+flavor. For Forever these are `QuestieDB_Forever.toc`, `src/baked/Forever.lua` and
+`src/baked/Forever/<locale>.lua`. Regenerate older builds before testing. Removing
+the flavor TOC returns a source checkout to Source mode.
+
+The committed Source TOC is about 34 KB because it lists the source files for every
+flavor. Only its 19 header directives use the [metadata budget](docs/storage-format.md).
+Generation checks that budget before writing Source and Baked TOCs.
+
+For a local test of another language, temporarily remove the `[AllowLoadTextLocale deDE]`
+condition from the German line in the **generated** flavor TOC, reload, and call
+`LibQuestieDB.l10n.SetLocale("deDE")`. Regeneration restores the condition. Keep this
+override out of commits and packages. The offline checks already exercise every language.
+
+The entity file contains compressed ID lists and entity pages. Reading
+a scalar opens only its row page. Large table fields such as spawns have their own pages.
+See the [storage format](docs/storage-format.md) and [measurements](docs/adr/0018-baked-lua-payloads.md).
+
+### Recovering an interrupted build
+
+The generator stages and checks each flavor before replacing it. The game and packager
+reject files from different builds. Regenerate older Baked output after updating the reader.
+
+If Generation reports an existing `.out/generate-<Flavor>/` directory, first check whether
+another generator is running for that flavor. If it was interrupted, move that directory
+aside to preserve any backups under `previous/`, then regenerate the complete flavor.
+For example, run `./questiedb.sh generate Forever` or `.\questiedb.ps1 generate Forever`.
+Keep the backups until the new build passes its checks.
 
 ### Understanding validation failures
 
@@ -248,7 +274,7 @@ accepting only an interpreter that reports Lua 5.1.
 `all` validates but does not package;
 packaging and bootstrap are separate commands, and bootstrap does not require Lua.
 The `test` task runs shared Lua suites once, artifact suites for each selected flavor, and
-Python CLI, scope-selection, DBC and Forever distribution tests as separate jobs.
+all offline Python suites, including generation, packaging, bootstrap and release tests.
 Generate the selected artifacts first. No test scope requires a Questie checkout.
 
 The individual entry points remain useful while developing a gate. The Lua ones need only Lua:
@@ -257,31 +283,40 @@ The individual entry points remain useful while developing a gate. The Lua ones 
 lua5.1 generate.lua all
 lua5.1 verify.lua
 lua5.1 equivalence.lua
+lua5.1 equivalence.lua Forever --baked-root=/path/to/extracted/QuestieDB
 lua5.1 validators/run.lua
 lua5.1 test.lua
 lua-language-server --check=src/types --checklevel=Warning --check_format=pretty
 ```
 
-Generation and the Lua validation commands use only this repository's owned inputs.
+Without flavor names, `verify.lua` and `equivalence.lua` discover generated builds.
+Naming a flavor requires it to exist. All three Lua commands validate `--types`.
+Generation and verification accept `--fields` drawn from the selected types.
+For a smaller check, verification and equivalence accept a positive integer
+`--sample=N` and sample up to N IDs per type for field comparisons.
+
+Use `--toc-dir=DIR` for generated files with
+the checkout runtime, or `equivalence.lua --baked-root=DIR` to test an unpacked
+addon's TOCs, Lua payloads and runtime against the checkout's Source mode.
 
 ### Independent test scopes
 
 CI and Release run shared checks alongside
 [`database-checks.yml`](.github/workflows/database-checks.yml). Each flavor runs one job per
 heavy check (Verification and Source/Baked Equivalence), and each job generates
-its own TOC, so a flavor finishes in one Generation plus its slowest check. Flavor unit tests
+its own TOC, entity file and language files, so a flavor finishes in one Generation plus its slowest check. Flavor unit tests
 and data validators run with Verification. Determinism then requires every Generation of a
 flavor to be byte-identical, one of them made by the bundled interpreter, which also proves each
 check approved the bytes that were packaged. CI and Release both package all six flavors'
-checked TOCs together, only after every check passes. A flavor never requires another
+checked files together, only after every check passes. A flavor never requires another
 flavor's generated output. Shared sources and configuration remain inputs.
 
 The Lua harness exposes the same test scopes locally:
 
 ```sh
 lua5.1 test.lua --shared                 # no generated TOCs required or discovered
-lua5.1 test.lua --flavor=Wrath           # requires a complete, localized Wrath TOC
-lua5.1 test.lua --flavor=Forever         # requires a complete, localized Forever TOC
+lua5.1 test.lua --flavor=Wrath           # requires a complete, localized Wrath build
+lua5.1 test.lua --flavor=Forever         # requires a complete, localized Forever build
 lua5.1 test.lua --flavor=Wrath --list     # list selected suites without running them
 ```
 
@@ -326,7 +361,7 @@ coordinate conversion and documents consumer compatibility links that later impo
 
 ### Local packages on Linux, macOS, and Windows
 
-Generation creates Baked TOCs; packaging creates installable ZIPs:
+Generation creates Baked TOCs and Lua payloads. Packaging creates installable ZIPs.
 
 ```sh
 ./questiedb.sh generate && ./questiedb.sh package all
@@ -336,12 +371,13 @@ Generation creates Baked TOCs; packaging creates installable ZIPs:
 
 Packages go into `.out/dist/`: one ZIP per requested flavor, `release.json`, and release
 notes. Selecting all six also creates `QuestieDB-<version>-all.zip`, for seven ZIPs in total. Both the
-Forever ZIP and combined ZIP contain `QuestieDB_Forever.toc`.
+Forever ZIP and combined ZIP contain `QuestieDB_Forever.toc`, `src/baked/Forever.lua` and all nine language files.
 ZIPs contain a `QuestieDB/` folder ready to extract into `Interface/AddOns/`, including
 `QuestieDB/CHANGELOG.md` for that release. Packaging never installs or publishes.
-It checks prerequisites and requested inputs before replacing `.out/dist/` and `.out/stage/`;
-a later packaging failure can still leave incomplete output. Missing requested TOCs are errors,
-not silently skipped flavors. Run the validation gates separately before distributing a build.
+Before replacing `.out/dist/` and `.out/stage/`, packaging loads the generated Lua
+files, checks their flavor and format, and checks the language conditions and load
+order. A later packaging failure can still leave incomplete output. Run the validation
+gates before distributing a build. A local `--no-l10n` tracer omits all language files.
 
 The manifest's `questiedb` object records the packaged addon `version`, `contractVersion`, and
 `minSupportedContract`, alongside commit provenance and ZIP checksums. The version comes
@@ -399,9 +435,10 @@ python3 tools/validation/test-scopes.test.py
 python3 tools/validation/localization-inputs.test.py
 ```
 
-The launcher and packaging fixtures cover Linux and Windows behavior. This Forever branch's
-recorded checks do not establish native Windows/macOS or live-client acceptance. See the
-[acceptance checklist](docs/forever.md#client-support-and-acceptance).
+The Windows and Linux bundles run the same Lua scripts. Nested checks reuse the
+running interpreter unless `LUA` overrides it. On macOS, supply Lua 5.1 or LuaJIT.
+See the [acceptance checklist](docs/forever.md#client-support-and-acceptance) for
+in-game checks.
 
 ### Owned inputs
 
@@ -465,11 +502,11 @@ To refresh a local install instead of regenerating:
 ./questiedb.sh bootstrap "/path/to/Interface/AddOns" preview   # rolling development build
 ```
 
-Bootstrap uses the same Python implementation from either launcher. It installs `QuestieDB-<version>-all.zip`
-only, so a release from before the combined archive existed cannot be bootstrapped. Five-flavor
-combined releases using the nested `questiedb` manifest remain accepted; Bootstrap verifies the checksum and validates archive paths
-and extraction before changing the install. Installing an older five-flavor release removes
-a stale Forever TOC.
+Bootstrap verifies the checksum of `QuestieDB-<version>-all.zip` and stages it before
+changing the install. A combined Lua release must select all six entity files and every
+language file in the archive. Older metadata-only releases with a nested `questiedb`
+manifest can still have five flavors. Installing one removes a stale Forever TOC.
+
 The final file merge is not transactional. Matching runtime files are replaced, while unrelated
 files are retained. Back up local edits before bootstrapping over a source clone; returning to Source
 mode then requires restoring its full runtime sources as well as removing the generated TOCs.
@@ -528,7 +565,9 @@ such as quest availability blacklists and content-phase selection, stays in Ques
 
 ```text
 QuestieDB.toc            base TOC — source mode (committed)
-QuestieDB_<Flavor>.toc   generated Baked TOCs for all six flavors (gitignored)
+QuestieDB_<Flavor>.toc   generated Baked TOC (gitignored)
+src/baked/<Flavor>.lua    generated entity data (gitignored)
+src/baked/<Flavor>/       generated language files (gitignored)
 deprecations.lua         public names that are deprecated or removed, and their fallbacks
 
 src/
@@ -547,7 +586,7 @@ l10n/                     owned entity translations and static lookup overrides
 support/                  zones, quest XP, drop tables, faction templates
 
 questiedb.sh / .ps1        thin contributor launchers for the shared Python command
-generate.lua              data + Static Corrections -> TOC
+generate.lua              data + Static Corrections -> Baked Lua payload and TOC
 verify.lua                round-trip verification, including localization blocks against l10n/
 equivalence.lua           source/baked equivalence, every read form, self-proving
 test.lua                  unit tests and negative controls
@@ -583,5 +622,5 @@ lists; Baked mode also exposes scalar rows and table producers for its cache fas
 | [`PROVENANCE.md`](PROVENANCE.md) | source references and prototype lineage |
 | [`docs/behavior-fixtures.md`](docs/behavior-fixtures.md) | fixed examples and validation coverage |
 | [`docs/read-performance.md`](docs/read-performance.md) | what a read costs and why, measured in a live client against the prototype and Questie's compiler |
-| [`docs/client-metadata-probes.md`](docs/client-metadata-probes.md) | how the client's metadata store actually behaves |
+| [`docs/client-metadata-probes.md`](docs/client-metadata-probes.md) | historical metadata and native codec probes |
 | [`docs/table.freeze.md`](docs/table.freeze.md) | live-client freeze research |

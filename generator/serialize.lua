@@ -1,15 +1,7 @@
 -- generator/serialize.lua
 --
--- The Lua-source serializer. TOC metadata stores tables as Lua source decoded by
--- `loadstring("return " .. value)`, so serialization *is* the storage format.
---
--- Two properties are load-bearing rather than cosmetic (docs/storage-format.md):
---
---   * Compactness  — no whitespace, no trailing separators. This directly determines
---                    artifact size.
---   * Determinism  — identical input must produce byte-identical output, or every
---                    regeneration produces a spurious 85 MB diff and checksums stop meaning
---                    anything.
+-- Deterministic Lua literals for generated payloads and offline exports. The payload
+-- writer only quotes schema names and base64 blocks, never arbitrary binary bytes.
 --
 -- Ported from Getters/GetterDB/Meta/DumpFunctions.lua, with three deliberate changes:
 --
@@ -20,13 +12,13 @@
 --   2. Hash keys are emitted in sorted order. The prototype iterated with `pairs()`, whose
 --      order is not stable across runs — that alone violates the determinism requirement.
 --   3. String quoting escapes backslashes, control characters and newlines. The prototype
---      escaped only `'`, which cannot survive a value containing a backslash, and a raw
---      newline would break the line-oriented TOC format outright.
+--      escaped only `'`, which cannot survive a value containing a backslash, or a raw
+--      newline inside a quoted Lua literal.
 
 local serialize = {}
 
 local type, pairs, tostring, tonumber = type, pairs, tostring, tonumber
-local format, gsub, byte, find = string.format, string.gsub, string.byte, string.find
+local format, gsub, byte = string.format, string.gsub, string.byte
 local concat, sort = table.concat, table.sort
 local floor = math.floor
 
@@ -50,7 +42,7 @@ function serialize.number(value)
   return format("%.20g", value)
 end
 
---- Decimal integer, for metadata keys and ID lists.
+--- Decimal integer for exported IDs.
 function serialize.integer(value)
   if value == floor(value) and value >= -2147483648 and value <= 2147483647 then
     return format("%d", value)
@@ -91,14 +83,6 @@ function serialize.quote(value)
   return quote .. body .. quote
 end
 
---- True when a string can be stored raw as a top-level metadata value.
---- Raw storage is what makes `## X-2-1: Sharptalon's Claw` legible, but it cannot represent a
---- value containing a line break, and the empty string needs a marker of its own because an
---- absent key already means nil.
-function serialize.isRawStorable(value)
-  return value ~= "" and not find(value, "[%z\1-\31\127]")
-end
-
 --------------------------------------------------------------------------------------------
 -- Tables
 --------------------------------------------------------------------------------------------
@@ -120,7 +104,7 @@ local serializeValue
 --- How many array slots to emit positionally before switching to explicit `[k]=v` form.
 ---
 --- Both forms decode identically, so this is purely a size decision — and it matters, because
---- the coordinate tables that dominate the artifact are keyed by zone ID. Serializing
+--- page numbers and exported zone IDs can be sparse. Serializing
 --- `{[1335]={{36.43,55.89}}}` as an array would emit 1334 `nil,` holes.
 ---
 --- With integer keys k1 < k2 < ... < kn, emitting the array part up to kj costs 4 bytes per

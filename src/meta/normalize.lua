@@ -5,7 +5,7 @@
 -- follows from shared code rather than from a test.
 --
 -- Nil, empty, and tuple-shape rules retain Questie's caller-visible semantics. Coordinates
--- are the deliberate exception: the TOC store preserves authored and Derived Pass precision.
+-- are the deliberate exception: the Baked payload preserves authored and Derived Pass precision.
 -- Literal expectations in tools/validation/storage-cases.lua protect these rules independently
 -- of the shared implementation. See docs/storage-format.md, "Nil and empty semantics".
 --
@@ -38,7 +38,7 @@ local type, next = type, next
 -- Coordinate tuple normalization (ADR 0006)
 --------------------------------------------------------------------------------------------
 --
--- TOC metadata can store Lua numbers directly, so production preserves raw authored and
+-- CBOR stores Lua numbers directly, so production preserves raw authored and
 -- Derived Pass coordinates instead of inheriting the legacy compiler's 12-bit loss. Shape
 -- remains canonical for existing callers: explicit instance sentinels have two elements,
 -- phase 0 is omitted from spawns, and waypoint rows never carry a third element.
@@ -309,7 +309,7 @@ function normalize.field(meta, fieldIndex, value)
         " has unknown storage type " .. tostring(storage), 0)
 end
 
----Default value for a field that has no stored metadata.
+---Default value for a field that has no stored value.
 ---@param meta table Entity meta from src/meta/<entity>Meta.lua
 ---@param fieldIndex number
 ---@return any

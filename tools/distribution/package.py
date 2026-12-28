@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Package generated TOCs using only Python's standard library.
+"""Package generated TOCs and Lua payloads using only Python's standard library.
 
 Usage: questiedb.sh package [Vanilla|TBC|Wrath|Cata|Mists|Forever|all]
        questiedb.ps1 package [Vanilla|TBC|Wrath|Cata|Mists|Forever|all]
 Run from any directory. Outputs replace this checkout's .out/dist and .out/stage.
-Generation remains dependency-free Lua; packaging also needs Lua 5.1 for the existing
-Static Correction stripping and behavior-parity check.
+Packaging uses Lua 5.1 to check the generated files, strip Static Corrections and
+verify that the staged Dynamic Corrections still behave identically.
 """
 
 from __future__ import annotations
@@ -25,10 +25,10 @@ from typing import TypedDict
 import zipfile
 
 import release_notes
+from baked_files import FLAVORS, baked_path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-FLAVORS = ("Vanilla", "TBC", "Wrath", "Cata", "Mists", "Forever")
 ADDON_MANAGER_FLAVORS = {
     "Vanilla": "classic",
     "TBC": "bcc",
@@ -85,7 +85,7 @@ def find_lua() -> str:
 
 
 def read_source(root: Path, flavor: str) -> FlavorSource:
-    """Read file paths and release headers without materializing the metadata payload."""
+    """Resolve the runtime files, generated Lua paths and release headers from the flavor TOC."""
     toc = Path("QuestieDB_%s.toc" % flavor)
     files = []
     headers: dict[str, str] = {}
@@ -116,13 +116,24 @@ def read_source(root: Path, flavor: str) -> FlavorSource:
             if not line or line.startswith("#"):
                 continue
 
-            relative = PurePosixPath(line.replace("\\", "/"))
+            line = line.replace("\\", "/")
+            if line.startswith("src/baked/"):
+                line = baked_path(flavor, line)
+            relative = PurePosixPath(line)
             if relative.is_absolute() or ".." in relative.parts:
                 raise ValueError("%s lists an unsafe runtime path: %s" % (toc, line))
             path = Path(relative)
             if not (root / path).is_file():
                 raise ValueError("%s lists a missing runtime file: %s" % (toc, path))
+            if path in files:
+                raise ValueError(f"{toc} repeats runtime file: {path}")
             files.append(path)
+
+    # Each flavor must stand alone. Reject an old metadata-only TOC or one that
+    # would load another flavor's data, even when both files exist in this checkout.
+    payloads = [path for path in files if path.parent == Path("src/baked")]
+    if payloads != [Path(f"src/baked/{flavor}.lua")]:
+        raise ValueError(f"{toc} must load exactly src/baked/{flavor}.lua. Regenerate {flavor}.")
 
     # Release identity comes from the Baked TOC, not the current Source TOC.
     version = headers.get("version", "")
@@ -202,19 +213,22 @@ def build_zip(
     (addon / "Types").mkdir()
     for path in types:
         shutil.copy(path, addon / "Types" / path.name)
-    (addon / "CHANGELOG.md").write_text(changelog, encoding="utf-8")
+    # Preserve the rendered bytes in every ZIP, including builds made on Windows.
+    (addon / "CHANGELOG.md").write_bytes(changelog.encode("utf-8"))
     for path in ("LICENSE.md", "gpl-3.0.md"):
         shutil.copy(root / path, addon / path)
 
     subprocess.run([lua, "tools/distribution/strip-static.lua", str(addon)], cwd=root, check=True)
 
-    tocs = [addon / source.toc for source in sources]
+    # rawBytes measures generated files only, excluding shared runtime and support.
+    generated = [addon / source.toc for source in sources]
+    generated.extend(addon / path for path in files if Path("src/baked") in path.parents)
 
     filename = "QuestieDB-%s-%s.zip" % (version, flavor)
     archive_path = root / ".out/dist" / filename
 
     # Sorted paths stabilize entry ordering. ZIP timestamps are not a cross-build byte contract;
-    # determinism gates cover generated TOCs, and the manifest hashes the finished archives.
+    # determinism gates cover generated files, and the manifest hashes the finished archives.
     with zipfile.ZipFile(
         archive_path,
         "w",
@@ -227,14 +241,14 @@ def build_zip(
             archive.write(path, path.relative_to(stage).as_posix())
 
     with zipfile.ZipFile(archive_path) as archive:
-        names = set(archive.namelist())
-        for path in types:
-            expected = "QuestieDB/Types/" + path.name
-            if expected not in names:
-                raise ValueError("%s is missing %s" % (filename, expected))
+        expected = {"QuestieDB/" + path.as_posix() for path in files}
+        expected.update("QuestieDB/Types/" + path.name for path in types)
+        missing = expected.difference(archive.namelist())
+        if missing:
+            raise ValueError(f"{filename} is missing {', '.join(sorted(missing))}")
 
     size = archive_path.stat().st_size
-    raw = sum(toc.stat().st_size for toc in tocs)
+    raw = sum(path.stat().st_size for path in generated)
     print(
         "packaged %s (%d MB zipped, %d MB raw)"
         % (archive_path.relative_to(root), size // 1048576, raw // 1048576),
@@ -293,22 +307,16 @@ def package(root: Path, flavors: list[str]) -> None:
     if not types:
         raise ValueError("src/types has no LuaLS declarations to package")
 
-    # Execute the same validated configuration shipped in every archive, not a parallel
-    # regex interpretation of Lua assignments. Baked TOCs may be older than this checkout.
+    # Load every generated Lua file and check the TOC against the actual runtime
+    # configuration before clearing the last good package.
     result = subprocess.run(
-        [
-            lua,
-            "-e",
-            'local c = dofile("src/config.lua"); '
-            'io.write(c.contractVersion, "\\n", c.minSupportedContract, "\\n", '
-            'c.plannedMinSupportedContract, "\\n")',
-        ],
+        [lua, "tools/distribution/check-build.lua", *flavors],
         cwd=root,
         capture_output=True,
         text=True,
     )
     if result.returncode != 0:
-        raise ValueError("Cannot load runtime contract: " + result.stderr.strip())
+        raise ValueError("Baked build preflight failed: " + result.stderr.strip())
 
     values = result.stdout.splitlines()
     if len(values) != 3 or any(not re.fullmatch(r"[1-9][0-9]*", value) for value in values):
@@ -321,7 +329,7 @@ def package(root: Path, flavors: list[str]) -> None:
         raise ValueError("minSupportedContract must not exceed contractVersion")
     if any(source.contract_version != contract for source in sources):
         raise ValueError(
-            "TOC X-Contract-Version differs from the packaged runtime; regenerate the TOCs"
+            "TOC X-Contract-Version differs from the packaged runtime; regenerate the selected flavors"
         )
 
     version = sources[0].version

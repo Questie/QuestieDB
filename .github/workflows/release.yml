@@ -176,10 +176,10 @@ jobs:
 
       # These artifacts come only from this run's successful database checks, whose
       # Determinism job matched them against every other Generation of their flavor.
-      # Packaging never regenerates them, so the combined ZIP contains the exact checked TOCs.
+      # Packaging never regenerates them, so the combined ZIP contains the exact checked TOCs and Lua payloads.
       - uses: actions/download-artifact@v8
         with:
-          pattern: database-toc-*
+          pattern: database-files-*
           merge-multiple: true
           path: QuestieDB
 

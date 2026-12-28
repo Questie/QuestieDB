@@ -1,5 +1,5 @@
-# Generated artifacts. Baked TOCs are never committed — CI publishes them, and a bootstrap
-# script installs them into this gitignored slot in a developer's clone.
+# Generated Baked TOCs, entity data and language files.
+/src/baked/
 QuestieDB_Vanilla.toc
 QuestieDB_TBC.toc
 QuestieDB_Wrath.toc

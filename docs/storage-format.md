@@ -1,196 +1,145 @@
-# TOC Storage Format
+# Baked storage format
 
-The on-disk contract for the TOC metadata store, extracted from the validated `Getters` and
-`toc-database` prototypes.
+A full build consists of `QuestieDB_<Flavor>.toc`, `src/baked/<Flavor>.lua` and nine
+`src/baked/<Flavor>/<locale>.lua` files. The client selects a suffixed TOC before the
+committed Source TOC. That TOC loads the schema and codec, the entity file, the matching
+language file if present, then the Baked reader. The reader checks the payload format and
+the TOC's `X-Flavor` and `X-BUILD-ID` before Dynamic Corrections register. See
+[ADR 0018](adr/0018-baked-lua-payloads.md) for the tradeoffs and measurements.
 
-**This document exists so the prototypes can be deleted.** They are the only other place this
-format is written down; `DESIGN.md` phase 11 removes them. Treat this file as the spec, not
-the generated `.toc` files.
+Only small addon and build headers belong in the TOC. The offline checks budget 64
+directives and 16 KiB for all directive lines together, including localized headers
+and line endings. File references and comments do not count toward that budget.
+The existing 1,023-byte limit applies to each line. Metadata keys must be distinct
+under case folding. Generation checks both kinds of TOC before replacing them.
 
-One property of the store shapes everything below: the client indexes metadata by key, and
-**lookup cost does not vary with artifact size.** The same 25 MB artifact answers a lookup in
-0.26 µs for a constant key and 1.35 µs for one built per call, and a 21 MB artifact measured
-no faster than the 25 MB one. What costs is building the key and marshalling the value back,
-not how many keys sit beside it: the client call proper is 0.26 µs.
-Storage volume is a disk and client-memory question, never a read-latency one, so the format
-can afford to be verbose where that buys clarity.
-Measurements in [`read-performance.md`](./read-performance.md).
+For example, the committed Source TOC is about 34 KB, of which only 761 bytes are
+the 19 metadata directives (LF endings). The 434 file references all belong to one
+addon. The [12.2 PTR notes](https://warcraft.wiki.gg/wiki/Patch_12.2.0/API_changes#2026-12-08)
+describe a metadata limit. They give no separate size limit for the file list.
+See [ADR 0018](adr/0018-baked-lua-payloads.md) for the client verification still needed.
 
-## Entity metadata keys
+## Lua payload
 
-Each entity type owns one key prefix and three key shapes:
-
-```toc
-## X-<Type>-IDS: <base64 zlib CBOR id array>
-## X-<Type>-<id>-S: <base64 CBOR scalar row>
-## X-<Type>-<id>-<fieldIndex>: <base64 CBOR table>
-```
-
-`<fieldIndex>` is the 1-based position in the entity's Database Key Enum. The four canonical
-prefixes are `X-Quest-`, `X-Npc-`, `X-Item-` and `X-Object-`.
-
-A schema field may declare a constant placeholder. It keeps its name and positional index for
-compatibility, but Generation stores no value for it. Source mode normalizes obsolete source
-data to the placeholder. Baked mode ignores even a stale scalar-row slot and reconstructs the
-same missing-storage default. NPC `minLevelHealth` and `maxLevelHealth` use this rule and
-return `0` and `1` for known NPCs.
-
-## Scalar rows
-
-`X-<Type>-<id>-S` holds one CBOR map:
+The file receives the addon's normal varargs and assigns one table. This abbreviated
+example shows the shape for quests.
 
 ```lua
-{
-  [fieldIndex] = scalar,
-  p = tablePresenceMask,
-}
+local _, db = ...
+db.bakedData = db.Meta.codec.newPayload(3, "Forever", true, "Forever-12345678-9abcdef0", {
+  Quest = {
+    ids = "...",
+    rows = { [0] = "...", [1] = "..." },
+    tables = { [2] = { [0] = "..." } },
+  },
+  -- Npc, Item and Object use the same structure.
+})
 ```
 
-Generation stores every number or string for which `encode.hasStoredValue` returns true:
-nonzero numbers and all non-nil strings, including `""`. It never stores constants. The `p`
-slot is the sum of `2 ^ (fieldIndex - 1)` for every stored table field and is omitted when no
-table is present. Generation rejects schemas wider than 52 fields so every mask bit remains
-exact in a Lua double.
+Every string shown as `"..."` contains deterministic CBOR, compressed with zlib level 9
+and base64 encoded. The generator sorts encoded CBOR map keys at every nesting level.
+Lua literals hold only controlled keys, numbers, booleans and text. Long blocks need
+no chunk markers. The payload format version is separate from the public API contract.
 
-An entity with no stored scalar and no stored table has no `-S` key. It still exists through
-the type's `IDS` header. On the first Baked read of an entity, the reader decodes this row and
-uses it as that entity's scalar cache.
+## Build identity and replacement
 
-## Table fields
+Format 3 binds the selector, entity chunk and all language chunks to one build.
+`src/meta/codec.lua` owns the private format, payload initialization, file compatibility,
+page addressing and language attachment. Both package preflight and the game use it.
+The reader compares the IDs written by the generator without hashing or decoding pages
+at login. A format 2 build needs regeneration.
 
-A normalized, non-empty table is stored under its existing field key as base64 CBOR. The
-presence bit and metadata key either both exist or both do not. Baked reads consult `p` first,
-so an absent table needs no metadata call. A present table's producer retains decoded CBOR
-bytes and calls `C_EncodingUtil.DeserializeCBOR` for each read. The resulting tree is the
-fresh mutable value promised by ADR 0003 Decision 10.
+The build ID contains the flavor and two Adler-32 checksums over deterministic CBOR.
+The first covers the format version, flavor, localization schema and each entity type's
+encoded ordered ID list. The second covers the actual entity columns and language blocks
+before the ID is added. Neither the timestamp nor the producing Git commit participates.
+These checksums detect accidental mismatches. Release verification still uses SHA-256.
 
-**Coordinates preserve their raw authored or Derived Pass values** (ADR 0006). CBOR encodes
-the Lua numbers directly, including every significant bit of a calculated coordinate. Tuple
-shape stays canonical: explicit `{-1,-1}` instance sentinels have two elements, spawn phase
-`0` is omitted, nonzero phases survive, and waypoint rows never carry a third element.
-`{0,0}` and sub-grid pairs remain real coordinates rather than compiler sentinels.
+This matters even when two builds have the same number of entities. With base IDs
+`[2,3]`, the second translation belongs to ID 3. In a newer build with IDs `[1,2]`,
+the same position now belongs to ID 2. A stale language file must fail before a provider
+can return the wrong name.
 
-Sparse arrays keep their positions because CBOR null items preserve nil holes. Maps are
-encoded with sorted encoded keys at every nesting level. That deterministic ordering is part
-of the generation contract: identical input must produce byte-identical artifacts.
+Generation stages each flavor under `.out/generate-<Flavor>/`, reads the staged files
+back and compares them with the composed data. It checks destination writability,
+moves the old selector aside first, saves the old data and installs the new selector
+last. A failed replacement restores the previous files in reverse order. A successful
+`--no-l10n` build retires the previous generated language files.
 
-## Chunked values
+This is rollback on ordinary file errors. A process kill or machine failure can interrupt
+the sequence. A failed rollback leaves the selector disabled and preserves the remaining
+backups under `previous/` in the staging directory. A new run refuses to overwrite a
+pre-existing staging directory. See [recovery instructions](../README.md#recovering-an-interrupted-build).
 
-TOC metadata values have a practical length ceiling. Values longer than **1000 bytes** are
-split:
+## ID lists and pages
 
-```toc
-## X-Quest-2-8: ~3~
-## X-Quest-2-8-1: <first part>
-## X-Quest-2-8-2: <next part>
-## X-Quest-2-8-3: <remainder>
-```
+Each type's `ids` block holds its ascending base ID list. The reader decodes all four
+lists and builds existence maps at load. A type omitted with `--types` has an empty list
+and empty columns. An ID added by a Dynamic Correction belongs to the composed view only.
 
-- The base key holds `~<partCount>~` — a tilde-delimited decimal count, and nothing else.
-- Parts are numbered from 1 and reassembled by concatenation in order, with no separator.
-- **Splits must not fall inside a UTF-8 sequence.** Back the split point up while the next
-  byte is a continuation byte (`0x80`–`0xBF`). Current binary payloads are base64, but the
-  shared writer keeps this invariant for any future raw-text metadata.
-- **No part may begin or end with a byte the client trims** — space, tab, CR, LF. Measured on
-  Classic Era 1.15.9 (`docs/client-metadata-probes.md` §1): `GetAddOnMetadata` strips a
-  value's edge whitespace, so a split landing beside a space silently loses that byte during
-  reassembly. The split point backs up past any such boundary, exactly like the UTF-8 rule,
-  and `verify.lua` scans every emitted value for the invariant.
+The scalar column and each table column use the same address. For ID `id`, select
+`page = floor(id / 64)` and `slot = id % 64 + 1`. ID 63 occupies page 0 slot 64,
+ID 64 occupies page 1 slot 1. Pages may have holes. Empty pages are omitted.
 
-A reader distinguishes a chunk header from an ordinary value by matching `^~(%d+)~$`. Entity
-values and localization blocks use base64, whose alphabet cannot begin with `~`.
+The first read of a page replaces the compressed string with a table mapping slots to
+CBOR byte strings. The outer CBOR decode leaves those strings intact. A read decodes only
+the requested slot. Opening a scalar page never opens a table column. Open pages stay
+available through cache invalidation and locale changes.
 
-## Line length limit
+## Scalar rows and tables
 
-**A TOC line may not exceed 1023 bytes**, counting the whole line — `## `, the key, `: `, and
-the value. Measured on Classic Era 1.15.9: past that, `C_AddOns.GetAddOnMetadata` returns a
-silently truncated value and reports nothing.
+Every known ID has a scalar slot, even if it encodes an empty row. A scalar row contains
+numeric field indices for nonzero numbers and non-nil strings, including `""`. Constants
+use schema defaults. The optional `p` field sums `2 ^ (fieldIndex - 1)` for each stored
+table field. Generation rejects schemas wider than 52 fields to keep masks exact.
 
-```
-key `X-Object-IDS-1`        line 1024 -> value came back 999 bytes of 1000
-key `X-Npc-5797-8-1`        line 1019 -> value came back intact
-```
+For quest 2, `rows[0]` slot 3 supplies the scalar row. When the bit for
+field 2 is set (mask value 2),
+`tables[2][0]` slot 3 supplies `startedBy`. A clear bit uses the field default without
+opening a page. A missing row or a missing table marked present is corruption.
 
-A 1024-byte buffer including its terminator.
-
-The consequence is that **the chunk threshold is a budget on the line, not on the value**. The
-key counts against the same limit, and it is not a constant: the per-type prefixes this format
-uses (`X-Object-`, `X-l10n-ruRU-Quest`) are long, and a chunk part's key grows as the part count
-gains digits. `generator/lib.lua` therefore sizes parts from the key and then checks every line
-it is about to write, rather than trusting the arithmetic.
-
-Budgeting the value alone is exactly the bug this rule exists to prevent: it truncated 17 IDs
-out of a 43-part ID list, across 27,690 over-long lines in the five artifacts, with no error
-anywhere. `verify.lua` now fails on any line over the limit — the metadata emulator reads the
-file directly and never truncates, so nothing else offline can see the problem.
-
-## Edge whitespace and key case
-
-Two more client parser behaviors, both measured on Classic Era 1.15.9
-(`docs/client-metadata-probes.md`):
-
-- **The client trims a value's edges.** Leading and trailing space/tab/CR/LF never survive a
-  read. Base64 entity values contain none of those bytes. Translations are trimmed at
-  extraction, and chunk parts obey the split rule above. `generator/lib.lua` refuses unsafe
-  writes and `verify.lua` scans the raw file.
-- **Keys are case-insensitive.** `x-quest-2-1` and `X-Quest-2-1` are the same key to
-  `GetAddOnMetadata`, so two keys differing only in case would silently shadow one another.
-  Generation asserts case-folded uniqueness across every key it writes. Canonical spellings
-  (`X-Quest-`, `X-l10n-deDE-Quest`) differ by more than case.
-
-## Tilde marker
-
-`~<N>~` is the format's only marker. It means the base key has N numbered chunk parts. CBOR
-represents empty strings and control bytes without sentinels.
-
-## ID header
-
-Each entity type stores its complete ascending ID array under `X-<Type>-IDS`. Generation
-serializes the array as deterministic CBOR, compresses it with zlib level 9, then base64
-encodes the compressed bytes. Chunking applies to the base64 text.
-
-Baked mode decodes all four headers at addon load through `DecodeBase64`,
-`DecompressString(bytes, 1)` and `DeserializeCBOR`. It retains the decoded lists and builds
-`[id] = true` existence maps in a loop. Rows remain lazy; this is the only eager entity decode.
+The composed cache owns each decoded scalar row. Table producers keep their CBOR bytes
+and deserialize them on every call to return fresh mutable trees. `GetRaw` bypasses
+the composed cache. Raw coordinates retain every authored or calculated bit (ADR 0006).
+Sparse arrays preserve positions through CBOR nulls.
 
 ## Localization blocks
 
-`X-l10n-Version: 1` declares the localization store. Each non-enUS locale has one compressed
-CBOR block per entity type:
+`config.l10nFields` defines the column order and shapes published as `l10n.fields`.
+Source and Generation share the lookup adapter in `src/l10n/source/_begin.lua`.
+It maps raw tuple positions to named fields and cleans display values. Baked
+clients load the compact schema and skip the adapter.
+
+There is one block per non-English locale and selected entity type. The ordinary columns
+use **positions in the ascending base ID list**, independent of the page address. A nil
+hole falls back to the corrected English field. Quest columns contain names, objective
+lists and an English-to-translated-text dictionary for extra objectives. NPC columns
+contain names and subnames. Item and Object have one name column each.
+
+A Baked TOC selects a single file by client text locale. For example, the German line is
 
 ```toc
-## X-l10n-deDE-Quest: <base64 zlib CBOR field columns>
-## X-l10n-deDE-Npc: <base64 zlib CBOR field columns>
-## X-l10n-deDE-Item: <base64 zlib CBOR field columns>
-## X-l10n-deDE-Object: <base64 zlib CBOR field columns>
+src\baked\Forever\deDE.lua [AllowLoadTextLocale deDE]
 ```
 
-A block is an array of compact localization field columns. Each column uses positions from the
-entity type's ascending `X-<Type>-IDS` array:
+The generated file adds a set of type blocks to the table initialized by the entity file.
 
 ```lua
-{
-  [1] = { [entityPosition] = translatedName },
-  [2] = { [entityPosition] = translatedObjectivesOrSubName },
-}
+local _, db = ...
+db.Meta.codec.attachLocale(db.bakedData, "deDE", {
+  buildId = "Forever-12345678-9abcdef0",
+  Quest = "...", Npc = "...", Item = "...", Object = "...",
+})
 ```
 
-Quest columns are `name`, `objectivesText`; NPC columns are `name`, `subName`; Item and Object
-have only `name`. A nil hole means no translation, so the reader falls back to the base entity
-field. List-valued quest objectives are CBOR tables and retain the locale's own element count.
+The inventory ships in full, but only the selected locale enters Lua memory. English
+loads none. Missing blocks for a selected entity type or a missing client file are
+errors. `--no-l10n` sets `localized = false` and omits the language entries entirely.
 
-The locale precedes the entity type because the client reserves a final `-deDE`-style suffix
-for localized TOC directives; such a key disappears when another locale is active. Generation
-trims scalar translation edges and removes control characters before encoding, matching the
-display-text cleanup applied by the earlier store. It emits deterministic CBOR,
-zlib level 9, then base64. The full base ID list is not repeated in localization.
-
-**enUS has no blocks.** A client using enUS decodes no localization data. A non-enUS client
-decodes its four available type blocks during addon load and retains those columns for the
-session. Lookups use the backend ID list, with a sequential-position fast path and binary-search
-fallback. Locale changes replace all four active blocks before invalidating entity caches.
-Corrections still outrank translations, and translated tables still return fresh mutable copies.
-See ADR 0011.
+`SetLocale` only uses files already loaded. A different UI language or a custom locale
+can still select Dynamic Translation Corrections. Untranslated fields fall back to
+corrected English. The offline sweeps load all declared language files to check them
+against their sources. Artifact tests separately check the client selection of each file.
 
 ## Build metadata
 
@@ -199,9 +148,10 @@ it. Baked TOCs use `X.X.X-dev.<seven-character commit>` by default, or exactly `
 `QUESTIEDB_RELEASE=true`. The rolling GitHub pre-release is tagged `preview`; full releases
 use `vX.X.X`. These addon versions are separate from the storage/API contract version.
 
-Every generated `.toc` carries provenance:
+Each generated flavor TOC records the build provenance.
 
 ```toc
+## X-BUILD-ID: <flavor and layout and content checksums>
 ## X-BUILD-COMMIT: <sha or 40 zeros>
 ## X-BUILD-TIME: <ISO 8601 UTC>
 ```
@@ -238,11 +188,8 @@ Two consequences for implementation:
   field was nil or zero at source, and Questie returns `0` there. Note `0` is truthy in Lua,
   so consumers already test `~= 0` rather than truthiness; returning `nil` would change
   behaviour.
-- **Ordinary table getters return `nil`, never an empty table.** The three never-nil structures
-  above are explicit exceptions. The prototypes' `EMPTY` sentinel (`{"startedBy", "table",
-  EMPTY}`) contradicts the general rule and must be removed. It is independently disqualified
-  anyway: a frozen table carrying `__newindex` redirects writes instead of failing — see
-  `docs/table.freeze.md`.
+- **Ordinary table getters return `nil`, never an empty table.** The three never-nil fields
+  above are explicit exceptions.
 
 CBOR represents an empty string directly, so `""` occupies a scalar-row slot while nil has
 no slot. Questie's compiler instead uses a literal `"nil"` sentinel and cannot represent a

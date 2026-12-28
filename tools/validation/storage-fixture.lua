@@ -1,13 +1,13 @@
 -- Installs small authored rows through the production storage components and real readers.
 -- This does not run generate.lua orchestration or production correction/Derived Pass sets.
 local lib = dofile("generator/lib.lua")
-local encode = dofile("generator/encode.lua")
-local rows = dofile("generator/rows.lua")
-local l10n = dofile("generator/l10n.lua")
+local payload = dofile("generator/payload.lua")
+local artifact = dofile("generator/artifact.lua")
 local emulator = dofile("emulator/metadata.lua")
 local config = dofile("src/config.lua")
 local fixture = {}
 
+---@param value any
 local function copy(value)
   if type(value) ~= "table" then return value end
   local result = {}
@@ -23,44 +23,60 @@ function fixture.namespace()
   return db
 end
 
----Write actual rows, presence masks, compressed IDs, table fields and localization columns.
----@param translations table Entity type -> ID -> compact field index -> locale slots, as in l10n.extract.
-function fixture.write(path, entities, translations)
+---Build a complete set of backends, including empty ID lists for unselected types.
+---@param entities table<string, table> Raw rows by type and ID.
+---@param translations? table<string, table> Values in l10n.extract format, omitted for --no-l10n.
+---@param flavor? string
+---@return BakedPayload
+function fixture.build(entities, translations, flavor)
   local db = fixture.namespace()
-  local out = assert(io.open(path, "wb"))
-  local ok, err = pcall(function()
-    local function emit(key, value)
-      lib.writeMetadata(out, key, value, config.maxValueLength)
+  local data = payload.new(flavor or "Vanilla", translations ~= nil)
+  for _, entity in ipairs(config.entityTypes) do
+    local name = entity.name
+    local records = entities[name] or {}
+    local ids = lib.sortedIds(records)
+    local stored = payload.buildType(db.Meta[name], records, ids)
+    if translations then payload.addLocales(data, name, ids, translations[name] or {}) end
+    data.entities[name] = stored
+  end
+  payload.finish(data)
+  return data
+end
+
+---Round-trip the generated addon chunk, including Lua literal escaping and sparse keys.
+---@param path string
+---@param entities table<string, table>
+---@param translations table<string, table>
+---@param flavor? string
+---@return BakedPayload
+function fixture.write(path, entities, translations, flavor)
+  local data = fixture.build(entities, translations, flavor)
+  payload.write(path, data)
+  return artifact.readPayload(path, data.flavor, data.buildId)
+end
+
+---Run the Baked file list with in-memory data in place of its generated Lua file.
+---@param data BakedPayload
+---@return table db
+function fixture.addon(data)
+  local flavor = config.flavorByName[data.flavor]
+  emulator.install(config.addonName, { ["X-Flavor"] = flavor.name, ["X-BUILD-ID"] = data.buildId })
+  local db = {}
+  for _, path in ipairs(config.bakedFileList(flavor, false)) do
+    if path == config.payloadPath(flavor) then
+      db.bakedData = data
+    else
+      assert(loadfile(path))(config.addonName, db)
     end
-    emit("X-Flavor", "Vanilla")
-    for _, entity in ipairs(config.entityTypes) do
-      local meta = db.Meta[entity.name]
-      local data = entities[entity.name]
-      local prefix = "X-" .. meta.metaPrefix
-      emit(prefix .. "IDS", encode.idList(lib.sortedIds(data)))
-      for _, id in ipairs(lib.sortedIds(data)) do
-        local scalar = rows.build(meta, data[id])
-        if scalar then emit(prefix .. id .. "-S", encode.row(scalar)) end
-        for index, kind in ipairs(meta.types) do
-          if kind == "table" then
-            local value = encode.field(meta, index, data[id][index])
-            if value then emit(prefix .. id .. "-" .. index, value) end
-          end
-        end
-      end
-    end
-    l10n.writeHeader(out)
-    for _, entity in ipairs(config.entityTypes) do
-      l10n.writeMetadata(out, entity.name, translations[entity.name] or {}, lib.sortedIds(entities[entity.name]))
-    end
-  end)
-  out:close()
-  assert(ok, err)
-  return emulator.parse(path)
+  end
+  return db
 end
 
 ---Each load owns fresh Source payloads, registry state and read caches.
-function fixture.load(mode, entities, metadata)
+---@param mode "source"|"baked"
+---@param entities table<string, table>
+---@param data? BakedPayload
+function fixture.load(mode, entities, data)
   local db = fixture.namespace()
   assert(loadfile("src/read/shared.lua"))("QuestieDB", db)
   assert(loadfile("src/corrections/registry.lua"))("QuestieDB", db)
@@ -72,7 +88,8 @@ function fixture.load(mode, entities, metadata)
   else
     -- Do not mutate the caller's metadata API table when installing the emulator.
     _G.C_AddOns = nil
-    emulator.install("QuestieDB", metadata)
+    db.bakedData = copy(data)
+    emulator.install("QuestieDB", { ["X-Flavor"] = db.bakedData.flavor, ["X-BUILD-ID"] = db.bakedData.buildId })
     assert(loadfile(config.runtimeFiles.bakedReader))("QuestieDB", db)
   end
   assert(loadfile("src/l10n/overlay.lua"))("QuestieDB", db)

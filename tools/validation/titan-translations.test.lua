@@ -22,7 +22,7 @@ return function(check, equal, modeScope)
     for _, initialLocale in ipairs({ "enUS", "zhCN" }) do
       client.reset()
       client.install({ expansion = "Wotlk", season = "TitanReforged", locale = initialLocale })
-      emulator.install("QuestieDB", emulator.parse(mode.toc))
+      emulator.load(mode.toc, "QuestieDB")
       local db = emulator.loadAddon(mode.toc, "QuestieDB")
       local label = mode.name .. " initially " .. initialLocale .. ": "
       if mode.name == "Source" then

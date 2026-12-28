@@ -5,17 +5,6 @@ local emulator = dofile("emulator/metadata.lua")
 config.correctionManifest = dofile("src/corrections/manifest.lua")
 local fixture = {}
 
----@param path string
----@return string[] files
-function fixture.tocFiles(path)
-  local files = {}
-  for line in lib.readAll(path):gmatch("[^\r\n]+") do
-    line = line:gsub("\\", "/"):gsub("^%s+", ""):gsub("%s+$", "")
-    if line:match("%.lua") and not line:match("^#") then files[#files + 1] = line end
-  end
-  return files
-end
-
 ---@param source string
 ---@param label string
 ---@param env table

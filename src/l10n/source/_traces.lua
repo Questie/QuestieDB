@@ -8,7 +8,8 @@ local _, LibQuestieDB = ...
 local capture = LibQuestieDB.__l10nSourceCapture
 local module = capture.module
 capture.base = {}
-for _, field in ipairs({ "questLookup", "npcNameLookup", "itemLookup", "objectLookup" }) do
+for _, cfg in pairs(capture.lookup.types) do
+  local field = cfg.field
   capture.base[field] = module[field]
   module[field] = {}
 end

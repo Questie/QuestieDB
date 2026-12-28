@@ -1,7 +1,7 @@
 # QuestieDB
 
-The database Questie consumes. Stores entity data as WoW addon TOC metadata, readable at
-runtime with no file I/O, and owns the offline generator that produces it.
+QuestieDB owns the database Questie consumes and the offline generator that prepares
+the Baked Lua files. WoW selects the data for the current client through the addon's TOC.
 
 QuestieDB is a separate project from Questie, with its own release cycle and consumers.
 Its domain is nonetheless *Questie's data model* — the schema, including Questie-specific
@@ -14,14 +14,15 @@ may still use that name; they refer to the same project. Use **QuestieDB** for c
 
 ### Storage
 
-**TOC metadata store**:
-Addon `.toc` metadata used as string-backed storage for lazy entity field access.
-_Avoid_: TOC DB, metadata DB, file I/O replacement
+**Baked payload**
 
-**Metadata field**:
-One value addressed by a key inside the TOC metadata store. Entity storage uses ID headers,
-Scalar rows, and individual table fields.
-_Avoid_: TOC row, file record
+The generated entity and language files for one flavor. Its TOC selects the entity
+file and at most one language file before the Baked reader loads.
+
+**Entity page**
+
+One ID range of a single column. Opening it makes individual CBOR strings available
+for the scalar rows or one table field in that range.
 
 **Scalar row**:
 The stored scalar values for one entity, together with its Presence mask. Baked mode decodes it
@@ -37,12 +38,6 @@ The compressed field columns for one locale and entity type, aligned with that t
 list. A non-English client retains its active Localization blocks for the session.
 _Avoid_: Translation blob, locale row, l10n page
 
-**Chunked metadata value**:
-A long Metadata field split into numbered parts and reassembled before decoding. Parts
-never begin or end with client-trimmable bytes — the client strips edge whitespace from
-metadata values (measured; see `docs/client-metadata-probes.md`).
-_Avoid_: Combined parts, split value
-
 **Raw coordinate**:
 An authored or Derived Pass spawn/waypoint coordinate preserved without legacy compiler-grid
 quantization in both Source and Baked mode (ADR 0006).
@@ -50,7 +45,7 @@ _Avoid_: Unquantized coordinate, full-precision coordinate
 
 **Generation**:
 The offline process that turns QuestieDB-owned entity data, Static Corrections, and entity
-localization into a TOC metadata store.
+localization into a Baked payload and its TOC.
 _Avoid_: Compilation, build, cooking
 
 **Derived Pass**:
@@ -61,17 +56,17 @@ from corrected inputs rather than storing an authored replacement for each affec
 _Avoid_: Preprocess, precompile, postprocess, pipeline stage
 
 **Support data**:
-Game reference data consumed as whole tables rather than through the TOC metadata store —
+Game reference data consumed as whole tables rather than through per-field getters —
 zone mappings, quest XP, drop tables, faction templates, pet food. Shipped as plain Lua files.
 _Avoid_: Auxiliary data, helper data, lookup data
 
 **Source mode**:
 The runtime state where entity reads resolve from raw entity data with all Corrections
-applied live, because no generated TOC metadata store is present.
+applied live, because the client selected the base TOC.
 _Avoid_: Dev mode, debug mode, uncompiled
 
 **Baked mode**:
-The runtime state where entity reads resolve from a generated TOC metadata store, with
+The runtime state where entity reads resolve from a Baked payload, with
 Static Corrections already folded in.
 _Avoid_: Release mode, compiled mode, production
 
@@ -99,7 +94,7 @@ A change to entity data, expressed as entity ID to field index to value.
 _Avoid_: Fix, patch, workaround, override
 
 **Static Correction**:
-A Correction folded into the TOC metadata store during Generation. Never shipped to end users.
+A Correction folded into the Baked payload during Generation. Never shipped to end users.
 _Avoid_: Compile-time correction, baked correction
 
 **Dynamic Correction**:
@@ -127,7 +122,7 @@ _Avoid_: UI localization, Questie translations
 
 **Generated locale**:
 A non-English locale included in Generation and represented by Base translation blocks in a Baked
-artifact. The generated inventory contains the nine official non-English client locales.
+artifact. All nine generated locales ship together. Only the client locale normally loads.
 _Avoid_: Supported locale (Dynamic translations also support Custom locales)
 
 **Custom locale**:
@@ -228,8 +223,8 @@ Display suppression, consumer phase/settings state, projections and caches, and 
 repair of consumer data therefore remain consumer-owned. A quest that is duplicate or
 unobtainable still exists, and another consumer may legitimately want it.
 
-Questie is a consumer. Storage vocabulary stops here — Questie has no terms for Metadata
-fields, Chunked metadata values, or Generation.
+Questie is a consumer. Storage vocabulary stops here — Questie uses the public getters and has no
+dependency on the layout of entity pages or Localization blocks.
 
 Questie's **Runtime Override** is retired in favour of **Correction Overlay**; its former
 definition referred to reading compiled data, and compilation no longer exists.

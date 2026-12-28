@@ -1,6 +1,6 @@
 -- generator/corrections.lua
 --
--- Static Corrections are folded into the TOC metadata store during Generation and never ship
+-- Static Corrections are folded into the Baked payload during Generation and never ship
 -- to end users. Source mode applies them to base data through the *same* registry, so "what I
 -- see in dev is what ships" follows from shared code rather than from a test.
 

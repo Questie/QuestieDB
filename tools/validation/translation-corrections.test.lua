@@ -55,14 +55,10 @@ return function(check, equal)
       end }
       db.read[mode] = factory
       if mode == "baked" then
-        factory.getStored = function(key)
-          if key == config.l10nHeaderKey then return tostring(config.l10nVersion) end
-          if key == config.l10nBlockKey("Quest", "deDE") then
-            return { { "Basisübersetzung" }, { { "Basisziel" } } }
-          end
-          if key == config.l10nBlockKey("Quest", "frFR") then return { {}, {} } end
-          error("unexpected localization key " .. tostring(key))
-        end
+        db.bakedData = { localized = true, locales = {
+          deDE = { Quest = { { "Basisübersetzung" }, { { "Basisziel" } } } },
+          frFR = { Quest = { {}, {} } },
+        } }
       end
       assert(loadfile("src/l10n/overlay.lua"))("QuestieDB", db)
       assert(loadfile("deprecations.lua"))("QuestieDB", db)

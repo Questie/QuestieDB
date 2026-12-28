@@ -25,7 +25,7 @@ On Windows Command Prompt or PowerShell:
 .\generate.cmd Vanilla
 ```
 
-Omit the flavor to generate all five. Double-clicking `generate.cmd` keeps the results visible.
+Omit the flavor to generate all six flavors. Double-clicking `generate.cmd` keeps the results visible.
 The full `questiedb.sh`/`questiedb.ps1` commands also prefer the matching bundle, but still need
 Python. Explicit `LUA` overrides and the check runner's `--lua` take precedence.
 
