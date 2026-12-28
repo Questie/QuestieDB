@@ -1652,7 +1652,7 @@ function QuestieWotlkQuestFixes:Load()
             [questKeys.requiredSourceItems] = {},
         },
         [11995] = { -- Your Presence is Required at Stars' Rest
-            [questKeys.disabledByQuest] = 12439, -- also by 12440
+            [questKeys.disabledByQuest] = {12439, 12440},
             [questKeys.breadcrumbForQuestId] = 12000,
             [questKeys.nextQuestInChain] = 12000,
         },
@@ -2313,12 +2313,12 @@ function QuestieWotlkQuestFixes:Load()
         },
         [12439] = { -- A Disturbance In The West
             [questKeys.exclusiveTo] = {12000},
-            [questKeys.disabledByQuest] = 11995,
+            [questKeys.disabledByQuest] = {11995},
         },
         [12440] = { -- To Stars' Rest!
             [questKeys.breadcrumbForQuestId] = 12000,
             [questKeys.nextQuestInChain] = 12000,
-            [questKeys.disabledByQuest] = 11995,
+            [questKeys.disabledByQuest] = {11995},
         },
         [12446] = { -- Always Seeking Solvent
             [questKeys.specialFlags] = specialFlags.REPEATABLE,

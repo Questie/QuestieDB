@@ -768,10 +768,10 @@ function QuestieQuestFixes:Load()
         },
         [918] = { -- Timberling Seeds
             [questKeys.preQuestSingle] = {},
-            [questKeys.disabledByQuest] = 997,
+            [questKeys.disabledByQuest] = {997},
         },
         [919] = { -- Timberling Sprouts
-            [questKeys.disabledByQuest] = 997,
+            [questKeys.disabledByQuest] = {997},
         },
         [923] = { -- Tumors
             [questKeys.nextQuestInChain] = 2498,
@@ -886,7 +886,7 @@ function QuestieQuestFixes:Load()
         },
         [1008] = { -- The Zoram Strand
             [questKeys.nextQuestInChain] = 1134,
-            [questKeys.disabledByQuest] = 1133,
+            [questKeys.disabledByQuest] = {1133},
         },
         [1010] = { -- Bathran's Hair
             [questKeys.nextQuestInChain] = 1020,
@@ -1005,7 +1005,7 @@ function QuestieQuestFixes:Load()
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [1105] = { -- Hardened Shells
-            [questKeys.disabledByQuest] = 1179,
+            [questKeys.disabledByQuest] = {1179},
         },
         [1106] = { -- Martek the Exiled
             [questKeys.preQuestSingle] = {},
@@ -1070,7 +1070,7 @@ function QuestieQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.DUSTWALLOW_MARSH,
         },
         [1135] = { -- Highperch Venom
-            [questKeys.disabledByQuest] = 1132,
+            [questKeys.disabledByQuest] = {1132},
         },
         [1136] = { -- Frostmaw
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use a Fresh Carcass at the Flame of Uzel"), 0, {{"object", 1770}}}},
@@ -2205,7 +2205,7 @@ function QuestieQuestFixes:Load()
             [questKeys.nextQuestInChain] = 7734,
         },
         [2841] = { -- Rig Wars
-            [questKeys.disabledByQuest] = 2842,
+            [questKeys.disabledByQuest] = {2842},
             [questKeys.childQuests] = {},
         },
         [2842] = { -- Chief Engineer Scooty
@@ -4034,12 +4034,12 @@ function QuestieQuestFixes:Load()
         [6541] = { -- Report to Kadrak
             [questKeys.breadcrumbForQuestId] = 6543,
             [questKeys.exclusiveTo] = {},
-            [questKeys.disabledByQuest] = 6542,
+            [questKeys.disabledByQuest] = {6542},
         },
         [6542] = { -- Report to Kadrak
             [questKeys.breadcrumbForQuestId] = 6543,
             [questKeys.exclusiveTo] = {},
-            [questKeys.disabledByQuest] = 6541,
+            [questKeys.disabledByQuest] = {6541},
         },
         [6543] = { -- The Warsong Reports
             [questKeys.breadcrumbs] = {6541, 6542},
@@ -6706,14 +6706,14 @@ function QuestieQuestFixes:Load()
         [9419] = { -- Scouring the Desert
             [questKeys.preQuestSingle] = {},
             [questKeys.requiredLevel] = 1,
-            [questKeys.disabledByQuest] = 9415,
+            [questKeys.disabledByQuest] = {9415},
             [questKeys.objectives] = {{{17090, nil, Questie.ICON_TYPE_EVENT}}},
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Silithyst"), 0, {{"object", 181597}, {"object", 181598}}}},
         },
         [9422] = { -- Scouring the Desert
             [questKeys.preQuestSingle] = {},
             [questKeys.requiredLevel] = 1,
-            [questKeys.disabledByQuest] = 9416,
+            [questKeys.disabledByQuest] = {9416},
             [questKeys.objectives] = {{{18199, nil, Questie.ICON_TYPE_EVENT}}},
             [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Silithyst"), 0, {{"object", 181597}, {"object", 181598}}}},
         },

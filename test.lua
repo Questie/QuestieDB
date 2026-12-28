@@ -1026,15 +1026,16 @@ suite("correction-enums", "shared", function()
   client.install({ expansion = "Forever" })
   local source = emulator.loadAddon(config.addonName .. ".toc", config.addonName)
   equal(source.Enum.raceMaskById, expectedMasks, "actual Source TOC exposes race encoding")
-  equal(source.contractVersion, 7, "correction callbacks are available under contract 7")
-  equal(source.RequireContract(7), true, "contract 7 consumers are supported")
+  equal(source.contractVersion, 8, "disabledByQuest lists are available under contract 8")
+  equal(source.RequireContract(8), true, "contract 8 consumers are supported")
+  equal(source.RequireContract(7), true, "contract 7 consumers remain supported")
   equal(source.RequireContract(6), true, "contract 6 consumers are supported")
   equal(source.RequireContract(5), true, "contract 5 consumers remain supported")
   equal(source.RequireContract(4), true, "contract 4 consumers remain supported")
   equal(source.RequireContract(3), true, "contract 3 consumers remain supported")
   equal(source.RequireContract(1), true, "contract 1 consumers remain supported")
   equal(source.RequireContract(2), true, "contract 2 consumers remain supported")
-  equal(source.RequireContract(8), false, "future consumer contracts are rejected")
+  equal(source.RequireContract(9), false, "future consumer contracts are rejected")
 
   -- Controlled rows exercise both real backends; no generated artifact or authored eligibility changes.
   local fixture = dofile("tools/validation/storage-fixture.lua")
@@ -3732,6 +3733,51 @@ local function misnamedEntityMembers(surface, meta)
   table.sort(problems)
   return problems
 end
+
+suite("disabled-by-quest-contract", "shared", function()
+  withDeprecationClient(function(Lib, state)
+    assert(loadfile("deprecations.lua"))(config.addonName, Lib)
+    assert(loadfile("src/deprecation.lua"))(config.addonName, Lib)
+    assert(loadfile("src/api.lua"))(config.addonName, Lib)
+    state.messages, state.timers = {}, {}
+    local GetLibQuestieDB = rawget(_G, "GetLibQuestieDB")
+    local index = Lib.Meta.Quest.keys.disabledByQuest
+    local ids = Lib.Quest.GetAllIds()
+    local several, single, none = ids[1], ids[2], ids[3]
+    Lib.Corrections.Set("Test", "Quest", "disabledByQuest", {
+      [several] = { [index] = { 11, 22 } },
+      [single] = { [index] = { 33 } },
+    })
+
+    local current = GetLibQuestieDB(8, "Current")
+    check(current == Lib, "a consumer of contract 8 gets the library itself")
+    equal({ current.Quest.disabledByQuest(several), current.Quest.disabledByQuest(single),
+      current.Quest.disabledByQuest(none) }, { { 11, 22 }, { 33 }, nil },
+      "contract 8 reads a list, or nil when the quest has none")
+
+    local legacy = GetLibQuestieDB(7, "Legacy")
+    check(legacy ~= Lib, "a consumer of contract 7 gets a view")
+    equal({ legacy.Quest.disabledByQuest(several), legacy.Quest.disabledByQuest(single),
+      legacy.Quest.disabledByQuest(none) }, { 11, 33, 0 }, "the accessor answers the first ID, or 0 as before")
+    equal({ legacy.Quest.Get(several, "disabledByQuest"), legacy.Quest.Get(several, index),
+      legacy.Quest.GetByIndex(several, index), legacy.Quest.Get(none, "disabledByQuest") },
+      { 11, 11, 11, 0 }, "Get and GetByIndex answer the first ID, by name and by index")
+    equal(legacy.Quest.GetAll(several, { "disabledByQuest", "name" }), { 11, Lib.Quest.name(several), n = 2 },
+      "GetAll answers the first ID in the slot it was asked for")
+    equal(legacy.Quest.GetAll(none, { "disabledByQuest" }), { 0, n = 1 }, "GetAll answers 0 for an empty field")
+    local unknownId = 999999999
+    equal({ legacy.Quest.disabledByQuest(unknownId), legacy.Quest.Get(unknownId, "disabledByQuest"),
+      legacy.Quest.GetAll(unknownId, { "disabledByQuest" }) }, { nil, nil, nil }, "an unknown id still reads nil")
+    equal(legacy.Quest.GetRaw(several, "disabledByQuest"), 0, "GetRaw reads base data, which has none, as 0")
+    equal(legacy.Quest.Get(several, "name"), Lib.Quest.name(several), "other fields read through")
+    equal({ Lib.Quest.disabledByQuest(several) }, { { 11, 22 } }, "the library itself keeps the list")
+    equal(GetLibQuestieDB(1, "Oldest").Quest.disabledByQuest(several), 11, "the oldest contract gets an integer too")
+
+    state.login()
+    state.runTimers()
+    equal(state.plain(), {}, "the old shape prints no warning")
+  end)
+end)
 
 suite("contract-surface", "shared", function()
   local entries = dofile("tools/validation/contract-surface.lua")
