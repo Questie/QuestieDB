@@ -11,7 +11,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "使用扑翼蝶拍",
         ["zhTW"] = false,
     },
     ["Knock on Kuramaa's Stump"] = {
@@ -23,7 +23,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "敲击库拉玛的树桩",
         ["zhTW"] = false,
     },
     ["Ignite the bellows using fire abilities"] = {
@@ -35,7 +35,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "使用火焰技能点燃风箱",
         ["zhTW"] = false,
     },
     ["Use the Big Ball o' Bait"] = {
@@ -47,7 +47,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "使用一大团诱饵",
         ["zhTW"] = false,
     },
     ["Use the Burning Keystone"] = {
@@ -59,7 +59,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "使用燃烧的钥石",
         ["zhTW"] = false,
     },
     ["Gather Coalesced Mana Crystals by standing near it"] = {
@@ -71,7 +71,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "靠近它以收集凝聚的法力水晶",
         ["zhTW"] = false,
     },
     ["Throw the Depleted Crystal Heart into it"] = {
@@ -83,7 +83,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "将枯竭的水晶之心投入其中",
         ["zhTW"] = false,
     },
     ["Use the Cauldron"] = {
@@ -95,7 +95,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "使用药锅",
         ["zhTW"] = false,
     },
     ["Place the Trapped Critter"] = {
@@ -107,7 +107,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "放置落网的小动物",
         ["zhTW"] = false,
     },
     ["Kill Twilight's Hammer cultists"] = {
@@ -119,7 +119,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "击杀暮光之锤教徒",
         ["zhTW"] = false,
     },
     ["Use the Rudimentary Necromancy Staff"] = {
@@ -131,7 +131,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "使用粗糙通灵法杖",
         ["zhTW"] = false,
     },
     ["With the Unfinished Master Sword in your inventory, jump down"] = {
@@ -143,7 +143,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "背包中携带未完成的大师之剑，跳下去",
         ["zhTW"] = false,
     },
     ["Shoot the Wasp Nest"] = {
@@ -155,7 +155,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "射击黄蜂巢",
         ["zhTW"] = false,
     },
     ["Summon Celegosa"] = {
@@ -167,7 +167,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "召唤塞莱苟萨",
         ["zhTW"] = false,
     },
     ["Summon Prince Halanox"] = {
@@ -179,7 +179,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "召唤哈拉诺克斯王子",
         ["zhTW"] = false,
     },
     ["Summon Executor Asharell"] = {
@@ -191,7 +191,7 @@ local foreverObjectiveLocals = {
         ["koKR"] = false,
         ["ptBR"] = false,
         ["ruRU"] = false,
-        ["zhCN"] = false,
+        ["zhCN"] = "召唤执行官阿沙瑞尔",
         ["zhTW"] = false,
     },
 }
