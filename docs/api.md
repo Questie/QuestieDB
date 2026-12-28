@@ -19,7 +19,7 @@ if not GetLibQuestieDB then
     print(addonName .. " needs a newer QuestieDB. Update QuestieDB.") -- Older than contract 6.
     return
 end
-local LibQuestieDB = GetLibQuestieDB(7, addonName)
+local LibQuestieDB = GetLibQuestieDB(8, addonName)
 if not LibQuestieDB then
     return -- QuestieDB tells the player what to update.
 end
@@ -877,6 +877,7 @@ LibQuestieDB.Support.Get("QuestXP").db
 LibQuestieDB.Support.Get("DropDB")
 LibQuestieDB.Support.Get("QuestieDB").factionTemplate
 LibQuestieDB.Support.Get("PetFood")           -- nil on Cata and Mists
+LibQuestieDB.Support.Get("StartingReputation").byFaction
 ```
 
 The modules that wrap this data, including zone lookup, XP calculation, and drop resolution,
@@ -943,6 +944,30 @@ Item IDs come from the client's item table, so some are not QuestieDB entities. 
 `PetFood` on Vanilla, TBC, Wrath and Forever. On Cata and Mists, where pet happiness no longer exists, it
 is `nil` even though contract 5 is supported, so check for that as well. The `foodType` Item field
 is never populated.
+
+### Starting reputation
+
+Contract 8 adds `GetStartingReputation` for all six flavors. When you have no tracked standing
+for a faction, use the starting value for the player's race and class. A tracked standing of
+zero is a known value and takes precedence.
+
+```lua
+LibQuestieDB.GetStartingReputation(576)        --> -3500 on Vanilla: Timbermaw Hold starts Hostile
+LibQuestieDB.GetStartingReputation(72, 2, 1)   --> -42000: an orc warrior starts Hated with Stormwind
+```
+
+`GetStartingReputation(factionId, raceId, classId)` returns the reputation as the client counts it,
+from -42000 (bottom of Hated) through 0 (Neutral) to 42999 (top of Exalted). `raceId` and `classId`
+are the third values of `UnitRace` and `UnitClass`. Omit them to use the player's race and class.
+The lookup uses the client's Faction table and ignores reputation gained or lost during play.
+A faction the data doesn't list starts at 0. This includes the
+[hidden profession specializations](../tools/startingReputation/README.md#why-profession-specializations-are-excluded).
+
+The data behind it is `Support.Get("StartingReputation").byFaction`: faction ID to
+`{ raceMask, classMask, reputation }` entries in the client's order. The first entry whose masks
+include the player's race and class applies, and a mask of 0 includes everyone. Race masks use the
+`Enum.raceMaskById` encoding, so Forever's reach bits 32 and 33; test them with arithmetic, not the
+client's 32-bit `bit` library. Every flavor has this module.
 
 See [`support-data.md`](./support-data.md) for flavor selection and copied-data maintenance.
 
@@ -1064,6 +1089,9 @@ Contracts 1 to 5 remain supported.
 Contract 7 adds [`LibQuestieDB.RegisterCorrectionsChangedCallback`](#watching-for-corrections).
 Contracts 1 to 6 remain supported.
 
+Contract 8 adds `Support.Get("StartingReputation")` and `GetStartingReputation` on every flavor
+(see [Starting reputation](#starting-reputation)). Contracts 1 to 7 remain supported.
+
 The check is a **range**: `GetLibQuestieDB(v, addonName)` accepts any
 `minSupportedContract <= v <= contractVersion`, so a consumer built against an older
 contract keeps working across additive releases. Requirements must be positive integers;
@@ -1150,7 +1178,7 @@ mode, gives `GetLibQuestieDB` a handler as the third argument.
 > other way, and tell the author they take on this responsibility.
 
 ```lua
-local LibQuestieDB = GetLibQuestieDB(7, addonName, function(message, reason)
+local LibQuestieDB = GetLibQuestieDB(8, addonName, function(message, reason)
     if MyAddon.debug then print(message) end
 end)
 ```

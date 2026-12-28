@@ -2,7 +2,7 @@
 
 -- Consumers ask for the contract they were written against, by name. GetLibQuestieDB returns the
 -- library, or nil and why, and everything below reads through the library it returned.
-local requested, refusal = GetLibQuestieDB(7, "ConsumerTest")
+local requested, refusal = GetLibQuestieDB(8, "ConsumerTest")
 ---@type LibQuestieDB?
 local maybeLibrary = requested
 ---@type string?
@@ -11,7 +11,7 @@ if not requested then return end
 local LibQuestieDB = requested
 
 -- A consumer can show its warnings its own way, from a handler given once.
-local _ = GetLibQuestieDB(7, "ConsumerTest", function(message, reason)
+local _ = GetLibQuestieDB(8, "ConsumerTest", function(message, reason)
   ---@type string
   local line = message
   ---@type "refused"|"removed"|"contract"|"deprecated"|"global"
@@ -215,3 +215,15 @@ if petFood then
   ---@type integer?
   local meat = petFood.foodTypesByName["Fleisch"]
 end
+
+---@type QuestieDBStartingReputationEntry[]?
+local stormwindStarts = LibQuestieDB.Support.Get("StartingReputation").byFaction[72]
+if stormwindStarts then
+  local entry = stormwindStarts[1]
+  ---@type integer, integer, integer
+  local raceMask, classMask, reputation = entry[1], entry[2], entry[3]
+end
+---@type integer
+local timbermawStart = LibQuestieDB.GetStartingReputation(576)
+---@type integer
+local orcAtStormwind = LibQuestieDB.GetStartingReputation(72, 2, 1)
