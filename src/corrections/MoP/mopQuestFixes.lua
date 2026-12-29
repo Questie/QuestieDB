@@ -11,8 +11,6 @@ local QuestieProfessions = QuestieLoader:ImportModule("QuestieProfessions")
 local QuestieCorrections = QuestieLoader:ImportModule("QuestieCorrections")
 ---@type l10n
 local l10n = QuestieLoader:ImportModule("l10n")
----@type ConditionBuilder
-local C = QuestieLoader:ImportModule("ConditionBuilder")
 
 QuestieCorrections.spellObjectiveFirst[10068] = true
 QuestieCorrections.spellObjectiveFirst[10069] = true
@@ -1116,7 +1114,6 @@ function MopQuestFixes.Load()
             [questKeys.objectives] = {{{54870,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.exclusiveTo] = {29612},
             [questKeys.availableUntilCompleted] = 25951,
-            [questKeys.conditions] = C.Not(C.QuestRewarded(25951)), -- mirrors availableUntilCompleted
         },
         [29612] = { -- The Art of War
             [questKeys.objectives] = {{{54870,nil,Questie.ICON_TYPE_EVENT}}},

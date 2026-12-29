@@ -1,9 +1,12 @@
--- Quest Conditions (ADR 0018): the builder, the evaluator and Explain against stubbed client
--- reads, and the shipped conditions through the actual Source TOC of every flavor.
-return function(check, equal)
+-- Quest Conditions (ADR 0018). Test the API with
+-- controlled client state, then the actual readers and shipped data.
+---@alias ConditionCheck fun(condition: any, message: string)
+---@alias ConditionEqual fun(actual: any, expected: any, message: string)
+
+---@param check ConditionCheck
+---@param equal ConditionEqual
+local function checkRuntime(check, equal)
   local config = dofile("src/config.lua")
-  local client = dofile("emulator/client.lua")
-  local emulator = dofile("emulator/metadata.lua")
   local enum = dofile("src/corrections/enum/constants.lua")
 
   -- Client reads the evaluator uses. All are cleared first, so globals left by other suites
@@ -302,7 +305,7 @@ return function(check, equal)
     "a composite after a nested evaluation uses the outer replacements again")
 
   -- Quests requiring each other through QuestAvailable can't be answered: the repeated
-  -- evaluation inside itself counts as true. The data test rejects such cycles.
+  -- evaluation inside itself counts as true. A consumer should avoid such cycles.
   local nested = {}
   nested.QuestAvailable = function(questId) return Conditions.EvaluateQuest(questId, nested) end
   stored[101], stored[102] = "Not(QuestAvailable(102))", "QuestAvailable(101)"
@@ -319,154 +322,137 @@ return function(check, equal)
   equal(Conditions.EvaluateQuest(999999), true, "a quest without a condition is available")
 
   for _, name in ipairs(stubbed) do rawset(_G, name, saved[name]) end
+end
 
-  ------------------------------------------------------------------------------------------
-  -- Shipped conditions, through each flavor's actual Source TOC
-  ------------------------------------------------------------------------------------------
-
-  local function hasFlag(mask, flag) return mask % (flag * 2) >= flag end
-  local allTrue = {}
-  for name in pairs(C.vocabulary) do allTrue[name] = function() return true end end
-
-  local loaded = {}
-  for _, flavor in ipairs(config.flavors) do
-    client.reset()
-    client.install({ expansion = flavor.expansion })
-    local source = emulator.loadAddon(config.addonName .. ".toc", config.addonName)
-    loaded[flavor.name] = source
-    local races = enum.byExpansion[flavor.expansion].raceKeys
-    local function playable(flag)
-      return hasFlag(races.ALL_ALLIANCE, flag) or hasFlag(races.ALL_HORDE, flag)
-        or (flavor.expansion == "MoP" and hasFlag(races.PANDAREN, flag))
-    end
-
-    local problems, requires = {}, {}
-    local function visit(questId, node)
-      if node.children then
-        for _, child in ipairs(node.children) do visit(questId, child) end
-      elseif node.call == "QuestAvailable" then
-        requires[questId][#requires[questId] + 1] = node.args[1]
-      elseif node.call == "IsRace" or node.call == "IsRaceClass" then
-        local mask = node.args[1]
-        if flavor.expansion == "Forever" and (mask == 77 or mask == 178) then
-          problems[#problems + 1] = questId .. ": Era faction mask " .. mask .. " misses Skyborne"
-        end
-        for bit = 0, 40 do
-          if hasFlag(mask, 2 ^ bit) and not playable(2 ^ bit) then
-            problems[#problems + 1] = questId .. ": race bit " .. bit .. " isn't playable"
-          end
-        end
-      end
-    end
-    for _, questId in ipairs(source.Quest.GetAllIds()) do
-      if source.Conditions.Get(questId) then
-        requires[questId] = {}
-        local tree = source.Conditions.ExplainQuest(questId, allTrue)
-        if tree then visit(questId, tree) else problems[#problems + 1] = questId .. ": invalid" end
-      end
-    end
-
-    -- QuestAvailable must not lead back to the quest that asks.
-    local state = {}
-    local function cyclic(questId)
-      if state[questId] == "visiting" then return true end
-      if state[questId] then return false end
-      state[questId] = "visiting"
-      for _, required in ipairs(requires[questId] or {}) do
-        if cyclic(required) then return true end
-      end
-      state[questId] = "done"
-      return false
-    end
-    for questId in pairs(requires) do
-      if cyclic(questId) then problems[#problems + 1] = questId .. ": QuestAvailable cycle" end
-    end
-    equal(problems, {}, flavor.name .. " conditions are valid, use playable race bits, and form no QuestAvailable cycle")
-
-    -- disabledByQuest, availableUntilCompleted and availableStartingWith are mirrored as
-    -- conditions until the fields are removed. Both must answer the same, whichever state each
-    -- referenced quest is in: not started, in the log, or turned in.
-    local Get = source.Quest.Get
-    local mismatched, mirrored = {}, 0
-    for _, questId in ipairs(source.Quest.GetAllIds()) do
-      local disabledBy = Get(questId, "disabledByQuest")
-      local untilCompleted = Get(questId, "availableUntilCompleted")
-      local startingWith = Get(questId, "availableStartingWith")
-      local referenced = {}
-      for _, id in ipairs({ disabledBy, untilCompleted, startingWith }) do
-        if id ~= 0 then referenced[#referenced + 1] = id end
-      end
-      if #referenced > 0 then
-        mirrored = mirrored + 1
-        local states = { {} }
-        for _, id in ipairs(referenced) do
-          states[#states + 1] = { inLog = id }
-          states[#states + 1] = { rewarded = id }
-        end
-        for _, state in ipairs(states) do
-          local function inLog(id) return state.inLog == id end
-          local function rewarded(id) return state.rewarded == id end
-          local byFields = not (disabledBy ~= 0 and inLog(disabledBy))
-            and not (untilCompleted ~= 0 and rewarded(untilCompleted))
-            and not (startingWith ~= 0 and not inLog(startingWith) and not rewarded(startingWith))
-          local byCondition = source.Conditions.EvaluateQuest(questId, { QuestInLog = inLog, QuestRewarded = rewarded })
-          if byFields ~= byCondition and #mismatched < 5 then mismatched[#mismatched + 1] = questId end
-        end
-      end
-    end
-    equal(mismatched, {}, ("%s: the %d quests with disabledByQuest, availableUntilCompleted or availableStartingWith "
-      .. "have a condition that answers the same"):format(flavor.name, mirrored))
-
-    -- The other way round: a condition shaped like a mirror needs its field, so clearing the
-    -- field (`= 0`) can't leave the condition behind.
-    local fieldOf = { QuestInLog = "disabledByQuest", QuestRewarded = "availableUntilCompleted" }
-    local orphaned = {}
-    for _, questId in ipairs(source.Quest.GetAllIds()) do
-      local tree = source.Conditions.Get(questId) and source.Conditions.ExplainQuest(questId, allTrue)
-      local field, id
-      if tree and tree.call == "QuestStarted" then
-        field, id = "availableStartingWith", tree.args[1]
-      elseif tree and tree.op == "not" and fieldOf[tree.children[1].call] then
-        field, id = fieldOf[tree.children[1].call], tree.children[1].args[1]
-      end
-      if field and Get(questId, field) ~= id and #orphaned < 5 then
-        orphaned[#orphaned + 1] = questId .. " (" .. field .. ")"
-      end
-    end
-    equal(orphaned, {}, flavor.name .. ": a single-quest condition comes with the field it mirrors")
-  end
-
-  -- Each The Great Outdoors is reached through one The Adventurer (its `breadcrumbs` field).
-  -- Any other Adventurer in the log blocks it.
-  local adventurerOf = {
-    [95998] = 96627, [96101] = 96638, [96604] = 96652, [96605] = 96659,
-    [96606] = 96630, [96607] = 96656, [96608] = 96628,
-  }
-  local forever = loaded.Forever.Conditions
-  local function withInLog(questId)
-    return { QuestInLog = function(id) return id == questId end }
-  end
-  local mismatches = {}
-  for greatOutdoors, ownAdventurer in pairs(adventurerOf) do
-    if forever.EvaluateQuest(greatOutdoors, withInLog(nil)) ~= true then
-      mismatches[#mismatches + 1] = greatOutdoors .. " blocked without an Adventurer"
-    end
-    for _, adventurer in pairs(adventurerOf) do
-      local expected = adventurer == ownAdventurer
-      if forever.EvaluateQuest(greatOutdoors, withInLog(adventurer)) ~= expected then
-        mismatches[#mismatches + 1] = greatOutdoors .. " with " .. adventurer .. " in the log"
-      end
-    end
-  end
-  equal(mismatches, {}, "each Great Outdoors is blocked by exactly the six other Adventurers")
-  equal(loaded.Vanilla.Conditions.Get(95998), nil, "Vanilla does not inherit Forever's condition")
-
-  -- Unmet factions read the real starting reputation: Timbermaw Hold starts everyone at -3500.
-  rawset(_G, "GetFactionInfoByID", function() return nil end)
-  rawset(_G, "UnitRace", function() return "Human", "Human", 1 end)
-  rawset(_G, "UnitClass", function() return "Warrior", "WARRIOR", 1 end)
-  equal(loaded.Vanilla.Conditions.Evaluate("All(HasRep(576, 1), RepBelow(576, 1))"), true,
-    "unmet Timbermaw Hold is Hostile on Vanilla, from the shipped starting reputation")
-  for _, name in ipairs({ "GetFactionInfoByID", "UnitRace", "UnitClass" }) do rawset(_G, name, saved[name]) end
+-- Round-trip the documentation examples through both readers. Only these
+-- integration tests install client globals or load a real addon TOC.
+---@param equal ConditionEqual
+local function checkStorage(equal)
+  local config = dofile("src/config.lua")
+  local client = dofile("emulator/client.lua")
+  local emulator = dofile("emulator/metadata.lua")
   client.reset()
+  client.install({ expansion = "Classic" })
+  local fixture = dofile("tools/validation/storage-fixture.lua")
+  local files = dofile("tools/validation/test-files.lua")
+  -- Obtain both the builder and field key exactly as a correction file would.
+  local runtime = dofile("generator/runtime.lua").build()
+  local remove = runtime.CorrectionCompat.Install(config.flavorByName.Vanilla)
+  local builder = QuestieLoader:ImportModule("ConditionBuilder")
+  local field = QuestieLoader:ImportModule("QuestieDB").questKeys.conditions
+  remove()
+  equal(field, 37, "the correction loader exposes conditions at field 37")
+  local examples = {
+    -- Expected results for the referenced quest: absent, in the log, turned in.
+    { 918, 997, builder.Not(builder.QuestInLog(997)), { true, false, true } },     -- disabledByQuest
+    { 841, 654, builder.Not(builder.QuestRewarded(654)), { true, true, false } }, -- availableUntilCompleted
+    { 1148, 1147, builder.QuestStarted(1147), { false, true, true } },           -- availableStartingWith
+  }
+  local outdoors = builder.Not(builder.Any(
+    builder.QuestInLog(96628), builder.QuestInLog(96630), builder.QuestInLog(96638),
+    builder.QuestInLog(96652), builder.QuestInLog(96656), builder.QuestInLog(96659)
+  ))
+  local rows = { [95998] = { [field] = outdoors }, [1] = {}, [2] = { [field] = "" } }
+  for _, case in ipairs(examples) do rows[case[1]] = { [field] = case[3] } end
+  local entities = { Quest = rows, Npc = {}, Item = {}, Object = {} }
+  local root = files.temporaryDirectory()
+  local ok, metadata = pcall(fixture.write, root .. "/conditions.toc", entities, {})
+  files.removeTree(root)
+  assert(ok, metadata)
+
+  for _, mode in ipairs({ "source", "baked" }) do
+    local db = fixture.load(mode, entities, metadata)
+    local api = assert(loadfile("src/conditions.lua"))("QuestieDB", db)
+    local label = mode .. ": "
+    equal(db.Quest.conditions(1), nil, label .. "the field is optional")
+    equal(db.Quest.conditions(2), "", label .. "an explicit clear survives storage")
+    for _, id in ipairs({ 1, 2 }) do
+      equal(api.Get(id), nil, label .. "no expression")
+      equal(api.EvaluateQuest(id), true, label .. "no additional restriction")
+      equal(api.ExplainQuest(id), nil, label .. "nothing to render")
+    end
+
+    for _, case in ipairs(examples) do
+      local id, other, rule, expected = unpack(case)
+      equal(api.Get(id), rule, label .. rule .. " round-trips")
+      for state = 1, 3 do
+        local stateReads = {
+          ---@param q QuestId
+          QuestInLog = function(q) return q == other and state == 2 end,
+          ---@param q QuestId
+          QuestRewarded = function(q) return q == other and state == 3 end,
+        }
+        equal(api.EvaluateQuest(id, stateReads), expected[state], label .. rule .. " state " .. state)
+        equal(api.ExplainQuest(id, stateReads).result, expected[state], label .. rule .. " explanation " .. state)
+      end
+    end
+
+    -- The Great Outdoors example is blocked by any other Adventurer in the log.
+    for _, active in ipairs({ 0, 96627, 96628, 96630, 96638, 96652, 96656, 96659 }) do
+      local stateReads = {
+        ---@param id QuestId
+        QuestInLog = function(id) return active == id end,
+      }
+      local allowed = active == 0 or active == 96627
+      equal(api.EvaluateQuest(95998, stateReads), allowed, label .. "Great Outdoors with " .. active)
+      equal(api.ExplainQuest(95998, stateReads).result, allowed, label .. "explained Great Outdoors with " .. active)
+    end
+
+    ---@param rule string? Empty clears the rule. Nil withdraws the correction.
+    local function replace(rule)
+      local changes = rule and { [95998] = { [field] = rule } }
+      db.Corrections.Set("ConditionFixture", "Quest", "example", changes)
+    end
+    replace(builder.IsLevel(99))
+    equal(api.EvaluateQuest(95998, { IsLevel = function() return false end }), false, label .. "a new rule takes effect")
+    replace("")
+    equal(api.Get(95998), nil, label .. "a correction clears a cached rule")
+    equal(api.ExplainQuest(95998), nil, label .. "a cleared rule has no tree")
+    replace(nil)
+    equal(api.Get(95998), outdoors, label .. "withdrawal restores the original rule")
+  end
+
+  -- This release introduces the capability before any consumer enforces it.
+  -- Look at the field itself so stray empty-string assignments are visible too.
+  ---@param flavor { name: string, expansion: string }
+  ---@param season? "SoD"|"TitanReforged"
+  ---@return LibQuestieDB
+  local function checkShipped(flavor, season)
+    client.reset()
+    client.install({ expansion = flavor.expansion, season = season })
+    local source = emulator.loadAddon(config.addonName .. ".toc", config.addonName)
+    ---@type QuestId[]
+    local assigned = {}
+    for _, id in ipairs(source.Quest.GetAllIds()) do
+      if source.Quest.conditions(id) ~= nil then assigned[#assigned + 1] = id end
+    end
+    equal(assigned, {}, (season or flavor.name) .. " ships no Quest Conditions")
+    return source
+  end
+  for _, flavor in ipairs(config.flavors) do checkShipped(flavor) end
+  checkShipped(config.flavorByName.Wrath, "TitanReforged")
+  local era = checkShipped(config.flavorByName.Vanilla, "SoD")
+  _G.C_Reputation = nil
+  _G.GetFactionInfoByID = function() return nil end
+  _G.UnitRace = function() return "Human", "Human", 1 end
+  _G.UnitClass = function() return "Warrior", "WARRIOR", 1 end
+  equal(era.Conditions.Evaluate("All(HasRep(576, 1), RepBelow(576, 1))"), true,
+    "missing Timbermaw standing uses the shipped starting reputation")
+end
+
+---@param check ConditionCheck
+---@param equal ConditionEqual
+return function(check, equal)
+  checkRuntime(check, equal)
+
+  -- The emulator replaces globals and writes into these tables. Restore
+  -- the caller's original objects even if an addon fails to load.
+  ---@type table<string, any>
+  local saved = {}
+  for name, value in pairs(_G) do saved[name] = value end
+  _G.Enum, _G.C_AddOns = nil, nil
+  local ok, message = pcall(checkStorage, equal)
+  for name in pairs(_G) do if saved[name] == nil then _G[name] = nil end end
+  for name, value in pairs(saved) do _G[name] = value end
+  assert(ok, message)
 end
