@@ -528,15 +528,6 @@ function ForeverNpcFixes:Load()
             [npcKeys.subName] = "Keyanomir's Minion",
             [npcKeys.spawns] = {},
         },
-        [249052] = { -- Witherbeard
-            [npcKeys.friendlyToFaction] = "AH",
-        },
-        [253140] = { -- Molkar
-            [npcKeys.friendlyToFaction] = "AH",
-        },
-        [253360] = { -- Nascent Undead Ravager
-            [npcKeys.spawns] = {[zoneIDs.DESOLACE]={{68.39,84.86},{68.59,84.65}}},
-        },
         [28687] = { -- Amisi Azuregaze
             [npcKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{18.22,66.63}}},
             [npcKeys.npcFlags] = npcFlags.INNKEEPER,
@@ -922,6 +913,9 @@ function ForeverNpcFixes:Load()
         [248362] = { -- Shinyfinder Narf
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{49.22,28.01}}},
         },
+        [248366] = { -- Fraxinus
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{53.49,84.39}}},
+        },
         [248415] = { -- Tordrin Sternblade
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{51.21,40.8}}},
         },
@@ -931,11 +925,17 @@ function ForeverNpcFixes:Load()
         [248474] = { -- Geosculptor Yip
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{61.38,48.93}}},
         },
+        [248709] = { -- Sunderbark
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{63.26,74.02}}},
+        },
         [248840] = { -- Trevan Rol
             [npcKeys.spawns] = {[zoneIDs.SILVERPINE_FOREST] = {{43.4,41.1}}}, -- Traces show incorrect spawn in Tarrens Mill/Hillsbrad
         },
         [249051] = { -- Celastrus the Bitter
             [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{65.42,74.32}}},
+        },
+        [249052] = { -- Witherbeard
+            [npcKeys.friendlyToFaction] = "AH",
         },
         [249235] = { -- Kaylaena Springwhisper
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.TRAINER,
@@ -1119,6 +1119,9 @@ function ForeverNpcFixes:Load()
         [251166] = { -- Minor Manifestation of Earth
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{49.67,23.8}}},
         },
+        [251199] = { -- Head Scratcher
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{35.47,68.74}}},
+        },
         [251261] = { -- Hippogryph Matriarch
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{33.04,54.63},{35.23,54.08}}},
         },
@@ -1259,6 +1262,9 @@ function ForeverNpcFixes:Load()
         [253136] = { -- Orgrul
             [npcKeys.friendlyToFaction] = "AH",
         },
+        [253140] = { -- Molkar
+            [npcKeys.friendlyToFaction] = "AH",
+        },
         [253195] = { -- Al'Aketh Preacher
             [npcKeys.friendlyToFaction] = {}, -- Clear incorrect trace data. These are hostile
         },
@@ -1272,6 +1278,9 @@ function ForeverNpcFixes:Load()
         [253215] = { -- Ravasaur Matriarch
             [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
+        },
+        [253360] = { -- Nascent Undead Ravager
+            [npcKeys.spawns] = {[zoneIDs.DESOLACE] = {{68.39,84.86},{68.59,84.65}}},
         },
         [253370] = { -- [DNT] Kill Credit: Place Explosives
             [npcKeys.spawns] = {[zoneIDs.THE_DEADMINES] = {{-1,-1}}},
@@ -1389,7 +1398,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
         },
         [255347] = { -- Legashi Slayer
-            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{34.27,25.54},{34.52,24.76},{34.82,23.83},{35.15,24.4},{35.73,25.09},{35.88,26.71},{36.06,25.81},{36.14,27.55},{36.45,28.14},{36.55,29.37},{36.93,30.03},{37.44,30.63},{37.97,30.51}},[zoneIDs.BLACKMAW_HOLD]={{-1,-1}}},
+            [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{34.27,25.54},{34.52,24.76},{34.82,23.83},{35.15,24.4},{35.73,25.09},{35.88,26.71},{36.06,25.81},{36.14,27.55},{36.45,28.14},{36.55,29.37},{36.93,30.03},{37.44,30.63},{37.97,30.51}},[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
         },
         [255364] = { -- Renegade Conjurer
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
@@ -1541,6 +1550,15 @@ function ForeverNpcFixes:Load()
         },
         [256507] = { -- Belann Windwood
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{62.89,77.44}}},
+        },
+        [256627] = { -- Elder Mistpaw
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{21.78,78.98}}},
+        },
+        [256650] = { -- Elder Pinespeaker
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{21.77,79.39}}},
+        },
+        [256660] = { -- Thobon Sapclaw
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{20.52,78.81}}},
         },
         [256881] = { -- Overlord Kilgar
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{25.95,44.24}}},
@@ -1780,6 +1798,15 @@ function ForeverNpcFixes:Load()
         [259867]= { -- Chillhowl
             [npcKeys.name] = "Chillhowl",
             [npcKeys.rank] = 3,
+        },
+        [259874] = { -- Deadwood Warden
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{31.17,57.06}}},
+        },
+        [259875] = { -- Chieftain Deeproar
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{26.33,59.38}}},
+        },
+        [259876] = { -- Deadwood Death Mystic
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{30.72,59.94},{30.78,57.32},{29.71,57.88}}},
         },
         [259902] = { -- Khalith the Dreadspinner
             [npcKeys.name] = "Khalith the Dreadspinner",
@@ -2156,6 +2183,9 @@ function ForeverNpcFixes:Load()
         [265016] = { -- Seeping Wretch
             [npcKeys.name] = "Seeping Wretch",
             [npcKeys.rank] = 1,
+        },
+        [265026] = { -- Murkborn Elemental
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{32.51,60.81}}},
         },
         [265265] = { -- Howling Matriarch
             [npcKeys.name] = "Howling Matriarch",
