@@ -1032,15 +1032,17 @@ local tree = conditions.Explain(expression)
 
 | Operation | Returns |
 | --- | --- |
-| `Get(questId)` | The expression, or `nil` if absent or cleared with `""` |
+| `Get(questId)` | The expression, or `nil` for a missing, cleared (`""`) or non-string field |
 | `Evaluate(expression, overrides)` | `true`, `false` or `nil` (unknown). A missing or empty rule passes. |
 | `EvaluateQuest(questId, overrides)` | The same check using the quest's current rule |
 | `Explain(expression, overrides)` | A fresh tree with every operand evaluated, or `nil` without a rule |
 | `ExplainQuest(questId, overrides)` | The same explanation using the quest's current rule |
 
 All five operations return `nil` immediately for a secret quest ID, expression or
-override table. Use `EvaluateQuest` directly for an ID from the client. Passing
-`Get(id)` to `Evaluate` would turn an unreadable ID into an absent rule, which passes.
+override table. A correction that sets a non-string rule, such as `false` or `0`,
+also gives an unknown result and no tree. QuestieDB reports it once per invalid type.
+Use `EvaluateQuest` directly. Passing `Get(id)` to `Evaluate` would turn an unreadable
+ID or a non-string field into an absent rule, which passes.
 
 `Evaluate` uses Lua's left-to-right short-circuiting and stops on the first unknown it
 reaches. `Explain` visits every child. When displaying a reason, call `Explain` once and

@@ -857,6 +857,23 @@ local function checkStorage(equal)
     equal(api.ExplainQuest(95998), nil, label .. "a cleared rule has no tree")
     replace(nil)
     equal(api.Get(95998), outdoors, label .. "withdrawal restores the original rule")
+
+    -- An author writing 'enabled and rule' can accidentally store false.
+    -- Use real dynamic corrections so both readers exercise the malformed field.
+    local previousHandler, reports = _G.geterrorhandler, 0
+    _G.geterrorhandler = function() return function() reports = reports + 1 end end
+    for i, invalid in ipairs({ false, 0 }) do
+      db.Corrections.Set("ConditionFixture", "Quest", "invalid", { [1] = { [field] = invalid } })
+      equal(db.Quest.conditions(1), invalid, label .. "the raw correction reached the reader")
+      equal(api.Get(1), nil, label .. "Get never exposes a non-string expression")
+      equal(api.EvaluateQuest(1), nil, label .. "a malformed rule is unknown")
+      equal(api.ExplainQuest(1), nil, label .. "a malformed rule has no tree")
+      equal(reports, i, label .. "each invalid field type is reported once across reads")
+      db.Corrections.Set("ConditionFixture", "Quest", "invalid", { [1] = { [field] = builder.IsRace(0) } })
+      equal(api.EvaluateQuest(1), true, label .. "a valid replacement takes effect on the next scan")
+      equal(api.ExplainQuest(1).result, true, label .. "Journey can explain the replacement")
+    end
+    _G.geterrorhandler = previousHandler
   end
 
   -- This release introduces the capability before any consumer enforces it.

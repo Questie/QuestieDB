@@ -64,7 +64,7 @@ function Support.Get(moduleName) end
 ---Use EvaluateQuest directly to distinguish an unreadable ID from a missing rule.
 ---@class QuestieDBConditions
 ---@field UNKNOWN QuestieDBConditionUnknown Raise with error(conditions.UNKNOWN, 0) inside an override. The public result is nil.
----@field Get fun(questId: QuestId): string? Nil for a secret ID, a missing rule or an explicit clear.
+---@field Get fun(questId: QuestId): string? Nil for a secret ID or a missing, cleared or non-string rule.
 ---@field Evaluate fun(expression: string?, replacements?: QuestieDBConditionFunctions): boolean? True for nil or "". Stops with nil on the first unknown or error reached.
 ---@field EvaluateQuest fun(questId: QuestId, replacements?: QuestieDBConditionFunctions): boolean? Checks only the current additional rule. True without one. Stops with nil on the first unknown or error reached.
 ---@field Explain fun(expression: string?, replacements?: QuestieDBConditionFunctions): QuestieDBConditionNode? Evaluates every operand. Nil without a valid rule or on recursive entry.

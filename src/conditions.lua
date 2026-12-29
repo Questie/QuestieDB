@@ -396,14 +396,25 @@ local function parse(expression)
   return tree
 end
 
+-- Dynamic corrections can supply a scalar of the wrong type. Treating it as
+-- a missing rule would let the quest pass. Report once per type instead.
+---@param value any
+local function checkExpressionType(value)
+  if type(value) == "string" then return true end
+  local message = "invalid quest condition, expected a string but got " .. type(value)
+  report(message, message)
+  return false
+end
+
 ---@type table<string, QuestieDBParsedCondition|false> False caches an invalid expression.
 local trees = {}
 
----@param expression string
+---@param expression any Checked on a cache miss before parsing.
 ---@return QuestieDBParsedCondition|false tree False when the expression is invalid.
 local function treeOf(expression)
   local cached = trees[expression]
   if cached ~= nil then return cached end
+  if not checkExpressionType(expression) then return false end
 
   local tree, problem = parse(expression)
   if not tree then
@@ -636,11 +647,11 @@ end
 ---Read the current expression, treating a Correction's "" as a clear.
 ---Use EvaluateQuest for eligibility. Evaluate(Get(id)) would pass a secret ID.
 ---@param questId QuestId
----@return string? expression Nil for a secret ID or a missing or cleared rule.
+---@return string? expression Nil for a secret ID, a missing or cleared rule, or a non-string field.
 function Conditions.Get(questId)
   if hasSecretInput and hasSecretInput(questId) then return nil end
   local expression = LibQuestieDB.Quest.conditions(questId)
-  if expression == "" then return nil end
+  if expression == nil or expression == "" or not checkExpressionType(expression) then return nil end
   return expression
 end
 
