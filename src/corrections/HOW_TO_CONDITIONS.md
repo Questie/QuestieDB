@@ -97,7 +97,7 @@ Use the IDs for the target game version.
 | `C.HasItemOrBank(itemId[, count])` | like `HasItem`, counting the bank too |
 | `C.HasItemEquipped(itemId)` | the item is equipped |
 | `C.KnowsSpell(spellId)` | the player knows the spell |
-| `C.HasAchievement(achievementId)` | the achievement is earned |
+| `C.HasAchievement(achievementId)` | this character earned it, or the achievement is shared and the guild or account earned it |
 
 "Fewer than 10" is `C.Not(C.HasItem(itemId, 10))`.
 

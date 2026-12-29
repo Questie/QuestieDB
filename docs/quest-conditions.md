@@ -72,6 +72,10 @@ the same question. These Blizzard UI examples explain the choices.
   reads a rank by skill ID. The [Mists 5.5.4 profession panel](https://github.com/Gethe/wow-ui-source/blob/ed79d945e8ae1d939ff3823170436f665a317092/Interface/AddOns/Blizzard_UIPanels_Game/Cata/SpellBookProfessions.lua#L63-L74)
   gets the rank and skill ID from a profession slot. A consumer with its own skill cache
   can override `HasSkill` on any client.
+- The [Mists achievement UI](https://github.com/Gethe/wow-ui-source/blob/ed79d945e8ae1d939ff3823170436f665a317092/Interface/AddOns/Blizzard_AchievementUI/Cata/Blizzard_AchievementUI.lua#L941-L971)
+  distinguishes personal credit from guild completion and identifies account-wide
+  achievements by flag. `HasAchievement` uses personal credit for character requirements
+  and shared completion for guild and account-wide requirements.
 
 ## When a check can be unknown
 

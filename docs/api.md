@@ -1133,7 +1133,7 @@ overrides for their inputs, unless overridden directly.
 | `HasItemOrBank(id, count?)` | Bags and bank contain at least `count` (default 1) | Item count including bank |
 | `HasItemEquipped(id)` | The item is equipped | `IsEquippedItem` |
 | `KnowsSpell(id)` | The player knows the spell | `C_SpellBook.IsSpellKnown` or legacy spell check |
-| `HasAchievement(id)` | The player earned the achievement | `GetAchievementInfo` |
+| `HasAchievement(id)` | The character earned a personal achievement, or the guild or account earned a shared one | `GetAchievementInfo` |
 | `HasSkill(id, rank?)` | The skill has at least `rank` (default 1) | `C_SkillInfo.GetSkillLineInfoByID` or a matching profession ID |
 | `HasRep(id, rank)` | Reputation is at least `rank` | Faction reaction, from 0 Hated to 7 Exalted |
 | `RepBelow(id, rank)` | Reputation is at most `rank` | Same inclusive scale |
@@ -1142,6 +1142,11 @@ overrides for their inputs, unless overridden directly.
 | `IsClass(mask)` | The class matches the mask, or mask is zero | Class bit `2^(classId - 1)` |
 | `IsRaceClass(races, classes)` | Both masks match | `IsRace` and `IsClass` |
 | `IsLevel(n)`, `IsLevelExact(n)`, `IsLevelBelow(n)` | Level is at least, exactly or at most `n` | `UnitLevel` |
+
+`HasAchievement` uses `wasEarnedByMe` for personal achievements when available.
+An explicit `false` means this character has yet to earn it, even if another character
+has. Guild and account-wide achievements use `completed`, as do clients that only
+return that result.
 
 When a reputation lookup returns no standing, QuestieDB uses the rank of
 [the starting reputation](#starting-reputation).

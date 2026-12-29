@@ -31,6 +31,13 @@ local function isSecret(value)
   return check and check(value)
 end
 
+-- Forever's race masks reach bit 33, beyond the client's 32-bit library.
+---@param mask integer
+---@param flag integer A single power of two.
+local function hasFlag(mask, flag)
+  return mask % (flag * 2) >= flag
+end
+
 -- Quest log and turn-in state
 
 ---@param id QuestId
@@ -170,7 +177,15 @@ end
 ---@param id integer Achievement ID.
 function defaults.HasAchievement(id)
   if not GetAchievementInfo then raiseUnknown() end
-  local _, _, _, completed = GetAchievementInfo(id)
+  local _, _, _, completed, _, _, _, _, flags, _, _, isGuild, wasEarnedByMe = GetAchievementInfo(id)
+
+  -- On Mists another character can set completed. Prefer this character's
+  -- explicit answer for personal achievements, including false.
+  local accountWide = flags and ACHIEVEMENT_FLAGS_ACCOUNT and hasFlag(flags, ACHIEVEMENT_FLAGS_ACCOUNT)
+  if not isGuild and not accountWide and wasEarnedByMe ~= nil then return wasEarnedByMe end
+
+  -- Guild and account-wide achievements share completion. Older clients
+  -- also expose only this result.
   if completed == nil then raiseUnknown() end
   ---@cast completed -nil
   return completed
@@ -253,13 +268,6 @@ function defaults.IsTeam(team)
   local faction = UnitFactionGroup("player")
   if not faction then raiseUnknown() end
   return faction == team
-end
-
--- Forever's race masks reach bit 33, beyond the client's 32-bit library.
----@param mask integer
----@param flag integer A single power of two.
-local function hasFlag(mask, flag)
-  return mask % (flag * 2) >= flag
 end
 
 ---@param mask integer Zero allows all races.

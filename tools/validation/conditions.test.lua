@@ -450,7 +450,23 @@ local function checkClientDefaults(equal)
 
   ---@param achievementId integer
   wow.GetAchievementInfo = function(achievementId) return achievementId, "Name", 10, achievementId == 1 end
-  equal(Evaluate("All(HasAchievement(1), Not(HasAchievement(2)))"), true, "HasAchievement reads whether it is completed")
+  equal(Evaluate("All(HasAchievement(1), Not(HasAchievement(2)))"), true, "older clients only report completion")
+
+  -- On Mists, a different character can make completed true while wasEarnedByMe is false.
+  wow.ACHIEVEMENT_FLAGS_ACCOUNT = 0x20000
+  ---@param id integer
+  wow.GetAchievementInfo = function(id)
+    if id == 10 then return nil end
+    local flags = id == 9 and (wow.ACHIEVEMENT_FLAGS_ACCOUNT + 1) or 1
+    local isGuild, wasEarnedByMe = id == 8, id == 7
+    return id, "Name", 10, true, nil, nil, nil, nil, flags, nil, nil, isGuild, wasEarnedByMe
+  end
+  equal(Evaluate("HasAchievement(6)"), false, "another character's personal achievement does not count")
+  equal(Explain("Not(HasAchievement(6))").result, true, "Journey preserves an explicit personal false under Not")
+  equal(Evaluate("HasAchievement(7)"), true, "the current character earned the achievement")
+  equal(Evaluate("HasAchievement(8)"), true, "guild achievements use shared completion")
+  equal(Evaluate("HasAchievement(9)"), true, "account-wide completion counts even with other flags set")
+  equal(Evaluate("Not(HasAchievement(10))"), nil, "missing achievement data stays unknown")
   wow.GetAchievementInfo = nil
   equal(Evaluate("HasAchievement(2)"), nil, "the achievement API is unavailable")
 
