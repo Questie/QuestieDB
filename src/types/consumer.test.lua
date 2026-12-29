@@ -90,17 +90,38 @@ local itemReference = { "item", 6948 }
 -- Contract 9 adds availability checks by expression or quest ID.
 local conditions = LibQuestieDB.Conditions
 ---@type QuestieDBConditionFunctions
-local replacements = { HasAura = function() return conditions.UNKNOWN end }
+local replacements = {
+  HasAura = function() error(conditions.UNKNOWN, 0) end,
+}
+-- Exercise forwarding a nested condition. A real addon also checks the other quest fields.
+---@param id QuestId
+function replacements.QuestAvailable(id)
+  local answer = conditions.EvaluateQuest(id, replacements)
+  if answer == nil then error(conditions.UNKNOWN, 0) end
+  return answer
+end
+---@type string?
+local rawRule = LibQuestieDB.Quest.conditions(questId)
 ---@type string?
 local expression = conditions.Get(questId)
 ---@type boolean?
-local available = conditions.Evaluate(expression, replacements)
+local available = conditions.Evaluate("Not(HasAura(5))", replacements)
 ---@type boolean?
 local questAvailable = conditions.EvaluateQuest(questId)
 ---@type QuestieDBConditionNode?
-local explanation = conditions.Explain(LibQuestieDB.Quest.conditions(questId))
+local explanation = conditions.Explain("QuestInLog(997)")
 ---@type QuestieDBConditionNode?
 local questExplanation = conditions.ExplainQuest(questId, replacements)
+if questExplanation and questExplanation.children then
+  for _, child in ipairs(questExplanation.children) do
+    ---@type boolean?
+    local met = child.result
+    if child.call and child.args then
+      ---@type number|string
+      local firstArgument = child.args[1]
+    end
+  end
+end
 
 -- Correction methods are dot-called. Registrar methods already bind their owner.
 ---@type QuestieDBCorrectionProvider

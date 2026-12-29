@@ -190,6 +190,7 @@ config.runtimeFiles = {
     "deprecations.lua",
     "src/deprecation.lua",
     "src/api.lua",
+    "src/conditionGenerator.lua",
     "src/conditions.lua",
     "src/support/eraToForever.lua",
     "src/support/startingReputation.lua",

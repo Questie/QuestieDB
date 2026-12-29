@@ -39,27 +39,36 @@ local Support = {}
 ---@overload fun(moduleName: "StartingReputation"): QuestieDBStartingReputation
 function Support.Get(moduleName) end
 
----A condition function answers true, false, or `Conditions.UNKNOWN` when the client hides what it reads. Any other value counts as false.
----@alias QuestieDBConditionFunction fun(...): boolean|table|nil
+---Error object that stops a condition check without reporting a script error.
+---@class QuestieDBConditionUnknown
 
----Replacements for condition functions by vocabulary name, for one evaluation.
+---Called synchronously with the arguments written in the expression. Do not yield.
+---Return a boolean or call error(conditions.UNKNOWN, 0) for an unreadable value.
+---Convert a nested EvaluateQuest result of nil to that signal before returning.
+---@alias QuestieDBConditionFunction fun(...: number|string): boolean
+
+---QuestieDB validates names and functions on first use. Reuse this table across scans.
+---Replace a callback between calls or remove it to restore the default. Nested calls
+---use defaults unless passed the table. Discarding it releases the compiled evaluators.
 ---@alias QuestieDBConditionFunctions table<string, QuestieDBConditionFunction>
 
----One node of an explained condition: a condition function call (`call`, `args`) or All, Any or Not (`op`, `children`).
+---A caller-owned explanation. A leaf has call and args. A group has op and children.
 ---@class QuestieDBConditionNode
 ---@field call string? Condition function name, on a leaf.
----@field args (number|string)[]? Leaf arguments.
+---@field args (number|string)[]? Original arguments in order, including IDs for localized lookup.
 ---@field op "and"|"or"|"not"|nil All, Any or Not, on an inner node.
----@field children QuestieDBConditionNode[]? Operands.
----@field result boolean? True, false, or nil when unknown.
+---@field children QuestieDBConditionNode[]? All operands in source order, including those Evaluate can skip.
+---@field result boolean? Nil means unknown. A later sibling can decide a group even when Evaluate stopped earlier.
 
+---All operations return nil for a secret quest ID, expression or override table.
+---Use EvaluateQuest directly to distinguish an unreadable ID from a missing rule.
 ---@class QuestieDBConditions
----@field UNKNOWN table Returned by a condition function, including a replacement, when the client hides what it reads.
----@field Get fun(questId: QuestId): string? A quest's condition expression; nil without one.
----@field Evaluate fun(expression: string?, replacements: QuestieDBConditionFunctions?): boolean? True for nil or ""; nil when unknown.
----@field EvaluateQuest fun(questId: QuestId, replacements: QuestieDBConditionFunctions?): boolean? True without a condition; nil when unknown.
----@field Explain fun(expression: string?, replacements: QuestieDBConditionFunctions?): QuestieDBConditionNode? The tree with every node's result; the root's equals Evaluate's.
----@field ExplainQuest fun(questId: QuestId, replacements: QuestieDBConditionFunctions?): QuestieDBConditionNode? Explain a quest's condition.
+---@field UNKNOWN QuestieDBConditionUnknown Raise with error(conditions.UNKNOWN, 0) inside an override. The public result is nil.
+---@field Get fun(questId: QuestId): string? Nil for a secret ID, a missing rule or an explicit clear.
+---@field Evaluate fun(expression: string?, replacements?: QuestieDBConditionFunctions): boolean? True for nil or "". Stops with nil on the first unknown or error reached.
+---@field EvaluateQuest fun(questId: QuestId, replacements?: QuestieDBConditionFunctions): boolean? Checks only the current additional rule. True without one. Stops with nil on the first unknown or error reached.
+---@field Explain fun(expression: string?, replacements?: QuestieDBConditionFunctions): QuestieDBConditionNode? Evaluates every operand. Nil without a valid rule or on recursive entry.
+---@field ExplainQuest fun(questId: QuestId, replacements?: QuestieDBConditionFunctions): QuestieDBConditionNode? Fresh tree for the current rule. Nil without a valid rule or on recursive entry.
 
 ---@class LibQuestieDB
 ---@field Quest QuestDB Quest entity reads.

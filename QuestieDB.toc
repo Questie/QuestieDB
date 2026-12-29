@@ -621,6 +621,7 @@ src\deprecation.lua
 
 # --- Public API ---
 src\api.lua
+src\conditionGenerator.lua
 src\conditions.lua
 src\support\eraToForever.lua
 src\support\startingReputation.lua

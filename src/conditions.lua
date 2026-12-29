@@ -1,114 +1,235 @@
--- src/conditions.lua
---
--- Quest Conditions (ADR 0018): evaluates the availability expression in a quest's
--- `conditions` field and explains it for display.
---
--- An expression is what src/corrections/conditionBuilder.lua writes: nested calls of the
--- condition functions and All, Any and Not, for example
--- `All(IsTeam("Alliance"), Not(QuestRewarded(1518)))`.
---
--- Each distinct expression compiles once into a tree. The compiled chunk runs with an
--- environment whose functions return tree nodes, so Lua's own parser reads the expression and
--- nothing else can be called. From that tree:
---   - Evaluate runs Lua generated once per tree, which stops at the first operand that decides
---     the result;
---   - Explain walks the tree, evaluates every leaf, and returns it with a result on each node.
--- Both apply the same three-valued rules, so they agree.
-
+-- Quest Conditions (ADR 0018). Evaluate runs direct calls in a restricted
+-- environment. Explain walks the parsed tree and protects each read separately.
 local _, LibQuestieDB = ...
 
+local compileCondition = assert(LibQuestieDB.__compileCondition, "QuestieDB: load conditionGenerator.lua before conditions.lua")
+LibQuestieDB.__compileCondition = nil
+local builder = LibQuestieDB.ConditionBuilder
 local Conditions = {}
 
----Returned by a condition function, including a caller's replacement, when the client hides
----what it reads, for example auras behind secret values in combat. Any other non-true value,
----nil included, counts as false.
+-- Lua would turn "not nil" into true. Stop at the unreadable input instead.
+-- Overrides signal the same way with error(Conditions.UNKNOWN, 0).
 Conditions.UNKNOWN = setmetatable({}, { __tostring = function() return "Conditions.UNKNOWN" end })
 local UNKNOWN = Conditions.UNKNOWN
 
-local builder = LibQuestieDB.ConditionBuilder
+local function raiseUnknown()
+  error(UNKNOWN, 0)
+end
 
 --------------------------------------------------------------------------------------------
 -- Client reads
 --------------------------------------------------------------------------------------------
---
--- Each read prefers the modern namespace and falls back to the legacy global. Globals are
--- looked up per call, since other addons may replace them after load.
 
+-- Each default returns a boolean or raises UNKNOWN. Only checks with
+-- restricted client results need extra guards after the public input check.
+---@type QuestieDBConditionFunctions
+local defaults = {}
+
+---@param value any
 local function isSecret(value)
-  return issecretvalue ~= nil and issecretvalue(value)
+  local check = issecretvalue or hasanysecretvalues
+  return check and check(value)
 end
 
-local function questLogIndex(questId)
-  if C_QuestLog and C_QuestLog.GetLogIndexForQuestID then
-    return C_QuestLog.GetLogIndexForQuestID(questId) or 0
+-- Quest log and turn-in state
+
+---@param id QuestId
+function defaults.QuestRewarded(id)
+  local rewarded = C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted or IsQuestFlaggedCompleted
+  if not rewarded then raiseUnknown() end
+  return rewarded(id)
+end
+
+---@param id QuestId
+---@return integer index Zero for a quest outside the log.
+local function questLogIndex(id)
+  local getIndex = C_QuestLog and C_QuestLog.GetLogIndexForQuestID or GetQuestLogIndexByID
+  if not getIndex then raiseUnknown() end
+  return getIndex(id) or 0
+end
+
+---@param id QuestId
+---@return boolean
+function defaults.QuestInLog(id)
+  if C_QuestLog and C_QuestLog.IsOnQuest then return C_QuestLog.IsOnQuest(id) end
+  return questLogIndex(id) > 0
+end
+
+---@param id QuestId
+---@return boolean
+function defaults.QuestComplete(id)
+  local ready = C_QuestLog and (C_QuestLog.ReadyForTurnIn or C_QuestLog.IsComplete)
+  if ready then
+    if not defaults.QuestInLog(id) then return false end
+    local complete = ready(id)
+    if complete == nil then raiseUnknown() end
+    ---@cast complete -nil
+    return complete
   end
-  return GetQuestLogIndexByID(questId) or 0
-end
 
-local function isQuestRewarded(questId)
-  if C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted then
-    return C_QuestLog.IsQuestFlaggedCompleted(questId) == true
-  end
-  return IsQuestFlaggedCompleted(questId) == true
-end
-
-local function isQuestComplete(questId)
-  local index = questLogIndex(questId)
+  local index = questLogIndex(id)
   if index == 0 then return false end
-  if C_QuestLog and C_QuestLog.ReadyForTurnIn then return C_QuestLog.ReadyForTurnIn(questId) == true end
-  if C_QuestLog and C_QuestLog.IsComplete then return C_QuestLog.IsComplete(questId) == true end
-  -- The sixth value is 1 when complete and -1 when failed.
-  return select(6, GetQuestLogTitle(index)) == 1
+  if not GetQuestLogTitle then raiseUnknown() end
+  local _, _, _, _, _, complete, _, _, startEvent = GetQuestLogTitle(index)
+  if complete ~= nil then return complete == 1 end -- -1 means failed.
+
+  -- Legacy WatchFrame also counts quests with no objectives once the player
+  -- can pay the required money, unless an event still has to start.
+  if startEvent then return false end
+  if not GetNumQuestLeaderBoards then raiseUnknown() end
+  local objectives = GetNumQuestLeaderBoards(index)
+  if objectives == nil then raiseUnknown() end
+  if objectives > 0 then return false end
+  if not GetQuestLogRequiredMoney then raiseUnknown() end
+  local cost = GetQuestLogRequiredMoney(index)
+  if cost == nil then raiseUnknown() end
+  if cost == 0 then return true end
+  if not GetMoney then raiseUnknown() end
+  local money = GetMoney()
+  if money == nil then raiseUnknown() end
+  return money >= cost
 end
 
-local function hasAura(spellId)
-  if C_Secrets then
-    -- Without the specific query, secret-value clients hide auras in combat.
+-- Only the consumer knows all its eligibility rules.
+defaults.QuestAvailable = raiseUnknown
+
+-- Auras
+
+---@param spellId integer
+---@return boolean
+function defaults.HasAura(spellId)
+  local secrets = C_Secrets
+  if secrets or issecretvalue or hasanysecretvalues then
+    -- Individual spells can differ from the general rule. A restricted query
+    -- can return nothing, which otherwise looks exactly like an absent aura.
     local hidden
-    if C_Secrets.ShouldAurasBeSecret then hidden = C_Secrets.ShouldAurasBeSecret() else hidden = InCombatLockdown() end
-    if hidden then return UNKNOWN end
+    if secrets and secrets.ShouldSpellAuraBeSecret then
+      hidden = secrets.ShouldSpellAuraBeSecret(spellId)
+    elseif secrets and secrets.ShouldAurasBeSecret then
+      hidden = secrets.ShouldAurasBeSecret()
+    elseif InCombatLockdown then
+      hidden = InCombatLockdown()
+    end
+    if isSecret(hidden) or hidden ~= false then raiseUnknown() end
   end
+
   if C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID then
-    return C_UnitAuras.GetPlayerAuraBySpellID(spellId) ~= nil
+    local aura = C_UnitAuras.GetPlayerAuraBySpellID(spellId)
+    if isSecret(aura) then raiseUnknown() end
+    return aura ~= nil
   end
+
+  if not UnitAura then raiseUnknown() end
   for _, filter in ipairs({ "HELPFUL", "HARMFUL" }) do
     for index = 1, 255 do
-      local auraSpellId = select(10, UnitAura("player", index, filter))
-      if isSecret(auraSpellId) then return UNKNOWN end
-      if auraSpellId == nil then break end
-      if auraSpellId == spellId then return true end
+      local id = select(10, UnitAura("player", index, filter))
+      if isSecret(id) then raiseUnknown() end
+      if id == nil then break end
+      if id == spellId then return true end
     end
   end
   return false
 end
 
-local function itemCount(itemId, includeBank)
-  if C_Item and C_Item.GetItemCount then return C_Item.GetItemCount(itemId, includeBank) or 0 end
-  return GetItemCount(itemId, includeBank) or 0
+-- Inventory, spells and achievements
+
+---@param itemId ItemId
+---@param count integer? Defaults to one.
+---@param includeBank boolean
+---@return boolean
+local function hasItems(itemId, count, includeBank)
+  local getCount = C_Item and C_Item.GetItemCount or GetItemCount
+  if not getCount then raiseUnknown() end
+  local owned = getCount(itemId, includeBank)
+  if owned == nil then raiseUnknown() end
+  return owned >= (count or 1)
 end
 
-local function isItemEquipped(itemId)
-  if C_Item and C_Item.IsEquippedItem then return C_Item.IsEquippedItem(itemId) == true end
-  return IsEquippedItem(itemId) == true
+---@param id ItemId
+---@param count? integer
+function defaults.HasItem(id, count) return hasItems(id, count, false) end
+
+---@param id ItemId
+---@param count? integer
+function defaults.HasItemOrBank(id, count) return hasItems(id, count, true) end
+
+---@param id ItemId
+function defaults.HasItemEquipped(id)
+  local equipped = C_Item and C_Item.IsEquippedItem or IsEquippedItem
+  if not equipped then raiseUnknown() end
+  return equipped(id)
 end
 
--- The same check as Questie's QuestieCompat.IsSpellKnown. IsPlayerSpell matches the modern
--- knowledge check; the legacy IsSpellKnown only checks spellbook membership.
-local function knowsSpell(spellId)
-  if C_SpellBook and C_SpellBook.IsSpellKnown then return C_SpellBook.IsSpellKnown(spellId) == true end
-  if IsPlayerSpell then return IsPlayerSpell(spellId) == true end
-  return IsSpellKnown(spellId) == true
+---@param id integer Spell ID.
+function defaults.KnowsSpell(id)
+  local known = C_SpellBook and C_SpellBook.IsSpellKnown or IsPlayerSpell or IsSpellKnown
+  if not known then raiseUnknown() end
+  return known(id)
 end
 
--- Achievements arrived with Wrath. Forever follows Classic rules.
-local expansionOrder = LibQuestieDB.config.expansionOrder
-local hasAchievements = (expansionOrder[LibQuestieDB.flavor.rules] or 0) >= expansionOrder.Wotlk
+---@param id integer Achievement ID.
+function defaults.HasAchievement(id)
+  if not GetAchievementInfo then raiseUnknown() end
+  local _, _, _, completed = GetAchievementInfo(id)
+  if completed == nil then raiseUnknown() end
+  ---@cast completed -nil
+  return completed
+end
 
--- Reputation values where each rank starts, from Hostile (rank 1) to Exalted (rank 7).
+-- Skills
+
+-- GetProfessions can leave gaps between learned professions. It doesn't list
+-- every skill, so a missing ID is inconclusive.
+---@param skillId integer
+---@param ... integer? Profession slots, including gaps.
+---@return integer? rank
+local function professionRank(skillId, ...)
+  for i = 1, select("#", ...) do
+    local index = select(i, ...)
+    if index then
+      local _, _, rank, _, _, _, id = GetProfessionInfo(index)
+      if id == skillId then return rank end
+    end
+  end
+end
+
+---@param skillId integer
+---@param minimum? integer Defaults to one.
+---@return boolean
+function defaults.HasSkill(skillId, minimum)
+  local rank
+  if C_SkillInfo and C_SkillInfo.GetSkillLineInfoByID then
+    local skill = C_SkillInfo.GetSkillLineInfoByID(skillId)
+    if skill then rank = skill.rank end
+  elseif GetProfessions and GetProfessionInfo then
+    rank = professionRank(skillId, GetProfessions())
+  end
+  if rank == nil then raiseUnknown() end
+  return rank >= (minimum or 1)
+end
+
+-- Reputation
+
+-- Client reactions start at 1. Condition ranks run from 0 (Hated) to 7 (Exalted).
+---@type integer[]
 local RANK_THRESHOLDS = { -6000, -3000, 0, 3000, 9000, 21000, 42000 }
 
----The rank a reputation value falls in: 0 (Hated) to 7 (Exalted).
-local function rankOf(value)
+---@param factionId FactionId
+---@return integer rank Zero (Hated) through seven (Exalted).
+local function reputationRank(factionId)
+  local reaction
+  if C_Reputation and C_Reputation.GetFactionDataByID then
+    local data = C_Reputation.GetFactionDataByID(factionId)
+    reaction = data and data.reaction
+  elseif GetFactionInfoByID then
+    reaction = select(3, GetFactionInfoByID(factionId))
+  else
+    raiseUnknown()
+  end
+  if reaction ~= nil then return reaction - 1 end
+
+  -- The faction lookup returned no standing. Use the race and class starting value.
+  local value = LibQuestieDB.GetStartingReputation(factionId)
   local rank = 0
   for index, threshold in ipairs(RANK_THRESHOLDS) do
     if value >= threshold then rank = index end
@@ -116,113 +237,67 @@ local function rankOf(value)
   return rank
 end
 
----@return number|table rank 0 (Hated) to 7 (Exalted), or UNKNOWN while the client hides it.
-local function reputationRank(factionId)
-  local reaction
-  if C_Reputation and C_Reputation.GetFactionDataByID then
-    local data = C_Reputation.GetFactionDataByID(factionId)
-    reaction = data and data.reaction
-  else
-    reaction = select(3, GetFactionInfoByID(factionId))
-  end
-  if isSecret(reaction) then return UNKNOWN end
-  -- A faction the player hasn't met has no standing on the client yet; the player starts at
-  -- the value the game sets for their race and class.
-  if reaction == nil then return rankOf(LibQuestieDB.GetStartingReputation(factionId)) end
-  return reaction - 1 -- Client reactions run 1 (Hated) to 8 (Exalted).
+---@param id FactionId
+---@param minimum integer Inclusive rank.
+function defaults.HasRep(id, minimum) return reputationRank(id) >= minimum end
+
+---@param id FactionId
+---@param maximum integer Inclusive rank.
+function defaults.RepBelow(id, maximum) return reputationRank(id) <= maximum end
+
+-- Character
+
+---@param team "Alliance"|"Horde"|"Neutral"
+function defaults.IsTeam(team)
+  if not UnitFactionGroup then raiseUnknown() end
+  local faction = UnitFactionGroup("player")
+  if not faction then raiseUnknown() end
+  return faction == team
 end
 
--- Race masks reach bit 33 on Forever, past the client's 32-bit `bit` library.
+-- Forever's race masks reach bit 33, beyond the client's 32-bit library.
+---@param mask integer
+---@param flag integer A single power of two.
 local function hasFlag(mask, flag)
   return mask % (flag * 2) >= flag
 end
 
---------------------------------------------------------------------------------------------
--- Condition functions
---------------------------------------------------------------------------------------------
-
--- The caller's replacements for the evaluation that is running. Composite functions call
--- through `call`, so they follow the replacements too.
-local activeReplacements = nil
-local base
-
----Call a condition function, the caller's replacement first.
----@return boolean|table result true, false, or UNKNOWN.
-local function call(name, ...)
-  local result = (activeReplacements and activeReplacements[name] or base[name])(...)
-  if result == UNKNOWN then return UNKNOWN end
-  return result == true
+---@param mask integer Zero allows all races.
+function defaults.IsRace(mask)
+  if mask == 0 then return true end
+  if not UnitRace then raiseUnknown() end
+  local id = select(3, UnitRace("player"))
+  if isSecret(id) then raiseUnknown() end
+  local flag = LibQuestieDB.Enum.raceMaskById[id]
+  if not flag then raiseUnknown() end
+  return hasFlag(mask, flag)
 end
 
--- QuestAvailable and HasSkill need state only a consumer has: its availability rules, and its
--- mapping from skill IDs to the client's localized skill names. Without a replacement they
--- allow everything, so `Not(QuestAvailable(...))` is false without one.
-base = {
-  QuestRewarded = isQuestRewarded,
-  QuestInLog = function(questId) return questLogIndex(questId) > 0 end,
-  QuestComplete = isQuestComplete,
-  -- In the log or turned in. This is cMaNGOS's QuestNone renamed and flipped: QuestNone(X) is
-  -- Not(QuestStarted(X)). An abandoned quest is not started, since the player can accept it again.
-  QuestStarted = function(questId)
-    local inLog = call("QuestInLog", questId)
-    if inLog == true then return true end
-    local rewarded = call("QuestRewarded", questId)
-    if rewarded == true then return true end
-    if inLog == UNKNOWN or rewarded == UNKNOWN then return UNKNOWN end
-    return false
-  end,
-  QuestAvailable = function() return true end,
-  HasAura = hasAura,
-  HasItem = function(itemId, count) return itemCount(itemId, false) >= (count or 1) end,
-  HasItemOrBank = function(itemId, count) return itemCount(itemId, true) >= (count or 1) end,
-  HasItemEquipped = isItemEquipped,
-  KnowsSpell = knowsSpell,
-  HasAchievement = function(achievementId)
-    if not hasAchievements then return true end
-    return select(4, GetAchievementInfo(achievementId)) == true
-  end,
-  HasSkill = function() return true end,
-  HasRep = function(factionId, minRank)
-    local rank = reputationRank(factionId)
-    if rank == UNKNOWN then return UNKNOWN end
-    return rank >= minRank
-  end,
-  RepBelow = function(factionId, maxRank)
-    local rank = reputationRank(factionId)
-    if rank == UNKNOWN then return UNKNOWN end
-    return rank <= maxRank
-  end,
-  IsTeam = function(team) return UnitFactionGroup("player") == team end,
-  IsRace = function(raceMask)
-    if raceMask == 0 then return true end
-    local flag = LibQuestieDB.Enum.raceMaskById[select(3, UnitRace("player"))]
-    return flag ~= nil and hasFlag(raceMask, flag)
-  end,
-  IsClass = function(classMask)
-    if classMask == 0 then return true end
-    return hasFlag(classMask, 2 ^ (select(3, UnitClass("player")) - 1))
-  end,
-  IsRaceClass = function(raceMask, classMask)
-    local race = call("IsRace", raceMask)
-    if race == false then return false end
-    local class = call("IsClass", classMask)
-    if class == false then return false end
-    if race == UNKNOWN or class == UNKNOWN then return UNKNOWN end
-    return true
-  end,
-  IsLevel = function(level) return UnitLevel("player") >= level end,
-  IsLevelExact = function(level) return UnitLevel("player") == level end,
-  IsLevelBelow = function(level) return UnitLevel("player") <= level end,
-}
+---@param mask integer Zero allows all classes.
+function defaults.IsClass(mask)
+  if mask == 0 then return true end
+  if not UnitClass then raiseUnknown() end
+  local id = select(3, UnitClass("player"))
+  if isSecret(id) or not id then raiseUnknown() end
+  return hasFlag(mask, 2 ^ (id - 1))
+end
 
-for name in pairs(builder.vocabulary) do
-  if not base[name] then error("QuestieDB: condition function " .. name .. " has no implementation", 0) end
+---@return integer level
+local function playerLevel()
+  if not UnitLevel then raiseUnknown() end
+  local level = UnitLevel("player")
+  if not level or level < 1 then raiseUnknown() end
+  return level
 end
-for name in pairs(base) do
-  if not builder.vocabulary[name] then
-    error("QuestieDB: condition function " .. name .. " is missing from ConditionBuilder.vocabulary", 0)
-  end
-end
+
+---@param minimum integer
+function defaults.IsLevel(minimum) return playerLevel() >= minimum end
+
+---@param wanted integer
+function defaults.IsLevelExact(wanted) return playerLevel() == wanted end
+
+---@param maximum integer
+function defaults.IsLevelBelow(maximum) return playerLevel() <= maximum end
 
 --------------------------------------------------------------------------------------------
 -- Parsing stored expressions
@@ -340,260 +415,278 @@ local function treeOf(expression)
 end
 
 --------------------------------------------------------------------------------------------
--- Evaluating
+-- Per-caller environments
 --------------------------------------------------------------------------------------------
 
--- Three-valued logic over true, false and UNKNOWN. `resultOf(index)` is called in order and
--- only until the result is decided, so Evaluate skips the remaining operands.
-local function combine(op, count, resultOf)
-  if op == "not" then
-    local result = resultOf(1)
-    if result == UNKNOWN then return UNKNOWN end
-    return not result
+---Resolve a function by name before Lua calls it. Both defaults and overrides
+---must return a boolean or raise UNKNOWN, including inside composite checks.
+---@param replacements? QuestieDBConditionFunctions
+---@return QuestieDBConditionFunctions functions Private globals for Evaluate and Explain.
+local function bindFunctions(replacements)
+  ---@type QuestieDBConditionFunctions
+  local base = {}
+  for name, fn in pairs(defaults) do base[name] = fn end
+  local functions = base
+  if replacements then
+    -- In Lua 5.1 a strong link back to the weak cache key would keep the
+    -- whole caller alive. run holds the table while this environment is in use.
+    local source = setmetatable({ overrides = replacements }, { __mode = "v" })
+    functions = setmetatable({}, {
+      ---@param _ table
+      ---@param name string
+      __index = function(_, name) return source.overrides[name] or base[name] end,
+    })
   end
-  local decides = op == "or" -- `or` is decided by a true operand, `and` by a false one
-  local unknown = false
-  for index = 1, count do
-    local result = resultOf(index)
-    if result == decides then return decides end
-    if result == UNKNOWN then unknown = true end
+
+  -- Each composite stays one leaf in Journey. Its parts must still see
+  -- the caller's overrides when the composite itself uses the default.
+  ---@param id QuestId
+  function base.QuestStarted(id)
+    return functions.QuestInLog(id) or functions.QuestRewarded(id)
   end
-  if unknown then return UNKNOWN end
-  return not decides
+  ---@param races integer
+  ---@param classes integer
+  function base.IsRaceClass(races, classes)
+    return functions.IsRace(races) and functions.IsClass(classes)
+  end
+  return functions
 end
 
--- Evaluate runs Lua generated once per tree: straight-line code with no closures or tables per
--- call, where `break` ends an All or Any as soon as an operand decides it. Explain walks the
--- tree instead, since it must visit every leaf anyway. Both apply the rules of `combine`.
---
--- For `All(IsLevel(10), Not(HasAura(1)))` the generated function is, reformatted:
---
---   local B, U = ...
---   return function(R)
---     local r
---     do local c1, u1
---       r = true
---       repeat
---         c1 = (R.IsLevel or B.IsLevel)(10)
---         if c1 ~= true and c1 ~= U then c1 = false end
---         if c1 == false then r = false break end
---         if c1 == U then u1 = true end
---         do local c2
---           c2 = (R.HasAura or B.HasAura)(1)
---           if c2 ~= true and c2 ~= U then c2 = false end
---           if c2 == U then c1 = U else c1 = not c2 end
---         end
---         if c1 == false then r = false break end
---         if c1 == U then u1 = true end
---         if u1 then r = U end
---       until true
---     end
---     return r
---   end
---
--- Names come from the vocabulary and arguments passed the builder's checks, so the source can
--- only call condition functions. Locals live in `do` blocks, so a function needs two locals per
--- level of nesting, not per node; the names carry the level so an operand never
--- writes to a shadowed local.
+-- Parsed trees are shared. A compiled function belongs to the environment
+-- it was bound to, so switching callers never changes a running function.
+---@class QuestieDBConditionContext
+---@field functions QuestieDBConditionFunctions
+---@field evaluators table<QuestieDBParsedCondition, QuestieDBConditionEvaluator>
 
-local function formatArgument(value)
-  if type(value) == "string" then return ("%q"):format(value) end
-  return ("%.0f"):format(value)
+---@type QuestieDBConditionContext
+local defaultContext = { functions = bindFunctions(), evaluators = {} }
+---@type table<QuestieDBConditionFunctions, QuestieDBConditionContext>
+local contexts = setmetatable({}, { __mode = "k" })
+
+for name in pairs(builder.vocabulary) do
+  assert(defaultContext.functions[name], "QuestieDB: no condition implementation for " .. name)
+end
+for name in pairs(defaultContext.functions) do
+  assert(builder.vocabulary[name], "QuestieDB: missing condition vocabulary entry for " .. name)
 end
 
----Append Lua that stores `node`'s result (true, false or U) in the existing local `target`.
----Each nesting level names its locals by depth, so an operand never writes to a shadowed local.
-local function generateNode(lines, node, target, depth)
-  if node.call then
-    local args = {}
-    for index = 1, node.n do args[index] = formatArgument(node.args[index]) end
-    lines[#lines + 1] = ("%s = (R.%s or B.%s)(%s)"):format(target, node.call, node.call, table.concat(args, ", "))
-    lines[#lines + 1] = ("if %s ~= true and %s ~= U then %s = false end"):format(target, target, target)
-    return
+---The override table identifies the consumer. Validate it once. Level 4
+---points past run and the public entry point to the caller.
+---@param replacements QuestieDBConditionFunctions
+---@return QuestieDBConditionContext
+local function newContext(replacements)
+  if type(replacements) ~= "table" then error("QuestieDB: replacements must be a table", 4) end
+  for name, fn in pairs(replacements) do
+    if not builder.vocabulary[name] then error("QuestieDB: '" .. tostring(name) .. "' is not a condition function", 4) end
+    if type(fn) ~= "function" then error("QuestieDB: condition function " .. name .. " must be a function", 4) end
   end
-  local c, unknown = "c" .. depth, "u" .. depth
-  if node.op == "not" then
-    lines[#lines + 1] = ("do local %s"):format(c)
-    generateNode(lines, node.children[1], c, depth + 1)
-    lines[#lines + 1] = ("if %s == U then %s = U else %s = not %s end"):format(c, target, target, c)
-    lines[#lines + 1] = "end"
-    return
-  end
-  local decides = node.op == "or" and "true" or "false" -- Any is decided by true, All by false
-  lines[#lines + 1] = ("do local %s, %s"):format(c, unknown)
-  lines[#lines + 1] = ("%s = %s"):format(target, node.op == "or" and "false" or "true")
-  lines[#lines + 1] = "repeat"
+
+  local context = { functions = bindFunctions(replacements), evaluators = {} }
+  contexts[replacements] = context
+  return context
+end
+
+--------------------------------------------------------------------------------------------
+-- Evaluation and explanation
+--------------------------------------------------------------------------------------------
+
+---An unreadable input is expected. Only actual errors go to the client.
+---@param where string
+---@param reason any
+local function reportFailure(where, reason)
+  if isSecret(reason) or reason == UNKNOWN then return end
+  local message = tostring(reason)
+  report(message, where .. " raised an error: " .. message)
+end
+
+---Keep lookup inside Journey's protected call. An override table can raise
+---from its __index even before the condition function runs.
+---@param node QuestieDBParsedCondition
+---@param functions QuestieDBConditionFunctions
+---@return boolean
+local function readLeaf(node, functions)
+  return functions[node.call](unpack(node.args, 1, node.n))
+end
+
+---Match the generated Lua when compilation fails. Stop at the first
+---decisive child and let UNKNOWN escape to the same outer pcall.
+---@param node QuestieDBParsedCondition
+---@param functions QuestieDBConditionFunctions
+---@return boolean
+local function evaluateFallback(node, functions)
+  if node.call then return readLeaf(node, functions) end
+  if node.op == "not" then return not evaluateFallback(node.children[1], functions) end
+
+  local decisive = node.op == "or" -- true for Any, false for All
   for _, child in ipairs(node.children) do
-    generateNode(lines, child, c, depth + 1)
-    lines[#lines + 1] = ("if %s == %s then %s = %s break end"):format(c, decides, target, decides)
-    lines[#lines + 1] = ("if %s == U then %s = true end"):format(c, unknown)
+    if evaluateFallback(child, functions) == decisive then return decisive end
   end
-  lines[#lines + 1] = ("if %s then %s = U end"):format(unknown, target)
-  lines[#lines + 1] = "until true"
-  lines[#lines + 1] = "end"
+  return not decisive
 end
 
-local evaluators = {} -- tree -> generated function(replacements)
-
----@return function evaluator Called with the caller's replacements, or EMPTY.
-local function evaluatorOf(tree)
-  local evaluator = evaluators[tree]
-  if evaluator then return evaluator end
-  local lines = { "local B, U = ...", "return function(R)", "local r" }
-  generateNode(lines, tree, "r", 1)
-  lines[#lines + 1] = "return r"
-  lines[#lines + 1] = "end"
-  local chunk = assert(loadstring(table.concat(lines, "\n"), "condition evaluator"))
-  setfenv(chunk, {})
-  evaluator = chunk(base, UNKNOWN)
-  evaluators[tree] = evaluator
-  return evaluator
+---Compile on the first Evaluate only. If a client compiler rejects a valid
+---tree, remember the fallback so a quest scan never retries the same failure.
+---@param tree QuestieDBParsedCondition
+---@param context QuestieDBConditionContext
+---@return QuestieDBConditionEvaluator
+local function compileEvaluator(tree, context)
+  local ok, evaluate, message = pcall(compileCondition, tree, context.functions)
+  if not ok then message, evaluate = evaluate, nil end
+  if not evaluate then
+    message = tostring(message)
+    report(message, "could not compile condition evaluator: " .. message)
+    evaluate = function() return evaluateFallback(tree, context.functions) end
+  end
+  context.evaluators[tree] = evaluate
+  return evaluate
 end
 
-local EMPTY = {}
-
-local function evaluateTree(tree)
-  return evaluatorOf(tree)(activeReplacements or EMPTY)
-end
-
--- Returns a copy of the node with `result` set on it and every descendant; nil means unknown.
-local function explainNode(node)
-  local result, copy
+---Journey needs every operand in source order. A failed read leaves that
+---leaf unknown, so a later sibling can still explain the group's result.
+---@param node QuestieDBParsedCondition
+---@param functions QuestieDBConditionFunctions
+---@return QuestieDBConditionNode explanation Fresh nodes and arguments owned by the caller.
+local function explainTree(node, functions)
   if node.call then
-    result = call(node.call, unpack(node.args, 1, node.n))
-    copy = { call = node.call, args = { unpack(node.args, 1, node.n) } }
-  else
-    local children = {}
-    result = combine(node.op, #node.children, function(index)
-      local child = explainNode(node.children[index])
-      children[index] = child
-      if child.result == nil then return UNKNOWN end
-      return child.result
-    end)
-    copy = { op = node.op, children = children }
-    -- combine stops early; explain the operands it skipped too.
-    for index = 1, #node.children do
-      children[index] = children[index] or explainNode(node.children[index])
+    local leaf = { call = node.call, args = { unpack(node.args, 1, node.n) } }
+    local ok, answer = pcall(readLeaf, node, functions)
+    if ok then leaf.result = answer else reportFailure(node.call, answer) end
+    return leaf
+  end
+
+  if node.op == "not" then
+    local child = explainTree(node.children[1], functions)
+    local result
+    if child.result ~= nil then result = not child.result end
+    return { op = "not", children = { child }, result = result }
+  end
+
+  -- A false child decides All, a true child decides Any. An unknown
+  -- matters only if no child has decided the group.
+  local decisive = node.op == "or"
+  ---@type boolean?
+  local result = not decisive
+  ---@type QuestieDBConditionNode[]
+  local children = {}
+  for i, child in ipairs(node.children) do
+    children[i] = explainTree(child, functions)
+    local value = children[i].result
+    if value == decisive then
+      result = decisive
+    elseif value == nil and result ~= decisive then
+      result = nil
     end
   end
-  if result ~= UNKNOWN then copy.result = result end
-  return copy
+  return { op = node.op, children = children, result = result }
 end
 
--- A table passed the check; keys added to it later aren't checked.
-local checkedTables = setmetatable({}, { __mode = "k" })
+---@type table<QuestieDBParsedCondition, boolean> A QuestAvailable override may enter another expression.
+local running = {}
 
--- Called directly by each public function, so level 3 is the caller's line. A misspelled
--- replacement would otherwise be ignored silently. Checked once per table: checking on every
--- call cost a third of Evaluate's time.
-local function checkReplacements(replacements)
-  if replacements == nil or checkedTables[replacements] then return end
-  if type(replacements) ~= "table" then error("QuestieDB: replacements must be a table", 3) end
-  checkedTables[replacements] = true
-  for name, fn in pairs(replacements) do
-    if base[name] == nil or type(fn) ~= "function" then checkedTables[replacements] = nil end
-    if base[name] == nil then error("QuestieDB: '" .. tostring(name) .. "' is not a condition function", 3) end
-    if type(fn) ~= "function" then error("QuestieDB: condition function " .. name .. " must be a function", 3) end
+---@param expression string?
+---@param replacements QuestieDBConditionFunctions?
+---@param explain boolean Omitted for evaluation. Pass true for a complete explanation.
+---@return boolean|QuestieDBConditionNode|nil
+---@overload fun(expression: string?, replacements: QuestieDBConditionFunctions?): boolean?
+---@overload fun(expression: string?, replacements: QuestieDBConditionFunctions?, explain: true): QuestieDBConditionNode?
+local function run(expression, replacements, explain)
+  local context = defaultContext
+  if replacements ~= nil then context = contexts[replacements] or newContext(replacements) end
+  if expression == nil or expression == "" then
+    if explain then return nil end
+    return true
   end
-end
-
-local running = {} -- expression -> true while it is being walked
-
----Walk an expression's tree with the caller's replacements.
----@return boolean ok False when the expression is invalid, re-entered, or raised an error.
----@return any result
-local function run(expression, replacements, walk)
   local tree = treeOf(expression)
-  if not tree then return false end
-  -- Walking the same expression inside itself can't finish; the data test rejects such cycles.
-  if running[expression] then return false end
+  if not tree or running[tree] then return nil end
 
-  local outerReplacements = activeReplacements
-  activeReplacements = replacements
-  running[expression] = true
-  local ok, result = pcall(walk, tree)
-  running[expression] = nil
-  activeReplacements = outerReplacements
-
-  if not ok then
-    report(tostring(result), "condition '" .. expression .. "' raised an error: " .. tostring(result))
-    return false
+  running[tree] = true
+  -- Always release the recursion guard, even if a caller's table raises on lookup.
+  local ok, result
+  if explain then
+    ok, result = pcall(explainTree, tree, context.functions)
+  else
+    local evaluate = context.evaluators[tree] or compileEvaluator(tree, context)
+    -- One protected call catches the first unknown or failed read.
+    ok, result = pcall(evaluate)
   end
-  return true, result
+  running[tree] = nil
+  if not ok then
+    reportFailure(expression, result)
+    return nil
+  end
+  return result
 end
 
 --------------------------------------------------------------------------------------------
 -- Public API
 --------------------------------------------------------------------------------------------
 
----Return a quest's condition expression.
+-- Select the client API once, but check fresh inputs before comparing or
+-- indexing them. IDs inside a parsed rule are already numeric literals.
+local hasSecretInput = hasanysecretvalues
+if not hasSecretInput and issecretvalue then
+  local check = issecretvalue
+  ---@param input QuestId|string|nil
+  ---@param replacements? QuestieDBConditionFunctions
+  hasSecretInput = function(input, replacements)
+    return check(input) or check(replacements)
+  end
+end
+
+---Read the current expression, treating a Correction's "" as a clear.
+---Use EvaluateQuest for eligibility. Evaluate(Get(id)) would pass a secret ID.
 ---@param questId QuestId
----@return string? expression Nil when the quest has no condition. A Correction clears an
----inherited condition with "", which reads as no condition here too.
+---@return string? expression Nil for a secret ID or a missing or cleared rule.
 function Conditions.Get(questId)
+  if hasSecretInput and hasSecretInput(questId) then return nil end
   local expression = LibQuestieDB.Quest.conditions(questId)
   if expression == "" then return nil end
   return expression
 end
 
-local function evaluate(expression, replacements)
-  if expression == nil or expression == "" then return true end
-  local ok, result = run(expression, replacements, evaluateTree)
-  if not ok then return true end
-  if result == UNKNOWN then return nil end
-  return result
-end
-
-local function explain(expression, replacements)
-  if expression == nil or expression == "" then return nil end
-  local ok, tree = run(expression, replacements, explainNode)
-  if not ok then return nil end
-  return tree
-end
-
----Evaluate a condition expression.
----`replacements` replaces condition functions of the same name for this call only. A
----replacement returns true, false, or `Conditions.UNKNOWN`; it runs inside `pcall`, so it must
----not yield. A replacement that evaluates conditions itself passes the same table on.
----An expression the builder couldn't have written, one that raises an error, and one that is
----already being evaluated count as true; the first two are reported once.
+---Compile once per expression and override table. Read current state on every call.
+---An invalid override table raises on first use. Callbacks signal unknown with error(Conditions.UNKNOWN, 0).
 ---@param expression string?
----@param replacements QuestieDBConditionFunctions?
----@return boolean? result True for nil or "". Nil when unknown: a function returned
----`Conditions.UNKNOWN` and no other operand decides the result.
+---@param replacements? QuestieDBConditionFunctions Overrides for this call only.
+---@return boolean? result True without a rule. Nil for invalid input or the first unknown or failed read reached.
 function Conditions.Evaluate(expression, replacements)
-  checkReplacements(replacements)
-  return evaluate(expression, replacements)
+  if hasSecretInput and hasSecretInput(expression, replacements) then return nil end
+  return run(expression, replacements)
 end
 
----Evaluate a quest's condition.
+---Check only the quest's additional rule. Read the current field each time so
+---a correction can add, clear or withdraw the rule between scans.
 ---@param questId QuestId
----@param replacements QuestieDBConditionFunctions?
----@return boolean? result True without a condition; nil when unknown.
+---@param replacements? QuestieDBConditionFunctions Overrides for this call only.
+---@return boolean? result True without a rule. Nil for invalid input or the first unknown or failed read reached.
 function Conditions.EvaluateQuest(questId, replacements)
-  checkReplacements(replacements)
-  return evaluate(LibQuestieDB.Quest.conditions(questId), replacements)
+  if hasSecretInput and hasSecretInput(questId, replacements) then return nil end
+  -- A first-time caller still needs validation. Otherwise an absent or cleared
+  -- field needs no evaluator, even if a previous correction supplied a rule.
+  local expression = LibQuestieDB.Quest.conditions(questId)
+  if (expression == nil or expression == "") and (replacements == nil or contexts[replacements]) then
+    return true
+  end
+  return run(expression, replacements)
 end
 
----Explain a condition expression for display: its tree with every leaf evaluated.
----Leaves are `{ call, args, result }`; All, Any and Not are `{ op = "and"|"or"|"not", children,
----result }`. `result` is true, false, or nil when unknown, and the root's equals Evaluate's.
+---Visit every operand, even after an unknown. A later operand can decide
+---the group when Evaluate would have stopped. The caller owns the full tree.
 ---@param expression string?
----@param replacements QuestieDBConditionFunctions?
----@return QuestieDBConditionNode? tree Nil without an expression, or when Evaluate would count it
----as true because it is invalid, raised an error, or is already being evaluated.
+---@param replacements? QuestieDBConditionFunctions Overrides for this call only.
+---@return QuestieDBConditionNode? tree Nil without an expression, for invalid input or on recursive entry.
 function Conditions.Explain(expression, replacements)
-  checkReplacements(replacements)
-  return explain(expression, replacements)
+  if hasSecretInput and hasSecretInput(expression, replacements) then return nil end
+  return run(expression, replacements, true)
 end
 
----Explain a quest's condition.
+---Explain the current rule for display, including every operand in source order.
 ---@param questId QuestId
----@param replacements QuestieDBConditionFunctions?
----@return QuestieDBConditionNode? tree
+---@param replacements? QuestieDBConditionFunctions Overrides for this call only.
+---@return QuestieDBConditionNode? tree Nil without a readable rule or on recursive entry.
 function Conditions.ExplainQuest(questId, replacements)
-  checkReplacements(replacements)
-  return explain(LibQuestieDB.Quest.conditions(questId), replacements)
+  if hasSecretInput and hasSecretInput(questId, replacements) then return nil end
+  return run(LibQuestieDB.Quest.conditions(questId), replacements, true)
 end
 
 LibQuestieDB.Conditions = Conditions
