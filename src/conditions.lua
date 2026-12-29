@@ -514,7 +514,12 @@ end
 ---@param reason any
 local function reportFailure(where, reason)
   if isSecret(reason) or reason == UNKNOWN then return end
-  local message = tostring(reason)
+  -- A callback can throw a table whose __tostring also fails. Keep that
+  -- second failure inside this read so Journey can finish the other leaves.
+  local ok, message = pcall(tostring, reason)
+  if not ok or isSecret(message) or type(message) ~= "string" then
+    message = "unprintable callback error"
+  end
   report(message, where .. " raised an error: " .. message)
 end
 

@@ -706,6 +706,23 @@ local function checkExplanations(equal)
       { call = "QuestInLog", args = { 2 }, result = false },
     },
   }, "a failed override lookup leaves the other requirements visible")
+
+  -- Even formatting an error can run addon code. Neither a second error nor
+  -- a non-string result may interrupt the quest scan or the rest of the tree.
+  wow.reports = {}
+  for _, formatError in ipairs({ function() error("oops") end, function() return {} end }) do
+    local reason = setmetatable({}, { __tostring = formatError })
+    local overrides = { IsLevel = function() error(reason, 0) end }
+    local ok, answer = pcall(Evaluate, "IsLevel(1)", overrides)
+    equal({ ok, answer }, { true, nil }, "an unprintable callback error leaves evaluation unknown")
+    equal(Explain("Any(IsLevel(1), IsRace(0))", overrides), {
+      op = "or", result = true, children = {
+        { call = "IsLevel", args = { 1 } },
+        { call = "IsRace", args = { 0 }, result = true },
+      },
+    }, "Journey keeps the failed leaf and evaluates its sibling")
+  end
+  equal(#wow.reports, 1, "unprintable errors share one fallback diagnostic")
 end
 
 ---@param check ConditionCheck
