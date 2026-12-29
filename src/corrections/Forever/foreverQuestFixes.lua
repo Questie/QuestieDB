@@ -3122,6 +3122,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSkill] = {profKeys.LEATHERWORKING, 225},
             [questKeys.requiredClasses] = classIDs.NONE,
         },
+        [90865] = { -- Eyes of the Watchers
+            [questKeys.preQuestSingle] = {91881,94782},
+        },
         [90902] = { -- Rediscovering the Light
             [questKeys.preQuestSingle] = {364},
             [questKeys.objectives] = {{{259377,nil,Questie.ICON_TYPE_INTERACT}}},
@@ -3728,6 +3731,9 @@ function ForeverQuestFixes:Load()
         [92532] = { -- The Warrior's Path
             [questKeys.preQuestSingle] = {92461},
         },
+        [92544] = { -- Al'Aketh Thugs
+            [questKeys.objectives] = {{{251145},{251448},{256935}}},
+        },
         [92550] = { -- Havoc in the Highlands
             [questKeys.preQuestSingle] = {92528},
         },
@@ -3741,6 +3747,9 @@ function ForeverQuestFixes:Load()
             [questKeys.finishedBy] = {{252383}},
             [questKeys.preQuestGroup] = {92550,93927}, -- 92551 not needed
             [questKeys.nextQuestInChain] = 92700,
+        },
+        [92592] = { -- Final Death
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Summon the Scourge Reanimator"), 0, {{"object", 532061}}}},
         },
         [92593] = { -- Avalanche of Corruption
             [questKeys.preQuestSingle] = {96992},
@@ -4484,9 +4493,11 @@ function ForeverQuestFixes:Load()
         },
         [93828] = { -- Herbs of the Hollow
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
         },
         [93830] = { -- Water of Hyjal
             [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
         },
         [93831] = { -- Sweetpaw Jam
             [questKeys.requiredLevel] = 54,
@@ -4498,6 +4509,13 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
+        },
+        [93833] = { -- Wicked Wisdom
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
+        },
+        [93834] = { -- Burrow Beetles
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
         },
         [93835] = { -- Confront Lorthuna
             [questKeys.preQuestSingle] = {93958},
@@ -6039,11 +6057,13 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
         },
         [95108] = { -- Mystic Mix
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
         },
         [95111] = { -- An Underrated Talent
             [questKeys.preQuestSingle] = {95036},
@@ -6249,6 +6269,7 @@ function ForeverQuestFixes:Load()
         },
         [95316] = { -- The Experimental Method
             [questKeys.preQuestGroup] = {95380,96262},
+            [questKeys.objectives] = {{{263806,nil,Questie.ICON_TYPE_EVENT},{263808,nil,Questie.ICON_TYPE_EVENT},{263807,nil,Questie.ICON_TYPE_EVENT},{264352,nil,Questie.ICON_TYPE_EVENT}}},
         },
         [95318] = { -- Taste of Ash
             [questKeys.requiredLevel] = 54,
@@ -6298,6 +6319,13 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 93739,
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_HORDE,
             [questKeys.requiredClasses] = classIDs.NONE,
+        },
+        [95359] = { -- Letter of Recommendation: Engineering
+            [questKeys.requiredLevel] = 60,
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredSkill] = {profKeys.ENGINEERING, 300},
         },
         [95378] = { -- The Hydra's Head
             [questKeys.requiredLevel] = 54,
@@ -7116,6 +7144,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.nextQuestInChain] = 96131,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.sourceItemId] = 273845,
         },
         [96322] = { -- A Revenge Now Bitter
             [questKeys.objectives] = {{{263757,nil,Questie.ICON_TYPE_TALK}}},
@@ -7151,9 +7180,26 @@ function ForeverQuestFixes:Load()
         [96344] = { -- Friendly Advice
             [questKeys.questLevel] = 60,
             [questKeys.requiredLevel] = 60,
+            [questKeys.preQuestSingle] = {96351},
+            [questKeys.nextQuestInChain] = 96366,
+            [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,3000},
         },
         [96351] = { -- Skill Issue
             [questKeys.requiredLevel] = 60,
+            [questKeys.nextQuestInChain] = 96344,
+            [questKeys.triggerEnd] = {"0/1 Armorcrafting Skill to 300", {[zoneIDs.MOUNT_HYJAL] = {{71.07,51.16}}}},
+        },
+        [96366] = { -- Honorable Mentions
+            [questKeys.name] = "Honorable Mentions",
+            [questKeys.startedBy] = {{264797}},
+            [questKeys.finishedBy] = {{264797}},
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredLevel] = 60,
+            [questKeys.preQuestSingle] = {96344},
+            [questKeys.objectivesText] = {"Speak with Aisarra Nightmeadow to choose which slot of armor you wish to focus your crafting efforts toward."},
+            [questKeys.objectives] = {{{264797,nil,Questie.ICON_TYPE_TALK}}},
+            [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,9000},
+            [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [96369] = { -- Bad News for Folkar
             [questKeys.startedBy] = {nil,{630604}},
@@ -7210,7 +7256,11 @@ function ForeverQuestFixes:Load()
             [questKeys.zoneOrSort] = zoneIDs.THE_HALL_OF_THANES,
         },
         [96404] = { -- A Useful Concoction
+            [questKeys.questLevel] = 60,
             [questKeys.requiredLevel] = 60,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredSkill] = {profKeys.ALCHEMY, 300},
+            [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,3000},
         },
         [96408] = { -- A Visitor to Dun Morogh
             [questKeys.breadcrumbForQuestId] = 96392,
@@ -7219,11 +7269,16 @@ function ForeverQuestFixes:Load()
         [96414] = { -- Choice Ammunition
             [questKeys.questLevel] = 60,
             [questKeys.requiredLevel] = 60,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredSkill] = {profKeys.ENGINEERING, 300},
+            [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,3000},
         },
         [96422] = { -- Dust to Dust
             [questKeys.questLevel] = 60,
             [questKeys.requiredLevel] = 60,
+            [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSkill] = {profKeys.ENCHANTING, 300},
+            [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,3000},
         },
         [96435] = { -- A Fitting End
             [questKeys.triggerEnd] = {},
@@ -7259,7 +7314,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
-            [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.zoneOrSort] = sortKeys.SPECIAL,
+            [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [96602] = { -- More Unstable Magic
             [questKeys.preQuestSingle] = {96603},
@@ -7412,6 +7468,9 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {96626,96629,96634,96646,96655,96658},
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
+        },
+        [96666] = { -- Burrow Bonding
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
         },
         [96676] = { -- Unsealing Blackthorne Pact
             [questKeys.preQuestSingle] = {96529},
@@ -7596,6 +7655,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.nextQuestInChain] = 96983,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.objectives] = {nil,{{656668},{656669}}},
         },
         [96964] = { -- A Clever Creature
             [questKeys.requiredLevel] = 54,
@@ -7683,6 +7743,12 @@ function ForeverQuestFixes:Load()
         [96999] = { -- Wrap Return
             [questKeys.preQuestSingle] = {96998},
         },
+        [97001] = { -- Sawyer's Legacy
+            [questKeys.nextQuestInChain] = 97006,
+        },
+        [97006] = { -- Notarized Claim
+            [questKeys.nextQuestInChain] = 97007,
+        },
         [97009] = { -- Maerion's Misery
             [questKeys.requiredLevel] = 56,
             [questKeys.requiredRaces] = raceIDs.NONE,
@@ -7769,6 +7835,9 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.exclusiveTo] = {97018,97170,97188,97194,97200,97203,97204,97205},
             [questKeys.objectives] = {{{4753,nil,Questie.ICON_TYPE_TALK}}},
+        },
+        [97119] = { -- Now We're Cooking
+            [questKeys.requiredSkill] = {profKeys.COOKING, 275}, -- assuming 275 because of the recipe reward
         },
         [97130] = { -- Ancient Gurubashi Secrets
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
