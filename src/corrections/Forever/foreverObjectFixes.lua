@@ -882,6 +882,9 @@ function ForeverObjectFixes:Load()
         [676059] = { -- Ancient Hilt
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{58.16,24.01}}},
         },
+        [677486] = { -- Wilting Dreamfoil
+            [objectKeys.name] = "Wilting Dreamfoil",
+        },
         [678585] = { -- Essene's Waterskin
             [objectKeys.name] = "Essene's Waterskin",
         },

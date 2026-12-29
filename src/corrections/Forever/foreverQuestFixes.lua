@@ -942,6 +942,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.preQuestSingle] = {5128},
+            [questKeys.zoneOrSort] = zoneIDs.FELWOOD,
             -- 6400 xp
         },
         [7790] = { -- River Ends
@@ -7116,9 +7117,12 @@ function ForeverQuestFixes:Load()
         },
         [96265] = { -- Secret of the Barrow Deeps
             [questKeys.requiredLevel] = 60,
+            [questKeys.nextQuestInChain] = 96266,
         },
         [96266] = { -- Secret of the Barrow Deeps
             [questKeys.requiredLevel] = 60,
+            [questKeys.preQuestSingle] = {96265},
+            [questKeys.nextQuestInChain] = 97252,
         },
         [96296] = { -- Fetid Corruption
             [questKeys.requiredLevel] = 55,
@@ -7183,6 +7187,7 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {96351},
             [questKeys.nextQuestInChain] = 96366,
             [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,3000},
+            [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [96351] = { -- Skill Issue
             [questKeys.requiredLevel] = 60,
@@ -7263,6 +7268,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSkill] = {profKeys.ALCHEMY, 300},
             [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,3000},
+            [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [96408] = { -- A Visitor to Dun Morogh
             [questKeys.breadcrumbForQuestId] = 96392,
@@ -7274,6 +7280,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSkill] = {profKeys.ENGINEERING, 300},
             [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,3000},
+            [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [96422] = { -- Dust to Dust
             [questKeys.questLevel] = 60,
@@ -7281,6 +7288,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredSkill] = {profKeys.ENCHANTING, 300},
             [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,3000},
+            [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [96435] = { -- A Fitting End
             [questKeys.triggerEnd] = {},
@@ -7623,9 +7631,19 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 96918,
         },
         [96918] = { -- Field of Honor: Week 7
+            [questKeys.name] = "Field of Honor: Week 7",
             [questKeys.questLevel] = 60,
             [questKeys.requiredLevel] = 60,
             [questKeys.preQuestSingle] = {96917},
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.nextQuestInChain] = 96919,
+        },
+        [96919] = { -- Field of Honor: Week 8
+            [questKeys.name] = "Field of Honor: Week 8",
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredLevel] = 60,
+            [questKeys.preQuestSingle] = {96918},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
         },
@@ -7968,6 +7986,10 @@ function ForeverQuestFixes:Load()
         [97252] = { -- Secret of the Barrow Deeps
             [questKeys.questLevel] = 60,
             [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = zoneIDs.WINTERSPRING,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.preQuestSingle] = {96266},
         },
         [97257] = { -- Call of Fire
             [questKeys.requiredClasses] = classIDs.SHAMAN,
@@ -9060,6 +9082,7 @@ function ForeverQuestFixes:Load()
         [98338] = { -- REUSE ME
             [questKeys.preQuestSingle] = {79360},
             [questKeys.exclusiveTo] = {79364},
+            [questKeys.zoneOrSort] = sortKeys.SHAMAN,
         },
         [98340] = { -- The Great Cat Spirit
             [questKeys.exclusiveTo] = {98393},
