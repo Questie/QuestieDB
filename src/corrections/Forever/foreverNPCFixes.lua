@@ -588,6 +588,9 @@ function ForeverNpcFixes:Load()
         [177469]= { -- Boss Dummy
             [npcKeys.name] = "Boss Dummy",
         },
+        [184208]= { -- Soul Fragment
+            [npcKeys.name] = "Soul Fragment",
+        },
         [185317]= { -- Incubus
             [npcKeys.name] = "Incubus",
         },
@@ -1283,6 +1286,10 @@ function ForeverNpcFixes:Load()
         [253622] = { -- Commander Haalien
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{65.53,36.32}}},
         },
+        [253745]= { -- Steelbark Ancient
+            [npcKeys.name] = "Steelbark Ancient",
+            [npcKeys.rank] = 1,
+        },
         [253782] = { -- Al'Aketh Attacker
             [npcKeys.friendlyToFaction] = {}, -- Clear incorrect trace data. These are hostile
         },
@@ -1291,6 +1298,10 @@ function ForeverNpcFixes:Load()
         },
         [253849] = { -- Ayessa Dawnsinger
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{74.05,52.63}}},
+        },
+        [253861]= { -- Elder Minderel
+            [npcKeys.name] = "Elder Minderel",
+            [npcKeys.rank] = 3,
         },
         [254056] = { -- Mr. Barber
             [npcKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{47.15,53.89}}},
@@ -1483,6 +1494,50 @@ function ForeverNpcFixes:Load()
         [256391] = { -- Elaine Compton
             [npcKeys.questStarts_add] = {95817},
             [npcKeys.questEnds_add] = {95816},
+        },
+        [256470]= { -- Ancient Protector
+            [npcKeys.name] = "Ancient Protector",
+            [npcKeys.rank] = 1,
+        },
+        [256477]= { -- Druid of the Talon
+            [npcKeys.name] = "Druid of the Talon",
+            [npcKeys.rank] = 1,
+        },
+        [256478]= { -- Druid of the Talon
+            [npcKeys.name] = "Druid of the Talon",
+            [npcKeys.rank] = 1,
+        },
+        [256479]= { -- Snow Giant
+            [npcKeys.name] = "Snow Giant",
+            [npcKeys.rank] = 1,
+        },
+        [256480]= { -- Mountain Giant
+            [npcKeys.name] = "Mountain Giant",
+            [npcKeys.rank] = 1,
+        },
+        [256481]= { -- Blackthorne Sentinel
+            [npcKeys.name] = "Blackthorne Sentinel",
+            [npcKeys.rank] = 1,
+        },
+        [256490]= { -- Blackthorne Huntress
+            [npcKeys.name] = "Blackthorne Huntress",
+            [npcKeys.rank] = 1,
+        },
+        [256500]= { -- Elder Shardtooth
+            [npcKeys.name] = "Elder Shardtooth",
+            [npcKeys.rank] = 1,
+        },
+        [256502]= { -- Frostsaber
+            [npcKeys.name] = "Frostsaber",
+            [npcKeys.rank] = 1,
+        },
+        [256503]= { -- Elder Nightsaber
+            [npcKeys.name] = "Elder Nightsaber",
+            [npcKeys.rank] = 1,
+        },
+        [256506]= { -- Blackthorne Ranger
+            [npcKeys.name] = "Blackthorne Ranger",
+            [npcKeys.rank] = 1,
         },
         [256507] = { -- Belann Windwood
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{62.89,77.44}}},
@@ -1718,8 +1773,36 @@ function ForeverNpcFixes:Load()
         [259431] = { -- Rudolph Gelhardt
             [npcKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{11.51,64.18}}},
         },
+        [259866]= { -- Well of Sorrow
+            [npcKeys.name] = "Well of Sorrow",
+            [npcKeys.rank] = 3,
+        },
+        [259867]= { -- Chillhowl
+            [npcKeys.name] = "Chillhowl",
+            [npcKeys.rank] = 3,
+        },
+        [259902] = { -- Khalith the Dreadspinner
+            [npcKeys.name] = "Khalith the Dreadspinner",
+            [npcKeys.rank] = 3,
+        },
+        [259904] = { -- Elder Tangleclaw
+            [npcKeys.name] = "Elder Tangleclaw",
+            [npcKeys.rank] = 3,
+        },
+        [259905] = { -- Ravus
+            [npcKeys.name] = "Ravus",
+            [npcKeys.rank] = 3,
+        },
         [259906] = { -- Darlissa
             [npcKeys.name] = "Darlissa",
+            [npcKeys.rank] = 3,
+        },
+        [259907] = { -- Amethrax
+            [npcKeys.name] = "Amethrax",
+            [npcKeys.rank] = 3,
+        },
+        [259913] = { -- Umbrinoth
+            [npcKeys.name] = "Umbrinoth",
             [npcKeys.rank] = 3,
         },
         [259979] = { -- Saltseer Murderer
@@ -1812,12 +1895,26 @@ function ForeverNpcFixes:Load()
             [npcKeys.name] = "Spectral Wildkin",
             [npcKeys.rank] = 1,
         },
+        [260574] = { -- Deathvenom Spiderling
+            [npcKeys.name] = "Deathvenom Spiderling",
+        },
         [260575] = { -- Deathvenom Spider
             [npcKeys.name] = "Deathvenom Spider",
             [npcKeys.rank] = 1,
         },
         [260626] = { -- Bluebell
             [npcKeys.npcFlags] = npcFlags.FLIGHT_MASTER,
+        },
+        [260779] = { -- Ancient Protector
+            [npcKeys.name] = "Ancient Protector",
+        },
+        [260786] = { -- Stone Giant
+            [npcKeys.name] = "Stone Giant",
+            [npcKeys.rank] = 1,
+        },
+        [260787] = { -- Elder Frostsaber
+            [npcKeys.name] = "Elder Frostsaber",
+            [npcKeys.rank] = 1,
         },
         [260800] = { -- Thicket Lurker
             [npcKeys.spawns] = {[zoneIDs.EXCAVATION_SITE_WETLANDS] = {{-1,-1}}},
@@ -1878,6 +1975,10 @@ function ForeverNpcFixes:Load()
         [262119] = { -- Corporal Adamore
             [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{41.8,15.76}}},
         },
+        [262443] = { -- Underdusk Frenzy
+            [npcKeys.name] = "Underdusk Frenzy",
+            [npcKeys.rank] = 1,
+        },
         [262465] = { -- Daewyn Songblade
             [npcKeys.spawns] = {[zoneIDs.EXCAVATION_SITE_WETLANDS] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.EXCAVATION_SITE_WETLANDS,
@@ -1917,8 +2018,19 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.THE_SHAPERS_TERRACE,
         },
+        [263294] = { -- Priestess of the Moon
+            [npcKeys.name] = "Priestess of the Moon",
+        },
+        [263298] = { -- Dryad
+            [npcKeys.name] = "Dryad",
+            [npcKeys.rank] = 1,
+        },
         [263315] = { -- Ombassa
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{59.41,53.89}}},
+        },
+        [263338] = { -- Rotting Keeper
+            [npcKeys.name] = "Rotting Keeper",
+            [npcKeys.rank] = 1,
         },
         [263349] = { -- James Battlewing
             [npcKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{81.19,38.74}}},
@@ -1937,6 +2049,10 @@ function ForeverNpcFixes:Load()
         },
         [263399] = { -- Sam Sarsaparilla
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{44.9,63.36}}},
+        },
+        [263450] = { -- Mistborn Ravager
+            [npcKeys.name] = "Mistborn Ravager",
+            [npcKeys.rank] = 1,
         },
         [263458] = { -- [DNT] Kill Credit: Pillar of Assimilation
             [npcKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
@@ -2037,6 +2153,21 @@ function ForeverNpcFixes:Load()
             [npcKeys.questStarts] = {96395},
             [npcKeys.questEnds] = {96395},
         },
+        [265016] = { -- Seeping Wretch
+            [npcKeys.name] = "Seeping Wretch",
+            [npcKeys.rank] = 1,
+        },
+        [265265] = { -- Howling Matriarch
+            [npcKeys.name] = "Howling Matriarch",
+            [npcKeys.rank] = 1,
+        },
+        [265271] = { -- Blackthorne Sentinel
+            [npcKeys.name] = "Blackthorne Sentinel",
+        },
+        [265272] = { -- Blackthorne Ranger
+            [npcKeys.name] = "Blackthorne Ranger",
+            [npcKeys.rank] = 1,
+        },
         [265654] = { -- Faladriaal Featherfall
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{61.14,76.74}}},
         },
@@ -2083,6 +2214,9 @@ function ForeverNpcFixes:Load()
         [266605] = { -- Deepfrost Matriarch
             [npcKeys.name] = "Deepfrost Matriarch",
             [npcKeys.rank] = 1,
+        },
+        [266607] = { -- Deepfrost Spiderling
+            [npcKeys.name] = "Deepfrost Spiderling",
         },
         [266749] = { -- Ice Elemental
             [npcKeys.name] = "Ice Elemental",
@@ -2200,6 +2334,10 @@ function ForeverNpcFixes:Load()
             [npcKeys.name] = "Vor'danaar Huntress",
             [npcKeys.rank] = 1,
         },
+        [267968] = { -- Vor'danaar Sentinel
+            [npcKeys.name] = "Vor'danaar Sentinel",
+            [npcKeys.rank] = 1,
+        },
         [267969] = { -- Vor'danaar Priestess
             [npcKeys.name] = "Vor'danaar Priestess",
             [npcKeys.rank] = 1,
@@ -2208,12 +2346,20 @@ function ForeverNpcFixes:Load()
             [npcKeys.name] = "Vor'danaar Sentry",
             [npcKeys.rank] = 1,
         },
+        [268017] = { -- Vor'danaar Wildkin
+            [npcKeys.name] = "Vor'danaar Wildkin",
+            [npcKeys.rank] = 1,
+        },
         [268044] = { -- Loren Ravenlock
             [npcKeys.questStarts_add] = {98969,98970,98974,98979,98981,99004,99008,99010,99015,99019,99020,99025,99027,99030,99033,99036,99039,99042},
             [npcKeys.questEnds_add] = {98969,98970,98974,98979,98981,99004,99008,99010,99015,99019,99020,99025,99027,99030,99033,99036,99039,99042},
         },
         [268238] = { -- Nordun Steadysight
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{42.01,66.39}}},
+        },
+        [268252] = { -- Nightsaber
+            [npcKeys.name] = "Nightsaber",
+            [npcKeys.rank] = 1,
         },
         [268423] = { -- Zalfan Moonshadow
             [npcKeys.spawns] = {[zoneIDs.KROLDOK_STRONGHOLD] = {{-1,-1}}},
@@ -2409,6 +2555,9 @@ function ForeverNpcFixes:Load()
         [271381] = { -- Rime Elemental
             [npcKeys.name] = "Rime Elemental",
             [npcKeys.rank] = 1,
+        },
+        [271413] = { -- Enslaved Felhunter
+            [npcKeys.name] = "Enslaved Felhunter",
         },
         [271418] = { -- Fel Imp
             [npcKeys.name] = "Fel Imp",

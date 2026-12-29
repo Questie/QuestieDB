@@ -1363,6 +1363,21 @@ function ForeverItemFixes:Load()
         [278744] = { -- Mirage Mirror
             [itemKeys.startQuest] = 97821,
         },
+        [278764] = { -- Gloves of Bitter Service
+            [itemKeys.name] = "Gloves of Bitter Service",
+        },
+        [278923] = { -- Grips of Tortured Worlds
+            [itemKeys.name] = "Grips of Tortured Worlds",
+        },
+        [278924] = { -- Mooncrusher Handguards
+            [itemKeys.name] = "Mooncrusher Handguards",
+        },
+        [278976] = { -- Footpads of Final Judgment
+            [itemKeys.name] = "Footpads of Final Judgment",
+        },
+        [278985] = { -- Felbrand
+            [itemKeys.name] = "Felbrand",
+        },
         [280459] = { -- Crystal Infused Scale
             [itemKeys.startQuest] = 87494,
         },
