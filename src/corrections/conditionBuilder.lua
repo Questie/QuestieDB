@@ -207,6 +207,12 @@ local function groupBuilder(name)
     if builder.DepthOf(expression) > builder.MAX_DEPTH then
       fail(("%s nests conditions more than %d levels deep"):format(name, builder.MAX_DEPTH))
     end
+
+    -- Lua keeps earlier operands live while compiling later ones. Even within
+    -- both limits, nested groups can exhaust its registers. Compile the same
+    -- constructor call as the reader here, without running it.
+    local _, message = loadstring("return " .. expression, "condition")
+    if message then fail(message) end
     built[expression] = true
     return expression
   end

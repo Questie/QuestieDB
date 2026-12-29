@@ -124,7 +124,21 @@ local function checkBuilderAndParser(check, equal)
   local largest = C.Any(unpack(widest))
   for _ = 1, 9 do largest = C.Not(C.Not(largest)) end
   equal({ Evaluate(largest), Explain(largest).result }, { true, true },
-    "the largest expression the builder allows evaluates like Explain")
+    "a wide group can sit inside the maximum nesting depth")
+
+  -- Lua keeps earlier arguments live while compiling a nested call. The same
+  -- five groups of 50 fit with the inner call first, but overflow with it last.
+  ---@type string[]
+  local operands = {}
+  for i = 1, 50 do operands[i] = C.IsRace(0) end
+  for _ = 1, 4 do operands[50] = C.All(unpack(operands)) end
+  local message = errorOf(function() C.All(unpack(operands)) end) or "no error"
+  check(message:find("conditions%.test%.lua:%d+: ConditionBuilder: ") ~= nil,
+    "the builder rejects a rule the reader cannot compile at the correction line (" .. message .. ")")
+  operands[1], operands[50] = operands[50], operands[1]
+  local accepted = C.All(unpack(operands))
+  equal(Evaluate(accepted), true, "moving the nested operand first leaves enough compiler registers")
+  equal(#Explain(accepted).children[1].children, 50, "Journey can read the nested group the builder accepted")
 end
 
 -- Reject secret inputs before a quest lookup, cache access or evaluation.

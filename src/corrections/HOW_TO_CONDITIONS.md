@@ -49,7 +49,11 @@ Abandoning quest 1147 before turn-in makes `QuestStarted(1147)` false again.
 | `C.Any(a, b, ...)` | at least one condition is true (2 to 50 conditions) |
 | `C.Not(a)` | the condition is false |
 
-Conditions can nest up to 20 levels deep.
+Conditions can nest up to 20 levels deep, including the innermost call.
+Lua can still run out of registers when a wide group ends with another wide group.
+The builder checks that Lua can compile each group and reports failures at the
+correction line. If you hit this limit, split long lists into smaller groups of
+the same kind, preserving the order of the checks.
 
 "Not while any of these" is `C.Not(C.Any(...))`. `C.Not(C.All(...))` means "not while all of
 these at once", which is rarely what you want.
