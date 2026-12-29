@@ -1,19 +1,22 @@
 # How to write quest conditions
 
-A condition is a rule for when a quest can be accepted. Use one only when the normal quest
-fields (`preQuestSingle`, `exclusiveTo`, `disabledByQuest`, `requiredRaces`, ...) can't express
-the rule. Conditions go in the normal quest correction files, next to the quest's other fixes.
-The design is in [ADR 0018](../../docs/adr/0018-quest-conditions.md).
+A condition is an additional rule for accepting a quest. Use it when the existing fields
+cannot express the rule. Leave those fields in place wherever they already describe the
+quest. [ADR 0018](../../docs/adr/0018-quest-conditions.md) explains why.
+
+**All examples below are illustrative.** Contract 9 introduces the API. No conditions are
+assigned in the shipped quest data.
 
 ## Writing one
 
-Import the builder at the top of the correction file:
+In a quest correction file, import the builder once.
 
 ```lua
+---@type ConditionBuilder
 local C = QuestieLoader:ImportModule("ConditionBuilder")
 ```
 
-Then set `questKeys.conditions`:
+The field holds a single expression. For example, a quest could require ten of an item.
 
 ```lua
 [1234] = {
@@ -21,14 +24,22 @@ Then set `questKeys.conditions`:
 },
 ```
 
-The quest is available while the condition is true, and all its other fields still apply. A
-quest has one condition; combine several with `C.All`.
+Other quest requirements still apply. Combine several checks with `C.All`. The builder
+reports invalid calls at the correction's line and stores the result as a string. A later
+correction can clear an inherited condition with `[questKeys.conditions] = ""`.
 
-A mistake, such as a misspelled function or a wrong argument, raises an error at that line when
-the correction file runs. Run `lua5.1 test.lua conditions` to check every shipped condition.
+## How existing fields translate
 
-The field stores the calls as a string, `Not(Any(QuestInLog(96628), ...))`, which Questie can
-both evaluate and show in the Journey with each part marked as met or not.
+These examples show the meaning of the calls. Keep the existing field as the sole
+source of each of these rules. Do not write both columns into a correction.
+
+| Existing field | Equivalent expression | When the quest passes |
+| --- | --- | --- |
+| `[questKeys.disabledByQuest] = 997` | `C.Not(C.QuestInLog(997))` | Quest 997 is absent from the log, including after turn-in |
+| `[questKeys.availableUntilCompleted] = 654` | `C.Not(C.QuestRewarded(654))` | Quest 654 has yet to be turned in, even if it is in the log |
+| `[questKeys.availableStartingWith] = 1147` | `C.QuestStarted(1147)` | Quest 1147 is in the log or has been turned in |
+
+Abandoning quest 1147 before turn-in makes `QuestStarted(1147)` false again.
 
 ## Combining
 
@@ -43,10 +54,11 @@ Conditions can nest up to 20 levels deep.
 "Not while any of these" is `C.Not(C.Any(...))`. `C.Not(C.All(...))` means "not while all of
 these at once", which is rarely what you want.
 
-## Example: The Adventurer and The Great Outdoors (Forever)
+## The Adventurer and The Great Outdoors on Forever
 
-Forever has seven "The Adventurer" breadcrumbs, each leading to its own "The Great Outdoors".
-While an Adventurer is in the quest log, the other six Great Outdoors can't be accepted:
+Suppose each of seven Adventurer breadcrumbs leads to a different Great Outdoors quest.
+For quest 95998, allow its own breadcrumb (96627) and block the other six while they are
+active.
 
 ```lua
 [95998] = { -- The Great Outdoors, reached through The Adventurer 96627
@@ -59,11 +71,10 @@ While an Adventurer is in the quest log, the other six Great Outdoors can't be a
 
 `disabledByQuest` takes only one quest, and `exclusiveTo` would keep blocking after the other
 Adventurer is turned in.
-Each of the seven Great Outdoors carries its own copy, listing the six other Adventurers.
 
 ## Functions
 
-IDs in these examples are placeholders.
+Use the IDs for the target game version.
 
 ### Quests
 
@@ -73,11 +84,9 @@ IDs in these examples are placeholders.
 | `C.QuestInLog(questId)` | the quest is in the quest log |
 | `C.QuestComplete(questId)` | the quest is in the log and ready to turn in |
 | `C.QuestStarted(questId)` | the quest is in the log or turned in |
-| `C.QuestAvailable(questId)` | the player could accept that quest now (Questie decides) |
+| `C.QuestAvailable(questId)` | the player could accept that quest now (the consumer decides) |
 
-"Not started yet" is `C.Not(C.QuestStarted(questId))`. Server emulators such as cMaNGOS call that
-check `QuestNone`; it is renamed and flipped here so the common case reads without a double
-negative.
+"Not started yet" is `C.Not(C.QuestStarted(questId))`.
 
 ### Auras, items, spells, achievements
 
@@ -88,7 +97,7 @@ negative.
 | `C.HasItemOrBank(itemId[, count])` | like `HasItem`, counting the bank too |
 | `C.HasItemEquipped(itemId)` | the item is equipped |
 | `C.KnowsSpell(spellId)` | the player knows the spell |
-| `C.HasAchievement(achievementId)` | the achievement is earned (always true without achievements) |
+| `C.HasAchievement(achievementId)` | the achievement is earned |
 
 "Fewer than 10" is `C.Not(C.HasItem(itemId, 10))`.
 
@@ -96,19 +105,19 @@ negative.
 
 | Function | True when |
 | --- | --- |
-| `C.HasSkill(profKeys.ALCHEMY[, level])` | the profession is at least `level` (Questie decides) |
+| `C.HasSkill(profKeys.ALCHEMY[, level])` | the skill rank reaches `level` (default 1) |
 | `C.HasRep(factionIDs.X, C.standing.HONORED)` | the reputation is at least that rank |
 | `C.RepBelow(factionIDs.X, C.standing.NEUTRAL)` | the reputation is at most that rank |
 
-Write ranks with `C.standing`: `HATED`, `HOSTILE`, `UNFRIENDLY`, `NEUTRAL`, `FRIENDLY`, `HONORED`,
-`REVERED`, `EXALTED`. A faction the player hasn't met counts at the rank the game starts the
-player at for their race and class, such as Hostile for Timbermaw Hold on Classic.
+The ranks in `C.standing` are `HATED`, `HOSTILE`, `UNFRIENDLY`, `NEUTRAL`, `FRIENDLY`, `HONORED`,
+`REVERED` and `EXALTED`. When the client returns no standing, the starting reputation for the player's
+race and class supplies the rank. If the client lacks a faction lookup API, the rank is unknown.
 
 ### Character
 
 | Function | True when |
 | --- | --- |
-| `C.IsTeam("Alliance")` | the player is `"Alliance"`, `"Horde"`, or `"Neutral"` |
+| `C.IsTeam("Alliance")` | the player is Alliance. Other team names are `"Horde"` and `"Neutral"` |
 | `C.IsRace(raceIDs.HUMAN + raceIDs.DWARF)` | the player's race is in the mask |
 | `C.IsClass(classIDs.PALADIN)` | the player's class is in the mask |
 | `C.IsRaceClass(races, classes)` | both match |
@@ -116,37 +125,18 @@ player at for their race and class, such as Hostile for Timbermaw Hold on Classi
 | `C.IsLevelExact(60)` | the player is exactly level 60 |
 | `C.IsLevelBelow(48)` | the player is at most level 48 |
 
-## disabledByQuest, availableUntilCompleted and availableStartingWith
+## Rules for authors
 
-These three fields are being replaced by conditions. Until they are removed, set both: whenever
-a correction sets one of them, add the matching condition next to it.
+- Use `raceIDs` and `classIDs` for masks. On Forever, `raceIDs.ALL_ALLIANCE` includes
+  Skyborne characters that a literal `77` would miss. Use `C.IsTeam` for a whole faction.
+- `QuestAvailable` needs a consumer with its own acceptance rules. Avoid cycles between
+  quests. A recursive lookup returns unknown.
+- `HasSkill` uses a client skill ID and rank when available. A consumer can supply its
+  profession data on clients that cannot report them.
+- Put reliable checks before checks that the client may hide. For example,
+  `C.Any(C.QuestRewarded(456), C.HasAura(123))` can pass without reading the aura.
+  Evaluation stops if it reaches an unknown, even under `C.Not`. Journey can still
+  explain all branches. See the [list of possible unknowns](../../docs/quest-conditions.md#when-a-check-can-be-unknown).
 
-| Field | Condition next to it |
-| --- | --- |
-| `[questKeys.disabledByQuest] = X` | `C.Not(C.QuestInLog(X))` |
-| `[questKeys.availableUntilCompleted] = X` | `C.Not(C.QuestRewarded(X))` |
-| `[questKeys.availableStartingWith] = X` | `C.QuestStarted(X)` |
-
-```lua
-[918] = { -- Timberling Seeds
-    [questKeys.disabledByQuest] = 997,
-    [questKeys.conditions] = C.Not(C.QuestInLog(997)), -- mirrors disabledByQuest
-},
-```
-
-A correction that clears the field with `0` also clears the condition with `""`.
-`lua5.1 test.lua conditions` checks that the field and the condition agree in every game version.
-No quest uses one of these fields and another condition yet; the check would need extending for
-the first one that does.
-
-## Rules
-
-- **Write races and classes with `raceIDs` and `classIDs`, never as numbers.** They resolve per
-  game version. On Forever, `raceIDs.ALL_ALLIANCE` includes Skyborne; a literal `77` doesn't, and
-  the test rejects it.
-- **For a whole faction, `C.IsTeam` is simplest.**
-- **Server events, holidays, and world states aren't available.** Questie can't check them yet.
-- **Don't make two quests require each other with `QuestAvailable`.** The test rejects such
-  cycles.
-- **`QuestAvailable` and `HasSkill` are answered by Questie.** Other addons reading QuestieDB get
-  true for both, so `C.Not(C.QuestAvailable(...))` is always false for them.
+Run `lua5.1 test.lua conditions` to exercise these examples as fixtures. The same suite
+checks that the database ships without conditions until a consumer is ready.

@@ -578,7 +578,7 @@ lists; Baked mode also exposes scalar rows and table producers for its cache fas
 | [`docs/adr/`](docs/adr/) | decision records |
 | [`ADR 0016`](docs/adr/0016-table-correction-operations.md) | why table Corrections use shape-aware add/remove operations |
 | [`ADR 0017`](docs/adr/0017-consumer-contracts-and-deprecation.md) | how consumers ask for a contract, and how names are deprecated and removed without breaking them |
-| [`ADR 0018`](docs/adr/0018-quest-conditions.md) and [`docs/quest-conditions.md`](docs/quest-conditions.md) | Quest Conditions: decisions, measurements, and Questie integration |
+| [`ADR 0018`](docs/adr/0018-quest-conditions.md) and [`docs/quest-conditions.md`](docs/quest-conditions.md) | Quest Conditions and Journey integration |
 | [`docs/adr/0005-element-level-nil-semantics.md`](docs/adr/0005-element-level-nil-semantics.md) | never-nil structures and element-level nil→0, which amend the storage contract |
 | [`docs/adr/0014-owned-data-after-migration.md`](docs/adr/0014-owned-data-after-migration.md) | migration checkpoint and owned-data workflow |
 | [`PROVENANCE.md`](PROVENANCE.md) | source references and prototype lineage |
