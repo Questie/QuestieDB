@@ -2014,6 +2014,10 @@ function ForeverNpcFixes:Load()
             [npcKeys.questStarts] = {96335,96337},
             [npcKeys.questEnds] = {96335},
         },
+        [264797] = { -- Aisarra Nightmeadow
+            [npcKeys.questStarts_add] = {96366},
+            [npcKeys.questEnds_add] = {96366},
+        },
         [264845] = { -- Mason Connery
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,

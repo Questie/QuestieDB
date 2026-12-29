@@ -7200,6 +7200,8 @@ function ForeverQuestFixes:Load()
             [questKeys.objectives] = {{{264797,nil,Questie.ICON_TYPE_TALK}}},
             [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,9000},
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96369] = { -- Bad News for Folkar
             [questKeys.startedBy] = {nil,{630604}},
