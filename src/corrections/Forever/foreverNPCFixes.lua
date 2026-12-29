@@ -931,6 +931,9 @@ function ForeverNpcFixes:Load()
         [248840] = { -- Trevan Rol
             [npcKeys.spawns] = {[zoneIDs.SILVERPINE_FOREST] = {{43.4,41.1}}}, -- Traces show incorrect spawn in Tarrens Mill/Hillsbrad
         },
+        [249051] = { -- Celastrus the Bitter
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{65.42,74.32}}},
+        },
         [249235] = { -- Kaylaena Springwhisper
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.TRAINER,
         },
@@ -1422,6 +1425,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
         },
+        [255773] = { -- Brie
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{41.79,36.43}}},
+        },
         [255829] = { -- Clugfist
             [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{64.5,14.69}}},
         },
@@ -1732,6 +1738,10 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
         },
+        [260148] = { -- Scourge Reanimator
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{27.87,57.59}}},
+            [npcKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
         [260151] = { -- Hoarfrost Revenant
             [npcKeys.name] = "Hoarfrost Revenant",
             [npcKeys.rank] = 1,
@@ -1969,12 +1979,31 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.THUNDER_BLUFF] = {{57.02,76.46}}},
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.BATTLEMASTER,
         },
+        [263757] = { -- Felflick
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{49.27,77.13}}},
+        },
+        [263806] = { -- [DNT] Kill Credit: Work Stations Disrupted [Vessel]
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{49.56,69.85}}},
+            [npcKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [263807] = { -- [DNT] Kill Credit: Work Stations Disrupted [Alchemy]
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{44.23,68.42}}},
+            [npcKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [263808] = { -- [DNT] Kill Credit: Work Stations Disrupted [Disease]
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{46.49,67.17}}},
+            [npcKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
         [263899] = { -- Undying Offering
             [npcKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
         },
         [264082] = { -- Broodmother Valraxx
             [npcKeys.spawns] = {[zoneIDs.MULGORE] = {{33.74,6.77}}},
+        },
+        [264352] = { -- [DNT] Kill Credit: Work Stations Disrupted [Slime]
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{42.77,71.89}}},
+            [npcKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
         },
         [264663] = { -- Dead Orc
             [npcKeys.questStarts] = {95483},
@@ -2420,7 +2449,7 @@ function ForeverNpcFixes:Load()
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
         },
         [271866] = { -- Night Watch Guard
-            [npcKeys.spawns] = {[zoneIDs.DUSKWOOD] = {{20.9,34.4},{16.99,54.76},{68.85,69.53},{23.66,33.42},{30.08,67.46},{47.73,59.43},{66.13,34.02},{45.58,79.16},{21.82,72.61}}}, -- todo polish the 1 digit spawns
+            [npcKeys.spawns] = {[zoneIDs.DUSKWOOD] = {{16.99,54.76},{68.85,69.53},{23.66,33.42},{30.08,67.46},{47.73,59.43},{66.13,34.02},{45.58,79.16},{21.82,72.61}}}, -- {20.9,34.4} <- have never seen it spawn here
             [npcKeys.questStarts_add] = {98372},
             [npcKeys.friendlyToFaction] = "AH",
         },

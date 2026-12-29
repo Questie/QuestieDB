@@ -462,6 +462,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.AZSHARA] = {{66.75,18.8}}},
             [objectKeys.zoneID] = zoneIDs.AZSHARA,
         },
+        [532061] = { -- Bone Pile
+            [objectKeys.name] = "Bone Pile",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{27.45,57.71}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
         [553757] = { -- Fel Plant
             [objectKeys.name] = "Fel Plant",
             [objectKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
@@ -741,6 +746,16 @@ function ForeverObjectFixes:Load()
         },
         [656182] = { -- Raider's Shield
             [objectKeys.spawns] = {[zoneIDs.DUROTAR] = {{56.54,53}}},
+        },
+        [656668] = { -- South Bonfire
+            [objectKeys.name] = "South Bonfire",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{48.97,36.15}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [656669] = { -- Southeast Bonfire
+            [objectKeys.name] = "Southeast Bonfire",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{54.9,10.11}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
         },
         [656681] = { -- Dalaran Tome
             [objectKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
