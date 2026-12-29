@@ -1,4 +1,4 @@
--- Quest Conditions (ADR 0018). Test the API with
+-- Quest Conditions (ADR 0018). Test the compiler alone, then the API with
 -- controlled client state, then the actual readers and shipped data.
 ---@alias ConditionCheck fun(condition: any, message: string)
 ---@alias ConditionEqual fun(actual: any, expected: any, message: string)
@@ -443,6 +443,7 @@ end
 ---@param check ConditionCheck
 ---@param equal ConditionEqual
 return function(check, equal)
+  dofile("tools/validation/conditionGenerator.test.lua")(check, equal)
   checkRuntime(check, equal)
 
   -- The emulator replaces globals and writes into these tables. Restore
