@@ -68,6 +68,9 @@ function ForeverObjectFixes:Load()
         [151286] = { -- Kaldorei Tome of Summoning
             [objectKeys.questEnds_remove] = {3505},
         },
+        [161495] = { -- Secret Safe
+            [objectKeys.name] = "Secret Safe",
+        },
         [164690] = { -- Krom'zar's Banner
             [objectKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{44.53,28.15}}},
             [objectKeys.zoneID] = zoneIDs.THE_BARRENS,
@@ -118,6 +121,9 @@ function ForeverObjectFixes:Load()
         [179437] = { -- Wanted: ORCS!
             [objectKeys.spawns] = {[zoneIDs.ALTERAC_VALLEY] = {{43.27,16.52}}},
             [objectKeys.zoneID] = zoneIDs.ALTERAC_VALLEY,
+        },
+        [179562] = { -- Ancient Heated Blade
+            [objectKeys.name] = "Ancient Heated Blade",
         },
         [181597] = { -- Silithyst Mound
             [objectKeys.spawns] = {[zoneIDs.SILITHUS] = {{49.8,71.3}}}, -- wowhead
