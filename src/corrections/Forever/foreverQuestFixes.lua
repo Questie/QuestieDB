@@ -7505,6 +7505,9 @@ function ForeverQuestFixes:Load()
         [96774] = { -- Ancient Gurubashi Idol
             [questKeys.zoneOrSort] = zoneIDs.THE_DROWNED_CITY,
         },
+        [96775] = { -- Zum'rah's Head
+            [questKeys.zoneOrSort] = zoneIDs.ZUL_FARRAK,
+        },
         [96779] = { -- Syndicate Sabotage
             [questKeys.preQuestSingle] = {6681},
         },

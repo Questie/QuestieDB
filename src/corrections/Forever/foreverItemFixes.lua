@@ -1360,11 +1360,11 @@ function ForeverItemFixes:Load()
         [277558] = { -- Mushgog's Crown of Thorns
             [itemKeys.startQuest] = 99234,
         },
+        [278464] = { -- Gloves of Bitter Service
+            [itemKeys.name] = "Gloves of Bitter Service",
+        },
         [278744] = { -- Mirage Mirror
             [itemKeys.startQuest] = 97821,
-        },
-        [278764] = { -- Gloves of Bitter Service
-            [itemKeys.name] = "Gloves of Bitter Service",
         },
         [278923] = { -- Grips of Tortured Worlds
             [itemKeys.name] = "Grips of Tortured Worlds",
