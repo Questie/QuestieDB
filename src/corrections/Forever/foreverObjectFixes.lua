@@ -578,6 +578,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{51.4,67.5},{51.5,67.6},{51.9,65.6},{51.9,67.1},{52.8,64.8},{52.9,66.1}}}, -- WIP
             [objectKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
         },
+        [617129] = { -- Dried Hanging Herbs
+            [objectKeys.name] = "Dried Hanging Herbs",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{20.3,78.3},{20.3,78.5},{20.9,78.9}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
         [617854] = { -- Forge
             [objectKeys.name] = "Forge",
             [objectKeys.spawns] = {[zoneIDs.SHEN_DRALAS] = {{41.89,78.95}}},
@@ -651,6 +656,16 @@ function ForeverObjectFixes:Load()
             [objectKeys.questStarts] = {95263,96369},
             [objectKeys.questEnds] = {95262,95454},
         },
+        [630760] = { -- Deadwood Cauldron
+            [objectKeys.name] = "Deadwood Cauldron",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{31.24,56.62}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [630780] = { -- Deadwood Cauldron
+            [objectKeys.name] = "Deadwood Cauldron",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{30.48,58.14}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
         [630887] = { -- Venture Co. Ledger
             [objectKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{42.77,18.54}}},
         },
@@ -664,10 +679,30 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{29.85,71}}},
             [objectKeys.zoneID] = zoneIDs.STRANGLETHORN_VALE,
         },
+        [642327] = { -- Ruined War Machinery
+            [objectKeys.name] = "Ruined War Machinery",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{66.37,78.98}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [642498] = { -- Ruined War Machinery
+            [objectKeys.name] = "Ruined War Machinery",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{62.81,82.82}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [642501] = { -- Ruined War Machinery
+            [objectKeys.name] = "Ruined War Machinery",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{66.23,83.32}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
         [642517] = { -- Burned Memorial Candle
             [objectKeys.name] = "Burned Memorial Candle",
             [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{61.7,83.65},{61.89,83.9},{61.95,83.79},{62.02,83.7},{62.09,83.61},{62.02,83.49},{61.95,83.6},{61.89,83.69}}},
             [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
+        },
+        [642518] = { -- Druidic Shrine
+            [objectKeys.name] = "Druidic Shrine",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{66.7,84.3}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
         },
         [642943] = { -- The First Tablet of I'lalai
             [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
@@ -974,6 +1009,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.name] = "Wasp Nest",
             [objectKeys.spawns] = {[zoneIDs.AZSHARA] = {{14.84,51.58},{14.98,50.95},{15.36,51.44},{16.05,51.21},{16.28,54.58},{16.53,50.39},{16.68,49.79},{16.73,54.78},{16.81,51.01},{16.97,55.35},{17.11,48.64},{17.12,59.34},{17.18,53.95},{17.19,50.41},{17.31,60.07},{17.32,51.68},{17.36,49.84},{17.37,57.94},{17.41,49.21},{17.58,52.58},{17.63,50.62},{17.64,59.27},{17.73,58.6},{17.76,51.91},{17.78,56.54},{17.78,57.13},{17.8,53.18},{17.9,51.24},{18.03,60.32},{18.09,59.05},{18.19,52.69},{18.19,58.37},{18.2,59.65},{18.21,57.46},{18.29,53.6},{18.35,50.45},{18.42,56.44},{18.43,51.18},{18.44,55.45},{18.54,52.09},{18.58,58.87},{18.62,57.92},{18.69,54.47},{18.71,59.7},{18.79,52.91},{18.85,50.3},{18.86,56.89},{18.91,55.23},{19.02,53.65},{19.03,58.58},{19.12,49.26},{19.16,57.58},{19.24,55.93},{19.27,59.21},{19.29,54.37},{19.36,50.65},{19.36,52.73},{19.41,55.15},{19.41,56.84},{19.45,58.27},{19.46,53.46},{19.54,48.92},{19.76,54.6},{19.86,52.34},{19.9,55.97},{19.92,53.81},{20.01,50.18},{20.06,53.04},{20.15,51.77},{20.28,54.3},{20.31,55.27},{20.45,52.38},{20.54,55.88},{20.57,50.9},{20.6,53.37},{20.61,49.98},{20.84,51.89},{20.85,56.5},{20.96,55.53},{21.08,49.73},{21.32,53.37},{21.37,56.97},{21.66,57.72},{21.67,55.75},{21.69,54.04},{21.69,58.57},{21.86,54.75},{21.9,56.97},{22.17,58.82},{22.18,58},{22.25,55.29},{22.56,56.16},{22.63,56.86},{22.85,57.46},{23.12,56.55},{23.26,57.23},{23.53,57.77}}},
             [objectKeys.zoneID] = zoneIDs.AZSHARA,
+        },
+        [460009] = { -- Deadwood Pond
+            [objectKeys.name] = "Deadwood Pond",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{23.47,67.04}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
         },
     }
 end

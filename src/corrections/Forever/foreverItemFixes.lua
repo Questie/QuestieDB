@@ -559,6 +559,9 @@ function ForeverItemFixes:Load()
         [260883] = { -- Enchanted Gyrozephyr
             [itemKeys.objectDrops_remove] = {618329},
         },
+        [263030] = { -- Filled Hyjal Waterskin
+            [itemKeys.objectDrops] = {460009},
+        },
         [264011] = { -- Craftsman's Writ: Elixir of Ogre's Strength
             [itemKeys.npcDrops] = {},
             [itemKeys.objectDrops] = {},

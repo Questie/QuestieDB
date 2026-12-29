@@ -3213,13 +3213,16 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {91698},
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.triggerEnd] = {"Escort the Furbolg family out of Deadwood Den", {[zoneIDs.MOUNT_HYJAL] = {{23.97,63.75}}}},
         },
         [91697] = { -- Meet the Elders
             [questKeys.preQuestSingle] = {93831},
+            [questKeys.nextQuestInChain] = 93826,
         },
         [91698] = { -- Barkskin Breakout
             [questKeys.nextQuestInChain] = 91696,
             [questKeys.reputationReward] = {{2747,5}},
+            [questKeys.preQuestSingle] = {93952},
         },
         [91723] = { -- Delicate Instruments
             [questKeys.nextQuestInChain] = 91724,
@@ -3282,6 +3285,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestGroup] = {91754,91755},
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.objectives] = {{{248366,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [91772] = { -- Shhh! We're Hunting Kobolds
             [questKeys.preQuestSingle] = {91758},
@@ -3445,6 +3449,8 @@ function ForeverQuestFixes:Load()
         [92009] = { -- Crate Expectations
             [questKeys.preQuestSingle] = {92008},
             [questKeys.nextQuestInChain] = 92011,
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{249235,nil,Questie.ICON_TYPE_EVENT}}},
         },
         [92011] = { -- Rubble Rummage
             [questKeys.requiredLevel] = 54,
@@ -3504,6 +3510,9 @@ function ForeverQuestFixes:Load()
         [92094] = { -- Rocket Gnomes
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.requiredClasses] = classIDs.NONE,
+        },
+        [92100] = { -- Anywhere But Here
+            [questKeys.nextQuestInChain] = 96550,
         },
         [92101] = { -- Lifted by Legacy
             [questKeys.preQuestSingle] = {96550},
@@ -4062,6 +4071,7 @@ function ForeverQuestFixes:Load()
         },
         [92959] = { -- The Dying Ancients
             [questKeys.preQuestSingle] = {91770},
+            [questKeys.objectives] = {{{248709,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [92960] = { -- Siphoned Ephemeral Essence
             [questKeys.requiredLevel] = 54,
@@ -4466,6 +4476,7 @@ function ForeverQuestFixes:Load()
         },
         [93747] = { -- Violence Into Verdure
             [questKeys.preQuestSingle] = {95568},
+            [questKeys.objectives] = {nil,{{642327},{642498},{642501}}},
         },
         [93759] = { -- The Bounty of Nature
             [questKeys.preQuestGroup] = {94479,95568,95569},
@@ -4501,29 +4512,31 @@ function ForeverQuestFixes:Load()
         },
         [93828] = { -- Herbs of the Hollow
             [questKeys.requiredRaces] = raceIDs.NONE,
-            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0}, -- doesn't seem to have prequest
+            [questKeys.objectives] = {nil,{{617129}}},
         },
         [93830] = { -- Water of Hyjal
             [questKeys.requiredRaces] = raceIDs.NONE,
-            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0}, -- doesn't seem to have prequest
         },
         [93831] = { -- Sweetpaw Jam
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {92111},
+            [questKeys.nextQuestInChain] = 91697,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [93832] = { -- Shatter the Stonewatchers
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
-            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,3000},
         },
         [93833] = { -- Wicked Wisdom
-            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0}, -- doesn't seem to have prequest
         },
         [93834] = { -- Burrow Beetles
-            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0}, -- doesn't seem to have prequest
         },
         [93835] = { -- Confront Lorthuna
             [questKeys.preQuestSingle] = {93958},
@@ -4559,7 +4572,7 @@ function ForeverQuestFixes:Load()
             [questKeys.questLevel] = 57,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {93952},
-            [questKeys.zoneOrSort] = zoneIDs.FELWOOD,
+            [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
             [questKeys.specialFlags] = specialFlags.REPEATABLE,
         },
         [93926] = { -- The Western Watch
@@ -5581,6 +5594,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.objectives] = {nil,nil,nil,{factionIDs.BARKSKIN_BURROW,0}},
         },
         [94505] = { -- Call of Water
             [questKeys.preQuestSingle] = {94503},
@@ -6065,13 +6079,14 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
-            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,3000},
         },
         [95108] = { -- Mystic Mix
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
-            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,3000},
+            [questKeys.objectives] = {{{259876}},{{630780},{630760}}},
         },
         [95111] = { -- An Underrated Talent
             [questKeys.preQuestSingle] = {95036},
@@ -6221,6 +6236,11 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {95261},
             [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Use the Big Ball o' Bait"),0,{{"object",630533}}}},
         },
+        [95273] = { -- Water of Hyjal
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,3000},
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{265026}}},
+        },
         [95278] = { -- It Is Time, Brother...
             [questKeys.preQuestSingle] = {94768},
             [questKeys.nextQuestInChain] = 94968,
@@ -6293,6 +6313,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.nextQuestInChain] = 95318,
         },
         [95321] = { -- Tazzik's Dues
             [questKeys.preQuestSingle] = {95312},
@@ -6483,6 +6504,7 @@ function ForeverQuestFixes:Load()
         },
         [95611] = { -- Rites of Respect
             [questKeys.preQuestSingle] = {93759},
+            [questKeys.objectives] = {nil,{{642518}}},
         },
         [95613] = { -- Keeping the Light On
             [questKeys.preQuestSingle] = {95603},
@@ -7187,6 +7209,8 @@ function ForeverQuestFixes:Load()
         },
         [96339] = { -- Legacy Reward: Replica Ironforge Air Rifle
             [questKeys.requiredLevel] = 1,
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96344] = { -- Friendly Advice
             [questKeys.questLevel] = 60,
@@ -7246,6 +7270,8 @@ function ForeverQuestFixes:Load()
         },
         [96383] = { -- Legacy Reward: Spectral Bear Cub
             [questKeys.requiredLevel] = 1,
+            [questKeys.requiredRaces] = raceIDs.NONE,
+            [questKeys.requiredClasses] = classIDs.NONE,
         },
         [96390] = { -- Nip 'Em in the Bud
             [questKeys.preQuestSingle] = {96392},
@@ -7311,6 +7337,8 @@ function ForeverQuestFixes:Load()
         },
         [96550] = { -- Battle Recall
             [questKeys.preQuestSingle] = {92100},
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{255038,nil,Questie.ICON_TYPE_TALK}}},
         },
         [96558] = { -- Soldier's Solace
             [questKeys.requiredLevel] = 56,
@@ -7378,8 +7406,12 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
+        [96616] = { -- Herbs for the Bruised and Weary
+            [questKeys.nextQuestInChain] = 96622,
+        },
         [96622] = { -- A Rest Without Pain
             [questKeys.preQuestSingle] = {96616},
+            [questKeys.objectives] = {{{265862,nil,Questie.ICON_TYPE_TALK},{265895,nil,Questie.ICON_TYPE_TALK}}},
         },
         [96626] = { -- Camping 101: Cooking
             [questKeys.preQuestSingle] = {95998,96101,96604,96605,96606,96607,96608},
@@ -7487,7 +7519,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [96666] = { -- Burrow Bonding
-            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0},
+            [questKeys.requiredMinRep] = {factionIDs.BARKSKIN_BURROW,0}, -- doesn't seem to have prequest
         },
         [96676] = { -- Unsealing Blackthorne Pact
             [questKeys.preQuestSingle] = {96529},
