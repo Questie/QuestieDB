@@ -1,43 +1,50 @@
--- src/corrections/conditionBuilder.lua
---
--- Builds Quest Condition expressions for Correction files (ADR 0018). Every call checks its
--- arguments, so a mistake fails the Correction file instead of evaluating wrongly.
+-- Quest Conditions for Correction files (ADR 0018).
 --
 --   local C = QuestieLoader:ImportModule("ConditionBuilder")
 --   [questKeys.conditions] = C.All(C.IsTeam("Alliance"), C.Not(C.QuestRewarded(1518))),
 --
--- The result is the string stored in the Quest `conditions` field. It mirrors the calls:
--- `All(IsTeam("Alliance"), Not(QuestRewarded(1518)))`. src/conditions.lua evaluates it.
--- Writing guide: src/corrections/HOW_TO_CONDITIONS.md.
+-- This stores 'All(IsTeam("Alliance"), Not(QuestRewarded(1518)))' for src/conditions.lua.
+-- See src/corrections/HOW_TO_CONDITIONS.md for authoring examples.
 
 local _, LibQuestieDB = ...
 
+---Build the conditions field while a Correction loads. Invalid arguments raise at the call site.
+---Each call returns an expression string. Player state is read only during evaluation.
 ---@class ConditionBuilder
+---@field QuestRewarded fun(questId: QuestId): string
+---@field QuestInLog fun(questId: QuestId): string
+---@field QuestComplete fun(questId: QuestId): string Active and ready to turn in.
+---@field QuestStarted fun(questId: QuestId): string In the log or turned in.
+---@field QuestAvailable fun(questId: QuestId): string Requires a consumer override.
+---@field HasAura fun(spellId: integer): string
+---@field HasItem fun(itemId: ItemId, count?: integer): string Bags only. Defaults to one.
+---@field HasItemOrBank fun(itemId: ItemId, count?: integer): string Bags and bank. Defaults to one.
+---@field HasItemEquipped fun(itemId: ItemId): string
+---@field KnowsSpell fun(spellId: integer): string
+---@field HasAchievement fun(achievementId: integer): string
+---@field HasSkill fun(skillId: SkillId, minimum?: integer): string Defaults to rank one.
+---@field HasRep fun(factionId: FactionId, minimum: ConditionStanding): string At least this standing.
+---@field RepBelow fun(factionId: FactionId, maximum: ConditionStanding): string At most this standing, inclusive.
+---@field IsTeam fun(team: "Alliance"|"Horde"|"Neutral"): string
+---@field IsRace fun(mask: integer): string Zero allows every race.
+---@field IsClass fun(mask: integer): string Zero allows every class.
+---@field IsRaceClass fun(races: integer, classes: integer): string Both masks must match.
+---@field IsLevel fun(minimum: integer): string
+---@field IsLevelExact fun(level: integer): string
+---@field IsLevelBelow fun(maximum: integer): string Includes the maximum level.
 local builder = {}
 
-local function isInteger(value)
-  return type(value) == "number" and value % 1 == 0 and value > -math.huge and value < math.huge
-end
+builder.MAX_OPERANDS = 50 -- Arguments in one All or Any call.
+builder.MAX_DEPTH = 20    -- Nested calls including the leaf.
 
--- Argument kinds. A kind ending in `?` is optional and may only be followed by optional ones.
-local argumentChecks = {
-  id = function(value) return isInteger(value) and value > 0 end,
-  count = function(value) return isInteger(value) and value > 0 end,
-  level = function(value) return isInteger(value) and value > 0 end,
-  mask = function(value) return isInteger(value) and value >= 0 end,
-  rank = function(value) return isInteger(value) and value >= 0 and value <= 7 end,
-  team = function(value) return value == "Alliance" or value == "Horde" or value == "Neutral" end,
-}
-
----Every condition function src/conditions.lua implements, with its argument kinds. The
----vocabulary is part of QuestieDB's contract: adding a name is additive, removing or renaming
----one is breaking. All, Any and Not combine conditions and are not in this list.
+---The builder and reader validate leaf calls against the same signatures.
+---Only trailing arguments can be optional (?). Renaming a function breaks stored rules.
+---@type table<string, string[]>
 builder.vocabulary = {
   QuestRewarded = { "id" },
   QuestInLog = { "id" },
   QuestComplete = { "id" },
-  -- In the log or turned in. cMaNGOS calls the opposite check QuestNone ("neither in the log
-  -- nor turned in"); it is renamed and flipped here, so QuestNone(X) is Not(QuestStarted(X)).
+  -- The cMaNGOS check QuestNone(X) corresponds to Not(QuestStarted(X)).
   QuestStarted = { "id" },
   QuestAvailable = { "id" },
   HasAura = { "id" },
@@ -58,16 +65,43 @@ builder.vocabulary = {
   IsLevelBelow = { "level" },
 }
 
----Reputation ranks for HasRep and RepBelow. Client reactions start at 1; these start at 0.
+---Ranks for HasRep and RepBelow. Subtract one from a client reaction to get this rank.
+---@enum ConditionStanding
 builder.standing = {
   HATED = 0, HOSTILE = 1, UNFRIENDLY = 2, NEUTRAL = 3,
   FRIENDLY = 4, HONORED = 5, REVERED = 6, EXALTED = 7,
 }
 
----Check a call of a vocabulary function. src/conditions.lua uses the same check, so it accepts
----exactly the calls this builder writes.
+-- Validate arguments at authoring time and when parsing a stored rule.
+
+---@param value any
+local function isInteger(value)
+  return type(value) == "number" and value % 1 == 0 and value > -math.huge and value < math.huge
+end
+
+---@param value any
+local function isPositiveInteger(value)
+  return isInteger(value) and value > 0
+end
+
+---@type table<string, fun(value: any): boolean>
+local argumentChecks = {
+  id = isPositiveInteger,
+  count = isPositiveInteger,
+  level = isPositiveInteger,
+  ---@param value any
+  mask = function(value) return isInteger(value) and value >= 0 end,
+  ---@param value any
+  rank = function(value) return isInteger(value) and value >= 0 and value <= 7 end,
+  ---@param value any
+  team = function(value) return value == "Alliance" or value == "Horde" or value == "Neutral" end,
+}
+
+---Return a diagnostic so the builder can raise at the author's line and the reader
+---can report the same problem without interrupting a quest scan.
 ---@param name string
 ---@param count integer Number of arguments passed, trailing nils included.
+---@param ... any Arguments to validate.
 ---@return string? problem Nil when the call is valid.
 function builder.CheckCall(name, count, ...)
   local kinds = builder.vocabulary[name]
@@ -88,28 +122,47 @@ function builder.CheckCall(name, count, ...)
   return nil
 end
 
--- Every expression this builder returned. Operands must come from here, so a hand-written
--- string is rejected.
+---Apply the same arity limits before writing a group or building its tree.
+---@param name "All"|"Any"|"Not"
+---@param count integer
+---@return string? problem Nil for a valid group size.
+function builder.CheckGroup(name, count)
+  if name == "Not" then
+    if count ~= 1 then return ("Not takes exactly 1 condition, got %d"):format(count) end
+  elseif count < 2 then
+    return ("%s needs at least 2 conditions, got %d"):format(name, count)
+  elseif count > builder.MAX_OPERANDS then
+    return ("%s takes at most %d conditions, got %d. Split it with nested All or Any"):format(name, builder.MAX_OPERANDS, count)
+  end
+end
+
+-- Write expression strings
+
+-- Only accept operands matching a string this builder has already emitted.
+---@type table<string, boolean>
 local built = {}
 
+---@param value number|string
 local function formatArgument(value)
   if type(value) == "string" then return '"' .. value .. '"' end
-  -- %.0f keeps every digit of race masks above 32 bits; %d truncates them where C's long is
-  -- 32 bits.
+  -- %d truncates Forever race masks on clients with a 32-bit long.
   return ("%.0f"):format(value)
 end
 
--- Errors point at the Correction file's line: level 3 is the caller of the public function.
--- Public functions must call `fail` directly and must not reach it through a tail call, which
--- leaves a level without position in Lua 5.1.
+-- Call fail directly from each generated builder. Level 3 then points to
+-- the Correction line. A tail call loses that source location in Lua 5.1.
+---@param message string
 local function fail(message)
   error("ConditionBuilder: " .. message, 3)
 end
 
 for name in pairs(builder.vocabulary) do
+  ---@param ... number|string|nil
+  ---@return string expression
   builder[name] = function(...)
     local problem = builder.CheckCall(name, select("#", ...), ...)
     if problem then fail(problem) end
+    ---@type string[]
     local formatted = {}
     for index = 1, select("#", ...) do
       local value = (select(index, ...))
@@ -122,14 +175,10 @@ for name in pairs(builder.vocabulary) do
   end
 end
 
--- Lua refuses functions with about 250 operands in one call or about 100 levels of nesting.
--- These limits keep every expression the builder writes well inside both, so the generated
--- evaluator always compiles and Evaluate agrees with Explain.
-local MAX_OPERANDS, MAX_DEPTH = 50, 20
-builder.MAX_OPERANDS, builder.MAX_DEPTH = MAX_OPERANDS, MAX_DEPTH
-
----Deepest nesting of calls in an expression. src/conditions.lua applies the same limit.
-local function depthOf(expression)
+---Team names are the only string literals, so every parenthesis belongs to a call.
+---@param expression string
+---@return integer deepest A single leaf has depth one.
+function builder.DepthOf(expression)
   local depth, deepest = 0, 0
   for character in expression:gmatch("[()]") do
     depth = depth + (character == "(" and 1 or -1)
@@ -137,54 +186,41 @@ local function depthOf(expression)
   end
   return deepest
 end
-builder.DepthOf = depthOf
 
----Join conditions under All, Any or Not. Returns the expression, or nil and a problem.
-local function combine(name, minimum, maximum, ...)
-  local count = select("#", ...)
-  if count > MAX_OPERANDS then
-    return nil, ("%s takes at most %d conditions, got %d; split it with nested All or Any"):format(name, MAX_OPERANDS, count)
-  end
-  if count < minimum or count > maximum then
-    if minimum == maximum then return nil, ("%s takes exactly %d condition, got %d"):format(name, minimum, count) end
-    return nil, ("%s needs at least %d conditions, got %d"):format(name, minimum, count)
-  end
-  local operands = {}
-  for index = 1, count do
-    local operand = (select(index, ...))
-    if not built[operand] then
-      return nil, ("%s operand %d was not made by ConditionBuilder: %s"):format(name, index, tostring(operand))
+---@param name "All"|"Any"|"Not"
+---@return fun(...: string): string
+local function groupBuilder(name)
+  ---@param ... string Previously built expressions in evaluation order.
+  ---@return string expression
+  return function(...)
+    local count = select("#", ...)
+    local problem = builder.CheckGroup(name, count)
+    if problem then fail(problem) end
+
+    local operands = { ... }
+    for index = 1, count do
+      if not built[operands[index]] then
+        fail(("%s operand %d was not made by ConditionBuilder: %s"):format(name, index, tostring(operands[index])))
+      end
     end
-    operands[index] = operand
+    local expression = name .. "(" .. table.concat(operands, ", ") .. ")"
+    if builder.DepthOf(expression) > builder.MAX_DEPTH then
+      fail(("%s nests conditions more than %d levels deep"):format(name, builder.MAX_DEPTH))
+    end
+    built[expression] = true
+    return expression
   end
-  local expression = name .. "(" .. table.concat(operands, ", ") .. ")"
-  if depthOf(expression) > MAX_DEPTH then
-    return nil, ("%s nests conditions more than %d levels deep"):format(name, MAX_DEPTH)
-  end
-  built[expression] = true
-  return expression
 end
 
----True when every condition is true.
-function builder.All(...)
-  local expression, problem = combine("All", 2, math.huge, ...)
-  if not expression then fail(problem) end
-  return expression
-end
-
----True when at least one condition is true.
-function builder.Any(...)
-  local expression, problem = combine("Any", 2, math.huge, ...)
-  if not expression then fail(problem) end
-  return expression
-end
-
----True when the condition is false.
-function builder.Not(...)
-  local expression, problem = combine("Not", 1, 1, ...)
-  if not expression then fail(problem) end
-  return expression
-end
+---Require every operand.
+---@type fun(first: string, second: string, ...: string): string
+builder.All = groupBuilder("All")
+---Require at least one operand to pass.
+---@type fun(first: string, second: string, ...: string): string
+builder.Any = groupBuilder("Any")
+---Negate one condition. An unknown stays unknown.
+---@type fun(operand: string): string
+builder.Not = groupBuilder("Not")
 
 LibQuestieDB.ConditionBuilder = builder
 

@@ -225,16 +225,17 @@ for name in pairs(base) do
 end
 
 --------------------------------------------------------------------------------------------
--- Compiling expressions into trees
+-- Parsing stored expressions
 --------------------------------------------------------------------------------------------
---
--- A tree node is { call = name, args = {...}, n = argument count } for a condition function,
--- or { op = "and"|"or"|"not", children = {...} } for All, Any and Not. Nodes carry no results;
--- Explain copies them.
 
+-- These trees stay private. Explain copies their arguments and adds results
+-- to fresh nodes, so a renderer can never mutate a cached evaluator's inputs.
+---@type table<QuestieDBParsedCondition, boolean>
 local isNode = setmetatable({}, { __mode = "k" })
 
+---@param name string
 local function leafConstructor(name)
+  ---@param ... number|string
   return function(...)
     local count = select("#", ...)
     local problem = builder.CheckCall(name, count, ...)
@@ -245,12 +246,14 @@ local function leafConstructor(name)
   end
 end
 
-local function groupConstructor(name, op, minimum, maximum)
+---@param name "All"|"Any"|"Not"
+---@param op "and"|"or"|"not"
+local function groupConstructor(name, op)
+  ---@param ... QuestieDBParsedCondition
   return function(...)
     local count = select("#", ...)
-    if count < minimum or count > math.min(maximum, builder.MAX_OPERANDS) then
-      error(name .. " has the wrong number of conditions", 0)
-    end
+    local problem = builder.CheckGroup(name, count)
+    if problem then error(problem, 0) end
     local children = { ... }
     for index = 1, count do
       if not isNode[children[index]] then error(name .. " operand " .. index .. " is not a condition", 0) end
@@ -262,17 +265,21 @@ local function groupConstructor(name, op, minimum, maximum)
 end
 
 -- The only globals an expression can reach.
+---@type table<string, fun(...): QuestieDBParsedCondition>
 local constructors = {
-  All = groupConstructor("All", "and", 2, math.huge),
-  Any = groupConstructor("Any", "or", 2, math.huge),
-  Not = groupConstructor("Not", "not", 1, 1),
+  All = groupConstructor("All", "and"),
+  Any = groupConstructor("Any", "or"),
+  Not = groupConstructor("Not", "not"),
 }
 for name in pairs(builder.vocabulary) do constructors[name] = leafConstructor(name) end
 
-local reported = {} -- key -> true once reported
+---@type table<string, boolean>
+local reported = {}
 
 -- Report once through the client's error handler, without breaking the caller's availability
 -- pass even when the handler itself fails.
+---@param key string Expression or error text identifying this failure.
+---@param message string
 local function report(key, message)
   if reported[key] then return end
   reported[key] = true
@@ -280,11 +287,9 @@ local function report(key, message)
   if handler then pcall(handler, "QuestieDB: " .. message) end
 end
 
-local trees = {} -- expression -> tree, or false when it is not a valid expression
-
--- The builder writes only names, integers, team strings, commas, spaces and parentheses. Lua
--- would also accept `and`, `or`, method calls and more, and the node constructors can't
--- see those, so anything else is rejected before compiling.
+-- Constructors validate calls, but cannot see Lua operators between them.
+-- Reject those and access to any name outside the builder's vocabulary first.
+---@param expression string
 local function onlyBuilderTokens(expression)
   local withoutStrings = expression:gsub('"[%a]*"', '""')
   if withoutStrings:find('[^%w%s%(%),"]') then return false end
@@ -294,38 +299,44 @@ local function onlyBuilderTokens(expression)
   return true
 end
 
--- pcall's results with the number of values after the first, so `A, B` can be rejected.
-local function countExtra(ok, result, ...)
-  return ok, result, select("#", ...)
+---@param expression string
+---@return QuestieDBParsedCondition? tree
+---@return string? problem Reason the stored expression was rejected.
+local function parse(expression)
+  if builder.DepthOf(expression) > builder.MAX_DEPTH then
+    return nil, "nests deeper than ConditionBuilder allows"
+  end
+  if not onlyBuilderTokens(expression) then
+    return nil, "contains something ConditionBuilder never writes"
+  end
+
+  local chunk, message = loadstring("return " .. expression, "condition")
+  if not chunk then return nil, message end
+  setfenv(chunk, constructors)
+  local ok, tree, extra = pcall(chunk)
+  if not ok then return nil, tostring(tree) end
+  -- The grammar has no nil literal and every constructor returns one node.
+  if extra ~= nil then return nil, "more than one condition" end
+  if not isNode[tree] then return nil, "not a condition" end
+  return tree
 end
 
----@return table|false tree False, reported once, when the expression isn't one the builder writes.
+---@type table<string, QuestieDBParsedCondition|false> False caches an invalid expression.
+local trees = {}
+
+---@param expression string
+---@return QuestieDBParsedCondition|false tree False when the expression is invalid.
 local function treeOf(expression)
-  local tree = trees[expression]
-  if tree ~= nil then return tree end
-  local chunk, message
-  if builder.DepthOf(expression) > builder.MAX_DEPTH then
-    message = "nests deeper than ConditionBuilder allows"
-  elseif onlyBuilderTokens(expression) then
-    chunk, message = loadstring("return " .. expression, "condition")
-  else
-    message = "contains something ConditionBuilder never writes"
+  local cached = trees[expression]
+  if cached ~= nil then return cached end
+
+  local tree, problem = parse(expression)
+  if not tree then
+    report(expression, "invalid condition '" .. expression .. "': " .. problem)
   end
-  local ok, result = false, message
-  if chunk then
-    setfenv(chunk, constructors)
-    local extra
-    ok, result, extra = countExtra(pcall(chunk))
-    if ok and extra > 0 then ok, result = false, "more than one condition" end
-  end
-  if ok and isNode[result] then
-    tree = result
-  else
-    tree = false
-    report(expression, "invalid condition '" .. expression .. "': " .. tostring(ok and "not a condition" or result))
-  end
-  trees[expression] = tree
-  return tree
+  cached = tree or false
+  trees[expression] = cached
+  return cached
 end
 
 --------------------------------------------------------------------------------------------
