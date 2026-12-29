@@ -703,6 +703,9 @@ function ForeverQuestFixes:Load()
         [5482] = { -- Doom Weed
             [questKeys.nextQuestInChain] = 99142,
         },
+        [5504] = { -- Mantles of the Dawn
+            [questKeys.reputationReward] = {{529,100}},
+        },
         [5511] = { -- The Key to Scholomance
             [questKeys.startedBy] = {{11057}},
             [questKeys.finishedBy] = {{11057}},
@@ -1024,6 +1027,9 @@ function ForeverQuestFixes:Load()
         },
         [8258] = { -- The Darkreaver Menace
             [questKeys.exclusiveTo] = {7668,97169},
+        },
+        [8316] = { -- Armaments of War
+            [questKeys.reputationReward] = {{609,100}},
         },
         [8356] = { -- Flexing for Nougat
             [questKeys.objectivesText] = {"Do a flex emote at Innkeeper Allison, and in exchange you'll receive Stormwind Nougat!"},
@@ -3213,6 +3219,7 @@ function ForeverQuestFixes:Load()
         },
         [91698] = { -- Barkskin Breakout
             [questKeys.nextQuestInChain] = 91696,
+            [questKeys.reputationReward] = {{2747,5}},
         },
         [91723] = { -- Delicate Instruments
             [questKeys.nextQuestInChain] = 91724,
@@ -7484,6 +7491,9 @@ function ForeverQuestFixes:Load()
         },
         [96676] = { -- Unsealing Blackthorne Pact
             [questKeys.preQuestSingle] = {96529},
+        },
+        [96770] = { -- The Witch Doctor's Head
+            [questKeys.zoneOrSort] = zoneIDs.ZUL_FARRAK,
         },
         [96771] = { -- Vengeance of the Highborne
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
