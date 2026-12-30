@@ -560,7 +560,7 @@ function ForeverItemFixes:Load()
             [itemKeys.objectDrops_remove] = {618329},
         },
         [263030] = { -- Filled Hyjal Waterskin
-            [itemKeys.objectDrops] = {460009},
+            [itemKeys.objectDrops] = {460004},
         },
         [264011] = { -- Craftsman's Writ: Elixir of Ogre's Strength
             [itemKeys.npcDrops] = {},
@@ -1344,6 +1344,9 @@ function ForeverItemFixes:Load()
         },
         [274289] = { -- Dwarven Heirloom
             [itemKeys.objectDrops_remove] = {457387},
+        },
+        [275957] = { -- Tuft of Fox Fur
+            [itemKeys.class] = itemClasses.QUEST,
         },
         [277154] = { -- Corrupted Gemstone
             [itemKeys.startQuest] = 96265,

@@ -18,6 +18,7 @@ QuestieCorrections.itemObjectiveFirst[93404] = true
 QuestieCorrections.killCreditObjectiveFirst[94489] = true
 QuestieCorrections.objectObjectiveFirst[95885] = true
 QuestieCorrections.itemObjectiveFirst[96018] = true
+QuestieCorrections.eventObjectiveFirst[96301] = true
 QuestieCorrections.itemObjectiveFirst[97277] = true
 QuestieCorrections.itemObjectiveFirst[97485] = true
 QuestieCorrections.itemObjectiveFirst[97663] = true
@@ -3192,7 +3193,7 @@ function ForeverQuestFixes:Load()
         [91608] = { -- Gettin' Buzzed
             [questKeys.preQuestSingle] = {89001,91488},
             [questKeys.exclusiveTo] = {89013},
-            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Shoot the Wasp Nest"),0,{{"object", 460008}}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Shoot the Wasp Nest"),0,{{"object", 525441}}}},
         },
         [91610] = { -- Winter Frontier Fishery
             [questKeys.preQuestSingle] = {89001,91488},
@@ -3550,6 +3551,8 @@ function ForeverQuestFixes:Load()
         },
         [92169] = { -- Paying Back the Pact
             [questKeys.preQuestSingle] = {90647},
+            [questKeys.nextQuestInChain] = 92833,
+            [questKeys.objectives] = {nil,nil,nil,nil,{{{264570,264508,249551,275173,275174},264508},{{264570,264508,249551,275173,275174},264508,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [92171] = { -- Taking to New Heights
             [questKeys.preQuestSingle] = {93773},
@@ -3568,9 +3571,13 @@ function ForeverQuestFixes:Load()
         [92328] = { -- Siegecraft
             [questKeys.preQuestSingle] = {92011},
             [questKeys.nextQuestInChain] = 92329,
+            [questKeys.objectives] = {nil,nil,nil,nil,{{{250812,250856},250812,nil,Questie.ICON_TYPE_INTERACT},{{250783,250819},250783,nil,Questie.ICON_TYPE_INTERACT}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Use it"), 0, {{"object", 572897}}}},
         },
         [92329] = { -- Drum Up Trouble
             [questKeys.preQuestSingle] = {92328},
+            [questKeys.objectives] = {{{251488}}},
+            [questKeys.extraObjectives] = {{nil, Questie.ICON_TYPE_OBJECT, l10n("Summon Ghansurok"), 0, {{"object", 573818}}}},
         },
         [92335] = { -- Ashes of the Legion Ascent
             [questKeys.requiredLevel] = 54,
@@ -4169,6 +4176,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 54,
             [questKeys.preQuestSingle] = {93407},
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.objectives] = {nil,{{651979},{651987},{651986}}},
         },
         [93128] = { -- Khan Jehn
             [questKeys.preQuestSingle] = {93122},
@@ -4295,6 +4303,9 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 93547,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
+        [93422] = { -- Blackthorne Blackout
+            [questKeys.preQuestGroup] = {92533,93127},
+        },
         [93429] = { -- Blood of My Blood
             [questKeys.objectives] = {nil,nil,nil,nil,{{{759,760,761,762,763,1106},759}}},
         },
@@ -4303,9 +4314,10 @@ function ForeverQuestFixes:Load()
         },
         [93444] = { -- Bait the Beast
             [questKeys.triggerEnd] = {},
-            [questKeys.objectives] = {{{264867}},nil,{{274162}}},
+            [questKeys.objectives] = {nil,{{652140}},{{274162}}},
             [questKeys.requiredSourceItems] = {274151},
             [questKeys.preQuestGroup] = {92329,92533,93407},
+            [questKeys.nextQuestInChain] = 96301,
         },
         [93450] = { -- Phantasmal Problems
             [questKeys.preQuestSingle] = {93394},
@@ -4337,12 +4349,18 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.HUMAN + raceIDs.DWARF + raceIDs.GNOME + raceIDs.UNDEAD + raceIDs.SKYBORNE_ALLIANCE,
             [questKeys.requiredClasses] = classIDs.NONE,
         },
+        [93521] = { -- Challenger of the Gods
+            [questKeys.preQuestSingle] = {},
+            [questKeys.preQuestGroup] = {},
+            [questKeys.availableStartingWith] = 92833, -- you can take the quest after you complete objective for 92833
+        },
         [93546] = { -- Spectral Iron Ore
             [questKeys.preQuestSingle] = {93450},
             [questKeys.nextQuestInChain] = 96060,
         },
         [93547] = { -- A Thorny Solution
             [questKeys.preQuestSingle] = {93407},
+            [questKeys.objectives] = {nil,{{613773},{659199},{659200}}},
         },
         [93551] = { -- Praise
             [questKeys.requiredRaces] = raceIDs.HUMAN + raceIDs.DWARF + raceIDs.GNOME + raceIDs.UNDEAD + raceIDs.SKYBORNE_ALLIANCE,
@@ -4376,6 +4394,7 @@ function ForeverQuestFixes:Load()
         [93584] = { -- Cult Closure
             [questKeys.requiredLevel] = 56,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.nextQuestInChain] = 96303,
         },
         [93585] = { -- This Light of Mine
             [questKeys.triggerEnd] = {"Confront Lorthuna", {[zoneIDs.SWAMP_OF_SORROWS] = {{26,31.5}}}},
@@ -6036,6 +6055,8 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {96209},
             [questKeys.nextQuestInChain] = 93773,
             [questKeys.zoneOrSort] = 2361, -- Nighthaven
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{216289,nil,Questie.ICON_TYPE_TALK}}},
         },
         [95026] = { -- Blight No More
             [questKeys.exclusiveTo] = {92449},
@@ -6801,7 +6822,7 @@ function ForeverQuestFixes:Load()
         },
         [95998] = { -- The Great Outdoors
             [questKeys.breadcrumbs] = {96627},
-            [questKeys.objectives] = {nil,{{460003},{460003}}},
+            [questKeys.objectives] = {nil,{{529161},{529161}}},
             [questKeys.exclusiveTo] = {96101,96604,96605,96606,96607,96608},
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -7024,7 +7045,7 @@ function ForeverQuestFixes:Load()
         },
         [96101] = { -- The Great Outdoors
             [questKeys.breadcrumbs] = {96638},
-            [questKeys.objectives] = {nil,{{460003},{460003}}},
+            [questKeys.objectives] = {nil,{{529161},{529161}}},
             [questKeys.exclusiveTo] = {95998,96604,96605,96606,96607,96608},
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -7162,6 +7183,8 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.preQuestSingle] = {93444},
+            [questKeys.triggerEnd] = {"Well of Eternity entered with the chimaera heart",{[zoneIDs.MOUNT_HYJAL] = {{74.03,36.51}}}},
         },
         [96302] = { -- Arch Absolution
             [questKeys.requiredLevel] = 56,
@@ -7171,6 +7194,7 @@ function ForeverQuestFixes:Load()
         },
         [96303] = { -- Memory Mist
             [questKeys.preQuestSingle] = {93584},
+            [questKeys.objectives] = {{{264715,nil,Questie.ICON_TYPE_INTERACT}}},
         },
         [96321] = { -- The Dying God
             [questKeys.requiredLevel] = 54,
@@ -7372,28 +7396,28 @@ function ForeverQuestFixes:Load()
         },
         [96604] = { -- The Great Outdoors
             [questKeys.breadcrumbs] = {96652},
-            [questKeys.objectives] = {nil,{{460003},{460003}}},
+            [questKeys.objectives] = {nil,{{529161},{529161}}},
             [questKeys.exclusiveTo] = {95998,96101,96605,96606,96607,96608},
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [96605] = { -- The Great Outdoors
             [questKeys.breadcrumbs] = {96659},
-            [questKeys.objectives] = {nil,{{460003},{460003}}},
+            [questKeys.objectives] = {nil,{{529161},{529161}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96606,96607,96608},
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
         },
         [96606] = { -- The Great Outdoors
             [questKeys.breadcrumbs] = {96630},
-            [questKeys.objectives] = {nil,{{460003},{460003}}},
+            [questKeys.objectives] = {nil,{{529161},{529161}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96605,96607,96608},
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
         },
         [96607] = { -- The Great Outdoors
             [questKeys.breadcrumbs] = {96656},
-            [questKeys.objectives] = {nil,{{460003},{460003}}},
+            [questKeys.objectives] = {nil,{{529161},{529161}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96605,96606,96608},
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_HORDE,
@@ -7401,7 +7425,7 @@ function ForeverQuestFixes:Load()
         [96608] = { -- The Great Outdoors
             [questKeys.startedBy] = {{265813}},
             [questKeys.breadcrumbs] = {96628},
-            [questKeys.objectives] = {nil,{{460003},{460003}}},
+            [questKeys.objectives] = {nil,{{529161},{529161}}},
             [questKeys.exclusiveTo] = {95998,96101,96604,96605,96606,96607},
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.ALL_ALLIANCE,
@@ -7570,6 +7594,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {94479},
+            [questKeys.sourceItemId] = 272977,
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
         },
         [96797] = { -- The Orphan
@@ -7701,6 +7726,7 @@ function ForeverQuestFixes:Load()
         },
         [96931] = { -- Heading Up the Mountain
             [questKeys.preQuestSingle] = {96930},
+            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Call Jereman"),0,{{"object",707086}}}},
         },
         [96939] = { -- The Balance of Life and Death
             [questKeys.requiredLevel] = 54,
@@ -7734,12 +7760,14 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {96964},
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.sourceItemId] = 275957,
         },
         [96978] = { -- Violent Venison
             [questKeys.requiredLevel] = 54,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {96931},
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.nextQuestInChain] = 93617,
         },
         [96979] = { -- Sacred Refreshment
             [questKeys.requiredLevel] = 54,
@@ -7981,7 +8009,7 @@ function ForeverQuestFixes:Load()
         [97222] = { -- Gatehouse Goods
             [questKeys.preQuestSingle] = {97220},
             [questKeys.triggerEnd] = {},
-            [questKeys.objectives] = {nil,{{460004}}},
+            [questKeys.objectives] = {nil,{{660600}}},
         },
         [97225] = { -- Forgotten Loa Idols
             [questKeys.startedBy] = {{3304}},
@@ -8127,7 +8155,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredLevel] = 15,
             [questKeys.preQuestSingle] = {97291},
             [questKeys.triggerEnd] = {},
-            [questKeys.objectives] = {nil,{{460007,nil,Questie.ICON_TYPE_EVENT}}},
+            [questKeys.objectives] = {nil,{{672628,nil,Questie.ICON_TYPE_EVENT}}},
         },
         [97326] = { -- Rocks to Rests
             [questKeys.preQuestSingle] = {97249},

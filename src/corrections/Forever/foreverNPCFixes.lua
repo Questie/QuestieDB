@@ -1101,6 +1101,22 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.RUINS_OF_LORDAERON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.RUINS_OF_LORDAERON,
         },
+        [250783] = { -- Gear Adjustment
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{60.58,61.41}}},
+            [npcKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [250812] = { -- Battery
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{60.61,61.21}}},
+            [npcKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [250819] = { -- Gear Adjustment
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{60.48,61.28}}},
+            [npcKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [250856] = { -- Battery
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{60.59,61.19}}},
+            [npcKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
         [250929] = { -- Malfunctioning Cyclone Construct
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{48.87,78.25}}},
         },
@@ -1142,6 +1158,9 @@ function ForeverNpcFixes:Load()
         },
         [251451] = { -- Al'Aketh Ambusher
             [npcKeys.friendlyToFaction] = {}, -- Clear incorrect trace data. These are hostile
+        },
+        [251488] = { -- Ghansurok
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{60.01,62.83}}},
         },
         [251507] = { -- Josephine Carson
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{41.15,66.23}}},
@@ -1209,6 +1228,9 @@ function ForeverNpcFixes:Load()
         },
         [252449] = { -- Iallion Featherfall
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{58.96,75.55}}},
+        },
+        [252457] = { -- Mazzogore
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{50.16,39.5}}},
         },
         [252475] = { -- Elaadrin Evengale
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{66.63,79.94}}},
@@ -1905,6 +1927,15 @@ function ForeverNpcFixes:Load()
             [npcKeys.name] = "Fungal Abomination",
             [npcKeys.rank] = 1,
         },
+        [260440] = { -- Brashann Grimdark
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{49.56,69.74}}},
+        },
+        [260443] = { -- Dazka Shadowsleep
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{44.14,68.62}}},
+        },
+        [260444] = { -- Tyaeha Darkoath
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{46.27,67.54}}},
+        },
         [260451] = { -- Forlorn Sentinel
             [npcKeys.name] = "Forlorn Sentinel",
             [npcKeys.rank] = 1,
@@ -1958,6 +1989,9 @@ function ForeverNpcFixes:Load()
         [260808] = { -- Highland Horror
             [npcKeys.spawns_add] = {[zoneIDs.EXCAVATION_SITE_WETLANDS] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.EXCAVATION_SITE_WETLANDS,
+        },
+        [260818] = { -- Frezzlie Popwhiz
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{42.5,72.72}}},
         },
         [260873] = { -- Dudd Fizzlescroll
             [npcKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{28.38,76.25}}},
@@ -2074,6 +2108,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.THE_HALL_OF_THANES] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.THE_HALL_OF_THANES,
         },
+        [263394] = { -- Bethra'zel
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{58.69,31.89}}},
+        },
         [263399] = { -- Sam Sarsaparilla
             [npcKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{44.9,63.36}}},
         },
@@ -2148,8 +2185,15 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{42.77,71.89}}},
             [npcKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
         },
+        [264508] = { -- Blackthorne Courier
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{77.94,30.78}}},
+        },
         [264663] = { -- Dead Orc
             [npcKeys.questStarts] = {95483},
+        },
+        [264715] = { -- Wisp
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{77.52,36.6},{76.36,35.33},{74.73,33.47},{72.64,33.84},{71.72,35.43},{71.9,37.77},{72.57,39.26},{74.16,39.89},{76,38.94},{77.21,40}}},
+            [npcKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
         },
         [264770] = { -- Mason Connery
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
@@ -2165,6 +2209,9 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.ALCAZ_PRISON] = {{-1,-1}}},
             [npcKeys.zoneID] = zoneIDs.ALCAZ_PRISON,
             [npcKeys.questStarts] = {96337},
+        },
+        [264867] = { -- Ghansurok
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{69.02,21.3}}},
         },
         [264936] = { -- Earthseer Farsen
             [npcKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{64.87,58.47}}},
@@ -2277,6 +2324,12 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{63.32,25.82}}},
             [npcKeys.friendlyToFaction] = "AH",
         },
+        [267158] = { -- Jereman
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{41.62,45.78}}},
+        },
+        [267182] = { -- Ve'han Talongrasp
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{75.96,34.14}}},
+        },
         [267307] = { -- Chol'aruk
             [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{57.53,27.06}}},
         },
@@ -2324,6 +2377,9 @@ function ForeverNpcFixes:Load()
         },
         [267338] = { -- Emrys Flintbeard
             [npcKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{28.95,66.59}}},
+        },
+        [267439] = { -- Doomguard Xarkul
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{61.91,32.54}}},
         },
         [267525] = { -- Wizzik Dustfizz
             [npcKeys.questStarts_add] = {96915},
