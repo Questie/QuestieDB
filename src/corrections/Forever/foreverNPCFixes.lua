@@ -1447,6 +1447,9 @@ function ForeverNpcFixes:Load()
         [255669] = { -- Virulent Blood of Agamaggan
             [npcKeys.spawns] = {[zoneIDs.THE_BARRENS] = {{49.12,93.47}}},
         },
+        [255691] = { -- Spectral Frostwyrm
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{28.96,52.88}}},
+        },
         [255701] = { -- Maralus
             [npcKeys.npcFlags] = npcFlags.VENDOR,
         },

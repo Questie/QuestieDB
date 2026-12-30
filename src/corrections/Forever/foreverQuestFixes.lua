@@ -3519,10 +3519,12 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {96550},
             [questKeys.requiredRaces] = raceIDs.NIGHT_ELF + raceIDs.ORC + raceIDs.TAUREN + raceIDs.TROLL + raceIDs.SKYBORNE_HORDE,
             [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.nextQuestInChain] = 92102,
         },
         [92102] = { -- Praise
             [questKeys.requiredRaces] = raceIDs.NIGHT_ELF + raceIDs.ORC + raceIDs.TAUREN + raceIDs.TROLL + raceIDs.SKYBORNE_HORDE,
             [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.nextQuestInChain] = 93567,
         },
         [92109] = { -- My First Alchemy Set
             [questKeys.requiredSkill] = {profKeys.ALCHEMY, 1},
@@ -4350,6 +4352,7 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{255305,nil,Questie.ICON_TYPE_TALK}}},
+            [questKeys.nextQuestInChain] = 93551,
         },
         [93521] = { -- Challenger of the Gods
             [questKeys.preQuestSingle] = {},
@@ -4367,14 +4370,17 @@ function ForeverQuestFixes:Load()
         [93551] = { -- Praise
             [questKeys.requiredRaces] = raceIDs.HUMAN + raceIDs.DWARF + raceIDs.GNOME + raceIDs.UNDEAD + raceIDs.SKYBORNE_ALLIANCE,
             [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.nextQuestInChain] = 93567,
         },
         [93552] = { -- Harvesting Windstones
             [questKeys.preQuestSingle] = {92461},
         },
         [93567] = { -- Ends Meet
             [questKeys.requiredLevel] = 56,
-            [questKeys.preQuestSingle] = {92102},
+            [questKeys.preQuestSingle] = {92102,93551},
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{265375,nil,Questie.ICON_TYPE_TALK}}},
         },
         [93568] = { -- Partially Digested Collar
             [questKeys.startedBy] = {nil,nil,{259461}},
@@ -7371,6 +7377,10 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.preQuestSingle] = {93567},
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{255691}}},
+            [questKeys.extraObjectives] = {{nil,Questie.ICON_TYPE_OBJECT,l10n("Open the Battle Cache"),0,{{"object",613848}}}},
+            [questKeys.nextQuestInChain] = 96561,
         },
         [96559] = { -- Supply Drop
             [questKeys.preQuestSingle] = {92064},
