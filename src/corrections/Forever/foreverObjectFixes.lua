@@ -1015,6 +1015,7 @@ function ForeverObjectFixes:Load()
         },
         [694801] = { -- Winter Veil Gift
             [objectKeys.questStarts_add] = {99145},
+            [objectKeys.questEnds_add] = {99145},
         },
         [694895] = { -- Glowing Crystal Fragment
             [objectKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{9.74,69.43}}},
