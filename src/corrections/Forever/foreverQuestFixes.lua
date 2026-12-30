@@ -6208,6 +6208,7 @@ function ForeverQuestFixes:Load()
         [95160] = { -- A Ritual Candle
             [questKeys.name] = "A Ritual Candle",
             [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
         },
         [95161] = { -- Remember That I Love You
             [questKeys.preQuestSingle] = {92415},
@@ -10602,6 +10603,7 @@ function ForeverQuestFixes:Load()
         },
         [100298] = { -- An Unfortunate End
             [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.PALADIN,
         },
         [100360] = { -- You're Hired!
             [questKeys.name] = "You're Hired!",
