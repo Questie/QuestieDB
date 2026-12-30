@@ -4348,6 +4348,8 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {96550},
             [questKeys.requiredRaces] = raceIDs.HUMAN + raceIDs.DWARF + raceIDs.GNOME + raceIDs.UNDEAD + raceIDs.SKYBORNE_ALLIANCE,
             [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.triggerEnd] = {},
+            [questKeys.objectives] = {{{255305,nil,Questie.ICON_TYPE_TALK}}},
         },
         [93521] = { -- Challenger of the Gods
             [questKeys.preQuestSingle] = {},
