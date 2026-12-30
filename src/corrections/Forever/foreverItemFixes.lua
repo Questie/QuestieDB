@@ -1312,8 +1312,20 @@ function ForeverItemFixes:Load()
             [itemKeys.objectDrops] = {},
             [itemKeys.itemDrops] = {},
         },
+        [266143] = { -- Hexxed Cloth
+            [itemKeys.name] = "Hexxed Cloth",
+        },
+        [266217] = { -- Seed of the World Tree
+            [itemKeys.name] = "Seed of the World Tree",
+        },
+        [268501] = { -- Moonlit Lantern
+            [itemKeys.name] = "Moonlit Lantern",
+        },
         [268535] = { -- Bloodied Insignia
             [itemKeys.npcDrops_add] = {250618,250622,250623,250624,250626,250627,250630,250656,250689,255109,255964},
+        },
+        [269027] = { -- Sonya's Darkened Glaive
+            [itemKeys.name] = "Sonya's Darkened Glaive",
         },
         [270887] = { -- Advertising License Application
             [itemKeys.startQuest] = 95819,
@@ -1369,6 +1381,9 @@ function ForeverItemFixes:Load()
         [278464] = { -- Gloves of Bitter Service
             [itemKeys.name] = "Gloves of Bitter Service",
         },
+        [278608] = { -- Demonhide Harness
+            [itemKeys.name] = "Demonhide Harness",
+        },
         [278744] = { -- Mirage Mirror
             [itemKeys.startQuest] = 97821,
         },
@@ -1378,11 +1393,29 @@ function ForeverItemFixes:Load()
         [278924] = { -- Mooncrusher Handguards
             [itemKeys.name] = "Mooncrusher Handguards",
         },
+        [278925] = { -- Skullforged Pauldrons
+            [itemKeys.name] = "Skullforged Pauldrons",
+        },
+        [278951] = { -- Darklash Girdle
+            [itemKeys.name] = "Darklash Girdle",
+        },
+        [278974] = { -- Dreadbound Sabatons
+            [itemKeys.name] = "Dreadbound Sabatons",
+        },
         [278976] = { -- Footpads of Final Judgment
             [itemKeys.name] = "Footpads of Final Judgment",
         },
+        [278981] = { -- Signet of Darkhallow
+            [itemKeys.name] = "Signet of Darkhallow",
+        },
         [278985] = { -- Felbrand
             [itemKeys.name] = "Felbrand",
+        },
+        [278986] = { -- Defiance Waistcord
+            [itemKeys.name] = "Defiance Waistcord",
+        },
+        [278988] = { -- Legionmaster's Handgrips
+            [itemKeys.name] = "Legionmaster's Handgrips",
         },
         [280459] = { -- Crystal Infused Scale
             [itemKeys.startQuest] = 87494,

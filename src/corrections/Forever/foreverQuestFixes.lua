@@ -5847,9 +5847,17 @@ function ForeverQuestFixes:Load()
         [94858] = { -- All That's Left
             [questKeys.preQuestSingle] = {94829},
         },
+        [94859] = { -- Saturated Power
+            [questKeys.name] = "Saturated Power",
+            [questKeys.requiredLevel] = 60,
+        },
         [94861] = { -- Helping Hands
             [questKeys.objectives] = {{{258935,nil,Questie.ICON_TYPE_EVENT}}},
             [questKeys.preQuestSingle] = {94857},
+        },
+        [94862] = { -- Whispers of Power
+            [questKeys.name] = "Whispers of Power",
+            [questKeys.requiredLevel] = 60,
         },
         [94863] = { -- Taming the Beast
             [questKeys.preQuestSingle] = {94792},
@@ -5874,6 +5882,10 @@ function ForeverQuestFixes:Load()
             [questKeys.exclusiveTo] = {93226,93227,94872},
             [questKeys.objectives] = {nil,nil,nil,{factionIDs.GELKIS_CLAN_CENTAUR,0}},
             [questKeys.nextQuestInChain] = 92812,
+        },
+        [94874] = { -- Communing with Dreamers
+            [questKeys.name] = "Communing with Dreamers",
+            [questKeys.requiredLevel] = 60,
         },
         [94877] = { -- Saving Sunnyglade
             [questKeys.nextQuestInChain] = 95329,
@@ -5927,6 +5939,18 @@ function ForeverQuestFixes:Load()
         [94907] = { -- A Small Favor
             [questKeys.preQuestSingle] = {94881},
             [questKeys.nextQuestInChain] = 94984,
+        },
+        [94915] = { -- Undying Leaves
+            [questKeys.name] = "Undying Leaves",
+            [questKeys.requiredLevel] = 60,
+        },
+        [94916] = { -- Sharing Knowledge
+            [questKeys.name] = "Sharing Knowledge",
+            [questKeys.requiredLevel] = 60,
+        },
+        [94922] = { -- The Bookworm
+            [questKeys.name] = "The Bookworm",
+            [questKeys.requiredLevel] = 60,
         },
         [94925] = { -- A Fur Trade
             [questKeys.nextQuestInChain] = 94928,
@@ -6066,6 +6090,10 @@ function ForeverQuestFixes:Load()
             [questKeys.triggerEnd] = {},
             [questKeys.objectives] = {{{216289,nil,Questie.ICON_TYPE_TALK}}},
         },
+        [95013] = { -- The Book Thief
+            [questKeys.name] = "The Book Thief",
+            [questKeys.requiredLevel] = 60,
+        },
         [95026] = { -- Blight No More
             [questKeys.exclusiveTo] = {92449},
         },
@@ -6076,6 +6104,11 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {96204},
             [questKeys.nextQuestInChain] = 95036,
             [questKeys.objectives] = {{{259620,nil,Questie.ICON_TYPE_TALK}}},
+        },
+        [95035] = { -- Where the Water Runs Green
+            [questKeys.name] = "Where the Water Runs Green",
+            [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
         },
         [95036] = { -- A Moon-Kissed Blade
             [questKeys.requiredRaces] = raceIDs.UNDEAD,
@@ -6103,6 +6136,15 @@ function ForeverQuestFixes:Load()
         },
         [95066] = { -- The Rog'mar Situation
             [questKeys.preQuestGroup] = {95064,95426},
+        },
+        [95073] = { -- The Cloud of Darkness
+            [questKeys.name] = "The Cloud of Darkness",
+            [questKeys.requiredLevel] = 60,
+        },
+        [95087] = { -- A Fungus Among Them
+            [questKeys.name] = "A Fungus Among Them",
+            [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
         },
         [95107] = { -- Deeproar Down
             [questKeys.requiredLevel] = 54,
@@ -6153,6 +6195,10 @@ function ForeverQuestFixes:Load()
         },
         [95156] = { -- Stuff 'Em and Stick 'Em
             [questKeys.nextQuestInChain] = 95184,
+        },
+        [95160] = { -- A Ritual Candle
+            [questKeys.name] = "A Ritual Candle",
+            [questKeys.requiredLevel] = 60,
         },
         [95161] = { -- Remember That I Love You
             [questKeys.preQuestSingle] = {92415},
@@ -6230,6 +6276,10 @@ function ForeverQuestFixes:Load()
         [95248] = { -- To the Summit of Eternity
             [questKeys.preQuestGroup] = {92592,94782,95026},
             [questKeys.exclusiveTo] = {91688},
+        },
+        [95249] = { -- Make a Deal
+            [questKeys.name] = "Make a Deal",
+            [questKeys.requiredLevel] = 60,
         },
         [95250] = { -- Abominable Creatures
             [questKeys.zoneOrSort] = zoneIDs.RUINS_OF_LORDAERON,
@@ -6378,12 +6428,61 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredRaces] = raceIDs.SKYBORNE_HORDE,
             [questKeys.requiredClasses] = classIDs.NONE,
         },
+        [95356] = { -- Letter of Recommendation: Alchemy
+            [questKeys.name] = "Letter of Recommendation: Alchemy",
+            [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
+        },
+        [95357] = { -- Letter of Recommendation: Blacksmithing
+            [questKeys.name] = "Letter of Recommendation: Blacksmithing",
+            [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
+        },
+        [95358] = { -- Letter of Recommendation: Enchanting
+            [questKeys.name] = "Letter of Recommendation: Enchanting",
+            [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
+        },
         [95359] = { -- Letter of Recommendation: Engineering
             [questKeys.requiredLevel] = 60,
             [questKeys.questLevel] = 60,
             [questKeys.requiredClasses] = classIDs.NONE,
             [questKeys.requiredRaces] = raceIDs.NONE,
             [questKeys.requiredSkill] = {profKeys.ENGINEERING, 300},
+        },
+        [95366] = { -- Prove Your Work: Alchemy
+            [questKeys.name] = "Prove Your Work: Alchemy",
+            [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
+        },
+        [95367] = { -- Prove Your Work: Blacksmithing
+            [questKeys.name] = "Prove Your Work: Blacksmithing",
+            [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
+        },
+        [95368] = { -- Prove Your Work: Enchanting
+            [questKeys.name] = "Prove Your Work: Enchanting",
+            [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
+        },
+        [95369] = { -- Prove Your Work: Engineering
+            [questKeys.name] = "Prove Your Work: Engineering",
+            [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
+        },
+        [95370] = { -- Prove Your Work: Leatherworking
+            [questKeys.name] = "Prove Your Work: Leatherworking",
+            [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
+        },
+        [95371] = { -- Prove Your Work: Tailoring
+            [questKeys.name] = "Prove Your Work: Tailoring",
+            [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
+        },
+        [95374] = { -- Hexxed Cloth
+            [questKeys.requiredLevel] = 60,
+            [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
         },
         [95378] = { -- The Hydra's Head
             [questKeys.requiredLevel] = 54,
@@ -7334,6 +7433,16 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSkill] = {profKeys.ALCHEMY, 300},
             [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,3000},
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.nextQuestInChain] = 96405,
+        },
+        [96405] = { -- Another Useful Concoction
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredLevel] = 60,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredSkill] = {profKeys.ALCHEMY, 300},
+            [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,9000},
+            [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.preQuestSingle] = {96404},
         },
         [96408] = { -- A Visitor to Dun Morogh
             [questKeys.breadcrumbForQuestId] = 96392,
@@ -7354,6 +7463,16 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSkill] = {profKeys.ENCHANTING, 300},
             [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,3000},
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.nextQuestInChain] = 96423,
+        },
+        [96423] = { -- Essence to Essence
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredLevel] = 60,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredSkill] = {profKeys.ENCHANTING, 300},
+            [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,9000},
+            [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.preQuestSingle] = {96422},
         },
         [96435] = { -- A Fitting End
             [questKeys.triggerEnd] = {},
@@ -10440,9 +10559,16 @@ function ForeverQuestFixes:Load()
             [questKeys.preQuestSingle] = {99600},
             [questKeys.objectives] = {{{250079}}},
         },
+        [100246] = { -- Delivering the News
+            [questKeys.name] = "Delivering the News",
+            [questKeys.requiredLevel] = 60,
+        },
         [100282] = { -- Again Into the Great Ossuary
             [questKeys.requiredLevel] = 60,
             [questKeys.zoneOrSort] = sortKeys.PALADIN,
+        },
+        [100298] = { -- An Unfortunate End
+            [questKeys.requiredLevel] = 60,
         },
         [100360] = { -- You're Hired!
             [questKeys.name] = "You're Hired!",
