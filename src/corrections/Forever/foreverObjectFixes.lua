@@ -468,6 +468,16 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.AZSHARA] = {{66.75,18.8}}},
             [objectKeys.zoneID] = zoneIDs.AZSHARA,
         },
+        [525441] = { -- Wasp Nest
+            [objectKeys.name] = "Wasp Nest",
+            [objectKeys.spawns] = {[zoneIDs.AZSHARA] = {{14.84,51.58},{14.98,50.95},{15.36,51.44},{16.05,51.21},{16.28,54.58},{16.53,50.39},{16.68,49.79},{16.73,54.78},{16.81,51.01},{16.97,55.35},{17.11,48.64},{17.12,59.34},{17.18,53.95},{17.19,50.41},{17.31,60.07},{17.32,51.68},{17.36,49.84},{17.37,57.94},{17.41,49.21},{17.58,52.58},{17.63,50.62},{17.64,59.27},{17.73,58.6},{17.76,51.91},{17.78,56.54},{17.78,57.13},{17.8,53.18},{17.9,51.24},{18.03,60.32},{18.09,59.05},{18.19,52.69},{18.19,58.37},{18.2,59.65},{18.21,57.46},{18.29,53.6},{18.35,50.45},{18.42,56.44},{18.43,51.18},{18.44,55.45},{18.54,52.09},{18.58,58.87},{18.62,57.92},{18.69,54.47},{18.71,59.7},{18.79,52.91},{18.85,50.3},{18.86,56.89},{18.91,55.23},{19.02,53.65},{19.03,58.58},{19.12,49.26},{19.16,57.58},{19.24,55.93},{19.27,59.21},{19.29,54.37},{19.36,50.65},{19.36,52.73},{19.41,55.15},{19.41,56.84},{19.45,58.27},{19.46,53.46},{19.54,48.92},{19.76,54.6},{19.86,52.34},{19.9,55.97},{19.92,53.81},{20.01,50.18},{20.06,53.04},{20.15,51.77},{20.28,54.3},{20.31,55.27},{20.45,52.38},{20.54,55.88},{20.57,50.9},{20.6,53.37},{20.61,49.98},{20.84,51.89},{20.85,56.5},{20.96,55.53},{21.08,49.73},{21.32,53.37},{21.37,56.97},{21.66,57.72},{21.67,55.75},{21.69,54.04},{21.69,58.57},{21.86,54.75},{21.9,56.97},{22.17,58.82},{22.18,58},{22.25,55.29},{22.56,56.16},{22.63,56.86},{22.85,57.46},{23.12,56.55},{23.26,57.23},{23.53,57.77}}},
+            [objectKeys.zoneID] = zoneIDs.AZSHARA,
+        },
+        [529161] = { -- Basic Campfire
+            [objectKeys.name] = "Basic Campfire",
+            [objectKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{46.68,53.84}},[zoneIDs.TIRISFAL_GLADES] = {{57.17,55.55}},[zoneIDs.TELDRASSIL] = {{57.66,56.74}},[zoneIDs.MULGORE] = {{46.21,67.31}},[zoneIDs.DUROTAR] = {{52.09,47.39}},[zoneIDs.ELWYNN_FOREST] = {{44.94,63.2}},[zoneIDs.ZEPHRAS_ISLE] = {{41.73,44.78}}},
+            [objectKeys.zoneID] = zoneIDs.ELWYNN_FOREST,
+        },
         [532061] = { -- Bone Pile
             [objectKeys.name] = "Bone Pile",
             [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{27.45,57.71}}},
@@ -499,6 +509,15 @@ function ForeverObjectFixes:Load()
         [571511] = { -- Nordrassil Root Cap
             [objectKeys.spawns] = {[zoneIDs.BLACKMAW_HOLD] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.BLACKMAW_HOLD,
+        },
+        [572897] = { -- Lift Lever
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{60.18,61.22}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [573818] = { -- Empty Drum
+            [objectKeys.name] = "Empty Drum",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{59.09,64.15}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
         },
         [576179] = { -- Supply Cache
             [objectKeys.name] = "Supply Cache",
@@ -547,6 +566,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.name] = "Raw Windstone",
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{35.8,30.77},{39.31,27.71},{38.28,29.99},{38.55,34.39},{40.38,30.47},{42.87,28.75},{45.33,29.14},{44.27,27.28},{41.51,26.94},{43.82,25.43},{44.23,24.95},{43.48,23.85},{42.82,22.27},{41.92,23.71},{44.17,22.29},{44.98,19.78},{46.59,17.83},{48.28,19.05},{46.94,20.9},{47.19,23.55},{46.61,24.6},{49.92,24.2},{48.29,25.67},{47.4,26.43},{46.76,27.94},{48.13,29.3},{46.62,31.21}}},
             [objectKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
+        },
+        [613773] = { -- Ashen Soil
+            [objectKeys.name] = "Ashen Soil",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{71.28,48.83}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
         },
         [613843] = { -- Wall of Fire
             [objectKeys.name] = "Wall of Fire",
@@ -761,6 +785,36 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.SCARLET_MONASTERY] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.SCARLET_MONASTERY,
         },
+        [651979] = { -- Northern Sentinel Stone
+            [objectKeys.name] = "Northern Sentinel Stone",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{83.15,26.61}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [651986] = { -- Southern Sentinel Stone
+            [objectKeys.name] = "Southern Sentinel Stone",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{84.78,36.53}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [651987] = { -- Western Sentinel Stone
+            [objectKeys.name] = "Western Sentinel Stone",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{68.33,27.24}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [652140] = { -- Bony Remains
+            [objectKeys.name] = "Bony Remains",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{69.35,21.74}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [656804] = { -- Bony Remains
+            [objectKeys.name] = "Bony Remains",
+            --[objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{50,50}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [656808] = { -- Bony Remains
+            [objectKeys.name] = "Bony Remains",
+            --[objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{50,50}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
         [652227] = { -- Dwarven Heirloom
             [objectKeys.name] = "Dwarven Heirloom",
             [objectKeys.spawns] = {[zoneIDs.THE_HALL_OF_THANES] = {{-1,-1}}},
@@ -816,6 +870,21 @@ function ForeverObjectFixes:Load()
         },
         [659159] = { -- Mailbox
             [objectKeys.questStarts_remove] = {1486},
+        },
+        [659199] = { -- Ashen Soil
+            [objectKeys.name] = "Ashen Soil",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{69.31,45.55}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [659200] = { -- Ashen Soil
+            [objectKeys.name] = "Ashen Soil",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{70.13,48.62}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [660600] = { -- Gatehouse Door
+            [objectKeys.name] = "Gatehouse Door",
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{66.48,74.8}}},
+            [objectKeys.zoneID] = zoneIDs.STORMWIND_CITY,
         },
         [660624] = { -- The Coldbringer's Eye
             [objectKeys.name] = "The Coldbringer's Eye",
@@ -886,6 +955,11 @@ function ForeverObjectFixes:Load()
         },
         [670962] = { -- Nord'el
             [objectKeys.name] = "Nord'el",
+        },
+        [672628] = { -- Othmar's Head
+            [objectKeys.name] = "Othmar's Head",
+            [objectKeys.spawns] = {[zoneIDs.UNDERCITY] = {{45.98,61.92}}},
+            [objectKeys.zoneID] = zoneIDs.UNDERCITY,
         },
         [673101] = { -- Tarantula Egg
             [objectKeys.spawns] = {[zoneIDs.REDRIDGE_MOUNTAINS] = {{46.0,42.1},{46.1,37.3},{46.3,40.4},{46.3,40.8},{46.4,37.8},{46.4,44.3},{46.5,37.7},{46.5,40.6},{46.6,37.2},{46.6,39.7},{46.6,42.0},{46.8,45.2},{47.1,43.5},{47.2,43.3},{47.4,38.7},{47.6,44.5},{48.3,37.7},{48.3,46.1},{48.4,38.5},{48.4,44.4},{48.5,38.2},{49.3,44.6},{49.4,38.5},{49.5,37.8},{49.6,39.0},{49.7,44.9},{50.5,38.8},{50.7,40.4},{50.7,40.5},{50.7,44.6},{52.0,45.9},{52.2,42.2},{52.2,42.5},{52.2,43.7},{52.5,42.3}}},
@@ -964,6 +1038,11 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{47.0,69.0},{47.3,69.7},{47.4,68.3},{47.5,68.6},{47.7,70.0},{47.8,67.5},{48.6,68.5}}},
             [objectKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
         },
+        [707086] = { -- Crow Effigy
+            [objectKeys.name] = "Crow Effigy",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{41.5,45.38}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
         [708078] = { -- Fragmented Sentry
             [objectKeys.name] = "Fragmented Sentry",
             [objectKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
@@ -980,15 +1059,10 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{46.29,17.87}}},
             [objectKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
         },
-        [460003] = { -- Basic Campfire
-            [objectKeys.name] = "Basic Campfire",
-            [objectKeys.spawns] = {[zoneIDs.DUN_MOROGH] = {{46.68,53.84}},[zoneIDs.TIRISFAL_GLADES] = {{57.17,55.55}},[zoneIDs.TELDRASSIL] = {{57.66,56.74}},[zoneIDs.MULGORE] = {{46.21,67.31}},[zoneIDs.DUROTAR] = {{52.09,47.39}},[zoneIDs.ELWYNN_FOREST] = {{44.94,63.2}},[zoneIDs.ZEPHRAS_ISLE] = {{41.73,44.78}}},
-            [objectKeys.zoneID] = zoneIDs.ELWYNN_FOREST,
-        },
-        [460004] = { -- Gatehouse Door
-            [objectKeys.name] = "Gatehouse Door",
-            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{66.48,74.8}}},
-            [objectKeys.zoneID] = zoneIDs.STORMWIND_CITY,
+        [460004] = { -- Deadwood Pond
+            [objectKeys.name] = "Deadwood Pond",
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{23.47,67.04}}},
+            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
         },
         [460005] = { -- Jansen Stead Water Well
             [objectKeys.name] = "Jansen Stead Water Well",
@@ -999,21 +1073,6 @@ function ForeverObjectFixes:Load()
             [objectKeys.name] = "Molsen Farm Water Well",
             [objectKeys.spawns] = {[zoneIDs.WESTFALL] = {{46.08,38.14}}},
             [objectKeys.zoneID] = zoneIDs.WESTFALL,
-        },
-        [460007] = { -- Othmar's Head
-            [objectKeys.name] = "Othmar's Head",
-            [objectKeys.spawns] = {[zoneIDs.UNDERCITY] = {{45.98,61.92}}},
-            [objectKeys.zoneID] = zoneIDs.UNDERCITY,
-        },
-        [460008] = { -- Wasp Nest
-            [objectKeys.name] = "Wasp Nest",
-            [objectKeys.spawns] = {[zoneIDs.AZSHARA] = {{14.84,51.58},{14.98,50.95},{15.36,51.44},{16.05,51.21},{16.28,54.58},{16.53,50.39},{16.68,49.79},{16.73,54.78},{16.81,51.01},{16.97,55.35},{17.11,48.64},{17.12,59.34},{17.18,53.95},{17.19,50.41},{17.31,60.07},{17.32,51.68},{17.36,49.84},{17.37,57.94},{17.41,49.21},{17.58,52.58},{17.63,50.62},{17.64,59.27},{17.73,58.6},{17.76,51.91},{17.78,56.54},{17.78,57.13},{17.8,53.18},{17.9,51.24},{18.03,60.32},{18.09,59.05},{18.19,52.69},{18.19,58.37},{18.2,59.65},{18.21,57.46},{18.29,53.6},{18.35,50.45},{18.42,56.44},{18.43,51.18},{18.44,55.45},{18.54,52.09},{18.58,58.87},{18.62,57.92},{18.69,54.47},{18.71,59.7},{18.79,52.91},{18.85,50.3},{18.86,56.89},{18.91,55.23},{19.02,53.65},{19.03,58.58},{19.12,49.26},{19.16,57.58},{19.24,55.93},{19.27,59.21},{19.29,54.37},{19.36,50.65},{19.36,52.73},{19.41,55.15},{19.41,56.84},{19.45,58.27},{19.46,53.46},{19.54,48.92},{19.76,54.6},{19.86,52.34},{19.9,55.97},{19.92,53.81},{20.01,50.18},{20.06,53.04},{20.15,51.77},{20.28,54.3},{20.31,55.27},{20.45,52.38},{20.54,55.88},{20.57,50.9},{20.6,53.37},{20.61,49.98},{20.84,51.89},{20.85,56.5},{20.96,55.53},{21.08,49.73},{21.32,53.37},{21.37,56.97},{21.66,57.72},{21.67,55.75},{21.69,54.04},{21.69,58.57},{21.86,54.75},{21.9,56.97},{22.17,58.82},{22.18,58},{22.25,55.29},{22.56,56.16},{22.63,56.86},{22.85,57.46},{23.12,56.55},{23.26,57.23},{23.53,57.77}}},
-            [objectKeys.zoneID] = zoneIDs.AZSHARA,
-        },
-        [460009] = { -- Deadwood Pond
-            [objectKeys.name] = "Deadwood Pond",
-            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{23.47,67.04}}},
-            [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
         },
     }
 end
