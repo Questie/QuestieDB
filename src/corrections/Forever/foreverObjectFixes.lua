@@ -129,11 +129,6 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.SILITHUS] = {{49.8,71.3}}}, -- wowhead
             [objectKeys.zoneID] = zoneIDs.SILITHUS,
         },
-        [187236] = { -- Winter Veil Gift
-            [objectKeys.name] = "Winter Veil Gift",
-            [objectKeys.questStarts_add] = {99145},
-            [objectKeys.questEnds_add] = {99145},
-        },
         [386691] = { -- Library Book
             [objectKeys.spawns] = {[zoneIDs.IRONFORGE] = {{76,10.4}}},
             [objectKeys.zoneID] = zoneIDs.IRONFORGE,
@@ -1018,6 +1013,9 @@ function ForeverObjectFixes:Load()
         [693674] = { -- Abandoned Dagger
             [objectKeys.spawns] = {[zoneIDs.DUROTAR] = {{58.85,44.35}}},
         },
+        [694801] = { -- Winter Veil Gift
+            [objectKeys.questStarts_add] = {99145},
+        },
         [694895] = { -- Glowing Crystal Fragment
             [objectKeys.spawns] = {[zoneIDs.TIRISFAL_GLADES] = {{9.74,69.43}}},
         },
@@ -1084,14 +1082,14 @@ function ForeverObjectFixes:LoadDynamic()
     local zoneIDs = ZoneDB.zoneIDs
 
     local objectFixesHorde = {
-        [187236] = { -- Winter Veil Gift
+        [694801] = { -- Winter Veil Gift
             [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{52.43,69.27}}},
             [objectKeys.zoneID] = zoneIDs.ORGRIMMAR,
         },
     }
 
     local objectFixesAlliance = {
-        [187236] = { -- Winter Veil Gift
+        [694801] = { -- Winter Veil Gift
             [objectKeys.spawns] = {[zoneIDs.IRONFORGE] = {{33.71,65.85}}},
             [objectKeys.zoneID] = zoneIDs.IRONFORGE,
         },

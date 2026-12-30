@@ -10119,8 +10119,7 @@ function ForeverQuestFixes:Load()
         },
         [99145] = { -- A Winter Veil Gift
             [questKeys.name] = "A Winter Veil Gift",
-            [questKeys.startedBy] = {nil,{187236}},
-            [questKeys.finishedBy] = {nil,{187236}},
+            [questKeys.startedBy] = {nil,{694801}},
             [questKeys.requiredLevel] = 1,
             [questKeys.questLevel] = 1,
             [questKeys.requiredRaces] = raceIDs.NONE,
