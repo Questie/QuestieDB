@@ -6196,6 +6196,15 @@ function ForeverQuestFixes:Load()
         [95156] = { -- Stuff 'Em and Stick 'Em
             [questKeys.nextQuestInChain] = 95184,
         },
+        [95153] = { -- 
+            [questKeys.requiredLevel] = 60,
+        },
+        [95157] = { -- 
+            [questKeys.requiredLevel] = 60,
+        },
+        [95159] = { -- 
+            [questKeys.requiredLevel] = 60,
+        },
         [95160] = { -- A Ritual Candle
             [questKeys.name] = "A Ritual Candle",
             [questKeys.requiredLevel] = 60,
