@@ -7446,6 +7446,8 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 96405,
         },
         [96405] = { -- Another Useful Concoction
+            [questKeys.startedBy_add] = {{264797}},
+            [questKeys.finishedBy_add] = {{264797}},
             [questKeys.questLevel] = 60,
             [questKeys.requiredLevel] = 60,
             [questKeys.requiredClasses] = classIDs.NONE,
@@ -7465,6 +7467,19 @@ function ForeverQuestFixes:Load()
             [questKeys.requiredSkill] = {profKeys.ENGINEERING, 300},
             [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,3000},
             [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.nextQuestInChain] = 96415,
+        },
+        [96415] = { -- Your Aim is Always True
+            [questKeys.name] = "Your Aim is Always True",
+            [questKeys.startedBy_add] = {{264797}},
+            [questKeys.finishedBy_add] = {{264797}},
+            [questKeys.questLevel] = 60,
+            [questKeys.requiredLevel] = 60,
+            [questKeys.requiredClasses] = classIDs.NONE,
+            [questKeys.requiredSkill] = {profKeys.ENGINEERING, 300},
+            [questKeys.requiredMinRep] = {factionIDs.GUARDIANS_OF_HYJAL_FOREVER,9000},
+            [questKeys.zoneOrSort] = zoneIDs.MOUNT_HYJAL,
+            [questKeys.preQuestSingle] = {96414},
         },
         [96422] = { -- Dust to Dust
             [questKeys.questLevel] = 60,
@@ -7476,6 +7491,8 @@ function ForeverQuestFixes:Load()
             [questKeys.nextQuestInChain] = 96423,
         },
         [96423] = { -- Essence to Essence
+            [questKeys.startedBy_add] = {{264797}},
+            [questKeys.finishedBy_add] = {{264797}},
             [questKeys.questLevel] = 60,
             [questKeys.requiredLevel] = 60,
             [questKeys.requiredClasses] = classIDs.NONE,
