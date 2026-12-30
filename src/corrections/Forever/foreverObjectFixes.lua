@@ -642,11 +642,17 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{46.9,44.4},{47.2,44.9},{48.4,43.2},{48.4,44.1},{48.4,44.8},{48.5,43.3},{48.5,44.7},{48.6,43.8}}},
             [objectKeys.zoneID] = zoneIDs.RIVERGLADES,
         },
+        [621892] = { -- Mishandled Seed Pod
+            [objectKeys.name] = "Mishandled Seed Pod",
+        },
         [623295] = { -- Abandoned Belongings
             [objectKeys.name] = "Abandoned Belongings",
         },
         [629065] = { -- Enchanted Silver Ingot
             [objectKeys.spawns] = {[zoneIDs.SHADOWFANG_KEEP] = {{-1,-1}}},
+        },
+        [629302] = { -- Moonlight Lantern
+            [objectKeys.name] = "Moonlight Lantern",
         },
         [629425] = { -- Cannon Ammunition
             [objectKeys.name] = "Cannon Ammunition",
