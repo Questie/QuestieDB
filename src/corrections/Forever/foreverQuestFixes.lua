@@ -6437,6 +6437,7 @@ function ForeverQuestFixes:Load()
             [questKeys.name] = "Letter of Recommendation: Blacksmithing",
             [questKeys.requiredLevel] = 60,
             [questKeys.zoneOrSort] = sortKeys.LEGENDARY,
+            [questKeys.requiredRaces] = raceIDs.NONE,
         },
         [95358] = { -- Letter of Recommendation: Enchanting
             [questKeys.name] = "Letter of Recommendation: Enchanting",
