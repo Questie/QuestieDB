@@ -9198,4 +9198,5 @@ l10n.npcNameLookup["deDE"] = loadstring([[return {
 [260326] = {"Reliktwächter",nil},
 [265002] = {"Geisterhafte Bedienstete",nil},
 [268743] = {"Rexxie Copperclutch",nil},
+[271181] = {"Auge von Kilrogg",nil},
 }]])
