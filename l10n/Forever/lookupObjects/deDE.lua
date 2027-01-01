@@ -1553,5 +1553,7 @@ l10n.objectLookup["deDE"] = loadstring([[return {
 [403105] = "Windzornzapfen",
 [460001] = "Elementarkonvergenz",
 [460002] = "Leylinie",
+[644464] = "Amboss",
+[644494] = "Schmiede",
 [665373] = "Räuchergefäß",
 }]])
