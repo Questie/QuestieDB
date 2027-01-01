@@ -5774,6 +5774,7 @@ function ForeverQuestFixes:Load()
         [94792] = { -- Taming the Beast
             [questKeys.objectives] = {{{524,nil,Questie.ICON_TYPE_INTERACT}}},
             [questKeys.nextQuestInChain] = 94863,
+            [questKeys.availableUntilCompleted] = 94013,
         },
         [94793] = { -- Training the Beast
             [questKeys.preQuestSingle] = {94864},
