@@ -9198,4 +9198,5 @@ l10n.npcNameLookup["frFR"] = loadstring([[return {
 [260326] = {"Gardien des reliques",nil},
 [265002] = {"Domestique fantomatique",nil},
 [268743] = {"Rexxie Pincentime",nil},
+[271181] = {"Oeil de Kilrogg",nil},
 }]])
