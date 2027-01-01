@@ -306,6 +306,11 @@ function ForeverNpcFixes:Load()
         [6202] = { -- Legashi Hellcaller
             [npcKeys.spawns] = {[zoneIDs.AZSHARA] = {{59.59,23.6},{57.96,19.76},{56.95,19.95},{57.21,21.36},{57.44,22.07},{58.35,20.75},{59,21.8}}},
         },
+        [6491] = { -- Spirit Healer
+            [npcKeys.spawns_add] = {
+                [zoneIDs.ZEPHRAS_ISLE] = {{68.78,50.2},{54.99,68.17},{40.22,63.82},{35.01,47.59},{41.05,22.31},{46.68,41.45},{55.37,44.92}},
+            },
+        },
         [6868] = { -- Jarkal Mossmeld
             [npcKeys.waypoints] = {},
         },
