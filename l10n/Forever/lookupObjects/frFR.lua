@@ -1549,5 +1549,7 @@ l10n.objectLookup["frFR"] = loadstring([[return {
 [403105] = "Cône de Furie-des-vents",
 [460001] = "Convergence élémentaire",
 [460002] = "Ligne tellurique",
+[644464] = "Enclume",
+[644494] = "Forge",
 [665373] = "Brûle-encens",
 }]])
