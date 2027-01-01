@@ -1224,6 +1224,9 @@ function ForeverNpcFixes:Load()
         [252388] = { -- Halavuul Cragwind
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{65.44,80.47}}},
         },
+        [252389] = { -- Quel'ana Quickgale
+            [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{59.57,72.63}}},
+        },
         [252390] = { -- Antelariaa Cloudgaze
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{63.02,77.81}}},
         },
@@ -1380,6 +1383,10 @@ function ForeverNpcFixes:Load()
         },
         [254360] = { -- Belandiel Farflight
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{44.77,45.05}}},
+        },
+        [254411] = { -- Quel'dora Quickgale
+            [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{59.6,72.52}}},
+            [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.TRAINER + npcFlags.STABLEMASTER,
         },
         [254589] = { -- Vulgara the Insatiable
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{42.66,52.8}}},
@@ -2265,6 +2272,7 @@ function ForeverNpcFixes:Load()
         },
         [265756] = { -- Genn Fairweather
             [npcKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{53.83,81.33}}},
+            [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.VENDOR + npcFlags.TRAINER + npcFlags.REPAIR + npcFlags.STABLEMASTER,
         },
         [265810] = { -- Kaga Wildhoof
             [npcKeys.questStarts_add] = {97930},
