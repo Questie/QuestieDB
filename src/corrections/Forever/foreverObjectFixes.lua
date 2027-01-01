@@ -745,6 +745,18 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
         },
+        [644464] = { -- Anvil
+            [objectKeys.name] = "Anvil", -- generic Anvil object ID
+            [objectKeys.spawns] = {
+                [zoneIDs.ZEPHRAS_ISLE] = {{53.91,39.08},{44.9,44.4},{65.51,80.32},{65.5,80.25}},
+            },
+        },
+        [644494] = { -- Forge
+            [objectKeys.name] = "Forge", -- generic Forge object ID
+            [objectKeys.spawns] = {
+                [zoneIDs.ZEPHRAS_ISLE] = {{53.96,39.12},{44.88,44.49},{65.5,80.07}},
+            },
+        },
         [648579] = { -- Drained Crystal Fragment
             [objectKeys.name] = "Drained Crystal Fragment",
             [objectKeys.spawns] = {[zoneIDs.THE_SHAPERS_TERRACE] = {{-1,-1}}},
@@ -805,6 +817,12 @@ function ForeverObjectFixes:Load()
             [objectKeys.name] = "Bony Remains",
             [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{69.35,21.74}}},
             [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [652323] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{43.34,44.2}}},
+        },
+        [652324] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{62.28,73.74}}},
         },
         [656804] = { -- Bony Remains
             [objectKeys.name] = "Bony Remains",
@@ -1043,6 +1061,9 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{47.0,69.0},{47.3,69.7},{47.4,68.3},{47.5,68.6},{47.7,70.0},{47.8,67.5},{48.6,68.5}}},
             [objectKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
         },
+        [703257] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{58.24,76.47}}},
+        },
         [707086] = { -- Crow Effigy
             [objectKeys.name] = "Crow Effigy",
             [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{41.5,45.38}}},
@@ -1089,6 +1110,9 @@ function ForeverObjectFixes:LoadDynamic()
     local zoneIDs = ZoneDB.zoneIDs
 
     local objectFixesHorde = {
+        [644464] = { -- Anvil
+            [objectKeys.zoneID] = zoneIDs.ORGRIMMAR,
+        },
         [694801] = { -- Winter Veil Gift
             [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{52.43,69.27}}},
             [objectKeys.zoneID] = zoneIDs.ORGRIMMAR,
@@ -1096,6 +1120,9 @@ function ForeverObjectFixes:LoadDynamic()
     }
 
     local objectFixesAlliance = {
+        [644464] = { -- Anvil
+            [objectKeys.zoneID] = zoneIDs.IRONFORGE,
+        },
         [694801] = { -- Winter Veil Gift
             [objectKeys.spawns] = {[zoneIDs.IRONFORGE] = {{33.71,65.85}}},
             [objectKeys.zoneID] = zoneIDs.IRONFORGE,
