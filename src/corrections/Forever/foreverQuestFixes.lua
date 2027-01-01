@@ -460,6 +460,9 @@ function ForeverQuestFixes:Load()
         [1578] = { -- Supplying the Front
             [questKeys.requiredSkill] = {profKeys.BLACKSMITHING, 25},
         },
+        [1582] = { -- Moonglow Vest
+            [questKeys.requiredSkill] = {profKeys.LEATHERWORKING, 65},
+        },
         [1618] = { -- Gearing Redridge
             [questKeys.requiredSkill] = {profKeys.BLACKSMITHING, 35},
         },
