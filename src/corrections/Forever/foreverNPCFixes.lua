@@ -573,6 +573,10 @@ function ForeverNpcFixes:Load()
             [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{68.6,44.08}}},
             [npcKeys.npcFlags] = npcFlags.GOSSIP + npcFlags.QUEST_GIVER + npcFlags.FLIGHT_MASTER,
         },
+        [43408] = { -- Aili Greenwillow
+            [npcKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{70.55,50.03}}},
+            [npcKeys.npcFlags] = npcFlags.STABLEMASTER,
+        },
         [176443]= { -- Dummy
             [npcKeys.name] = "Dummy",
         },
