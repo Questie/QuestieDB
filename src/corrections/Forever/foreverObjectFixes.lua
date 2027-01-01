@@ -1059,8 +1059,8 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{48.28,20.62}}},
             [objectKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
         },
-        [460002] = { -- Ley Line
-            [objectKeys.name] = "Ley Line",
+        [460002] = { -- Leyline
+            [objectKeys.name] = "Leyline",
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{46.29,17.87}}},
             [objectKeys.zoneID] = zoneIDs.ZEPHRAS_ISLE,
         },
