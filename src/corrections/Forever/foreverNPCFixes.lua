@@ -1972,6 +1972,10 @@ function ForeverNpcFixes:Load()
             [npcKeys.name] = "Spectral Wildkin",
             [npcKeys.rank] = 1,
         },
+        [260525] = { -- Tallow Sparksocket
+            [npcKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{78.45,54.06}}},
+            [npcKeys.npcFlags] = npcFlags.STABLEMASTER,
+        },
         [260574] = { -- Deathvenom Spiderling
             [npcKeys.name] = "Deathvenom Spiderling",
         },

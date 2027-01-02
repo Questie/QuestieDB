@@ -18,6 +18,9 @@ function ForeverObjectFixes:Load()
         [61934] = { -- Brazier of the Dormant Flame
             [objectKeys.spawns_add] = {[zoneIDs.LOCH_MODAN] = {{31.79,64.52}}},
         },
+        [142075] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{42.92,65.52}}},
+        },
         [142702] = { -- Venom Bottle
             [objectKeys.questStarts] = {2933},
         },
@@ -483,6 +486,62 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.CITY_OF_DALARAN] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.CITY_OF_DALARAN,
         },
+        [556646] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.HILLSBRAD_FOOTHILLS] = {{62.38,19.71}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [556693] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.HILLSBRAD_FOOTHILLS] = {{50.42,58.7}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [560880] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{18.03,64.88}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [560881] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{18.79,66.17}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [560883] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{12.56,67.81}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [560884] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{14.19,66.78}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [560885] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{13.09,63.8}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [560886] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{15.06,69.36}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [560887] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{18.43,61.86}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [560888] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{17.84,71.52}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [560901] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{19.06,73.64}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [561073] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{20.88,66.06}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [561074] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{20.82,64.46}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [561075] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{15.43,63}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
         [562131] = { -- Applejack Still
             [objectKeys.spawns] = {[zoneIDs.ELWYNN_FOREST] = {{24.55,58.04}}},
             [objectKeys.questStarts] = {91736},
@@ -732,6 +791,14 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{66.7,84.3}}},
             [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
         },
+        [642744] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{30.38,49.19}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [642745] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{30.32,25.52}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
         [642943] = { -- The First Tablet of I'lalai
             [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
@@ -748,11 +815,39 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.THE_DROWNED_CITY] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.THE_DROWNED_CITY,
         },
+        [644436] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.UNDERCITY] = {{71.42,61.6}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [644437] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.UNDERCITY] = {{69.72,51.71}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [644438] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.UNDERCITY] = {{62.17,51.64}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [644439] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.UNDERCITY] = {{62.23,36.4}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [644440] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.UNDERCITY] = {{69.76,36.5}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [644441] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.UNDERCITY] = {{66.53,50.48}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
         [644464] = { -- Anvil
             [objectKeys.name] = "Anvil", -- generic Anvil object ID
             [objectKeys.spawns] = {
                 [zoneIDs.ZEPHRAS_ISLE] = {{53.91,39.08},{44.9,44.4},{65.51,80.32},{65.5,80.25}},
             },
+        },
+        [644488] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.UNDERCITY] = {{68.16,38.26}}},
+            [objectKeys.factionID] = 29, -- horde only
         },
         [644494] = { -- Forge
             [objectKeys.name] = "Forge", -- generic Forge object ID
@@ -797,9 +892,29 @@ function ForeverObjectFixes:Load()
         [650234] = { -- Loose Cog
             [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{19.4,62.7},{58.28,84.19},{66.2,78.97},{66.17,83.28},{66.18,85.41},{75.26,77.39}}},
         },
+        [650428] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.IRONFORGE] = {{71.32,72.15}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [650577] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.IRONFORGE] = {{20.95,52.41}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [650593] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.IRONFORGE] = {{33.21,64.66}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [650666] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.IRONFORGE] = {{72.27,49.08}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
         [650929] = { -- The Lost Magic of the Runemasters
             [objectKeys.spawns] = {[zoneIDs.SCARLET_MONASTERY] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.SCARLET_MONASTERY,
+        },
+        [651604] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ALTERAC_MOUNTAINS] = {{12.83,52.82}}},
+            [objectKeys.factionID] = 80, -- alliance only
         },
         [651979] = { -- Northern Sentinel Stone
             [objectKeys.name] = "Northern Sentinel Stone",
@@ -826,6 +941,12 @@ function ForeverObjectFixes:Load()
         },
         [652324] = { -- Mailbox
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{62.28,73.74}}},
+        },
+        [656700] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{26.7,76.36}}},
+        },
+        [656748] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STRANGLETHORN_VALE] = {{27.28,77.41}}},
         },
         [656804] = { -- Bony Remains
             [objectKeys.name] = "Bony Remains",
@@ -938,6 +1059,7 @@ function ForeverObjectFixes:Load()
         [659159] = { -- Mailbox
             [objectKeys.questStarts_remove] = {1486},
             [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{50.68,70.38}}},
+            [objectKeys.factionID] = 29, -- horde only
         },
         [659199] = { -- Ashen Soil
             [objectKeys.name] = "Ashen Soil",
@@ -948,6 +1070,17 @@ function ForeverObjectFixes:Load()
             [objectKeys.name] = "Ashen Soil",
             [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{70.13,48.62}}},
             [objectKeys.zoneID] = zoneIDs.MOUNT_HYJAL,
+        },
+        [659816] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{78.6,53.77}}},
+        },
+        [659829] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{58.68,45.46}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [659837] = { -- Mailbox
+            --[objectKeys.spawns] = {[zoneIDs.RIVERGLADES] = {{58.68,45.46}}}, -- TODO
+            [objectKeys.factionID] = 80, -- alliance only
         },
         [660600] = { -- Gatehouse Door
             [objectKeys.name] = "Gatehouse Door",
@@ -1104,6 +1237,92 @@ function ForeverObjectFixes:Load()
         },
         [696264] = { -- Mailbox
             [objectKeys.questStarts_remove] = {151},
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{61.58,70.74}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696265] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{62.51,74.73}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696266] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{72.85,48.62}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696267] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{75.72,64.63}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696268] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{64.65,36.96}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696269] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{72.48,69.21}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696270] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{54.59,57.57}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696271] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{49.63,87}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696272] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{40.84,61.91}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696273] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{45.66,53.97}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696274] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{37.9,34.35}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696275] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{50.92,70.4}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696276] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{57.4,71.71}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696277] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{54.64,62.89}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696278] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{60.66,50.57}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696279] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{67.35,49.78}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696280] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{61.5,43.37}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696281] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{66.63,65.39}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696374] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{74.54,55.39}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696434] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{50.58,89.74}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696607] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{36.8,69.2}}},
+            [objectKeys.factionID] = 80, -- alliance only
+        },
+        [696751] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.STORMWIND_CITY] = {{61.63,76.07}}},
+            [objectKeys.factionID] = 80, -- alliance only
         },
         [697118] = { -- Windstone Formation
             [objectKeys.name] = "Windstone Formation",
