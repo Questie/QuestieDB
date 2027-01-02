@@ -19,7 +19,7 @@ if not GetLibQuestieDB then
     print(addonName .. " needs a newer QuestieDB. Update QuestieDB.") -- Older than contract 6.
     return
 end
-local LibQuestieDB = GetLibQuestieDB(8, addonName)
+local LibQuestieDB = GetLibQuestieDB(9, addonName)
 if not LibQuestieDB then
     return -- QuestieDB tells the player what to update.
 end
@@ -208,7 +208,7 @@ writes, and explicit `InvalidateCache` still drop the index.
 Building is a full pass over every entity's name: **23 ms for Vanilla's 6,666 objects** from a
 cold cache in a live client, 3.5 µs per id, and it warms the name field cache for every id —
 about 2.2 MB of heap for that type, kept for the session
-([`client-metadata-probes.md` §9](./client-metadata-probes.md)). Mists' 20,326 objects are
+([`client-metadata-probes.md` `9](./client-metadata-probes.md)). Mists' 20,326 objects are
 unmeasured; expect roughly three times that. `Entity.BuildNameIndex()` does that pass on
 demand — a no-op when the index already exists — so a consumer can pay for it where a stall is
 invisible, its own init or a settings toggle, rather than on a hover path. After an
@@ -321,7 +321,7 @@ LibQuestieDB.Meta.NpcMeta.npcKeys            --> and so on for Npc, Item and Obj
 
 LibQuestieDB.Meta.Quest.names[1]             --> "name"
 LibQuestieDB.Meta.Quest.types[1]             --> "string"    -- number | string | table
-LibQuestieDB.Meta.Quest.fieldCount           --> 36
+LibQuestieDB.Meta.Quest.fieldCount           --> 37
 ```
 
 Derived from Questie's own key enums, so a field added upstream appears here rather than
@@ -1014,6 +1014,150 @@ when supporting those releases.
 
 ---
 
+## Quest Conditions
+
+Contract 9 adds an optional `conditions` field to quests. It ships without any assigned rules.
+A condition is one additional requirement. Continue checking all existing quest fields,
+including `disabledByQuest`, `availableUntilCompleted` and `availableStartingWith`.
+
+Use `LibQuestieDB.Conditions` to check a rule or explain it. The examples below use synthetic
+expressions so you can run them before any quests have rules.
+
+```lua
+local conditions = LibQuestieDB.Conditions
+local expression = "All(IsLevel(10), Not(QuestInLog(997)))"
+local passes = conditions.Evaluate(expression)
+local tree = conditions.Explain(expression)
+```
+
+| Operation | Returns |
+| --- | --- |
+| `Get(questId)` | The expression, or `nil` for a missing, cleared (`""`) or non-string field |
+| `Evaluate(expression, overrides)` | `true`, `false` or `nil` (unknown). A missing or empty rule passes. |
+| `EvaluateQuest(questId, overrides)` | The same check using the quest's current rule |
+| `Explain(expression, overrides)` | A fresh tree with every operand evaluated, or `nil` without a rule |
+| `ExplainQuest(questId, overrides)` | The same explanation using the quest's current rule |
+
+All five operations return `nil` immediately for a secret quest ID, expression or
+override table. A correction that sets a non-string rule, such as `false` or `0`,
+also gives an unknown result and no tree. QuestieDB reports it once per invalid type.
+Use `EvaluateQuest` directly. Passing `Get(id)` to `Evaluate` would turn an unreadable
+ID or a non-string field into an absent rule, which passes.
+
+`Evaluate` uses Lua's left-to-right short-circuiting and stops on the first unknown it
+reaches. `Explain` visits every child. When displaying a reason, call `Explain` once and
+use its root result. A leaf has a `call` name and an
+ordered array of `args`. Groups have an `op` (`"and"`, `"or"` or `"not"`) and ordered
+`children`. The caller owns all returned tables, including the argument lists.
+
+For a level 12 character with quest 997 in the log, the example gives this tree.
+
+```lua
+{
+  op = "and", result = false, children = {
+    { call = "IsLevel", args = { 10 }, result = true },
+    { op = "not", result = false, children = {
+      { call = "QuestInLog", args = { 997 }, result = true },
+    } },
+  },
+}
+```
+
+A node whose `result` is `nil` was evaluated, but its answer is unknown. A hidden aura is
+one example. `Not` preserves unknown. In an explanation a false child decides `All` and a
+true child decides `Any`. Otherwise an unknown child makes the group unknown.
+
+**Order matters for availability.** If the player has turned in quest 456 and aura 123
+is hidden, `Evaluate("Any(QuestRewarded(456), HasAura(123))")` returns true without reading
+the aura. Reversing the operands returns `nil`. Both explanations show the known reward
+and the unknown aura, and both roots are true. Put reliable checks first when possible.
+See [which functions can be unknown](quest-conditions.md#when-a-check-can-be-unknown).
+
+An addon may keep the last known answer and check again later. QuestieDB shares the parsed tree across callers
+and compiles an evaluator on first use in each environment. Requesting an explanation
+alone does not compile an evaluator.
+
+### Per-call overrides
+
+Any condition function can be replaced for one call. Only names absent from the table use
+the defaults. A replacement's `false` is final. A nested call uses the default environment
+unless you pass the table on.
+
+**Overrides must return a boolean or call `error(conditions.UNKNOWN, 0)`.** This
+signals an unreadable input silently. The public API still returns `nil` for unknown.
+Lua calls each function directly. Returning `nil` would let `not` turn it into true,
+and returning the marker table would itself count as true.
+
+```lua
+local conditions = LibQuestieDB.Conditions
+local overrides = {
+  QuestInLog = function(id) return activeQuests[id] ~= nil end,
+  QuestRewarded = function(id) return completedQuests[id] == true end,
+  HasSkill = function(id, rank)
+    local answer = MyAddon.HasSkill(id, rank or 1)
+    if answer == nil then error(conditions.UNKNOWN, 0) end
+    return answer
+  end,
+}
+local tree = conditions.ExplainQuest(questId, overrides)
+```
+
+**Reuse the same override table across calls.** Its identity selects a private environment
+and compiled evaluator cache. Creating a table for every quest would repeat compilation.
+The table is checked on first use. Replace an existing callback between calls to change
+its behavior, or remove it to restore the default. Use a new table to add names.
+
+Overrides must not yield. Handle any client secrets before using the value. If you call
+`EvaluateQuest` inside an override, convert a nested `nil` to the same explicit signal
+as in the example. Test `answer == nil` so a known false stays false.
+
+An unknown stops `Evaluate` with `nil` and leaves only that read unknown in `Explain`.
+Other thrown errors have the same effect and are reported once per distinct message.
+A malformed expression or recursive entry returns `nil` from both operations.
+
+### Condition functions
+
+The default implementations use the client's APIs when available. A missing capability or
+a hidden value leaves the answer unknown. `QuestStarted` and `IsRaceClass` use the caller's
+overrides for their inputs, unless overridden directly.
+
+| Function | True when | Default |
+| --- | --- | --- |
+| `QuestRewarded(id)` | The quest was turned in | Quest completion flag |
+| `QuestInLog(id)` | The quest is active | `C_QuestLog.IsOnQuest` or log index |
+| `QuestComplete(id)` | The active quest is ready to turn in | Quest log and turn-in state |
+| `QuestStarted(id)` | The quest is active or rewarded | `QuestInLog` or `QuestRewarded` |
+| `QuestAvailable(id)` | The player can accept the quest now | Unknown until the caller supplies its availability rules |
+| `HasAura(spellId)` | The player has the aura | Check spell-specific restrictions before reading the player aura |
+| `HasItem(id, count?)` | Bags contain at least `count` (default 1) | Item count without bank |
+| `HasItemOrBank(id, count?)` | Bags and bank contain at least `count` (default 1) | Item count including bank |
+| `HasItemEquipped(id)` | The item is equipped | `IsEquippedItem` |
+| `KnowsSpell(id)` | The player knows the spell | `C_SpellBook.IsSpellKnown` or legacy spell check |
+| `HasAchievement(id)` | The character earned a personal achievement, or the guild or account earned a shared one | `GetAchievementInfo` |
+| `HasSkill(id, rank?)` | The skill has at least `rank` (default 1) | `C_SkillInfo.GetSkillLineInfoByID` or a matching profession ID |
+| `HasRep(id, rank)` | Reputation is at least `rank` | Faction reaction, from 0 Hated to 7 Exalted |
+| `RepBelow(id, rank)` | Reputation is at most `rank` | Same inclusive scale |
+| `IsTeam(team)` | The team matches `"Alliance"`, `"Horde"` or `"Neutral"` | `UnitFactionGroup` |
+| `IsRace(mask)` | The race matches the mask, or mask is zero | `Enum.raceMaskById` |
+| `IsClass(mask)` | The class matches the mask, or mask is zero | Class bit `2^(classId - 1)` |
+| `IsRaceClass(races, classes)` | Both masks match | `IsRace` and `IsClass` |
+| `IsLevel(n)`, `IsLevelExact(n)`, `IsLevelBelow(n)` | Level is at least, exactly or at most `n` | `UnitLevel` |
+
+`HasAchievement` uses `wasEarnedByMe` for personal achievements when available.
+An explicit `false` means this character has yet to earn it, even if another character
+has. Guild and account-wide achievements use `completed`, as do clients that only
+return that result.
+
+When a reputation lookup returns no standing, QuestieDB uses the rank of
+[the starting reputation](#starting-reputation).
+A profession API that cannot identify the requested skill also leaves its rank unknown.
+
+The vocabulary is part of the contract. The authoring helper `ConditionBuilder` is internal.
+See the [writing guide](../src/corrections/HOW_TO_CONDITIONS.md),
+[design decision](adr/0018-quest-conditions.md) and [Journey integration example](quest-conditions.md).
+
+---
+
 ## Read mode
 
 ```lua
@@ -1092,6 +1236,9 @@ Contracts 1 to 6 remain supported.
 Contract 8 adds `Support.Get("StartingReputation")` and `GetStartingReputation` on every flavor
 (see [Starting reputation](#starting-reputation)). Contracts 1 to 7 remain supported.
 
+Contract 9 adds the Quest `conditions` field and `LibQuestieDB.Conditions` on every flavor
+(see [Quest Conditions](#quest-conditions)). Contracts 1 to 8 remain supported.
+
 The check is a **range**: `GetLibQuestieDB(v, addonName)` accepts any
 `minSupportedContract <= v <= contractVersion`, so a consumer built against an older
 contract keeps working across additive releases. Requirements must be positive integers;
@@ -1146,7 +1293,7 @@ Every deprecated or removed public name is listed in
     functions stay callable, and removed fields keep answering through their getter and every
     read by name or index, such as `GetAll`; for an unknown id they still read nil. A lowercase name
     below Quest, Npc, Item or Object, such as `Quest.disabledByQuest`, is a field;
-    `deprecations.lua` has commented examples.
+    `deprecations.lua` has a commented example.
 
 A name removed in contract N is only served to consumers asking for a contract below N;
 consumers of N and later never see it. Each view is built once per contract and addon. Where a
@@ -1154,7 +1301,7 @@ view has a table of its own, that table copies the library's keys when the view 
 added to the library later show through, and writing a new key reaches the library, but writing
 a copied key changes only the view.
 
-The warning reads, for example:
+For example, a hypothetical deprecation would read as follows.
 
 > Questie: this version uses LibQuestieDB.Quest.disabledByQuest, which an upcoming QuestieDB
 > release removes. To keep it working, update Questie. If that doesn't help, tell its author.
@@ -1178,7 +1325,7 @@ mode, gives `GetLibQuestieDB` a handler as the third argument.
 > other way, and tell the author they take on this responsibility.
 
 ```lua
-local LibQuestieDB = GetLibQuestieDB(8, addonName, function(message, reason)
+local LibQuestieDB = GetLibQuestieDB(9, addonName, function(message, reason)
     if MyAddon.debug then print(message) end
 end)
 ```

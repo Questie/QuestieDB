@@ -2,7 +2,7 @@
 
 -- Consumers ask for the contract they were written against, by name. GetLibQuestieDB returns the
 -- library, or nil and why, and everything below reads through the library it returned.
-local requested, refusal = GetLibQuestieDB(8, "ConsumerTest")
+local requested, refusal = GetLibQuestieDB(9, "ConsumerTest")
 ---@type LibQuestieDB?
 local maybeLibrary = requested
 ---@type string?
@@ -11,7 +11,7 @@ if not requested then return end
 local LibQuestieDB = requested
 
 -- A consumer can show its warnings its own way, from a handler given once.
-local _ = GetLibQuestieDB(8, "ConsumerTest", function(message, reason)
+local _ = GetLibQuestieDB(9, "ConsumerTest", function(message, reason)
   ---@type string
   local line = message
   ---@type "refused"|"removed"|"contract"|"deprecated"|"global"
@@ -86,6 +86,42 @@ local questName = LibQuestieDB.Quest.name(2)
 local extraObjectives = LibQuestieDB.Quest.extraObjectives(2)
 ---@type QuestieDBReference
 local itemReference = { "item", 6948 }
+
+-- Contract 9 adds availability checks by expression or quest ID.
+local conditions = LibQuestieDB.Conditions
+---@type QuestieDBConditionFunctions
+local replacements = {
+  HasAura = function() error(conditions.UNKNOWN, 0) end,
+}
+-- Exercise forwarding a nested condition. A real addon also checks the other quest fields.
+---@param id QuestId
+function replacements.QuestAvailable(id)
+  local answer = conditions.EvaluateQuest(id, replacements)
+  if answer == nil then error(conditions.UNKNOWN, 0) end
+  return answer
+end
+---@type string?
+local rawRule = LibQuestieDB.Quest.conditions(questId)
+---@type string?
+local expression = conditions.Get(questId)
+---@type boolean?
+local available = conditions.Evaluate("Not(HasAura(5))", replacements)
+---@type boolean?
+local questAvailable = conditions.EvaluateQuest(questId)
+---@type QuestieDBConditionNode?
+local explanation = conditions.Explain("QuestInLog(997)")
+---@type QuestieDBConditionNode?
+local questExplanation = conditions.ExplainQuest(questId, replacements)
+if questExplanation and questExplanation.children then
+  for _, child in ipairs(questExplanation.children) do
+    ---@type boolean?
+    local met = child.result
+    if child.call and child.args then
+      ---@type number|string
+      local firstArgument = child.args[1]
+    end
+  end
+end
 
 -- Correction methods are dot-called. Registrar methods already bind their owner.
 ---@type QuestieDBCorrectionProvider

@@ -39,6 +39,37 @@ local Support = {}
 ---@overload fun(moduleName: "StartingReputation"): QuestieDBStartingReputation
 function Support.Get(moduleName) end
 
+---Error object that stops a condition check without reporting a script error.
+---@class QuestieDBConditionUnknown
+
+---Called synchronously with the arguments written in the expression. Do not yield.
+---Return a boolean or call error(conditions.UNKNOWN, 0) for an unreadable value.
+---Convert a nested EvaluateQuest result of nil to that signal before returning.
+---@alias QuestieDBConditionFunction fun(...: number|string): boolean
+
+---QuestieDB validates names and functions on first use. Reuse this table across scans.
+---Replace a callback between calls or remove it to restore the default. Nested calls
+---use defaults unless passed the table. Discarding it releases the compiled evaluators.
+---@alias QuestieDBConditionFunctions table<string, QuestieDBConditionFunction>
+
+---A caller-owned explanation. A leaf has call and args. A group has op and children.
+---@class QuestieDBConditionNode
+---@field call string? Condition function name, on a leaf.
+---@field args (number|string)[]? Original arguments in order, including IDs for localized lookup.
+---@field op "and"|"or"|"not"|nil All, Any or Not, on an inner node.
+---@field children QuestieDBConditionNode[]? All operands in source order, including those Evaluate can skip.
+---@field result boolean? Nil means unknown. A later sibling can decide a group even when Evaluate stopped earlier.
+
+---All operations return nil for a secret quest ID, expression or override table.
+---Use EvaluateQuest directly to distinguish an unreadable ID from a missing rule.
+---@class QuestieDBConditions
+---@field UNKNOWN QuestieDBConditionUnknown Raise with error(conditions.UNKNOWN, 0) inside an override. The public result is nil.
+---@field Get fun(questId: QuestId): string? Nil for a secret ID or a missing, cleared or non-string rule.
+---@field Evaluate fun(expression: string?, replacements?: QuestieDBConditionFunctions): boolean? True for nil or "". Stops with nil on the first unknown or error reached.
+---@field EvaluateQuest fun(questId: QuestId, replacements?: QuestieDBConditionFunctions): boolean? Checks only the current additional rule. True without one. Stops with nil on the first unknown or error reached.
+---@field Explain fun(expression: string?, replacements?: QuestieDBConditionFunctions): QuestieDBConditionNode? Evaluates every operand. Nil without a valid rule or on recursive entry.
+---@field ExplainQuest fun(questId: QuestId, replacements?: QuestieDBConditionFunctions): QuestieDBConditionNode? Fresh tree for the current rule. Nil without a valid rule or on recursive entry.
+
 ---@class LibQuestieDB
 ---@field Quest QuestDB Quest entity reads.
 ---@field Npc NpcDB NPC entity reads.
@@ -65,6 +96,7 @@ function Support.Get(moduleName) end
 ---@field ObjectiveFirst QuestieDBObjectiveFirst Shared objective-ordering hints; read-only for consumers.
 ---@field l10n QuestieDBL10n Localization controls and state.
 ---@field Support QuestieDBSupport Whole-table support data.
+---@field Conditions QuestieDBConditions Quest Condition expressions and their evaluator.
 ---@field EraToForever fun(areaId: AreaId, x: number, y: number): number, number Explicit Era-to-Forever zone percentages (0-100), unrounded; other AreaIDs pass through. Preserves (-1,-1), rejects partial sentinels. Never apply to already-Forever points.
 ---@field EraToForeverByUiMapId fun(uiMapId: integer, x: number, y: number): number, number Same projection using the point's Era UiMapID; other UiMapIDs pass through. No automatic flavor selection.
 ---@field GetStartingReputation fun(factionId: FactionId, raceId: integer?, classId: integer?): integer Reputation a race and class start with at a faction, -42000 to 42999; the player's race and class when nil. Their standing at a faction they haven't met.

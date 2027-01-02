@@ -29,12 +29,7 @@
 local _, LibQuestieDB = ...
 
 LibQuestieDB.deprecations = {
-  -- Examples, not active yet. Quest Conditions (contract 8) replace these three fields, and
-  -- contract 9 removes them: uncomment them in the release that ships contract 8. Once removed,
-  -- they answer nil, the default fallback, so a quest they restricted shows no restriction.
-  -- { name = "Quest.disabledByQuest", deprecatedIn = 8, removedIn = 9 },
-  -- { name = "Quest.availableUntilCompleted", deprecatedIn = 8, removedIn = 9 },
-  -- { name = "Quest.availableStartingWith", deprecatedIn = 8, removedIn = 9 },
-  -- When the LibQuestieDB global starts going away, list RequireContract here in the same
-  -- release, with callable = true: GetLibQuestieDB makes the same check and replaces it.
+  -- Example only. If the LibQuestieDB global were deprecated in contract 10,
+  -- RequireContract could follow it because GetLibQuestieDB makes the same check.
+  -- { name = "RequireContract", deprecatedIn = 10, callable = true },
 }

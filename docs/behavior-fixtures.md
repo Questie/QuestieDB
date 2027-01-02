@@ -70,6 +70,7 @@ not invoke the full `generate.lua` orchestration. Existing tests cover those bou
 | Flavor/season admission and correction-file loading | `objective-first`, `objective-first-source`, `objective-first-addon`, `personas`, `personas-titan` |
 | Owner precedence, refresh, clearing, cache invalidation | `overlay`, `set-corrections` |
 | Correction notifications through compatibility views, failed writes, retries and subscriber isolation | `correction-callbacks` |
+| Quest Conditions, per-call overrides, explanations and isolated field 37 examples through both readers | `conditions` |
 | Table operations across all ten shapes, normalization-aware equality, conflicts, failure recovery and Static/Source/Baked composition | `table-corrections` |
 | Locale precedence, custom locales, withdrawal and invalid inputs | `translation-corrections`, `titan-translations` |
 | Whole-row localization overrides versus native field corrections | `localization-overrides` |
