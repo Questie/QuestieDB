@@ -553,6 +553,9 @@ function ForeverObjectFixes:Load()
             [objectKeys.spawns] = {[zoneIDs.DESOLACE] = {{42.48,82.05}}},
             [objectKeys.zoneID] = zoneIDs.DESOLACE,
         },
+        [602722] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{69.16,47.52}}},
+        },
         [612179] = { -- Earth Song Splash
             [objectKeys.spawns] = {[zoneIDs.MARAUDON] = {{-1,-1}}},
             [objectKeys.zoneID] = zoneIDs.MARAUDON,
@@ -852,6 +855,9 @@ function ForeverObjectFixes:Load()
         [654846] = { -- Lost Journal
             [objectKeys.spawns] = {[zoneIDs.TELDRASSIL] = {{59.07,39.55}}},
         },
+        [655669] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.MOUNT_HYJAL] = {{70.96,49.82}}},
+        },
         [656180] = { -- Raider's Bow
             [objectKeys.spawns] = {[zoneIDs.DUROTAR] = {{59.39,56.41}}},
         },
@@ -884,11 +890,54 @@ function ForeverObjectFixes:Load()
         [656812] = { -- Bracket
             [objectKeys.name] = "Bracket",
         },
+        [658827] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.MULGORE] = {{33.82,21.96}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [658919] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{53.66,65.86}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [658920] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{38.15,74.81}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [658921] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{81.52,21.1}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [658922] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{48.38,37.93}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [658923] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{51.79,59.21}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
         [658924] = { -- Mailbox
             [objectKeys.questStarts_remove] = {5725},
+            [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{60.84,55.49}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [658925] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{45.65,54.08}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [658926] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{51.81,47}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [658927] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{49.45,71.24}}},
+            [objectKeys.factionID] = 29, -- horde only
+        },
+        [658970] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{62.27,40.51}}},
+            [objectKeys.factionID] = 29, -- horde only
         },
         [659159] = { -- Mailbox
             [objectKeys.questStarts_remove] = {1486},
+            [objectKeys.spawns] = {[zoneIDs.ORGRIMMAR] = {{50.68,70.38}}},
         },
         [659199] = { -- Ashen Soil
             [objectKeys.name] = "Ashen Soil",
@@ -1063,6 +1112,10 @@ function ForeverObjectFixes:Load()
         },
         [703257] = { -- Mailbox
             [objectKeys.spawns] = {[zoneIDs.ZEPHRAS_ISLE] = {{58.24,76.47}}},
+        },
+        [703896] = { -- Mailbox
+            [objectKeys.spawns] = {[zoneIDs.DARNASSUS] = {{59.02,56.11}}},
+            [objectKeys.factionID] = 80, -- alliance only
         },
         [707086] = { -- Crow Effigy
             [objectKeys.name] = "Crow Effigy",
