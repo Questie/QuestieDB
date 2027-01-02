@@ -1431,11 +1431,9 @@ function ForeverItemFixes:Load()
         },
         [285356] = { -- Advisor Emerson's Instructions
             [itemKeys.name] = "Advisor Emerson's Instructions",
-            [itemKeys.npcDrops] = {275491},
         },
         [285357] = { -- Advisor Nazgrel's Instructions
             [itemKeys.name] = "Advisor Nazgrel's Instructions",
-            [itemKeys.npcDrops] = {3230},
         },
         [286200] = { -- Dillinger's Report
             [itemKeys.npcDrops] = {1496},
